@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-18",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "sourceCommit": "d6f0ad31c574a17eb43df4b582a4dca03096f88e",
+  "previousCommit": "73375903cac78604fd85c547bc8f01d61d5afa3c",
+  "block": [
+    "T027",
+    "T028",
+    "T029"
+  ],
+  "completedTasks": 31,
+  "totalTasks": 86,
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "ciExecuted": false
+  },
+  "environment": {
+    "appEnv": "test",
+    "platform": "Linux Compose",
+    "node": "22.23.1",
+    "postgres": "16.14",
+    "publishedPorts": 0,
+    "sourceMounts": "read-only",
+    "randomSchemaPerE2E": true,
+    "separateOwnerRuntime": true,
+    "syntheticAccountsAndPayments": true,
+    "manualEnvironment": "not used or modified"
+  },
+  "checks": {
+    "apiLint": "PASS",
+    "apiBuild": "PASS",
+    "webLint": "PASS",
+    "webBuild": "PASS",
+    "webClassesTypes": "PASS",
+    "apiClassesTypes": "PASS",
+    "apiUnit": {
+      "name": "t028-first-unit",
+      "sha256": "5fccdd490ae0e69083c14acbff7c18f24673338fb4e1797e29915a4163382210",
+      "total": 887,
+      "passed": 887,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "file": "apps/api/tests/architecture/endpoint-policies.spec.ts",
+          "passed": 25
+        },
+        {
+          "file": "apps/api/tests/architecture/import-boundaries.spec.ts",
+          "passed": 7
+        },
+        {
+          "file": "apps/api/tests/architecture/layers.spec.ts",
+          "passed": 7
+        },
+        {
+          "file": "apps/api/src/modules/classes/domain/class-session.test.ts",
+          "passed": 44
+        },
+        {
+          "file": "apps/api/src/modules/classes/infrastructure/video-disabled.test.ts",
+          "passed": 1
+        },
+        {
+          "file": "apps/api/src/modules/academic-offering/domain/course.test.ts",
+          "passed": 20
+        },
+        {
+          "file": "apps/api/src/modules/academic-offering/domain/group.test.ts",
+          "passed": 39
+        },
+        {
+          "file": "apps/api/src/modules/academic-offering/domain/lifecycle.test.ts",
+          "passed": 27
+        },
+        {
+          "file": "apps/api/src/modules/academic-offering/domain/rules-regression.test.ts",
+          "passed": 10
+        },
+        {
+          "file": "apps/api/src/modules/academic-offering/domain/schedule.test.ts",
+          "passed": 91
+        },
+        {
+          "file": "apps/api/src/modules/academic-offering/domain/visibility.test.ts",
+          "passed": 42
+        },
+        {
+          "file": "apps/api/src/modules/academic-offering/public/offer.test.ts",
+          "passed": 4
+        },
+        {
+          "file": "apps/api/src/modules/authorization/domain/classes-permissions.test.ts",
+          "passed": 31
+        },
+        {
+          "file": "apps/api/src/modules/authorization/domain/permissions.test.ts",
+          "passed": 121
+        },
+        {
+          "file": "apps/api/src/modules/mail/domain/delivery-policy.test.ts",
+          "passed": 3
+        },
+        {
+          "file": "apps/api/src/modules/materials/domain/material.test.ts",
+          "passed": 20
+        },
+        {
+          "file": "apps/api/src/modules/materials/domain/transitions.test.ts",
+          "passed": 13
+        },
+        {
+          "file": "apps/api/src/modules/identity/application/bootstrap-admin.test.ts",
+          "passed": 4
+        },
+        {
+          "file": "apps/api/src/modules/identity/application/issue-action-link.test.ts",
+          "passed": 4
+        },
+        {
+          "file": "apps/api/src/modules/identity/application/reset-password.test.ts",
+          "passed": 7
+        },
+        {
+          "file": "apps/api/src/modules/identity/domain/access.test.ts",
+          "passed": 6
+        },
+        {
+          "file": "apps/api/src/modules/identity/domain/account-administration.test.ts",
+          "passed": 12
+        },
+        {
+          "file": "apps/api/src/modules/identity/domain/limits.test.ts",
+          "passed": 4
+        },
+        {
+          "file": "apps/api/src/modules/identity/domain/login.test.ts",
+          "passed": 7
+        },
+        {
+          "file": "apps/api/src/modules/identity/domain/operator.test.ts",
+          "passed": 9
+        },
+        {
+          "file": "apps/api/src/modules/identity/infrastructure/action-transaction.test.ts",
+          "passed": 4
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/application/expire-reservations.test.ts",
+          "passed": 15
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/application/follow-up.test.ts",
+          "passed": 10
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/domain/calendar.test.ts",
+          "passed": 22
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/domain/commitments.test.ts",
+          "passed": 13
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/domain/compatibility.test.ts",
+          "passed": 22
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/domain/exact-values.test.ts",
+          "passed": 8
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/domain/instant.test.ts",
+          "passed": 39
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/domain/money.test.ts",
+          "passed": 23
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/domain/order.test.ts",
+          "passed": 13
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/domain/payment-invariants.test.ts",
+          "passed": 10
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/domain/payment-verification.test.ts",
+          "passed": 38
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/domain/reservation.test.ts",
+          "passed": 86
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/infrastructure/expiration-scheduler-health.test.ts",
+          "passed": 2
+        },
+        {
+          "file": "apps/api/src/modules/enrollment/infrastructure/expiration-scheduler.test.ts",
+          "passed": 20
+        },
+        {
+          "file": "apps/api/src/modules/users/domain/account.test.ts",
+          "passed": 4
+        }
+      ]
+    },
+    "webUnit": {
+      "name": "t029-web-unit",
+      "sha256": "6f40e4d506f67b55cffa4a1a8f095082e1f5f9475a08955d69592e44913710fc",
+      "total": 664,
+      "passed": 664,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "file": "apps/web/src/app/academic-catalog-api.test.ts",
+          "passed": 12
+        },
+        {
+          "file": "apps/web/src/app/academic-offering-api.test.ts",
+          "passed": 45
+        },
+        {
+          "file": "apps/web/src/app/academic-offering-routes.test.tsx",
+          "passed": 15
+        },
+        {
+          "file": "apps/web/src/app/academic-teaching-api.test.ts",
+          "passed": 17
+        },
+        {
+          "file": "apps/web/src/app/classes-client.test.ts",
+          "passed": 23
+        },
+        {
+          "file": "apps/web/src/app/classes-routes.test.tsx",
+          "passed": 6
+        },
+        {
+          "file": "apps/web/src/app/enrollment-admin-client.test.ts",
+          "passed": 33
+        },
+        {
+          "file": "apps/web/src/app/enrollment-api.test.ts",
+          "passed": 43
+        },
+        {
+          "file": "apps/web/src/app/enrollment-client.test.ts",
+          "passed": 19
+        },
+        {
+          "file": "apps/web/src/app/enrollment-routes.test.tsx",
+          "passed": 15
+        },
+        {
+          "file": "apps/web/src/app/http.test.ts",
+          "passed": 38
+        },
+        {
+          "file": "apps/web/src/app/materials-actions-client.test.ts",
+          "passed": 8
+        },
+        {
+          "file": "apps/web/src/app/materials-client.test.ts",
+          "passed": 34
+        },
+        {
+          "file": "apps/web/src/app/materials-download-security.test.ts",
+          "passed": 24
+        },
+        {
+          "file": "apps/web/src/app/materials-navigation.test.tsx",
+          "passed": 3
+        },
+        {
+          "file": "apps/web/src/app/materials-routes.test.tsx",
+          "passed": 4
+        },
+        {
+          "file": "apps/web/src/app/runtime.test.tsx",
+          "passed": 1
+        },
+        {
+          "file": "apps/web/src/shared/user-view.test.ts",
+          "passed": 8
+        },
+        {
+          "file": "apps/web/src/features/academic-offering/api.test.ts",
+          "passed": 19
+        },
+        {
+          "file": "apps/web/src/features/academic-offering/protected-maintenance.test.tsx",
+          "passed": 9
+        },
+        {
+          "file": "apps/web/src/features/academic-offering/validation.test.ts",
+          "passed": 31
+        },
+        {
+          "file": "apps/web/src/features/admin-users/api.test.ts",
+          "passed": 8
+        },
+        {
+          "file": "apps/web/src/features/auth/action-link.test.ts",
+          "passed": 4
+        },
+        {
+          "file": "apps/web/src/features/classes/management-page.test.tsx",
+          "passed": 21
+        },
+        {
+          "file": "apps/web/src/features/enrollment/admin-controllers.test.tsx",
+          "passed": 19
+        },
+        {
+          "file": "apps/web/src/features/enrollment/api.test.tsx",
+          "passed": 13
+        },
+        {
+          "file": "apps/web/src/features/enrollment/controllers.test.tsx",
+          "passed": 24
+        },
+        {
+          "file": "apps/web/src/features/enrollment/enrollments-page.test.tsx",
+          "passed": 11
+        },
+        {
+          "file": "apps/web/src/features/enrollment/expiration-ux.test.tsx",
+          "passed": 6
+        },
+        {
+          "file": "apps/web/src/features/enrollment/incidents-page.test.tsx",
+          "passed": 13
+        },
+        {
+          "file": "apps/web/src/features/enrollment/order-page.test.tsx",
+          "passed": 11
+        },
+        {
+          "file": "apps/web/src/features/enrollment/own-navigation.test.tsx",
+          "passed": 10
+        },
+        {
+          "file": "apps/web/src/features/enrollment/payment.test.tsx",
+          "passed": 20
+        },
+        {
+          "file": "apps/web/src/features/enrollment/prices-page.test.tsx",
+          "passed": 14
+        },
+        {
+          "file": "apps/web/src/features/enrollment/reservation-page.test.tsx",
+          "passed": 14
+        },
+        {
+          "file": "apps/web/src/features/enrollment/student-payments.test.tsx",
+          "passed": 14
+        },
+        {
+          "file": "apps/web/src/features/materials/management-flow.test.tsx",
+          "passed": 12
+        },
+        {
+          "file": "apps/web/src/features/materials/management-page.test.tsx",
+          "passed": 7
+        },
+        {
+          "file": "apps/web/src/features/materials/material-actions.test.tsx",
+          "passed": 16
+        },
+        {
+          "file": "apps/web/src/features/materials/student-flow.test.tsx",
+          "passed": 9
+        },
+        {
+          "file": "apps/web/src/features/materials/student-page.test.tsx",
+          "passed": 11
+        }
+      ]
+    },
+    "races": {
+      "name": "t028-first-races",
+      "sha256": "d3c7485583f2ec145a71a19233ff0450a9ca84fabc0642f5bda3fdf3e80404b9",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "file": "apps/api/tests/integration/classes-management-races.spec.ts",
+          "passed": 9
+        }
+      ]
+    },
+    "selectedRegression": {
+      "name": "t028-first-regression",
+      "sha256": "ca1386f86c506f64f5f9310ec1f744c1d9b27a7e516631c828dd60261891b4a5",
+      "total": 308,
+      "passed": 308,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "file": "apps/api/tests/compatibility/postgres.spec.ts",
+          "passed": 1
+        },
+        {
+          "file": "apps/api/tests/compatibility/runtime.spec.ts",
+          "passed": 1
+        },
+        {
+          "file": "apps/api/tests/integration/classes-access.spec.ts",
+          "passed": 38
+        },
+        {
+          "file": "apps/api/tests/integration/classes-author-projection.spec.ts",
+          "passed": 6
+        },
+        {
+          "file": "apps/api/tests/integration/classes-authority.spec.ts",
+          "passed": 40
+        },
+        {
+          "file": "apps/api/tests/integration/classes-command-store.spec.ts",
+          "passed": 8
+        },
+        {
+          "file": "apps/api/tests/integration/classes-fixtures.spec.ts",
+          "passed": 9
+        },
+        {
+          "file": "apps/api/tests/integration/classes-http-errors.spec.ts",
+          "passed": 16
+        },
+        {
+          "file": "apps/api/tests/integration/classes-management-http.spec.ts",
+          "passed": 55
+        },
+        {
+          "file": "apps/api/tests/integration/classes-management-races.spec.ts",
+          "passed": 9
+        },
+        {
+          "file": "apps/api/tests/integration/classes-management-store.spec.ts",
+          "passed": 8
+        },
+        {
+          "file": "apps/api/tests/integration/classes-participants.spec.ts",
+          "passed": 23
+        },
+        {
+          "file": "apps/api/tests/integration/classes-schema.spec.ts",
+          "passed": 33
+        },
+        {
+          "file": "apps/api/tests/integration/classes-session-activity.spec.ts",
+          "passed": 7
+        },
+        {
+          "file": "apps/api/tests/integration/materials-authority.spec.ts",
+          "passed": 9
+        },
+        {
+          "file": "apps/api/tests/integration/materials-queries.spec.ts",
+          "passed": 3
+        },
+        {
+          "file": "apps/api/tests/integration/materials-student-queries.spec.ts",
+          "passed": 7
+        },
+        {
+          "file": "apps/api/tests/integration/session-lifecycle.spec.ts",
+          "passed": 15
+        },
+        {
+          "file": "apps/api/tests/integration/session-store.spec.ts",
+          "passed": 20
+        }
+      ]
+    },
+    "redactionAfterClasses": {
+      "name": "t028-first-redaction",
+      "sha256": "ebe960e651afb731582be6ec5daf9c1959de4821c2af4f4b3f91ce37b0c55974",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "file": "apps/api/tests/integration/secret-redaction.spec.ts",
+          "passed": 6
+        }
+      ]
+    },
+    "firstE2e": {
+      "name": "t027-first-e2e",
+      "sha256": "d3fd2d308429bf4b5c8f1ca95a4670b61b0600fd0793e89ce181f7e55c573f0e",
+      "stats": {
+        "startTime": "2026-11-18T21:09:46.674Z",
+        "duration": 138854.306,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "CM01 teacher: preparar, corregir, iniciar y finalizar con persistencia y teclado",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM01 admin: preparar, corregir, iniciar y finalizar con persistencia y teclado",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM02 ajeno, alumno y visitante se deniegan con rutas reales",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM03 revisión obsoleta conserva borrador y exige comparación/adopción explícita",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM04 respuesta perdida tras COMMIT real recupera la clase y replay no duplica efectos",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM05 petición sin COMMIT requiere consulta y reintento manual de la misma intención",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM06 pérdida de asignación retira recurso/borrador sin persistir el intento",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM07 cancelar es terminal, mantiene edición histórica y no deja iniciar después",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM01 teacher: preparar, corregir, iniciar y finalizar con persistencia y teclado",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM01 admin: preparar, corregir, iniciar y finalizar con persistencia y teclado",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM02 ajeno, alumno y visitante se deniegan con rutas reales",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM03 revisión obsoleta conserva borrador y exige comparación/adopción explícita",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM04 respuesta perdida tras COMMIT real recupera la clase y replay no duplica efectos",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM05 petición sin COMMIT requiere consulta y reintento manual de la misma intención",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM06 pérdida de asignación retira recurso/borrador sin persistir el intento",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM07 cancelar es terminal, mantiene edición histórica y no deja iniciar después",
+          "project": "mobile",
+          "status": "passed"
+        }
+      ]
+    },
+    "finalE2e": {
+      "name": "t027-final-e2e",
+      "sha256": "e93d5b7e4f65d7215a63df02084da66a19438deceffd3d62b70045fe27696d05",
+      "stats": {
+        "startTime": "2026-11-18T21:17:21.957Z",
+        "duration": 188369.02800000002,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "CM01 teacher: preparar, corregir, iniciar y finalizar con persistencia y teclado",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM01 admin: preparar, corregir, iniciar y finalizar con persistencia y teclado",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM02 ajeno, alumno y visitante se deniegan con rutas reales",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM03 revisión obsoleta conserva borrador y exige comparación/adopción explícita",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM04 respuesta perdida tras COMMIT real recupera la clase y replay no duplica efectos",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM05 petición sin COMMIT requiere consulta y reintento manual de la misma intención",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM06 pérdida de asignación retira recurso/borrador sin persistir el intento",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM07 cancelar es terminal, mantiene edición histórica y no deja iniciar después",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM08 textos HTML permanecen inertes y grupo/creador no cambian al corregir",
+          "project": "desktop",
+          "status": "passed"
+        },
+        {
+          "title": "CM01 teacher: preparar, corregir, iniciar y finalizar con persistencia y teclado",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM01 admin: preparar, corregir, iniciar y finalizar con persistencia y teclado",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM02 ajeno, alumno y visitante se deniegan con rutas reales",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM03 revisión obsoleta conserva borrador y exige comparación/adopción explícita",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM04 respuesta perdida tras COMMIT real recupera la clase y replay no duplica efectos",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM05 petición sin COMMIT requiere consulta y reintento manual de la misma intención",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM06 pérdida de asignación retira recurso/borrador sin persistir el intento",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM07 cancelar es terminal, mantiene edición histórica y no deja iniciar después",
+          "project": "mobile",
+          "status": "passed"
+        },
+        {
+          "title": "CM08 textos HTML permanecen inertes y grupo/creador no cambian al corregir",
+          "project": "mobile",
+          "status": "passed"
+        }
+      ]
+    },
+    "workflow": "New type/E2E steps reviewed; targeted local structure checks pass. No GitHub Actions execution.",
+    "logs": [
+      {
+        "name": "t027-final-web-lint",
+        "sha256": "cf3f7ae7b60362c052317aa0266c49bcaa648cb3d87bb4f85e9b7c6ad3f0c4c3"
+      },
+      {
+        "name": "t027-final-web-types",
+        "sha256": "a8839cb9654b906706d6ea7af9aba209e1b396c2607a3394137539819011547c"
+      },
+      {
+        "name": "t027-final-web-build",
+        "sha256": "090f9e47f8f20ed44d23b99eda409a115bb6653b6543996f57f45f7dff6e573c"
+      },
+      {
+        "name": "t028-first-lint",
+        "sha256": "cde329eb1e6f30ee678f68e05983b6fe3572b80fe692a57d45b807d40214d45d"
+      },
+      {
+        "name": "t028-first-build",
+        "sha256": "34fc8f532e8455212c5eeba2f44af8dd0d5a13e2138025e81ecd8272dd2f48fa"
+      },
+      {
+        "name": "t028-first-types",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "t028-class-types",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "authorityRaces": {
+    "observed": "pg_stat_activity wait_event_type Lock and matching pg_blocking_pids",
+    "orders": "both",
+    "assignmentAndFirstRevocation": "controlled transactions use owner lock protocol",
+    "laterRevocation": "real PostgresSessionStore.revoke",
+    "finalRevalidationFault": "controlled same-transaction fault; rollback verified"
+  },
+  "acceptance": {
+    "provenScenarios": [
+      "US1.1",
+      "US1.2",
+      "US1.3",
+      "US1.5",
+      "US1.6"
+    ],
+    "provenRequirements": [
+      "FR-001",
+      "FR-002",
+      "FR-003",
+      "SC-001"
+    ],
+    "pendingScenario": "US1.4 includes chat/video behavior still unbuilt",
+    "humanObservation": "NO_OBSERVADO",
+    "SC007": "PENDIENTE"
+  },
+  "limits": [
+    "9 races are included in the 308-case regression; do not add them as unique tests",
+    "Only selected integration suites rerun, not the full repository integration",
+    "No real video, chat, moderation, restore or capacity acceptance",
+    "Browser mobile emulation and keyboard automation are not human/physical-device observation",
+    "No push, production deployment, spec006/007 implementation or infrastructure purchase"
+  ],
+  "sources": [
+    {
+      "file": ".github/workflows/v00-linux.yml",
+      "sha256": "88ece8f21536c5042a5e2c941f307ddd0b15f96395b19f3c29027b4e9f3de9bf"
+    },
+    {
+      "file": "apps/api/tests/integration/classes-management-races.spec.ts",
+      "sha256": "01787efc2b9ca28123b9fc4f54995bb925fea91381b5e5fb1e37bf1245cbbcc4"
+    },
+    {
+      "file": "apps/api/tsconfig.classes.json",
+      "sha256": "fde2c692860023342b9d74584b6eb1192c60a2002fbb27ebdfcc7f1facf5487a"
+    },
+    {
+      "file": "apps/web/package.json",
+      "sha256": "2e6bf15c5c120e499fd9dcf51a345d7fe91ca288dbc2b8a6a4a6a71eee35b8a0"
+    },
+    {
+      "file": "apps/web/playwright.classes.config.ts",
+      "sha256": "30e98d90f282756a05fee1d80a5ec7462df462c80e8cde569a966ff4158b6edf"
+    },
+    {
+      "file": "apps/web/tests/e2e/classes-management.spec.ts",
+      "sha256": "19e487acec66e1146d8406b8bfd8c63542f418a11234124d1f2cd12d3608fb86"
+    },
+    {
+      "file": "apps/web/tests/support/classes-fixture.ts",
+      "sha256": "dd3aff80d0ba87f93bf79f97f432e4152c0b044d3236760f43eecc1e08baa2e3"
+    },
+    {
+      "file": "apps/web/tsconfig.classes.json",
+      "sha256": "8ebf0b6fe843d5d9d46493a27154a338b33fdc1f1397da07d97a9c970d888924"
+    }
+  ],
+  "next": [
+    "T032",
+    "T033"
+  ]
+}

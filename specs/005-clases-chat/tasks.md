@@ -1,10 +1,10 @@
 # Tareas: clases en vivo y chat por grupo — 005
 
 **Fecha**: 2026-11-17, America/Lima. **Rama**: `feat/005-clases-chat`.
-**Estado**: 28/86 completadas: T001–T026 y T030–T031; API y gestión web implementadas. Recorridos reales T027–T029 pendientes.
+**Estado**: 31/86 completadas: T001–T031; gestión verificada con API real, E2E y carreras. Trabajo local, sin push hasta terminar 005.
 Las 44 pruebas de dominio y 55 HTTP de T018–T019 ya pasan con T020–T023; su checkpoint previo se conserva.
-La matriz T009 ya fue ejecutada con el coordinador/composición de T014–T017; no se completan todavía historias o FR/SC.
-La gestión web tiene cliente cerrado y comprobaciones unitarias/navegador con API simulada; los recorridos con API real, chat y FR/SC completos permanecen pendientes.
+T027–T029 acredita US1.1–3/5/6, FR-001–FR-003 y SC-001. US1.4 y la historia global siguen parciales por chat/video pendientes.
+La gestión web ya tiene recorridos con API real; aula del alumno, chat y demás FR/SC conservan sus pendientes.
 IDs locales a 005. [Spec](spec.md), [plan](plan.md),
 [investigación](research.md), [modelo](data-model.md),
 [HTTP](contracts/api.md), [Socket.IO](contracts/realtime.md),
@@ -61,8 +61,9 @@ T018–T019 conservan su [checkpoint previo de pruebas escritas](evidence/t018-t
 T020–T023: [gestión manual en API verificada](evidence/t020-t023.md), incluidas esas suites.
 T030–T031: [consultas autorizadas de grupos y clases verificadas](evidence/t030-t031.md).
 T024–T026: [cliente, gestión web y navegación por rol](evidence/t024-t026.md).
-Siguiente bloque: **T027–T029**, E2E real, carreras y checkpoint US1.
-Todavía faltan recorridos reales, aula del alumno y chat.
+T027–T029: [gestión con E2E real y carreras](evidence/us1-checkpoint.md).
+Siguiente bloque: **T032–T033**, aula mínima del alumno y video deshabilitado.
+Todavía faltan aula del alumno, chat, video real y sus recorridos completos.
 Actualizar el índice vigente con `node ops/specs/update-005-coverage.mjs --write`;
 el validador de adopción anterior conserva su checkpoint de cero tareas ejecutadas.
 
@@ -108,9 +109,9 @@ preparar/iniciar/finalizar con docente propio/admin; dos inicios dejan una LIVE.
 - [x] T024 [US1] Añadir DTO/cliente cerrado de gestión en `apps/web/src/features/classes/api.ts` y allowlists específicas en `apps/web/src/app/http.ts` y `apps/web/src/shared/api-client.ts`; campos/códigos de clases no amplían contratos anteriores, mismo commandId al consultar/reintentar resultado incierto. FR-013/018/019/021. Tras T031.
 - [x] T025 [US1] Crear gestión en `apps/web/src/features/classes/management-page.tsx`: preparar/corregir, confirmación explícita de transiciones, conflictos comparables, estado separado de señal, vacío/carga/error y foco accesible. FR-001–FR-004/018/021. Tras T024.
 - [x] T026 [US1] Integrar rutas/enlace de gestor por rol en `apps/web/src/app/classes-routes.tsx`, `apps/web/src/app/router.tsx`, `apps/web/src/app/App.tsx` y `apps/web/src/features/profile/home-page.tsx`, sin crear dashboard global ni importar lateralmente features. FR-002/021. Tras T025.
-- [ ] T027 [US1] Crear fixture/configuración y E2E en `apps/web/tests/support/classes-fixture.ts`, `apps/web/playwright.classes.config.ts` y `apps/web/tests/e2e/classes-management.spec.ts`: desktop/móvil, teclado, docente/admin/ajeno, conflicto/replay y terminales, sin necesitar emisión real. FR-001–FR-004/013/018/021; SC-001 y parte de SC-002/007. Tras T026.
-- [ ] T028 [US1] Ejecutar carreras con barreras de dos inicios, edición/finalización y pérdida de autoridad en `apps/api/tests/integration/classes-management-races.spec.ts`; verificar estado final persistido, rollback y no eventos de intentos rechazados. FR-002/003/013/018/020; SC-001/002. Tras T027.
-- [ ] T029 [US1] Registrar resultados y límites de entrega US1 en `specs/005-clases-chat/evidence/us1-checkpoint.md` y actualizar `specs/005-clases-chat/verification.md`; no atribuir reproducción o cierre de SC-007 al recorrido de gestión. FR-023; SC-001/002. Tras T028.
+- [x] T027 [US1] Crear fixture/configuración y E2E en `apps/web/tests/support/classes-fixture.ts`, `apps/web/playwright.classes.config.ts` y `apps/web/tests/e2e/classes-management.spec.ts`: desktop/móvil, teclado, docente/admin/ajeno, conflicto/replay y terminales, sin necesitar emisión real. FR-001–FR-004/013/018/021; SC-001 y parte de SC-002/007. Tras T026.
+- [x] T028 [US1] Ejecutar carreras con barreras de dos inicios, edición/finalización y pérdida de autoridad en `apps/api/tests/integration/classes-management-races.spec.ts`; verificar estado final persistido, rollback y no eventos de intentos rechazados. FR-002/003/013/018/020; SC-001/002. Tras T027.
+- [x] T029 [US1] Registrar resultados y límites de entrega US1 en `specs/005-clases-chat/evidence/us1-checkpoint.md` y actualizar `specs/005-clases-chat/verification.md`; no atribuir reproducción o cierre de SC-007 al recorrido de gestión. FR-023; SC-001/002. Tras T028.
 
 ## Fase 4 — US2: acceso y ensayo audiovisual (P1, T030–T040)
 

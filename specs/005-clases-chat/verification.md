@@ -66,6 +66,15 @@ y **3 escenarios Chromium con API simulada**, a 360/1280 px, con foco y reflow.
 No acredita E2E con API real, carreras T028, observación humana o reproducción.
 Las 24 aceptaciones y FR/SC conservan PENDIENTE. Sigue T027–T029.
 
+Avance T027–T029: [checkpoint de gestión](evidence/us1-checkpoint.md), código
+local `d6f0ad31c574a17eb43df4b582a4dca03096f88e`. Pasan **18 E2E reales** a 360/1280 px, **9 carreras**
+con bloqueos observados (incluidas en **308 integraciones seleccionadas**),
+**887 unitarias API**, **664 web** y **6 pruebas de privacidad**.
+Se acreditan US1.1–3/5/6, FR-001–FR-003 y SC-001 con la fuente/resultados enlazados.
+US1.4 mantiene pendiente chat/video; US1 global no se declara completa.
+SC-007 y observación humana siguen pendientes. Sin push ni ejecución de Actions.
+Sigue T032–T033.
+
 ## Estados y evidencia
 
 Cada fila empieza PENDIENTE. Cambiar a PROBADO solo con commit, configuración
@@ -81,12 +90,12 @@ Permisos, carreras, repetición y estado persistido son parte de cada verificaci
 
 | ID | Condición / acción / resultado exigido | Tareas de ejecución | Estado |
 | --- | --- | --- | --- |
-| US1.1 | **Given** docente habilitado asignado y grupo no cancelado, **When** prepara una sesión con título válido, **Then** queda preparada para ese único grupo, sin emisión ni chat abierto por el hecho de crearla. | T018–T029 | PENDIENTE |
-| US1.2 | **Given** sesión preparada y responsable con permiso actual, **When** confirma iniciar, **Then** queda en curso si no existe otra en curso en el mismo grupo; se distinguen estado de clase y disponibilidad real de la transmisión. | T018–T029 | PENDIENTE |
-| US1.3 | **Given** dos sesiones preparadas del mismo grupo, **When** se inician a la vez, **Then** solo una queda en curso y la otra informa un conflicto recuperable. | T018–T029 | PENDIENTE |
+| US1.1 | **Given** docente habilitado asignado y grupo no cancelado, **When** prepara una sesión con título válido, **Then** queda preparada para ese único grupo, sin emisión ni chat abierto por el hecho de crearla. | T018–T029 | [PROBADO](evidence/us1-checkpoint.md) |
+| US1.2 | **Given** sesión preparada y responsable con permiso actual, **When** confirma iniciar, **Then** queda en curso si no existe otra en curso en el mismo grupo; se distinguen estado de clase y disponibilidad real de la transmisión. | T018–T029 | [PROBADO](evidence/us1-checkpoint.md) |
+| US1.3 | **Given** dos sesiones preparadas del mismo grupo, **When** se inician a la vez, **Then** solo una queda en curso y la otra informa un conflicto recuperable. | T018–T029 | [PROBADO](evidence/us1-checkpoint.md) |
 | US1.4 | **Given** sesión en curso, **When** el responsable confirma finalizar, **Then** queda finalizada, deja de admitir mensajes y nuevas solicitudes de reproducción; no se puede reiniciar la misma sesión como una clase nueva. | T018–T029 | PENDIENTE |
-| US1.5 | **Given** docente ajeno, sin habilitación, anterior o visitante/alumno, **When** intenta preparar, modificar, iniciar, finalizar o cancelar, **Then** se deniega sin cambios ni exposición de información de gestión. | T018–T029 | PENDIENTE |
-| US1.6 | **Given** respuesta perdida o revisión anterior de una sesión, **When** se repite la misma acción o se intenta sobrescribir, **Then** se recupera el resultado único o se informa conflicto, sin duplicar sesiones ni revertir cambios posteriores. | T018–T029 | PENDIENTE |
+| US1.5 | **Given** docente ajeno, sin habilitación, anterior o visitante/alumno, **When** intenta preparar, modificar, iniciar, finalizar o cancelar, **Then** se deniega sin cambios ni exposición de información de gestión. | T018–T029 | [PROBADO](evidence/us1-checkpoint.md) |
+| US1.6 | **Given** respuesta perdida o revisión anterior de una sesión, **When** se repite la misma acción o se intenta sobrescribir, **Then** se recupera el resultado único o se informa conflicto, sin duplicar sesiones ni revertir cambios posteriores. | T018–T029 | [PROBADO](evidence/us1-checkpoint.md) |
 | US2.1 | **Given** alumno con matrícula vigente, **When** consulta su grupo, **Then** ve sesiones autorizadas preparadas/en curso/finalizadas; preparadas no reproducen y finalizadas no ofrecen grabación. | T030–T040 y T081 | PENDIENTE |
 | US2.2 | **Given** LIVE con referencia configurada y permiso, **When** inicia reproducción, **Then** reproduce YouTube realmente, distingue espera/error/estado y conoce el límite del enlace compartible. | T030–T040 y T081 | PENDIENTE |
 | US2.3 | **Given** visitante/sin matrícula/otro grupo, **When** solicita datos o referencia desde Academia, **Then** se deniega; una referencia YouTube ya compartida se ensaya aparte sin prometer denegación por parte del proveedor. | T030–T040 y T081 | PENDIENTE |
@@ -173,9 +182,9 @@ presencia de un ID en esta tabla no acredita su implementación.
 
 | Requisito | Tareas asociadas | Aceptación |
 | --- | --- | --- |
-| FR-001 | T005, T006, T007, T018, T020, T023, T025, T027 | PENDIENTE |
-| FR-002 | T005, T009, T010, T011, T018, T019, T020, T022, T023, T025, T026, T027, T028 | PENDIENTE |
-| FR-003 | T005, T006, T007, T018, T019, T020, T021, T022, T023, T025, T027, T028 | PENDIENTE |
+| FR-001 | T005, T006, T007, T018, T020, T023, T025, T027 | [PROBADO](evidence/us1-checkpoint.md) |
+| FR-002 | T005, T009, T010, T011, T018, T019, T020, T022, T023, T025, T026, T027, T028 | [PROBADO](evidence/us1-checkpoint.md) |
+| FR-003 | T005, T006, T007, T018, T019, T020, T021, T022, T023, T025, T027, T028 | [PROBADO](evidence/us1-checkpoint.md) |
 | FR-004 | T018, T020, T023, T025, T027, T032, T036, T038, T039 | PENDIENTE |
 | FR-005 | T008, T009, T010, T011, T012, T030, T031, T032, T034, T035, T036, T037, T039, T040 | PENDIENTE |
 | FR-006 | T008, T009, T010, T011, T012, T014, T017, T030, T031, T032, T034, T035, T036, T037, T038, T039, T040, T044, T051, T052, T053, T055, T056, T057, T060, T067, T071 | PENDIENTE |
@@ -196,7 +205,7 @@ presencia de un ID en esta tabla no acredita su implementación.
 | FR-021 | T017, T024, T025, T026, T027, T032, T034, T038, T044, T049, T050, T052, T053, T054, T055, T056, T057, T058, T059, T064, T070, T072, T080, T081 | PENDIENTE |
 | FR-022 | T002, T006, T007, T008, T061, T075, T077, T078, T082 | PENDIENTE |
 | FR-023 | T001, T002, T004, T016, T029, T033, T034, T036, T039, T040, T059, T062, T074, T075, T079, T080, T081, T082, T083, T084 | PENDIENTE |
-| SC-001 | T027, T028, T029 | PENDIENTE |
+| SC-001 | T027, T028, T029 | [PROBADO](evidence/us1-checkpoint.md) |
 | SC-002 | T027, T028, T029, T030, T034, T035, T036, T037, T038, T039, T040, T057, T072 | PENDIENTE |
 | SC-003 | T033, T034, T035, T036, T037, T038, T039, T040, T081 | PENDIENTE |
 | SC-004 | T042, T043, T057, T059, T062 | PENDIENTE |
@@ -209,7 +218,7 @@ presencia de un ID en esta tabla no acredita su implementación.
 
 | Evidencia | Trabajo requerido | Pendiente |
 | --- | --- | --- |
-| Automatizada propia | Dominio, arquitectura, PG/HTTP, sockets Socket.IO reales, UI/E2E, Q01–Q16 y regresión 001–004; separar prueba fallida por comportamiento de import/config roto | Todo el comportamiento 005 |
+| Automatizada propia | Dominio, arquitectura, PG/HTTP, sockets Socket.IO reales, UI/E2E, Q01–Q16 y regresión 001–004; separar prueba fallida por comportamiento de import/config roto | Aula/video/chat, moderación, sockets, recuperación y regresión final; gestión probada en T027–T029 |
 | Reproducción real | T039/T040, G-V005, contenido/cuenta autorizados: navegador reproduce YouTube; medir duración/calidad/fallos, permiso propio antes/en/después del fin, retirada del player, referencia compartible y detención manual | D07/D08; mocks/iframe/onReady no completan SC-003 |
 | Humana | T080/T081: consentimiento específico, docente/alumno/responsable, éxito/ayuda/modalidad/dispositivo sin nombres; emisión real y moderación | SC-007; móvil/teclado no observados se declaran |
 | Recuperación | T077/T078 upgrade 0009→0010/reinicio/restore aislado, datos/orden/ocultación/receipts/referencias conservados, accesos restaurados invalidados y decisiones posteriores perdidas revisadas | Ensayo futuro; no restaura señal de video |

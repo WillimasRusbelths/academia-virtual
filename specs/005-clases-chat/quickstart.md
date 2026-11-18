@@ -11,7 +11,8 @@ T010–T013 implementan permisos y participantes de oferta, matrícula y autores
 [fundamentos](evidence/t014-t017.md). T020–T023 verifica la gestión manual en API:
 [gestión](evidence/t020-t023.md). T030–T031 verifica las consultas autorizadas:
 [lecturas](evidence/t030-t031.md). T024–T026 implementa cliente/UI de gestión:
-[último bloque](evidence/t024-t026.md). Faltan E2E real, aula del alumno y chat.
+[cliente/UI](evidence/t024-t026.md). T027–T029 verifica E2E real y carreras:
+[último bloque](evidence/us1-checkpoint.md). Faltan aula del alumno y chat.
 
 T018–T019 escribe las suites de dominio y HTTP: [informe](evidence/t018-t019.md).
 El checkpoint previo conserva su rojo; ahora pasan con T020–T023 mediante los
@@ -61,6 +62,18 @@ npm run test:unit --workspace @academia/api -- --maxWorkers=2
 npm exec --workspace @academia/api -- vitest run tests/integration/classes-management-http.spec.ts tests/integration/classes-management-store.spec.ts --maxWorkers=2
 ```
 
+### Gestión ya verificada con API real
+
+[Resultados T027–T029](evidence/us1-checkpoint.md). En el harness aislado, con
+API generada/compilada y en la imagen de navegador:
+
+```sh
+npm run typecheck:classes --workspace @academia/web
+npm exec --workspace apps/api -- tsc -p tsconfig.classes.json
+npm run test:e2e:classes --workspace @academia/web
+npm exec --workspace @academia/api -- vitest run tests/integration/classes-management-races.spec.ts --maxWorkers=2
+```
+
 ### Comprobaciones futuras de aula/chat/UI
 
 Los nombres siguientes son una propuesta de archivos; no existen aún. Desde raíz,
@@ -71,7 +84,7 @@ npm.cmd run lint --workspace @academia/api
 npm.cmd run lint --workspace @academia/web
 npm.cmd run build --workspace @academia/web
 npm.cmd exec --workspace @academia/api -- vitest run tests/architecture src/modules/classes tests/integration/classes-management.spec.ts tests/integration/classes-chat.spec.ts tests/integration/classes-races.spec.ts tests/integration/classes-socket.spec.ts --maxWorkers=2
-npm.cmd exec --workspace @academia/web -- playwright test --config playwright.classes.config.ts --workers=1 --retries=0
+# playwright.classes.config.ts ya existe para gestión; el aula/chat se ampliará después.
 ```
 
 Antes de usar el bloque, la implementación deberá crear todos los archivos y

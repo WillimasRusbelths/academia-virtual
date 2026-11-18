@@ -12,9 +12,10 @@ constitución 2.0.0. T001–T023 completadas: fundamentos y gestión manual en A
 T018–T019 ya pasan, conservando su [checkpoint anterior](evidence/t018-t019.md).
 T030–T031 añade [lecturas autorizadas de grupos y clases](evidence/t030-t031.md).
 T024–T026 añade [cliente y gestión web por rol](evidence/t024-t026.md), probada con API simulada.
-Índice: 28/86. E2E real y aceptación completa de US1, aula del alumno, chat,
-Socket.IO y reproducción real permanecen pendientes. No se completan FR/SC por
-estas comprobaciones parciales.
+T027–T029 verifica [gestión con API real, E2E y carreras](evidence/us1-checkpoint.md).
+Índice: 31/86. US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+global siguen parciales. Aula del alumno, chat, Socket.IO y reproducción real
+permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 
 **Aprobación V05**: «entoces la apruebo», sobre la propuesta concreta de YouTube

@@ -2,7 +2,8 @@
 
 2026-11-18. Gestión para docente/admin implementada en T024–T026:
 [pruebas unitarias y navegador con API simulada](../evidence/t024-t026.md).
-E2E con API real T027, aula del alumno y chat siguen pendientes. Pulido global/paneles quedan en 006;
+T027–T029 verifica [E2E con API real y carreras](../evidence/us1-checkpoint.md).
+Aula del alumno y chat siguen pendientes. Pulido global/paneles quedan en 006;
 estas pantallas sí requieren teclado, móvil y estados accesibles al entregarse.
 
 ## Navegación por rol
