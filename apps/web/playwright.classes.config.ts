@@ -1,0 +1,12 @@
+import { defineConfig,devices } from '@playwright/test';
+import identity from './playwright.identity.config';
+
+export default defineConfig(identity,{
+  testMatch:'classes-management.spec.ts',
+  timeout:30000,
+  use:{baseURL:'http://localhost:5173',trace:'off',screenshot:'off',video:'off'},
+  projects:[
+    {name:'desktop',use:{...devices['Desktop Chrome'],viewport:{width:1280,height:900}}},
+    {name:'mobile',use:{...devices['Pixel 7'],viewport:{width:360,height:800}}},
+  ],
+});

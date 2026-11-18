@@ -64,6 +64,10 @@ jobs:
           docker compose exec -T api npm run typecheck:materials --workspace @academia/web
       - name: Integración - API y PostgreSQL
         run: docker compose exec -T api npm run test:integration
+      - name: Tipos - clases, soportes y configuración
+        run: |
+          docker compose exec -T api npm exec --workspace apps/api -- tsc -p tsconfig.classes.json
+          docker compose exec -T api npm run typecheck:classes --workspace @academia/web
       - name: Compatibilidad - Argon2 y SMTP
         run: docker compose exec -T api npm run test:crypto-mail
       - name: Construir runner E2E
@@ -121,6 +125,10 @@ jobs:
         run: >-
           docker compose --profile tests run --rm --no-deps browser-tests
           npm run test:e2e:materials --workspace @academia/web
+      - name: E2E - gestión de clases
+        run: >-
+          docker compose --profile tests run --rm --no-deps browser-tests
+          npm run test:e2e:classes --workspace @academia/web
       - name: Auditar dependencias - informativo
         continue-on-error: true
         run: docker compose exec -T api npm audit --json
