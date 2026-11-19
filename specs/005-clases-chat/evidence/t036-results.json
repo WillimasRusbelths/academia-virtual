@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-19",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "ccb6b32023b8c901d3531ecd7124c4886943a59a",
+  "sourceCommit": "c523893f0b600b9375ab63a0fd524ee0cedfdc5b",
+  "block": [
+    "T036"
+  ],
+  "completedTasks": 36,
+  "totalTasks": 86,
+  "status": "PRUEBAS_ESCRITAS_ROJO_ESPERADO_NO_ACEPTACION",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "apiLint": "PASS",
+    "apiBuild": "PASS",
+    "apiClassesTypes": "PASS",
+    "webLint": "PASS",
+    "webBuild": "PASS",
+    "webClassesTypes": "PASS",
+    "newApiContracts": {
+      "report": "t036-api-red.json",
+      "sha256": "f2029a4e58d184dfbfc5992d7601bbf8c9a51ec8157d45bd0b1b6865844fbeba",
+      "total": 68,
+      "passed": 0,
+      "failed": 68,
+      "pending": 0,
+      "causes": {
+        "configuration route not implemented": 54,
+        "configured DTO not implemented": 1,
+        "configured delivery not implemented": 13
+      },
+      "observedBehavior": "missing configuration route and configured adapter; later assertions not reached"
+    },
+    "webFullSuite": {
+      "report": "t036-web-final.json",
+      "sha256": "df253b020cea99866836f20dfe4815bc7daaeca7755bcee6633608def9ea3c93",
+      "total": 732,
+      "passed": 690,
+      "failed": 42,
+      "pending": 0,
+      "expectedRedFile": "apps/web/src/features/classes/video-player.test.tsx",
+      "expectedRedCases": 42,
+      "existingPassed": 690,
+      "cause": "T038 controller not implemented; later assertions not reached"
+    },
+    "apiUnit": {
+      "report": "t036-api-unit.json",
+      "sha256": "6ca8c8f5201a89bdc336d9f503ef0f6ac495d8a5cdc8fb8edb1019736cce9e20",
+      "total": 887,
+      "passed": 887,
+      "failed": 0,
+      "pending": 0
+    },
+    "existingSelectedIntegration": {
+      "report": "t036-regression.json",
+      "sha256": "186b1d4a3d6a3425c37395a7d6c0965cfa4ed8ff2c1c8355c9809c4399a88fa6",
+      "total": 155,
+      "passed": 155,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacyAfterClasses": {
+      "report": "t036-privacy.json",
+      "sha256": "f2f3086d252eb0c49cd7f823fa6ebbde8a0160d31b04c7a42fa5ec3a06a248c0",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    }
+  },
+  "environment": {
+    "appEnv": "test",
+    "api": "real Nest HTTP",
+    "postgres": "16 isolated schema per API case",
+    "platform": "Linux Compose for API; Windows Node for web unit",
+    "publishedPorts": 0,
+    "sourceMounts": "read-only",
+    "syntheticAccountsAndPayments": true,
+    "manualEnvironment": "not used or modified"
+  },
+  "runtimeProductionCodeChanged": false,
+  "newTestsSkipped": false,
+  "playerProvider": "controlled fake; no YouTube calls",
+  "realVideoExecuted": false,
+  "humanObservation": "NO_OBSERVADO",
+  "SC003": "PENDIENTE",
+  "SC007": "PENDIENTE",
+  "videoGate": "PRUEBA_REAL_PENDIENTE",
+  "rehearsal": "PREPARADO_NO_EJECUTADO",
+  "limits": [
+    "68 API and 42 player cases are written and fail for expected missing behavior; they are not passed coverage.",
+    "690 existing web assertions passed in a full 732-case unit run; the overall command exits 1.",
+    "155 existing API integration assertions are a selected regression, not a full repository pass.",
+    "No browser E2E or real player/CSP/Referer/video measurement in this block.",
+    "No publish, infrastructure purchase, spec006/007 implementation or acceptance of capacity/restore."
+  ],
+  "sources": [
+    {
+      "file": "apps/api/tests/integration/classes-video-access.spec.ts",
+      "sha256": "1a655952a680614e29a0b9a48a740ab8fdcda65b79c048797498e7465d8e4173",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "apps/web/src/features/classes/video-player.test.tsx",
+      "sha256": "9e71a84a33dd2bf65008f8c7308bc05ee3f2680486c6ebecd1c51e7c8ecc8791",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/evidence/youtube-rehearsal.md",
+      "sha256": "d6ca8e07ab9883f0caa91834154725a848f2554e1db5718c42fa4d10629b92a6",
+      "normalization": "UTF-8 LF"
+    }
+  ],
+  "next": [
+    "T037",
+    "T038"
+  ]
+}

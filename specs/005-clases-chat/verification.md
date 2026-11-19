@@ -84,7 +84,13 @@ Avance T034–T035 (2026-11-19): [alcance y contrato revisados](evidence/t034-t0
 Aprobación V05 y principio VIII exacto verificados; referencia/NO_CHANGE/replay,
 permisos históricos, CSP/referrer y retirada del player precisados. Solo revisión
 documental: sin nuevas pruebas de producto ni filas FR/SC aprobadas. G-V005,
-SC-003/007 y profesor si afecta evaluación siguen pendientes. Avance 35/86; sigue T036.
+SC-003/007 y profesor si afecta evaluación siguen pendientes. Avance de ese bloque: 35/86.
+
+Avance T036 (2026-11-19): [68 pruebas de API y 42 de player escritas](evidence/t036.md),
+rojo esperado por T037/T038 pendientes; no acredita esas funciones. Web conserva
+690 aprobadas; pasan 887 unitarias API, 155 integraciones seleccionadas y 6 de
+privacidad. El protocolo del ensayo está preparado, no ejecutado. Avance 36/86;
+ningún FR/SC adicional aprobado y sin CI verde. Sigue T037; después T038.
 
 ## Estados y evidencia
 

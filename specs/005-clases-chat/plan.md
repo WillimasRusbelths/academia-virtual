@@ -4,9 +4,9 @@
 **Entrada**: [spec.md](spec.md), V01–V05; constitución 2.0.0.
 **Base**: `c24dcdbe0cac72d85fc17585615240188c8dee96`, merge del PR #5.
 
-**Estado: T001–T035 completadas (35/86); gestión y aula mínima probadas con API real.**
+**Estado: T001–T036 completadas (36/86); gestión y aula mínima probadas con API real.**
 [T032–T033: consulta del alumno y video deshabilitado](evidence/us2-access.md).
-[T034–T035: adopción y contrato de video revisados](evidence/t034-t035.md). Sigue T036; implementación de referencia/player pendiente.
+[T034–T035: adopción y contrato de video revisados](evidence/t034-t035.md). [T036: pruebas escritas y protocolo](evidence/t036.md), 68 API y 42 player en rojo esperado. Sigue T037/T038; referencia/player pendientes.
 [Checkpoint T027–T029](evidence/us1-checkpoint.md). Commits locales; sin push hasta terminar 005.
 [Gestión web T024–T026](evidence/t024-t026.md): cliente cerrado, confirmaciones, recuperación y navegación por rol.
 [Lecturas T030–T031](evidence/t030-t031.md): grupos, listas, detalle y video deshabilitado, sin reproducción real.
