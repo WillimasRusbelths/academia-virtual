@@ -52,7 +52,9 @@ async function counts(id=f.prepared.id){const result:Record<string,number>={};fo
 async function metadata(id=f.prepared.id){return (await f.pool.query('SELECT title,description,state,revision::text,"createdAt"::text,"updatedAt"::text,"createdBy","updatedBy" FROM "ClassSession" WHERE id=$1',[id])).rows[0];}
 async function seedReference(id=f.live.id){
   // Read-side fixture, not an alternative command implementation or provider call.
-  await f.pool.query('INSERT INTO "ClassVideoReference" ("classId","videoId","updatedBy","updatedAt") VALUES ($1,$2,$3,clock_timestamp())',[id,videoId,f.teacher.userId]);
+  // The reference predates all six boundary probes. A later fixture timestamp
+  // would exercise clock regression instead of the original enrollment start.
+  await f.pool.query(`INSERT INTO "ClassVideoReference" ("classId","videoId","updatedBy","updatedAt") VALUES ($1,$2,$3,TIMESTAMPTZ 'epoch'+($4::text||' microseconds')::interval)`,[id,videoId,f.teacher.userId,f.base.toString()]);
 }
 
 test('VR01 absent configuration is a closed virtual revision zero, without creating a row',async()=>{
@@ -194,4 +196,26 @@ test('VR27 a supplied URL is rejected without invoking a provider fetch',async()
   });
   try{await rejected(await request('PUT',reference(),input('0','https://foreign.example.invalid/video')),400,'VALIDATION_ERROR');expect(external).toEqual([]);}
   finally{spy.mockRestore();}
+});
+test('VR28 a clock behind a known reference fails closed, then recovers without changing the reference',async()=>{
+  await seedReference();await f.set(f.base-1n);
+  await rejected(await request('GET',access(),undefined,f.student.secret),503,'TEMPORARILY_UNAVAILABLE');
+  await f.set(f.confirmedAt+1n);expect(await data(await request('GET',access(),undefined,f.student.secret))).toMatchObject({status:'CONFIGURED',videoId});
+});
+test.each([{videoId:'test_id0001\n'},{expectedRevision:'0\n'}])('VR29 trailing newline is invalid input, never a database failure: %j',async suffix=>{
+  await installed();await rejected(await request('PUT',reference(),{...input(),...suffix}),400,'VALIDATION_ERROR');
+  expect(await counts()).toEqual({ClassVideoReference:0,ClassChange:0,ClassCommand:0,ClassAuditEvent:0});
+});
+test('VR30 competing managers with the same revision commit exactly one reference and one audit',async()=>{
+  await installed();const responses=await Promise.all([
+    request('PUT',reference(),input(),f.teacher.secret),request('PUT',reference(),input('0',otherVideoId),f.admin.secret),
+  ]);
+  expect(responses.map(r=>r.status).sort()).toEqual([200,409]);
+  await confirmed(responses.find(r=>r.status===200)!);await rejected(responses.find(r=>r.status===409)!,409,'CLASS_VERSION_CONFLICT');
+  expect(await counts()).toEqual({ClassVideoReference:1,ClassChange:1,ClassCommand:1,ClassAuditEvent:1});
+});
+test('VR31 concurrent delivery of the same command replays without duplicating persisted effects',async()=>{
+  await installed();const payload=input(),responses=await Promise.all([request('PUT',reference(),payload),request('PUT',reference(),payload)]);
+  const results=await Promise.all(responses.map(confirmed));expect(results.map(r=>r.command.replayed).sort()).toEqual([false,true]);
+  expect(await counts()).toEqual({ClassVideoReference:1,ClassChange:1,ClassCommand:1,ClassAuditEvent:1});
 });

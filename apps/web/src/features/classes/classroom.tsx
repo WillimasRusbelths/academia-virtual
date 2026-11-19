@@ -1,6 +1,7 @@
 import { useEffect,useMemo,useSyncExternalStore } from 'react';
 import { ApiFailure } from '../../shared/api-client';
-import type { StudentClassesApi,StudentClass,DisabledClassVideo } from './api';
+import type { StudentClassesApi,StudentClass,ClassVideoAccess } from './api';
+import { VideoPlayer } from './video-player';
 import './management.css';
 
 export const studentClassLabels={PREPARED:'Preparada',LIVE:'En curso',FINISHED:'Finalizada'} as const;
@@ -13,11 +14,12 @@ export function createStudentReadController<T>(api:StudentClassesApi,read:(scope
   return {
     snapshot:()=>state,subscribe(listener:()=>void){listeners.add(listener);return()=>{listeners.delete(listener);};},
     async load(page=pageNumber) {
-      if(state.phase==='DISPOSED')return;
+      if(state.phase==='DISPOSED'||state.phase==='DENIED')return;
       pageNumber=page;const current=++epoch;request?.abort();request=new AbortController();update({phase:'LOADING'});
       try {const value=await read(api.scope(request.signal),page);if(current===epoch)update({phase:'READY',value});}
       catch(error) {if(current===epoch){request.abort();update({phase:error instanceof ApiFailure&&[401,403,404].includes(error.status)?'DENIED':'ERROR'});}}
     },
+    deny(){if(state.phase==='DISPOSED')return;epoch++;request?.abort();update({phase:'DENIED'});},
     dispose(){epoch++;request?.abort();update({phase:'DISPOSED'});listeners.clear();},
   };
 }
@@ -30,11 +32,11 @@ export function StudentReadNotice({phase}:{readonly phase:StudentReadState<unkno
   if(phase==='ERROR')return <p role="alert">No se pudieron consultar las clases. Puedes volver a consultar.</p>;
   return null;
 }
-export function ClassroomContent({session,video}:{readonly session:StudentClass;readonly video:DisabledClassVideo}) {
-  const changed=(session.state==='LIVE')!==(video.status==='NOT_CONFIGURED');
+export function ClassroomContent({session,video,videoStatus=true}:{readonly session:StudentClass;readonly video:ClassVideoAccess;readonly videoStatus?:boolean}) {
+  const changed=(session.state==='LIVE')!==(video.status!=='CLASS_NOT_LIVE');
   return <section aria-label="Clase del alumno"><h2>{session.title}</h2>{session.description&&<p>{session.description}</p>}
     <p>Estado: {studentClassLabels[session.state]}.</p>
-    <p role="status">{changed?'El estado de la clase cambió. Vuelve a consultar.':session.state==='PREPARED'?'La clase todavía no ha comenzado.':session.state==='FINISHED'?'La clase ha finalizado. No hay reproducción disponible.':'Video aún no habilitado. Estar en curso no confirma una señal de video.'}</p>
+    {(videoStatus||changed)&&<p role="status">{changed?'El estado de la clase cambió. Vuelve a consultar.':session.state==='PREPARED'?'La clase todavía no ha comenzado.':session.state==='FINISHED'?'La clase ha finalizado. No hay reproducción disponible.':video.status==='CONFIGURED'?'Referencia de video disponible. Comprueba la señal en el reproductor.':'Video aún no habilitado. Estar en curso no confirma una señal de video.'}</p>}
     <p>El chat todavía no está disponible.</p>
   </section>;
 }
@@ -46,6 +48,7 @@ export function Classroom({api,classId}:{readonly api:StudentClassesApi;readonly
     {state.value&&<> · <a href={'/clases/grupos/'+state.value.session.groupId}>Clases del grupo</a></>}</nav>
     <StudentReadNotice phase={state.phase}/>
     <button type="button" disabled={state.phase==='LOADING'||state.phase==='DENIED'} onClick={()=>void controller.load()}>Consultar clase</button>
-    {state.phase==='READY'&&state.value&&<ClassroomContent {...state.value}/>}
+    {state.phase==='READY'&&state.value&&<ClassroomContent {...state.value} videoStatus={state.value.session.state!=='LIVE'}/>}
+    {state.phase==='READY'&&state.value?.session.state==='LIVE'&&<VideoPlayer api={api} classId={classId} onDenied={controller.deny}/>}
   </main>;
 }

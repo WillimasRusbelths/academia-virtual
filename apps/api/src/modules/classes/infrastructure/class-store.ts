@@ -8,6 +8,7 @@ import type { ClassesCommands, ClassesManagementStore, ClassesPermission } from 
 import { classRevision, normalizeClassTexts, prepareClassSession, transitionClassSession } from '../domain/class-session.js';
 import type { ClassSessionCommand, ClassSessionSnapshot } from '../domain/class-session.js';
 import { classCommandDigest, createClassCommandStore } from './command-store.js';
+import { createClassVideoAccess } from './video-access.js';
 
 const permission = (actor: SessionActor): ClassesPermission => actor.role === 'ADMIN' ? 'classes:manage-all'
   : actor.role === 'TEACHER' ? 'classes:manage-own' : 'classes:participate-enrolled';
@@ -150,6 +151,7 @@ export function createClassSessionStore(context: ClassesTransactionContext) {
       const replay = await createClassCommandStore(context).lookup(id);
       if (!replay) return Object.freeze({ result: 'NOT_CONFIRMED' });
       if (context.actor.role === 'STUDENT') throw new ClassError('NOT_FOUND');
+      if (replay.record.operation === 'VIDEO_REFERENCE_SET') return { result: 'APPLIED', response: { resource: await createClassVideoAccess(context).reference(context.classId), command: replay.command } };
       if (!['CREATE', 'EDIT', 'START', 'FINISH', 'CANCEL'].includes(replay.record.operation)) throw new ClassError('TEMPORARILY_UNAVAILABLE');
       return Object.freeze({ result: 'APPLIED', response: Object.freeze({ resource: await view(context.classId), command: replay.command }) });
     },

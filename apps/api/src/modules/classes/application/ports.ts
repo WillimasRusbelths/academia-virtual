@@ -57,6 +57,10 @@ export interface ClassesVideo {
   setReference(classId: UUID, input: ClassVideoInput): Promise<ClassCommandResponse<ClassVideoReferenceView>>;
   access(classId: UUID): Promise<ClassVideoAccess>;
 }
+export interface ClassesVideoManagementStore {
+  reference(actor: SessionActor, classId: UUID): Promise<ClassVideoReferenceView>;
+  setReference(actor: SessionActor, classId: UUID, input: ClassVideoInput): Promise<ClassCommandResponse<ClassVideoReferenceView>>;
+}
 export interface ClassesAuditRecord {
   readonly actorId: UUID;
   readonly classId: UUID;

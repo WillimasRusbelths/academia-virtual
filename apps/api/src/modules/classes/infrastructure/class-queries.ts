@@ -6,7 +6,7 @@ import type { ClassesPermission } from '../application/ports.js';
 import type { ClassSessionView, ManagedClassSession, ClassState } from '../public/classes.js';
 import { ClassError } from '../public/errors.js';
 import { createClassSessionStore } from './class-store.js';
-import { createDisabledClassVideo } from './video-disabled.js';
+import { createClassVideoAccess } from './video-access.js';
 
 const permission = (actor: SessionActor): ClassesPermission => actor.role === 'ADMIN' ? 'classes:manage-all'
   : actor.role === 'TEACHER' ? 'classes:manage-own' : 'classes:participate-enrolled';
@@ -64,7 +64,7 @@ export function createScopedClassQueries(context: ClassesTransactionContext) {
     async video(id: string) {
       const row = await sessionView(context, id);
       if (row.state === 'CANCELLED' || context.groups[0].state === 'CANCELLED') throw new ClassError('NOT_FOUND');
-      return row.state === 'LIVE' ? createDisabledClassVideo(context).access() : { status: 'CLASS_NOT_LIVE' as const };
+      return createClassVideoAccess(context).access(id);
     },
   };
 }

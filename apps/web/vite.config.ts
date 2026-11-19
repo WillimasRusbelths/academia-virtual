@@ -10,7 +10,7 @@ export default defineConfig({
       const hashes=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
         .filter(([,attributes,body])=>! /\bsrc\s*=/i.test(attributes)&&body.trim().length>0)
         .map(([, ,body])=>`'sha256-${createHash('sha256').update(body).digest('base64')}'`);
-      return html.replace('__ACADEMIA_SCRIPTS__',["'self'",...hashes].join(' '))
+      return html.replace('__ACADEMIA_SCRIPTS__',["'self'",'https://www.youtube.com',...hashes].join(' '))
         .replace('__ACADEMIA_CONNECTIONS__',context.server
           ?"'self' ws://localhost:5173 ws://127.0.0.1:5173":"'self'");
     }},

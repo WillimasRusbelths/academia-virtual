@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { ApiFailure, RequestCancelled } from '../../shared/api-client';
 import type { ClassesApi, ClassGroup, ManagedClass, Page, ClassState, CommandResult, CreateInput, CommandInput, EditInput } from './api';
 import './management.css';
+import type { ClassVideoApi } from './api';
+import { VideoManagement } from './video-management';
 
 type Transition='start'|'finish'|'cancel';
 type Intent={operation:'create';id:string;input:CreateInput}|{operation:'edit';id:string;input:EditInput}|{operation:Transition;id:string;input:CommandInput};
@@ -108,7 +110,7 @@ export function ClassEditor({controller,canPrepare=false}:{readonly controller:C
     </div>
     {s.phase==='DENIED'?<p>El recurso ya no está disponible para esta sesión.</p>:<>
       {s.resource&&<><h2>{s.resource.title}</h2><p>Estado: {labels[s.resource.state]}. Revisión {s.resource.revision}.</p><p>Creada: <time dateTime={s.resource.createdAt}>{s.resource.createdAt}</time></p>
-        <p>El estado de la clase no confirma una señal de video. El video no está disponible en esta pantalla.</p></>}
+        <p>El estado de la clase no confirma una señal de video.</p></>}
       <form onSubmit={event=>{event.preventDefault();void controller.save();}} noValidate>
         <fieldset disabled={blocked||!!s.resource&&!s.resource.actions.edit}><legend>{s.resource?'Corregir textos':'Preparar clase'}</legend>
           <div className="form-field"><label htmlFor="class-title">Título</label><input ref={title} id="class-title" required value={s.title} aria-invalid={!!s.fields.title} aria-describedby={s.fields.title?'class-title-error':'class-title-help'} onChange={event=>controller.setTitle(event.target.value)}/>
@@ -134,7 +136,7 @@ export function ClassEditor({controller,canPrepare=false}:{readonly controller:C
   </section>;
 }
 
-export function ClassesManagementPage({api,groupId,classId}:{readonly api:ClassesApi;readonly groupId?:string;readonly classId?:string}) {
+export function ClassesManagementPage({api,videoApi,groupId,classId}:{readonly api:ClassesApi;readonly videoApi?:ClassVideoApi;readonly groupId?:string;readonly classId?:string}) {
   const [scope]=useState(()=>new AbortController()),client=useMemo(()=>api.scope(scope.signal),[api,scope]);
   const [data,setData]=useState<{groups?:Page<ClassGroup>;group?:ClassGroup;sessions?:Page<ManagedClass>;resource?:ManagedClass}>();
   const [page,setPage]=useState(1),[filter,setFilter]=useState<ClassState|''>(''),[loading,setLoading]=useState(true),[error,setError]=useState<ApiFailure>();
@@ -182,6 +184,7 @@ export function ClassesManagementPage({api,groupId,classId}:{readonly api:Classe
       <ul>{data.sessions?.items.map(s=><li key={s.id}><a href={'/clases/sesiones/'+s.id}>{s.title}</a> · {labels[s.state]}</li>)}</ul>
     </>}
     {controller&&<ClassEditor controller={controller} canPrepare={data?.group?.canPrepare}/>}
+    {videoApi&&flow?.resource&&flow.phase!=='DENIED'&&flow.phase!=='DISPOSED'&&<VideoManagement key={flow.resource.id} api={videoApi} classId={flow.resource.id} editable={flow.resource.state==='PREPARED'||flow.resource.state==='LIVE'} live={flow.resource.state==='LIVE'}/>}
     {locked&&<p>Resuelve la acción pendiente o guarda/descarta el borrador antes de cambiar la consulta.</p>}
     {total!==undefined&&<nav aria-label="Páginas de clases"><p>{total} {total===1?'resultado':'resultados'}. Página {page}.</p><button type="button" disabled={loading||locked||page<=1} onClick={()=>setPage(n=>n-1)}>Anterior</button>{' '}<button type="button" disabled={loading||locked||page*20>=total} onClick={()=>setPage(n=>n+1)}>Siguiente</button></nav>}
     {data&&<p><a href={groupId?'/clases/grupos/'+groupId:classId?'/clases/sesiones/'+classId:'/clases'}>Volver a consultar (descarta el borrador local)</a></p>}

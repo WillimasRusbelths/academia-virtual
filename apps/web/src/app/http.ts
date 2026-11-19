@@ -2,13 +2,14 @@ import { ApiFailure, RequestCancelled } from '../shared/api-client';
 import type { ApiClient, ApiCode, ApiField, ApiRequest, BinaryUploadClient, BinaryDownloadClient, BinaryDownload } from '../shared/api-client';
 import { createEnrollmentApi,createEnrollmentAdminApi } from '../features/enrollment/api';
 import { createMaterialsApi } from '../features/materials/api';
-import { createClassesApi,createStudentClassesApi } from '../features/classes/api';
+import { createClassesApi,createStudentClassesApi,createClassVideoApi } from '../features/classes/api';
 
 export const enrollmentApi=(client:ApiClient)=>createEnrollmentApi(client);
 export const enrollmentAdminApi=(client:ApiClient)=>createEnrollmentAdminApi(client);
 export const materialsApi=(client:ApiClient)=>createMaterialsApi(client);
 export const classesApi=(client:ApiClient)=>createClassesApi(client);
 export const studentClassesApi=(client:ApiClient)=>createStudentClassesApi(client);
+export const classVideoApi=(client:ApiClient)=>createClassVideoApi(client);
 
 const codes:Readonly<Record<number,readonly ApiCode[]>> = {
   400:['VALIDATION_ERROR','INVALID_ACTION_LINK'],401:['INVALID_CREDENTIALS','AUTH_REQUIRED'],
@@ -93,12 +94,13 @@ function classesContract(path:string,method:string):EnrollmentContract|undefined
   const matches=(suffix:string)=>new RegExp('^/classes/'+suffix+'$','i').test(path);
   const entry=(fields:readonly ApiField[]=[],conflicts:readonly ApiCode[]=[]):EnrollmentContract=>({fields,conflicts});
   if(method==='GET') {
-    if(matches('sessions/'+uuid+'/video'))return entry();
+    if(matches('sessions/'+uuid+'/(?:video|video-reference)'))return entry();
     if(path==='/classes/groups')return entry(['page','pageSize']);
     if(matches('groups/'+uuid+'/sessions'))return entry(['page','pageSize','state']);
     if(matches('(?:groups|sessions|commands)/'+uuid))return entry();
   }
   if(method==='POST'&&matches('groups/'+uuid+'/sessions'))return entry(['commandId','title','description'],['CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);
+  if(method==='PUT'&&matches('sessions/'+uuid+'/video-reference'))return entry(['commandId','expectedRevision','videoId'],['CLASS_VERSION_CONFLICT','CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);
   if(method==='PATCH'&&matches('sessions/'+uuid))return entry(['commandId','expectedRevision','title','description'],['CLASS_VERSION_CONFLICT','CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);
   if(method==='POST'&&matches('sessions/'+uuid+'/(?:start|finish|cancel)'))return entry(['commandId','expectedRevision'],
     ['CLASS_VERSION_CONFLICT','CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT',...(path.endsWith('/start')?['CLASS_ALREADY_LIVE' as const]:[])]);

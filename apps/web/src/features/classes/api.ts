@@ -19,7 +19,7 @@ export type Filters={readonly page?:number;readonly pageSize?:number;readonly st
 const unavailable=():never=>{throw new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','No se pudo confirmar el resultado. Consulta el comando antes de reintentar.');};
 const uuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v);
 const id=(v:string)=>uuid(v)?v:unavailable();
-const decimal=(v:unknown,zero=false):v is string=>typeof v==='string'&&(zero?/^(0|[1-9]\d{0,18})$/:/^[1-9]\d{0,18}$/).test(v)&&BigInt(v)<=9223372036854775807n;
+const decimal=(v:unknown,zero=false):v is string=>typeof v==='string'&&(zero?/^(0|[1-9]\d{0,18})$/:/^[1-9]\d{0,18}$/).test(v)&&BigInt(v).toString()===v&&BigInt(v)<=9223372036854775807n;
 function record(v:unknown,keys:readonly string[]):Record<string,unknown> {
   if(!v||typeof v!=='object'||Array.isArray(v))return unavailable();
   const r=v as Record<string,unknown>;
@@ -91,6 +91,46 @@ export type ClassesApi=ReturnType<typeof createClassesApi>;
 export type StudentClass=Omit<ManagedClass,'createdBy'|'updatedBy'|'actions'|'state'>&{readonly state:Exclude<ClassState,'CANCELLED'>};
 export type StudentClassGroup=Pick<ClassGroup,'id'|'name'|'courseName'>;
 export type DisabledClassVideo={readonly status:'NOT_CONFIGURED'|'CLASS_NOT_LIVE'};
+export interface ConfiguredClassVideo {readonly status:'CONFIGURED';readonly provider:'YOUTUBE_DEMO';readonly videoId:string;readonly revision:string;readonly checkedAt:string;readonly externalAccessLimited:true}
+export type ClassVideoAccess=DisabledClassVideo|ConfiguredClassVideo;
+export function readVideoAccess(value:unknown):ClassVideoAccess {
+  if(value&&typeof value==='object'&&'status'in value&&value.status==='CONFIGURED') {
+    const r=record(value,['status','provider','videoId','revision','checkedAt','externalAccessLimited']);
+    if(r.provider!=='YOUTUBE_DEMO'||typeof r.videoId!=='string'||r.videoId.length!==11||!/^[A-Za-z0-9_-]{11}$/.test(r.videoId)||!decimal(r.revision)||!instant(r.checkedAt)||r.externalAccessLimited!==true)return unavailable();
+    return Object.freeze({...r}) as unknown as ConfiguredClassVideo;
+  }
+  const r=record(value,['status']);if(r.status!=='NOT_CONFIGURED'&&r.status!=='CLASS_NOT_LIVE')return unavailable();return Object.freeze({status:r.status});
+}
+export interface VideoReference {readonly classId:string;readonly provider:'YOUTUBE_DEMO';readonly videoId:string|null;readonly revision:string;readonly updatedAt:string|null}
+export interface VideoInput extends CommandInput {readonly videoId:string|null}
+export interface VideoResult {readonly resource:VideoReference;readonly command:Omit<CommandResult['command'],'appliedRevision'>&{readonly appliedRevision:string|null}}
+function readReference(value:unknown,classId:string):VideoReference {
+  const r=record(value,['classId','provider','videoId','revision','updatedAt']);
+  if(r.classId!==classId||r.provider!=='YOUTUBE_DEMO'||!decimal(r.revision,true)||!(r.videoId===null||typeof r.videoId==='string'&&r.videoId.length===11&&/^[A-Za-z0-9_-]{11}$/.test(r.videoId))
+    ||(r.revision==='0'?(r.updatedAt!==null||r.videoId!==null):!instant(r.updatedAt)))return unavailable();
+  return Object.freeze({...r}) as unknown as VideoReference;
+}
+function videoResult(value:unknown,classId:string,commandId:string):VideoResult {
+  const r=record(value,['resource','command']),c=record(r.command,['id','replayed','result','appliedRevision','appliedEventSeq']);
+  if(c.id!==commandId||typeof c.replayed!=='boolean'||!['APPLIED','NO_CHANGE'].includes(String(c.result))||!(c.appliedRevision===null||decimal(c.appliedRevision))
+    ||!(c.appliedEventSeq===null||decimal(c.appliedEventSeq))||c.result==='APPLIED'&&(c.appliedEventSeq===null||c.appliedRevision===null)||c.result==='NO_CHANGE'&&c.appliedEventSeq!==null)return unavailable();
+  return {resource:readReference(r.resource,classId),command:Object.freeze({...c})} as unknown as VideoResult;
+}
+export function createClassVideoApi(client:ApiClient,signal?:AbortSignal) {
+  return {
+    scope:(next:AbortSignal)=>createClassVideoApi(client,signal?AbortSignal.any([signal,next]):next),
+    video:async(classId:string)=>readVideoAccess(await client.request('/classes/sessions/'+id(classId)+'/video',{signal})),
+    reference:async(classId:string)=>readReference(await client.request('/classes/sessions/'+id(classId)+'/video-reference',{signal}),classId),
+    setReference:async(classId:string,input:VideoInput)=>videoResult(await client.request('/classes/sessions/'+id(classId)+'/video-reference',{method:'PUT',body:{commandId:id(input.commandId),expectedRevision:input.expectedRevision,videoId:input.videoId},signal}),classId,input.commandId),
+    async command(classId:string,commandId:string):Promise<{result:'NOT_CONFIRMED'}|{result:'APPLIED';response:VideoResult}> {
+      const raw=await client.request('/classes/commands/'+id(commandId),{signal});
+      const r=record(raw,raw&&typeof raw==='object'&&'result'in raw&&raw.result==='APPLIED'?['result','response']:['result']);
+      if(r.result==='NOT_CONFIRMED')return {result:'NOT_CONFIRMED'};
+      if(r.result!=='APPLIED')return unavailable();return {result:'APPLIED',response:videoResult(r.response,classId,commandId)};
+    },
+  };
+}
+export type ClassVideoApi=ReturnType<typeof createClassVideoApi>;
 function readStudentGroup(value:unknown):StudentClassGroup {
   const r=record(value,['id','name','courseName']);
   if(!uuid(r.id)||!text(r.name,1000)||!text(r.courseName,1000))return unavailable();
@@ -114,11 +154,7 @@ export function createStudentClassesApi(client:ApiClient,signal?:AbortSignal) {
       if(r.items.some(s=>s.groupId!==groupId))return unavailable();return r;
     },
     async session(classId:string) {const r=readStudentClass(await client.request('/classes/sessions/'+id(classId),{signal}));if(r.id!==classId)return unavailable();return r;},
-    async video(classId:string):Promise<DisabledClassVideo> {
-      const r=record(await client.request('/classes/sessions/'+id(classId)+'/video',{signal}),['status']);
-      if(r.status!=='NOT_CONFIGURED'&&r.status!=='CLASS_NOT_LIVE')return unavailable();
-      return Object.freeze({status:r.status});
-    },
+    async video(classId:string):Promise<ClassVideoAccess> {return readVideoAccess(await client.request('/classes/sessions/'+id(classId)+'/video',{signal}));},
   };
 }
 export type StudentClassesApi=ReturnType<typeof createStudentClassesApi>;

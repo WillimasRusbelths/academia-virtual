@@ -5,11 +5,15 @@ import type { ClassesManagement } from './application/commands.js';
 import { ClassesController } from './entrypoints/http/classes.controller.js';
 import { CLASSES_READ } from './application/queries.js';
 import type { ClassesReadQueries } from './application/queries.js';
+import { CLASSES_VIDEO } from './application/video.js';
+import type { ClassesVideoManagement } from './application/video.js';
+import { VideoController } from './entrypoints/http/video.controller.js';
 
 @Module({})
 export class ClassesModule {
-  static forRoot(management: ClassesManagement, queries: ClassesReadQueries): DynamicModule {
-    return { module: ClassesModule, controllers: [ClassesController], providers: [
+  static forRoot(management: ClassesManagement, queries: ClassesReadQueries, video: ClassesVideoManagement): DynamicModule {
+    return { module: ClassesModule, controllers: [ClassesController, VideoController], providers: [
+      { provide: CLASSES_VIDEO, useValue: video },
       { provide: CLASSES_MANAGEMENT, useValue: management }, { provide: CLASSES_READ, useValue: queries }] };
   }
 }

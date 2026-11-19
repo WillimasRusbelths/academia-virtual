@@ -25,6 +25,7 @@ interface Controller {
 }
 interface Options {
   readonly classId:string;readonly origin:string;
+  readonly onDenied?:()=>void;
   readonly driver:{load(signal:AbortSignal):Promise<void>;mount(options:MountOptions):Promise<Handle>};
 }
 interface ReadApi {scope(signal:AbortSignal):{video(id:string):Promise<Playback>}}
@@ -42,8 +43,8 @@ async function setup(value:unknown=reference,appOrigin=origin) {
   const handles:ReturnType<typeof handle>[]=[],mounts:MountOptions[]=[];
   function handle(){return {destroy:vi.fn(),play:vi.fn()};}
   const driver={load:vi.fn<Options['driver']['load']>().mockResolvedValue(undefined),mount:vi.fn<Options['driver']['mount']>().mockImplementation(async options=>{mounts.push(options);const h=handle();handles.push(h);return h;})};
-  const controller=(module.createVideoPlayerController as Factory)(api,{classId,origin:appOrigin,driver});active.push(controller);
-  return {controller,read,signals,driver,mounts,handles,View:module.VideoPlayerView as ComponentType<{controller:Controller}>};
+  const onDenied=vi.fn(),controller=(module.createVideoPlayerController as Factory)(api,{classId,origin:appOrigin,driver,onDenied});active.push(controller);
+  return {controller,read,signals,driver,mounts,handles,onDenied,View:module.VideoPlayerView as ComponentType<{controller:Controller}>};
 }
 test('VP01 authorization builds only the official embed, exact origin and explicit non-autoplay settings',async()=>{
   const s=await setup();await s.controller.refresh();expect(s.mounts).toHaveLength(1);
@@ -60,7 +61,7 @@ test.each([{...reference,videoId:'https://foreign.example.invalid/embed/x'},{...
   {...reference,videoId:'javascript:x'},{...reference,videoId:'short'},{...reference,videoId:' test_id0001'},
   {...reference,revision:'0'},{...reference,externalAccessLimited:false},{...reference,provider:'OTHER'},
   {...reference,url:'https://foreign.example.invalid'},{...reference,origin:'https://foreign.example.invalid'},
-  {...reference,checkedAt:'invalid'}])('VP03 malformed or extra provider data cannot load a player: %j',async value=>{
+  {...reference,checkedAt:'invalid'},{...reference,videoId:'test_id0001\n'},{...reference,revision:'1\n'}])('VP03 malformed or extra provider data cannot load a player: %j',async value=>{
   const s=await setup(value);await s.controller.refresh();expect(s.controller.snapshot()).toMatchObject({phase:'ERROR',reference:null});
   expect(s.driver.load).not.toHaveBeenCalled();expect(s.driver.mount).not.toHaveBeenCalled();
 });
@@ -86,6 +87,7 @@ test.each([2,5,100,101,150,153])('VP07 provider error %s is not accepted as play
 test.each([401,403,404])('VP08 authority failure %s destroys the player and discards old callbacks',async status=>{
   const s=await setup();await s.controller.refresh();const old=s.mounts[0];s.read.mockRejectedValueOnce(new ApiFailure(status,status===401?'AUTH_REQUIRED':status===403?'FORBIDDEN':'NOT_FOUND','unsafe'));
   await s.controller.refresh();expect(s.handles[0].destroy).toHaveBeenCalledOnce();expect(s.controller.snapshot()).toMatchObject({phase:'DENIED',reference:null});
+  expect(s.onDenied).toHaveBeenCalledOnce();
   old.onReady();old.onStateChange(1);expect(s.controller.snapshot()).toMatchObject({phase:'DENIED',reference:null});
   const calls=s.read.mock.calls.length;await vi.advanceTimersByTimeAsync(60000);expect(s.read).toHaveBeenCalledTimes(calls);
 });
@@ -144,4 +146,39 @@ test('VP19 view warns about the shareable external link and never calls a ready 
   const html=renderToStaticMarkup(createElement(s.View,{controller:s.controller}));
   expect(html).toContain('Video de prueba con YouTube');expect(html).toContain('Su enlace puede compartirse fuera de la plataforma');
   expect(html).not.toContain('Reproduciendo');expect(html).not.toContain('video protegido');
+});
+test('VP20 authorization timeout removes playback and releases the single-flight slot before a late read',async()=>{
+  const s=await setup();await s.controller.refresh();const wait=pending<Playback>();s.read.mockReturnValueOnce(wait.promise);
+  const refresh=s.controller.refresh();await vi.advanceTimersByTimeAsync(15000);await refresh;
+  expect(s.handles[0].destroy).toHaveBeenCalledOnce();expect(s.controller.snapshot()).toMatchObject({phase:'ERROR',reference:null});
+  await s.controller.refresh();expect(s.mounts).toHaveLength(2);wait.resolve(reference);await vi.advanceTimersByTimeAsync(0);expect(s.mounts).toHaveLength(2);
+});
+test('VP21 mounted handle arriving after timeout is destroyed exactly once',async()=>{
+  const s=await setup(),wait=pending<Handle>(),late={destroy:vi.fn(),play:vi.fn()};s.driver.mount.mockReturnValueOnce(wait.promise);
+  const refresh=s.controller.refresh();await vi.advanceTimersByTimeAsync(15000);await refresh;expect(s.controller.snapshot().reference).toBeNull();
+  wait.resolve(late);await vi.advanceTimersByTimeAsync(0);expect(late.destroy).toHaveBeenCalledOnce();s.controller.dispose();expect(late.destroy).toHaveBeenCalledOnce();
+});
+test('VP22 Retry-After also prevents an early manual refresh from bypassing the rate limit',async()=>{
+  const s=await setup();s.read.mockRejectedValueOnce(new ApiFailure(429,'RATE_LIMITED','unsafe',30));await s.controller.refresh();
+  await s.controller.refresh();expect(s.read).toHaveBeenCalledOnce();await vi.advanceTimersByTimeAsync(30000);expect(s.read).toHaveBeenCalledTimes(2);
+});
+test('VP23 manual recovery after provider failure replaces the instance without autoplay',async()=>{
+  const s=await setup();await s.controller.refresh();s.mounts[0].onError(153);await s.controller.refresh();
+  expect(s.handles[0].destroy).toHaveBeenCalledOnce();expect(s.mounts).toHaveLength(2);expect(s.handles[1].play).not.toHaveBeenCalled();
+});
+test('VP24 an iframe that never becomes ready is removed after the bounded readiness wait',async()=>{
+  const s=await setup();await s.controller.refresh();await vi.advanceTimersByTimeAsync(10000);
+  expect(s.controller.snapshot()).toMatchObject({phase:'ERROR',reference:null});expect(s.handles[0].destroy).toHaveBeenCalledOnce();
+  const calls=s.read.mock.calls.length;await vi.advanceTimersByTimeAsync(30000);expect(s.read).toHaveBeenCalledTimes(calls);
+  await s.controller.refresh();expect(s.mounts).toHaveLength(2);expect(s.handles[1].play).not.toHaveBeenCalled();
+});
+test('VP25 visibility changes never automatically reconnect a denied session',async()=>{
+  const s=await setup();s.read.mockRejectedValueOnce(new ApiFailure(403,'FORBIDDEN','unsafe'));await s.controller.refresh();
+  s.controller.setVisible(false);s.controller.setVisible(true);await vi.advanceTimersByTimeAsync(60000);
+  expect(s.read).toHaveBeenCalledOnce();expect(s.controller.snapshot()).toMatchObject({phase:'DENIED',reference:null});
+});
+test('VP26 visibility resume preserves Retry-After and eventually reauthorizes',async()=>{
+  const s=await setup();s.read.mockRejectedValueOnce(new ApiFailure(429,'RATE_LIMITED','unsafe',30));await s.controller.refresh();
+  s.controller.setVisible(false);await vi.advanceTimersByTimeAsync(10000);s.controller.setVisible(true);await vi.advanceTimersByTimeAsync(19000);
+  expect(s.read).toHaveBeenCalledOnce();await vi.advanceTimersByTimeAsync(1000);expect(s.read).toHaveBeenCalledTimes(2);
 });

@@ -64,3 +64,9 @@ test('failed refresh removes the prior classroom and can be retried manually',as
   request.mockRejectedValueOnce(new Error('unsafe payload'));await controller.load();expect(controller.snapshot()).toEqual({phase:'ERROR'});
   request.mockResolvedValueOnce(resource).mockResolvedValueOnce({status:'NOT_CONFIGURED'});await controller.load();expect(controller.snapshot().phase).toBe('READY');
 });
+test('passive player denial clears classroom metadata and prevents a late read or another automatic load',async()=>{
+  const wait=pending<unknown>(),request=vi.fn<ApiClient['request']>().mockResolvedValueOnce(resource).mockResolvedValueOnce({status:'NOT_CONFIGURED'});
+  const controller=createClassroomController(client(request),id);await controller.load();expect(controller.snapshot().value?.session.id).toBe(id);
+  request.mockReturnValueOnce(wait.promise as never);const read=controller.load();controller.deny();wait.resolve(resource);await read;
+  expect(controller.snapshot()).toEqual({phase:'DENIED'});const calls=request.mock.calls.length;await controller.load();expect(request).toHaveBeenCalledTimes(calls);
+});

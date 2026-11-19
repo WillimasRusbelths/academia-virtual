@@ -77,6 +77,6 @@ test('video only extends the allowlist with its exact passive read',async()=>{
   const fetcher=vi.fn<typeof fetch>(),client=http.createApiClient(vi.fn(),fetcher),path='/classes/sessions/'+id+'/video';
   await expect(client.request(path,{method:'POST'})).rejects.toBeDefined();
   await expect(client.request(path,{query:{page:1}})).rejects.toBeDefined();
-  await expect(client.request(path+'-reference')).rejects.toBeDefined();
+  await expect(client.request(path+'-reference',{method:'POST'})).rejects.toBeDefined();
   expect(fetcher).not.toHaveBeenCalled();
 });

@@ -11,7 +11,7 @@ export type ApiField = 'name' | 'email' | 'password' | 'provisionalPassword' | '
   | 'description' | 'periodStart' | 'periodEnd' | 'timeZone' | 'capacity' | 'teacherUserId' | 'schedule'
   | 'cancellationReason' | 'expectedRevision' | 'commandId' | 'q' | 'state' | 'page' | 'pageSize'
   | 'amountMinor' | 'currency' | 'intentionId' | 'groupIds' | 'initiationId' | 'content' | 'studentId'
-  | 'title' | 'downloadName' | 'mediaType' | 'byteSize' | 'sha256';
+  | 'title' | 'downloadName' | 'mediaType' | 'byteSize' | 'sha256' | 'videoId';
 export class ApiFailure extends Error {
   constructor(readonly status:number,readonly code:ApiCode,message:string,
     readonly retryAfterSeconds?:number,readonly fields:readonly ApiField[] = [],

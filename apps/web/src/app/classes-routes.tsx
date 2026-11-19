@@ -1,5 +1,5 @@
 import type { AppRoute } from './router';
-import type { ClassesApi,StudentClassesApi } from '../features/classes/api';
+import type { ClassesApi,StudentClassesApi,ClassVideoApi } from '../features/classes/api';
 import { ClassesManagementPage } from '../features/classes/management-page';
 import { StudentClassesPage } from '../features/classes/student-page';
 
@@ -14,11 +14,11 @@ export function studentClassesRoutes(api:StudentClassesApi,identity='session',ac
 }
 /** App supplies the session generation; suspended session operations unmount
  * the editor and abort its scope before any refreshed authority is accepted. */
-export function classesRoutes(api:ClassesApi,identity='session',active=true):readonly AppRoute[] {
+export function classesRoutes(api:ClassesApi,identity='session',active=true,videoApi?:ClassVideoApi):readonly AppRoute[] {
   const waiting=<main><h1>Clases</h1><p role="status">Consultando sesión…</p></main>;
   return [
-    {path:'/clases',access:'classes-manager',element:active?<ClassesManagementPage key={identity} api={api}/>:waiting},
-    {path:'/clases/grupos/:groupId',access:'classes-manager',render:p=>active?<ClassesManagementPage key={`${identity}:${p.groupId}`} api={api} groupId={p.groupId}/>:waiting},
-    {path:'/clases/sesiones/:classId',access:'classes-manager',render:p=>active?<ClassesManagementPage key={`${identity}:${p.classId}`} api={api} classId={p.classId}/>:waiting},
+    {path:'/clases',access:'classes-manager',element:active?<ClassesManagementPage key={identity} api={api} videoApi={videoApi}/>:waiting},
+    {path:'/clases/grupos/:groupId',access:'classes-manager',render:p=>active?<ClassesManagementPage key={`${identity}:${p.groupId}`} api={api} videoApi={videoApi} groupId={p.groupId}/>:waiting},
+    {path:'/clases/sesiones/:classId',access:'classes-manager',render:p=>active?<ClassesManagementPage key={`${identity}:${p.classId}`} api={api} videoApi={videoApi} classId={p.classId}/>:waiting},
   ];
 }

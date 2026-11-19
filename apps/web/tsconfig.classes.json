@@ -1,4 +1,4 @@
 {
   "extends":"./tsconfig.enrollment.json",
-  "include":["playwright.classes.config.ts","tests/support/classes-fixture.ts","tests/e2e/classes-management.spec.ts","tests/e2e/classes-student.spec.ts"]
+  "include":["playwright.classes.config.ts","tests/support/classes-fixture.ts","tests/e2e/classes-management.spec.ts","tests/e2e/classes-student.spec.ts","tests/e2e/classes-video.spec.ts"]
 }
