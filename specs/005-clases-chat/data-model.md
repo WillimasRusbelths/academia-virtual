@@ -114,7 +114,7 @@ mapa máximo 3.000 entradas y 4 pendientes por sesión; sin renovación automát
 Rechazar admisión al alcanzar límite; eliminar expirados/consumidos. El ticket
 no sobrevive reinicio/restore ni autoriza contenido por sí mismo.
 
-## ClassVideoReference — persistencia implementada; API/player pendientes
+## ClassVideoReference — persistencia, API y player implementados; ensayo real pendiente
 
 PK classId, FK RESTRICT a ClassSession. provider constante YOUTUBE_DEMO;
 videoId null o 11 caracteres ASCII `[A-Za-z0-9_-]`, sin URL/HTML/secretos;
@@ -124,12 +124,14 @@ con videoId null e incrementa revisión. No modifica estado o revisión de gesti
 
 PUT usa commandId/expectedRevision y clase UPDATE; evento VIDEO_REFERENCE_CHANGED,
 ledger/auditoría atómicos. El tipo ya existe en ClassChange desde 0010; su productor
-de configuración sigue pendiente. El delta incluye revisión,
+de configuración está implementado en T037. La entrega de deltas de chat/transporte sigue pendiente. El delta incluye revisión,
 sin ID multimedia en deltas a alumnos cuando no puedan obtener reproducción. El
 delta invalida el player; el ID se pide de nuevo por consulta autorizada LIVE.
 Gestor actual edita solo PREPARED/LIVE de grupo no cancelado; no hereda secretos
 de una cuenta emisora. La migración 0010 incluye esta tabla; su prueba aislada no
-implementa la API, player, permisos o emisión del proveedor.
+implementa la API, player, permisos o emisión del proveedor. T037–T038 sí implementa
+los controles propios de referencia/player: [evidencia local](evidence/t037-t038.md),
+sin emisión o reproducción externa real.
 
 VideoAccess devuelve CONFIGURED/NOT_CONFIGURED/CLASS_NOT_LIVE bajo permiso actual,
 según [contrato](contracts/video.md). CONFIGURED no acredita señal o protección.

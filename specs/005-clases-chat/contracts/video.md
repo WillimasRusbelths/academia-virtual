@@ -1,7 +1,8 @@
 # Contrato del ensayo YouTube — 005
 
 Revisión T035: 2026-11-19, America/Lima. Alcance V05/constitución 2.0.0 aprobado
-por el responsable. **Contrato revisado; referencia configurada y player pendientes.**
+por el responsable. **Contrato implementado en T037–T038; controles propios verificados con proveedor simulado.**
+[Evidencia local](../evidence/t037-t038.md); ensayo real y aceptación T039/T040 pendientes.
 GET video deshabilitado ya está probado en T030–T033; no es reproducción real.
 [Revisión y trazabilidad](../evidence/t034-t035.md). Cloudflare y distribución HLS propia quedan
 fuera del MVP. Referencias del proveedor no son secretos ni acceso exclusivo.
@@ -155,8 +156,8 @@ de origen/referer; para iframe se propone `referrerPolicy='strict-origin'`, sin 
 o query privadas. Revisar la política efectiva y error 153 en navegador real; no
 confundir un doble de API con comprobación de cabeceras o reproducción del proveedor.
 
-La web actual tiene meta referrer `no-referrer` y ninguna autorización frame-src
-para YouTube: **todavía no es compatible con el player**. Decisión para T038:
+La base anterior a T038 tenía meta referrer `no-referrer` y carecía de frame-src
+para YouTube. T038 implementa la siguiente decisión:
 conservar privacidad general y asignar `referrerPolicy='strict-origin'` tanto al
 iframe como al script oficial; no usar noreferrer para abrir el ensayo. Comprobar
 Referer efectivo solo con el origen de Academia, sin ruta, query o identificadores,
@@ -167,7 +168,7 @@ siquiera al mismo origen. No se presume que origin sustituya Referer en web.
 [Requisito oficial](https://developers.google.com/youtube/terms/required-minimum-functionality#api-client-identity-and-credentials),
 [política por elemento](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy#integration_with_html).
 
-T038 verificará scripts/frames y cabeceras reales en navegador: la allowlist es
+T038 verifica scripts/frames y el Referer de la solicitud del script en Chromium con respuestas simuladas. T039 verificará la integración real del proveedor. Para ambos, la allowlist es
 una propuesta mínima, no una compatibilidad ya demostrada. Si aparece un recurso
 necesario bloqueado, identificarlo y revisar su origen exacto antes de ampliar CSP;
 no usar comodines o desactivar políticas. El tráfico dentro del iframe pertenece

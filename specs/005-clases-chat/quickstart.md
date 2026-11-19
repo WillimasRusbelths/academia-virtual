@@ -16,7 +16,10 @@ T010–T013 implementan permisos y participantes de oferta, matrícula y autores
 y video deshabilitado: [consulta del alumno](evidence/us2-access.md). T034–T035 revisa alcance/contrato:
 [contrato](evidence/t034-t035.md). T036 escribe [pruebas y protocolo](evidence/t036.md):
 68 casos nuevos de API y 42 de player en rojo esperado; scripts normales los incluyen.
-Sigue T037/T038 para implementarlos y aprobarlos; este checkpoint no es CI verde. Faltan chat, referencia/player y video real.
+Ese checkpoint rojo se conserva. [T037–T038](evidence/t037-t038.md) implementan referencia y player y pasan las pruebas locales con proveedor simulado; no se ejecutó CI ni emisión real. Faltan chat y ensayo real.
+
+Gestor: abrir una clase → «Video de prueba» → escribir solo el ID de 11 caracteres y guardar. Vaciar el ID retira la referencia. La clase debe estar preparada o en curso. Los conflictos requieren comparar/adoptar revisión; una respuesta incierta exige consultar el comando antes de reintentar.
+Alumno con matrícula vigente: abrir el aula en curso y pulsar «Reproducir video». El player revalida cada cinco segundos visibles y se retira ante pérdida de acceso o incertidumbre. Para una señal real, seguir el [protocolo autorizado](evidence/youtube-rehearsal.md); el agente no inicia emisiones.
 
 T018–T019 escribe las suites de dominio y HTTP: [informe](evidence/t018-t019.md).
 El checkpoint previo conserva su rojo; ahora pasan con T020–T023 mediante los

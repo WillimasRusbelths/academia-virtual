@@ -5,6 +5,11 @@ V05 y constitución 2.0.0 resuelven la discrepancia de alcance C1. No hay eviden
 de reproducción, capacidad o validación del profesor por adoptar la enmienda.
 Cloudflare y video protegido completo quedan fuera del MVP.
 
+T037–T038 implementa y verifica localmente referencia, permisos y player:
+[evidencia de controles propios](evidence/t037-t038.md), con proveedor simulado.
+Esto no cierra la puerta: emisión/reproducción, calidad y límites externos reales
+siguen pendientes de T039/T040 y del protocolo autorizado.
+
 [Adopción aprobada](evidence/video-scope-adoption.md),
 [contrato del ensayo](contracts/video.md), [revisión inicial histórica](video-feasibility.md).
 

@@ -15,10 +15,11 @@ T024–T026 añade [cliente y gestión web por rol](evidence/t024-t026.md), prob
 T027–T029 verifica [gestión con API real, E2E y carreras](evidence/us1-checkpoint.md).
 T032–T033 añade [aula mínima del alumno y consulta de video deshabilitado](evidence/us2-access.md).
 T034–T035 verifica [aprobación V05 y contrato/modelo de video](evidence/t034-t035.md), sin reproducción real.
-T036 prepara [pruebas previas y protocolo](evidence/t036.md): 68 casos API y 42 del player todavía en rojo hasta T037/T038.
-Índice: 36/86. US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
-global siguen parciales. El aula mínima está disponible; chat, Socket.IO,
-referencia/player y reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
+T036 prepara [pruebas previas y protocolo](evidence/t036.md): 68 casos API y 42 del player en el checkpoint rojo histórico.
+T037–T038 implementa y verifica [referencia y reproductor](evidence/t037-t038.md) con API/PG reales y proveedor simulado.
+Índice: 38/86. US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+global siguen parciales. El aula y el reproductor están disponibles; chat, Socket.IO
+y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 
 **Aprobación V05**: «entoces la apruebo», sobre la propuesta concreta de YouTube

@@ -4,8 +4,9 @@
 PATCH sessions/:classId, POST start/finish/cancel y GET commands/:commandId
 ([evidencia](../evidence/t020-t023.md)). T030–T031 implementa GET groups, contexto de grupo,
 lista de sesiones, detalle y video deshabilitado ([evidencia](../evidence/t030-t031.md)).
-En video LIVE devuelve NOT_CONFIGURED; PREPARED/FINISHED CLASS_NOT_LIVE, sin ID.
-Chat, tickets, configuración de video y reproducción real siguen pendientes.
+Sin referencia, video LIVE devuelve NOT_CONFIGURED; PREPARED/FINISHED CLASS_NOT_LIVE, sin ID.
+T037 implementa GET/PUT video-reference y CONFIGURED solo en LIVE autorizado:
+[evidencia local](../evidence/t037-t038.md). Chat, tickets y ensayo de reproducción real siguen pendientes.
 Cliente web de gestión implementado en [T024–T026](../evidence/t024-t026.md):
 DTOs cerrados, correlación recurso/comando, conflictos/campos por método y familia,
 sin ampliar los contratos de identidad, oferta, matrícula o materiales.
@@ -71,7 +72,7 @@ Query cerrado; vacío autorizado devuelve 200 con items[], diferente de indispon
   Revisión 0 solo para fila ausente; null ausente es NO_CHANGE sin crear fila,
   receipt con appliedRevision null y vista revisión `'0'`. Una escritura efectiva
   responde 200; GET configuración/replay histórico no concede reproducción y un
-  grupo cancelado no entrega referencias ni siquiera al admin. Implementación T037 pendiente.
+  grupo cancelado no entrega referencias ni siquiera al admin. Implementado y probado en T037; ensayo del proveedor pendiente.
 
 UUID canónico; revisiones/cursors como decimal string, no number. Texto según
 [modelo](../data-model.md): puntos de código, trim uniforme, límites del spec y

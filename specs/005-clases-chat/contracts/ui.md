@@ -41,7 +41,10 @@ intención incierta bloquea cambios hasta consultar y decidir un reintento manua
 
 T034–T035 revisa [contrato/modelo de video](../evidence/t034-t035.md): configuración
 versionada y replay sin efectos duplicados, player con referrer por elemento y
-CSP explícita. Son decisiones documentales; T036 escribe pruebas antes de API/player.
+CSP explícita. T036 escribe las pruebas previas; T037–T038 implementa
+[referencia, formulario y player](../evidence/t037-t038.md), con API/PG reales y proveedor
+simulado. El sondeo retira también los datos del aula/configuración al detectar pérdida
+de acceso. El ensayo YouTube real conserva su pendiente.
 
 ## Aula y video
 
@@ -59,7 +62,8 @@ T032–T033 solo entrega estado de clase y video deshabilitado, sin iframe ni ca
 del proveedor. Cada consulta manual limpia los datos previos; error no equivale a
 lista vacía. 401/403/404 retiran aula/lista. La generación de sesión desmonta y
 aborta consultas; respuestas anteriores no recuperan datos. La consulta pasiva
-de video no renueva actividad. Sondeo y retirada de player esperan T038.
+de video no renueva actividad. T038 implementa sondeo y retirada del player;
+la verificación automatizada usa respuestas controladas del proveedor.
 
 ## Chat, recuperación y moderación
 

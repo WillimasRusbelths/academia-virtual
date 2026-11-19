@@ -90,7 +90,9 @@ Avance T036 (2026-11-19): [68 pruebas de API y 42 de player escritas](evidence/t
 rojo esperado por T037/T038 pendientes; no acredita esas funciones. Web conserva
 690 aprobadas; pasan 887 unitarias API, 155 integraciones seleccionadas y 6 de
 privacidad. El protocolo del ensayo está preparado, no ejecutado. Avance 36/86;
-ningún FR/SC adicional aprobado y sin CI verde. Sigue T037; después T038.
+ningún FR/SC adicional aprobado y sin CI verde. Este checkpoint se conserva.
+
+Avance T037–T038 (2026-11-19): [referencia y reproductor implementados](evidence/t037-t038.md), 38/86. Pruebas locales: 895 unitarias API, 73 HTTP de video, 155 de regresión API, seis de privacidad, 767 unitarias web y 42 E2E escritorio/móvil. API y PG reales; proveedor de video simulado. Se verifican revisión independiente, replay, rollback, concurrencia, permisos, sondeo pasivo, CSP/referrer, retirada y callbacks tardíos. El ensayo real, G-V005, T039/T040 y SC-003/007 conservan sus pendientes; no es CI ni evidencia de reproducción externa real.
 
 ## Estados y evidencia
 

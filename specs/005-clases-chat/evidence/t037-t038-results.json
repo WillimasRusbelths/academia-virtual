@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-19",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "783157f",
+  "sourceCommit": "5a4649fae60a4c4ea80fbae1e65780acb4a14732",
+  "block": [
+    "T037",
+    "T038"
+  ],
+  "completedTasks": 38,
+  "totalTasks": 86,
+  "status": "IMPLEMENTADO_Y_VERIFICADO_LOCALMENTE_PROVEEDOR_SIMULADO",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "ciExecuted": false,
+    "production": false,
+    "realBroadcast": false
+  },
+  "checks": {
+    "apiUnit": {
+      "report": "t037-api-unit.json",
+      "sha256": "a540fb47a6b8ce2e4242e7b4789a1f68272ed2a2dd9f076434e6cade08c1cf9c",
+      "total": 895,
+      "passed": 895,
+      "failed": 0,
+      "pending": 0
+    },
+    "videoHttp": {
+      "report": "t037-video.json",
+      "sha256": "4fb8063ad043d91b5a66ae1ab28b907781c65c0e56fc222f39e103d3de512245",
+      "total": 73,
+      "passed": 73,
+      "failed": 0,
+      "pending": 0
+    },
+    "apiRegression": {
+      "report": "t037-regression.json",
+      "sha256": "e4489bff61837a7803833a63ce547cdf5810602077c10a0379aa526ecff38155",
+      "total": 155,
+      "passed": 155,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t037-privacy.json",
+      "sha256": "8f2df235479cc39fc3c36097b1c64674d29dfa9574dfdc5e83c15728a5f9bb20",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "webUnit": {
+      "report": "t038-web-unit.json",
+      "sha256": "451025bbf7f7c7f69599a7ee12731242d357cd58bd98a4ee25a959f8e2d66ff1",
+      "total": 767,
+      "passed": 767,
+      "failed": 0,
+      "pending": 0
+    },
+    "browser": {
+      "report": "t038-e2e.log",
+      "sha256": "1289aa261586a38f3ac6ccb36e53d096c44649e042f6e06d09a613c2c07f4fd5",
+      "startTime": "2026-11-19T16:57:02.535Z",
+      "duration": 455440.32499999995,
+      "expected": 42,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "provider": "SIMULADO; API/PG reales"
+    }
+  },
+  "staticChecks": {
+    "apiLint": "PASS",
+    "apiBuild": "PASS",
+    "apiClassesTypes": "PASS",
+    "webLint": "PASS",
+    "webBuild": "PASS",
+    "webClassesTypes": "PASS"
+  },
+  "testCorrections": [
+    "Fixture VR21: referencia fechada en base, anterior a los límites de matrícula; VR28 conserva una negativa independiente de reloj regresivo.",
+    "Inventarios cerrados incorporan GET/PUT video-reference; POST y otras rutas futuras siguen rechazados."
+  ],
+  "limits": [
+    "No emisión o reproducción real de YouTube/OBS; G-V005, SC-003/007 y T039/T040 siguen pendientes.",
+    "El enlace externo es compartible; retirar el iframe no revoca YouTube.",
+    "Sin prueba de carga, producción, Izipay real o Cloudflare."
+  ],
+  "sourceHashes": {
+    "apps/api/src/app.module.ts": "87efb74e5fad13fd869af52f8480d65e08d3ea697e26b130da1ca3f20faff8ce",
+    "apps/api/src/modules/classes/application/ports.ts": "c397ed8d6b406cf819718be0301e7b6b509cea56bb068ef6ba53f388f5f5274f",
+    "apps/api/src/modules/classes/application/video.ts": "cb0b751b75d1f71ec7ac2fb062333ea84605edf68e1484902dc5ab551356ff6c",
+    "apps/api/src/modules/classes/classes.module.ts": "015798f6977ac66afd1b72695a2c6fa0c3f66580d801b49f9164f1cde7381e7e",
+    "apps/api/src/modules/classes/domain/video-reference.test.ts": "abbf79815e98581a0c8923ba809743e68232bd9b03e7fc1f060c6a12dc5dfe63",
+    "apps/api/src/modules/classes/domain/video-reference.ts": "206c0df79458ba884a068a66783b675779de56883b1f55ace72401377e5da40e",
+    "apps/api/src/modules/classes/entrypoints/http/video.controller.ts": "11d17c88029bac0c23738ea4bc834952128751734f70a1c568ae7a430eae03bf",
+    "apps/api/src/modules/classes/infrastructure/class-queries.ts": "e5b514b2279f6284406dad501e6327dc5210549d2ee85027ff9003454c1ffadc",
+    "apps/api/src/modules/classes/infrastructure/class-store.ts": "adfc3c7bf3047ce3f16261ced40e2d2095a750bad5fd0d0f158d2126f46063d2",
+    "apps/api/src/modules/classes/infrastructure/video-access.ts": "8ac1e4770a04b37cafd4c6fb0e2b8b4caa579cedd6135cee6f9ee84484474623",
+    "apps/api/tests/architecture/endpoint-policies.spec.ts": "8356e18cd38a15d90451f273dc74b989dc415a607c95e39b0bc559deeced4680",
+    "apps/api/tests/integration/classes-video-access.spec.ts": "49957197db7100be294eb1e84c7aecb90a30470f78eb399049429e74ddea0f3e",
+    "apps/web/index.html": "c3acd1557023c0b624b5427d7a9662331331209f94158b9c8d93c23cb94c4413",
+    "apps/web/playwright.classes.config.ts": "d878bf89a89d50ae2f0a26289d8d94d70387d2278b0938aa5c9e8ab081d8be83",
+    "apps/web/src/app/App.tsx": "0026f0161d0354312fbb44e71eda59251f78aff2ef0ace20eed6d6ee1b1f99fe",
+    "apps/web/src/app/classes-client.test.ts": "cc4043204e2a7decded8ebaf25ca39a679ee451ef4be673bb595d2a875eee0c9",
+    "apps/web/src/app/classes-routes.tsx": "c99dd19577703e02108c7cb02470b58d9fa873593489d7dd538fbf77e2d8d89a",
+    "apps/web/src/app/http.ts": "48e2a96d5e2c129f9f19a14afce5895b6814846b069f9e9ed6f857c33ce0158f",
+    "apps/web/src/features/classes/api.ts": "4b05f2694429ab632fa17c2a7d9fd9770aff8ebd978c27c552d8222246301ce7",
+    "apps/web/src/features/classes/classroom.test.tsx": "8ab8b9156f3b79147f09907951ef649ffcedbf59e960a21506ae5186fe05800a",
+    "apps/web/src/features/classes/classroom.tsx": "d6b4e8b3e03bf61eba4375f761100e14d55826641f32d22cea366e1ee301b9ba",
+    "apps/web/src/features/classes/management-page.tsx": "df833d2319e97f5c95b1ee51a923b598d2e011e9c5704d0023370abc38eb192e",
+    "apps/web/src/features/classes/video-api.test.ts": "07c58733ee4bb8661e70cfda8a803ff110ee0dc97f613cce1aa252a9c3913d82",
+    "apps/web/src/features/classes/video-management.test.ts": "4e944b278cc33575ef90a9bd4fc20c582039227ad384c68a96fd17ad726c2770",
+    "apps/web/src/features/classes/video-management.tsx": "9c9c3ac0f28a861863acda82d84be58cd3b5abaf9debf8a11cf1f090d057f790",
+    "apps/web/src/features/classes/video-player.test.tsx": "c0f1553f9b68a9f9c76da22f947f7743a6a030b299204fcd438b1a6f85726ea5",
+    "apps/web/src/features/classes/video-player.tsx": "3916f01a10779e1e28aecb41dd1ca0657f0995a1c1208a44906a3b5966cf0f3f",
+    "apps/web/src/shared/api-client.ts": "8409639c5103451db44a0ca9503c9c30c7f6879b6f2158f2075ed9a77cb7a66b",
+    "apps/web/tests/e2e/classes-video.spec.ts": "fab98a598f081f4cd3c8accbe4eb7a5def6278154197bc190a3701eb8a04083c",
+    "apps/web/tsconfig.classes.json": "9ca2f68199f90eb6444149d6c1b94594048595d6449aefb9df330369c64bf691",
+    "apps/web/vite.config.ts": "cf2718da0094272cc1beaadcf98a8d32cb7180cd774f90956c71e5b18b2be646"
+  }
+}
