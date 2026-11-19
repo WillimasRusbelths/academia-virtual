@@ -8,13 +8,13 @@ import { ReservationScreen } from '../features/enrollment/reservation-page';
 import { OrdersScreen } from '../features/enrollment/order-page';
 import { EnrollmentsScreen } from '../features/enrollment/enrollments-page';
 
-export function enrollmentRoutes(api:EnrollmentApi,materialsHref?:(groupId:string)=>string,accountId='session'):readonly AppRoute[]{
+export function enrollmentRoutes(api:EnrollmentApi,materialsHref?:(groupId:string)=>string,accountId='session',classesHref?:(groupId:string)=>string):readonly AppRoute[]{
   return [
     {path:'/reservar',access:'enrollment',element:<ReservationScreen api={api}/>},
     {path:'/mis-ordenes',access:'enrollment',element:<OrdersScreen api={api}/>},
     {path:'/mis-ordenes/:id',access:'enrollment',render:params=><OrdersScreen api={api} orderId={params.id}/>},
-    {path:'/mis-matriculas',access:'enrollment',element:<EnrollmentsScreen key={accountId} api={api} materialsHref={materialsHref}/>},
-    {path:'/mis-matriculas/:id',access:'enrollment',render:params=><EnrollmentsScreen key={`${accountId}:${params.id}`} api={api} enrollmentId={params.id} materialsHref={materialsHref}/>},
+    {path:'/mis-matriculas',access:'enrollment',element:<EnrollmentsScreen key={accountId} api={api} materialsHref={materialsHref} classesHref={classesHref}/>},
+    {path:'/mis-matriculas/:id',access:'enrollment',render:params=><EnrollmentsScreen key={`${accountId}:${params.id}`} api={api} enrollmentId={params.id} materialsHref={materialsHref} classesHref={classesHref}/>},
   ];
 }
 export function enrollmentAdminRoutes(api:EnrollmentAdminApi,catalog:CourseCatalog):readonly AppRoute[]{return [

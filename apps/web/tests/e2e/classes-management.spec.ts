@@ -42,7 +42,8 @@ test('CM02 ajeno, alumno y visitante se deniegan con rutas reales',async({page,c
   await expect(page.getByLabel('Título',{exact:true})).toHaveCount(0);
   await context.clearCookies();await context.addCookies([{name:f.cookieName,value:f.student.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
   expect((await page.request.post(`/api/v1/classes/groups/${f.groupId}/sessions`,{headers:csrf,data:{commandId:randomUUID(),title:'No autorizado',description:null}})).status()).toBe(403);
-  await page.goto('/clases');await expect(page.getByRole('heading',{name:'Acceso no permitido'})).toBeVisible();
+  await page.goto('/clases');await expect(page.getByRole('heading',{name:'Mis clases'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Preparar clase',exact:true})).toHaveCount(0);
   await context.clearCookies();expect((await page.request.get(`/api/v1/classes/sessions/${f.prepared.id}`)).status()).toBe(401);
   expect((await f.pool.query('SELECT count(*)::int AS n FROM "ClassSession" WHERE title=$1',['No autorizado'])).rows[0].n).toBe(0);
 });

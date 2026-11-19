@@ -10,6 +10,7 @@ export function HomePage({user,loading,error,onLogout,onRefresh}:{readonly user:
     {loading&&<p role="status">Consultando sesión…</p>}
     {user&&<><p>{user.name}</p><p>{labels[user.role]}</p>
       <nav aria-label="Navegación de inicio">
+        {user.role==='STUDENT'&&<p><a href="/clases">Mis clases</a></p>}
         <p><a href="/perfil">Mi perfil</a></p>
         {(user.role==='TEACHER'||user.role==='ADMIN')&&<p><a href="/clases">Gestionar clases</a></p>}
         {user.role==='STUDENT'&&<><p><a href="/reservar">Reservar cursos</a></p><p><a href="/mis-ordenes">Mis órdenes</a></p><p><a href="/mis-matriculas">Mis matrículas</a></p></>}

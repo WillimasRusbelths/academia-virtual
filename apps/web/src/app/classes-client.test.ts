@@ -64,3 +64,19 @@ test.each(['/classes/sessions/'+id+'/messages','/classes/sessions/'+id+'/reopen'
     for(const target of [path,path.toUpperCase()])await expect(client.request(target)).rejects.toBeDefined();
     expect(transport).not.toHaveBeenCalled();
   });
+
+test('student video has a passive GET contract without body, query, or mutation header',async()=>{
+  const fetcher=vi.fn<typeof fetch>().mockResolvedValue(response({status:'NOT_CONFIGURED'}));
+  expect(await http.studentClassesApi(http.createApiClient(vi.fn(),fetcher)).video(id)).toEqual({status:'NOT_CONFIGURED'});
+  expect(fetcher.mock.calls[0][0]).toBe('/api/v1/classes/sessions/'+id+'/video');
+  expect(fetcher.mock.calls[0][1]).toMatchObject({method:'GET',credentials:'same-origin',cache:'no-store',redirect:'error'});
+  expect(fetcher.mock.calls[0][1]?.body).toBeUndefined();
+  expect(new Headers(fetcher.mock.calls[0][1]?.headers).has('X-CSRF-Protection')).toBe(false);
+});
+test('video only extends the allowlist with its exact passive read',async()=>{
+  const fetcher=vi.fn<typeof fetch>(),client=http.createApiClient(vi.fn(),fetcher),path='/classes/sessions/'+id+'/video';
+  await expect(client.request(path,{method:'POST'})).rejects.toBeDefined();
+  await expect(client.request(path,{query:{page:1}})).rejects.toBeDefined();
+  await expect(client.request(path+'-reference')).rejects.toBeDefined();
+  expect(fetcher).not.toHaveBeenCalled();
+});

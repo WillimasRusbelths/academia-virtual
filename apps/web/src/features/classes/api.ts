@@ -87,3 +87,38 @@ export function createClassesApi(client:ApiClient,signal?:AbortSignal) {
   };
 }
 export type ClassesApi=ReturnType<typeof createClassesApi>;
+
+export type StudentClass=Omit<ManagedClass,'createdBy'|'updatedBy'|'actions'|'state'>&{readonly state:Exclude<ClassState,'CANCELLED'>};
+export type StudentClassGroup=Pick<ClassGroup,'id'|'name'|'courseName'>;
+export type DisabledClassVideo={readonly status:'NOT_CONFIGURED'|'CLASS_NOT_LIVE'};
+function readStudentGroup(value:unknown):StudentClassGroup {
+  const r=record(value,['id','name','courseName']);
+  if(!uuid(r.id)||!text(r.name,1000)||!text(r.courseName,1000))return unavailable();
+  return Object.freeze({...r}) as unknown as StudentClassGroup;
+}
+function readStudentClass(value:unknown):StudentClass {
+  const r=record(value,['id','groupId','title','description','state','revision','viewVersion','createdAt','updatedAt','startedAt','finishedAt','cancelledAt']);
+  if(r.state==='CANCELLED')return unavailable();
+  // Reuse lifecycle validation without accepting management fields on the wire.
+  readSession({...r,createdBy:r.id,updatedBy:r.id,actions:{edit:false,start:false,finish:false,cancel:false}});
+  return Object.freeze({...r}) as unknown as StudentClass;
+}
+/** Read-only student projection; it never accepts a management DTO or video ID. */
+export function createStudentClassesApi(client:ApiClient,signal?:AbortSignal) {
+  return {
+    scope:(next:AbortSignal)=>createStudentClassesApi(client,signal?AbortSignal.any([signal,next]):next),
+    async groups(pageNumber=1) {return page(await client.request('/classes/groups',{query:{page:pageNumber,pageSize:20},signal}),readStudentGroup);},
+    async group(groupId:string) {const r=readStudentGroup(await client.request('/classes/groups/'+id(groupId),{signal}));if(r.id!==groupId)return unavailable();return r;},
+    async sessions(groupId:string,pageNumber=1) {
+      const r=page(await client.request('/classes/groups/'+id(groupId)+'/sessions',{query:{page:pageNumber,pageSize:20},signal}),readStudentClass);
+      if(r.items.some(s=>s.groupId!==groupId))return unavailable();return r;
+    },
+    async session(classId:string) {const r=readStudentClass(await client.request('/classes/sessions/'+id(classId),{signal}));if(r.id!==classId)return unavailable();return r;},
+    async video(classId:string):Promise<DisabledClassVideo> {
+      const r=record(await client.request('/classes/sessions/'+id(classId)+'/video',{signal}),['status']);
+      if(r.status!=='NOT_CONFIGURED'&&r.status!=='CLASS_NOT_LIVE')return unavailable();
+      return Object.freeze({status:r.status});
+    },
+  };
+}
+export type StudentClassesApi=ReturnType<typeof createStudentClassesApi>;

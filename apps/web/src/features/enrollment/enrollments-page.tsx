@@ -22,7 +22,7 @@ export function createEnrollmentsController(api:Pick<EnrollmentApi,'enrollments'
     logout(){generation++;controller?.abort();target={page:1};update({status:'EMPTY'});},
   };
 }
-export function EnrollmentsPage({state,actions,materialsHref}:{state:Readonly<Record<string,unknown>>;actions?:{refresh:()=>void;list:(page:number)=>void;open:(id:string)=>void};materialsHref?:(groupId:string)=>string}){
+export function EnrollmentsPage({state,actions,materialsHref,classesHref}:{state:Readonly<Record<string,unknown>>;actions?:{refresh:()=>void;list:(page:number)=>void;open:(id:string)=>void};materialsHref?:(groupId:string)=>string;classesHref?:(groupId:string)=>string}){
   const notice=useRef<HTMLDivElement>(null),status=String(state.status);
   useEffect(()=>notice.current?.querySelector<HTMLElement>('[role]')?.focus(),[status]);
   const page=state.enrollments as Page<Enrollment>|undefined,detail=state.enrollment as Enrollment|undefined;
@@ -37,14 +37,15 @@ export function EnrollmentsPage({state,actions,materialsHref}:{state:Readonly<Re
       <p>Confirmada (UTC): <time dateTime={item.confirmedAt}>{item.confirmedAt}</time></p><p>Vigencia original hasta (UTC): <time dateTime={item.validUntil}>{item.validUntil}</time></p>
       <p className="enrollment-reference">Referencia: {item.id}</p><a href={'/mis-ordenes/'+item.orderId}>Consultar orden original</a>
       {item.state==='ENROLLED'&&materialsHref&&<p><a href={materialsHref(item.groupId)}>Ver materiales del grupo</a></p>}
+      {item.state==='ENROLLED'&&classesHref&&<p><a href={classesHref(item.groupId)}>Ver clases del grupo</a></p>}
       {!detail&&<p><a href={'/mis-matriculas/'+item.id}>Consultar detalle de la matrícula</a></p>}
     </li>)}</ul>
     {status==='READY'&&page&&!detail&&<Pagination page={page.page} pageSize={page.pageSize} total={page.total} busy={false} onPage={actions?.list}/>}
   </EnrollmentLayout>;
 }
-export function EnrollmentsScreen({api,enrollmentId,materialsHref}:{api:EnrollmentApi;enrollmentId?:string;materialsHref?:(groupId:string)=>string}){
+export function EnrollmentsScreen({api,enrollmentId,materialsHref,classesHref}:{api:EnrollmentApi;enrollmentId?:string;materialsHref?:(groupId:string)=>string;classesHref?:(groupId:string)=>string}){
   const controller=useMemo(()=>createEnrollmentsController(api),[api]);
   const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot);
   useEffect(()=>{if(enrollmentId)void controller.open(enrollmentId);else void controller.list();return()=>controller.logout();},[controller,enrollmentId]);
-  return <EnrollmentsPage state={state} materialsHref={materialsHref} actions={{refresh:()=>{void controller.refresh();},list:page=>{void controller.list(page);},open:id=>{void controller.open(id);}}}/>;
+  return <EnrollmentsPage state={state} materialsHref={materialsHref} classesHref={classesHref} actions={{refresh:()=>{void controller.refresh();},list:page=>{void controller.list(page);},open:id=>{void controller.open(id);}}}/>;
 }

@@ -58,7 +58,10 @@ try {
   }
   const context=await browser.newContext(),page=await context.newPage();
   await page.route('**/api/v1/me',route=>route.fulfill({json:{data:{id:actor,name:'Alumno de prueba',email:'synthetic@example.invalid',role:'STUDENT',status:'ACTIVE',emailVerified:true,mustSetPassword:false,createdAt:'2026-11-18T12:00:00.000Z'}}}));
-  await page.goto('http://127.0.0.1:5186/clases');await expect(page.getByRole('heading',{name:'Acceso no permitido'})).toBeVisible();
+  // Since T032 /clases is also student navigation; management stays unavailable.
+  await page.route('**/api/v1/classes/groups?*',route=>route.fulfill({json:{data:{items:[],page:1,pageSize:20,total:0}}}));
+  await page.goto('http://127.0.0.1:5186/clases');await expect(page.getByRole('heading',{name:'Mis clases'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Preparar clase',exact:true})).toHaveCount(0);
   results.push({role:'STUDENT',passed:true,simulatedApi:true,managementDenied:true});await context.close();
   writeFileSync('.cache/classes/t024-t026-browser.json',JSON.stringify({success:true,results,limits:'Simulated API only; real API E2E T027 remains pending.'},null,2)+'\n');
   console.log(JSON.stringify({success:true,scenarios:results.length}));

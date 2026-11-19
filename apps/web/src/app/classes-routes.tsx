@@ -1,8 +1,17 @@
 import type { AppRoute } from './router';
-import type { ClassesApi } from '../features/classes/api';
+import type { ClassesApi,StudentClassesApi } from '../features/classes/api';
 import { ClassesManagementPage } from '../features/classes/management-page';
+import { StudentClassesPage } from '../features/classes/student-page';
 
 export const classesGroupHref=(groupId:string)=>'/clases/grupos/'+groupId;
+export function studentClassesRoutes(api:StudentClassesApi,identity='session',active=true):readonly AppRoute[] {
+  const waiting=<main><h1>Mis clases</h1><p role="status">Consultando sesión…</p></main>;
+  return [
+    {path:'/clases',access:'enrollment',element:active?<StudentClassesPage key={identity} api={api}/>:waiting},
+    {path:'/clases/grupos/:groupId',access:'enrollment',render:p=>active?<StudentClassesPage key={`${identity}:${p.groupId}`} api={api} groupId={p.groupId}/>:waiting},
+    {path:'/clases/sesiones/:classId',access:'enrollment',render:p=>active?<StudentClassesPage key={`${identity}:${p.classId}`} api={api} classId={p.classId}/>:waiting},
+  ];
+}
 /** App supplies the session generation; suspended session operations unmount
  * the editor and abort its scope before any refreshed authority is accepted. */
 export function classesRoutes(api:ClassesApi,identity='session',active=true):readonly AppRoute[] {

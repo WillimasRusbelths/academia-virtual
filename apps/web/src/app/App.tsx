@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AppRouter,navigate } from './router';
-import { createApiClient, enrollmentApi,enrollmentAdminApi,materialsApi,classesApi } from './http';
-import { classesRoutes,classesGroupHref } from './classes-routes';
+import { createApiClient, enrollmentApi,enrollmentAdminApi,materialsApi,classesApi,studentClassesApi } from './http';
+import { classesRoutes,classesGroupHref,studentClassesRoutes } from './classes-routes';
 import { materialsRoutes,materialsGroupHref } from './materials-routes';
 import { enrollmentRoutes,enrollmentAdminRoutes } from './enrollment-routes';
 import { academicOfferingApi } from '../features/academic-offering/api';
@@ -35,6 +35,7 @@ function SessionRoutes() {
   const enrollmentAdmin=useMemo(()=>enrollmentAdminApi(session.api),[session.api]);
   const materials=useMemo(()=>materialsApi(session.api),[session.api]);
   const classes=useMemo(()=>classesApi(session.api),[session.api]);
+  const studentClasses=useMemo(()=>studentClassesApi(session.api),[session.api]);
   const courseCatalog=useMemo<CourseCatalog>(()=>({async courses(input,signal){const page=await academicOfferingApi(session.api).courses(input,signal);return {page:page.page,pageSize:page.pageSize,total:page.total,items:page.items.map(course=>({id:course.id,name:course.name}))};}}),[session.api]);
   const reservationHref=session.user?.role==='STUDENT'?'/reservar':undefined;
   const [publicApi]=useState(()=>createApiClient(()=>navigate('/login',true)));
@@ -58,9 +59,9 @@ function SessionRoutes() {
     {path:'/oferta',access:'student',element:<CatalogPage api={session.api} reservationHref={reservationHref}/>},
     {path:'/oferta/cursos/:id',access:'student',render:params=><CoursePage api={session.api} id={params.id} reservationHref={reservationHref}/>},
     {path:'/oferta/cursos/:courseId/grupos/:id',access:'student',render:params=><GroupPage api={session.api} courseId={params.courseId} id={params.id} reservationHref={reservationHref}/>},
-    ...enrollmentRoutes(enrollment,materialsGroupHref,session.user?.id),
+    ...enrollmentRoutes(enrollment,materialsGroupHref,session.user?.id,classesGroupHref),
     ...materialsRoutes(materials,session.user?.id,session.user?.role),
-    ...classesRoutes(classes,`${session.user?.id??'session'}:${session.generation}`,!session.loading&&!!session.user),
+    ...(session.user?.role==='STUDENT'?studentClassesRoutes(studentClasses,`${session.user.id}:${session.generation}`,!session.loading):classesRoutes(classes,`${session.user?.id??'session'}:${session.generation}`,!session.loading&&!!session.user)),
     ...enrollmentAdminRoutes(enrollmentAdmin,courseCatalog),
     {path:'/mis-grupos',access:'teacher',element:<TeachingGroupsPage api={session.api}/>},
     {path:'/mis-grupos/:id',access:'teacher',render:params=><TeachingGroupPage api={session.api} id={params.id} materialsHref={materialsGroupHref(params.id)} classesHref={classesGroupHref(params.id)}/>},
