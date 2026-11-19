@@ -12,7 +12,8 @@ T010–T013 implementan permisos y participantes de oferta, matrícula y autores
 [gestión](evidence/t020-t023.md). T030–T031 verifica las consultas autorizadas:
 [lecturas](evidence/t030-t031.md). T024–T026 implementa cliente/UI de gestión:
 [cliente/UI](evidence/t024-t026.md). T027–T029 verifica E2E real y carreras:
-[último bloque](evidence/us1-checkpoint.md). Faltan aula del alumno y chat.
+[gestión](evidence/us1-checkpoint.md). T032–T033 verifica el aula mínima del alumno
+y video deshabilitado: [último bloque](evidence/us2-access.md). Faltan chat, referencia/player y video real.
 
 T018–T019 escribe las suites de dominio y HTTP: [informe](evidence/t018-t019.md).
 El checkpoint previo conserva su rojo; ahora pasan con T020–T023 mediante los

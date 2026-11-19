@@ -1,10 +1,10 @@
 # Tareas: clases en vivo y chat por grupo — 005
 
 **Fecha**: 2026-11-17, America/Lima. **Rama**: `feat/005-clases-chat`.
-**Estado**: 31/86 completadas: T001–T031; gestión verificada con API real, E2E y carreras. Trabajo local, sin push hasta terminar 005.
+**Estado**: 33/86 completadas: T001–T033; gestión y consulta del alumno verificadas con API real. Trabajo local, sin push hasta terminar 005.
 Las 44 pruebas de dominio y 55 HTTP de T018–T019 ya pasan con T020–T023; su checkpoint previo se conserva.
 T027–T029 acredita US1.1–3/5/6, FR-001–FR-003 y SC-001. US1.4 y la historia global siguen parciales por chat/video pendientes.
-La gestión web ya tiene recorridos con API real; aula del alumno, chat y demás FR/SC conservan sus pendientes.
+T032–T033 incorpora el aula mínima del alumno y video deshabilitado: [evidencia](evidence/us2-access.md). Chat, reproducción real y demás FR/SC conservan sus pendientes.
 IDs locales a 005. [Spec](spec.md), [plan](plan.md),
 [investigación](research.md), [modelo](data-model.md),
 [HTTP](contracts/api.md), [Socket.IO](contracts/realtime.md),
@@ -62,8 +62,8 @@ T020–T023: [gestión manual en API verificada](evidence/t020-t023.md), incluid
 T030–T031: [consultas autorizadas de grupos y clases verificadas](evidence/t030-t031.md).
 T024–T026: [cliente, gestión web y navegación por rol](evidence/t024-t026.md).
 T027–T029: [gestión con E2E real y carreras](evidence/us1-checkpoint.md).
-Siguiente bloque: **T032–T033**, aula mínima del alumno y video deshabilitado.
-Todavía faltan aula del alumno, chat, video real y sus recorridos completos.
+Siguiente bloque: **T034–T035**, verificar adopción V05 y revisar contrato/modelo de video antes de referencia/player.
+El aula mínima ya permite consultas autorizadas; todavía faltan chat, referencia/player, video real y sus recorridos completos.
 Actualizar el índice vigente con `node ops/specs/update-005-coverage.mjs --write`;
 el validador de adopción anterior conserva su checkpoint de cero tareas ejecutadas.
 
@@ -121,8 +121,8 @@ YouTube real es un ensayo del MVP; Cloudflare queda fuera. G-V005 exige prueba r
 
 - [x] T030 [P] [US2] Escribir matriz PG/HTTP de grupos/sesiones/video deshabilitado en `apps/api/tests/integration/classes-access.spec.ts`: visitante/propio/ajeno/fin±1 μs, sesión revocada, oferta retirada/docente cambiado, grupo cancelado y referencias indistinguibles. FR-005–FR-009/019; US2.1/US2.3–US2.6; SC-002 parcial. Tras T023.
 - [x] T031 [US2] Implementar grupos/contexto/listas/detalle en `apps/api/src/modules/classes/infrastructure/class-queries.ts` y lecturas HTTP en `apps/api/src/modules/classes/entrypoints/http/classes.controller.ts`: autorizar antes de total, page≥1/pageSize 1–50 (20 defecto), grupos name/id y sesiones createdAt DESC,id DESC; alumno excluye canceladas y no depende de oferta visible/docente habilitado. FR-005–FR-007/019. Tras T030.
-- [ ] T032 [US2] Implementar navegación y aula mínima del alumno en `apps/web/src/features/classes/student-page.tsx`, `apps/web/src/features/classes/classroom.tsx` y `apps/web/src/app/classes-routes.tsx`; distinguir PREPARED/LIVE/FINISHED y señal aún no habilitada, referencias ajenas/permiso perdido, sin iframe supuesto como protegido. FR-004–FR-007/021. Tras T029 y T031.
-- [ ] T033 [US2] Verificar GET video NOT_CONFIGURED con permiso actual, sin URL/secretos, y pruebas UI en `apps/api/tests/integration/classes-video-disabled.spec.ts` y `apps/web/src/features/classes/classroom.test.tsx`; cerrar evidencia de consulta parcial en `specs/005-clases-chat/evidence/us2-access.md`. No cerrar SC-003. FR-008/009/023. Tras T032.
+- [x] T032 [US2] Implementar navegación y aula mínima del alumno en `apps/web/src/features/classes/student-page.tsx`, `apps/web/src/features/classes/classroom.tsx` y `apps/web/src/app/classes-routes.tsx`; distinguir PREPARED/LIVE/FINISHED y señal aún no habilitada, referencias ajenas/permiso perdido, sin iframe supuesto como protegido. FR-004–FR-007/021. Tras T029 y T031.
+- [x] T033 [US2] Verificar GET video NOT_CONFIGURED con permiso actual, sin URL/secretos, y pruebas UI en `apps/api/tests/integration/classes-video-disabled.spec.ts` y `apps/web/src/features/classes/classroom.test.tsx`; cerrar evidencia de consulta parcial en `specs/005-clases-chat/evidence/us2-access.md`. No cerrar SC-003. FR-008/009/023. Tras T032.
 - [ ] T034 [P] [US2] Verificar el registro de aprobación V05 y enmienda 2.0.0 en `specs/005-clases-chat/evidence/video-scope-adoption.md` contra la matriz T003: alcance propio/externo, FR-005/006/008/009/021/023, SC-002/003/007 y profesor si afecta evaluación; preservar borrador/checkpoints previos, sin atribuir aceptación académica o reproducción real. FR-008/009/023. Tras T003; compatible con continuar T041.
 - [ ] T035 [US2] Revisar/completar `specs/005-clases-chat/contracts/video.md` y `specs/005-clases-chat/data-model.md` conforme a V05: ClassVideoReference, ID validado/revisión, edición por gestor en PREPARED/LIVE, entrega solo LIVE autorizada, retirada del player y operación manual externa; comprobar límites de G-V005 y fuentes oficiales del player antes de adoptar implementación. FR-005/006/008/009; SC-002/003. Tras T034; diseño ya redactado, sin ejecución por existir el archivo.
 - [ ] T036 [US2] Escribir primero pruebas de referencia/replay/validación/origen/player en `apps/api/tests/integration/classes-video-access.spec.ts` y `apps/web/src/features/classes/video-player.test.tsx`; preparar `specs/005-clases-chat/evidence/youtube-rehearsal.md` con cuenta/contenido autorizados, CSP/referer, duración/calidad/fallos y detener manualmente YouTube, sin publicar secretos o señal por iniciativa del agente. FR-004/005/006/008/009/023; SC-002/003. Tras T033–T035.

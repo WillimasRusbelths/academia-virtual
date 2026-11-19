@@ -73,7 +73,12 @@ con bloqueos observados (incluidas en **308 integraciones seleccionadas**),
 Se acreditan US1.1–3/5/6, FR-001–FR-003 y SC-001 con la fuente/resultados enlazados.
 US1.4 mantiene pendiente chat/video; US1 global no se declara completa.
 SC-007 y observación humana siguen pendientes. Sin push ni ejecución de Actions.
-Sigue T032–T033.
+Avance T032–T033: [consulta del alumno y video deshabilitado](evidence/us2-access.md).
+Pasan **32 E2E reales** (18 de gestión y 14 del alumno) a 360/1280 px,
+**690 unitarias web**, **887 API**, **323 integraciones seleccionadas**
+y **6 de privacidad**. US2.1 acredita consulta sin reproducción; el resto de US2,
+FR/SC de video y **SC-003** conservan PENDIENTE. No hay ensayo YouTube ni
+observación humana. Sigue T034–T035; sin push.
 
 ## Estados y evidencia
 
@@ -96,7 +101,7 @@ Permisos, carreras, repetición y estado persistido son parte de cada verificaci
 | US1.4 | **Given** sesión en curso, **When** el responsable confirma finalizar, **Then** queda finalizada, deja de admitir mensajes y nuevas solicitudes de reproducción; no se puede reiniciar la misma sesión como una clase nueva. | T018–T029 | PENDIENTE |
 | US1.5 | **Given** docente ajeno, sin habilitación, anterior o visitante/alumno, **When** intenta preparar, modificar, iniciar, finalizar o cancelar, **Then** se deniega sin cambios ni exposición de información de gestión. | T018–T029 | [PROBADO](evidence/us1-checkpoint.md) |
 | US1.6 | **Given** respuesta perdida o revisión anterior de una sesión, **When** se repite la misma acción o se intenta sobrescribir, **Then** se recupera el resultado único o se informa conflicto, sin duplicar sesiones ni revertir cambios posteriores. | T018–T029 | [PROBADO](evidence/us1-checkpoint.md) |
-| US2.1 | **Given** alumno con matrícula vigente, **When** consulta su grupo, **Then** ve sesiones autorizadas preparadas/en curso/finalizadas; preparadas no reproducen y finalizadas no ofrecen grabación. | T030–T040 y T081 | PENDIENTE |
+| US2.1 | **Given** alumno con matrícula vigente, **When** consulta su grupo, **Then** ve sesiones autorizadas preparadas/en curso/finalizadas; preparadas no reproducen y finalizadas no ofrecen grabación. | T030–T040 y T081 | [PROBADO — consulta sin reproducción](evidence/us2-access.md) |
 | US2.2 | **Given** LIVE con referencia configurada y permiso, **When** inicia reproducción, **Then** reproduce YouTube realmente, distingue espera/error/estado y conoce el límite del enlace compartible. | T030–T040 y T081 | PENDIENTE |
 | US2.3 | **Given** visitante/sin matrícula/otro grupo, **When** solicita datos o referencia desde Academia, **Then** se deniega; una referencia YouTube ya compartida se ensaya aparte sin prometer denegación por parte del proveedor. | T030–T040 y T081 | PENDIENTE |
 | US2.4 | **Given** fin original de matrícula, **When** consulta en ese instante o después, **Then** API/chat/reconexión/referencia nueva se deniegan; la UI retira el player al detectar pérdida. No se acredita revocar el enlace YouTube conocido. | T030–T040 y T081 | PENDIENTE |

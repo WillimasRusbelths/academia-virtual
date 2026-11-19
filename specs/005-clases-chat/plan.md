@@ -4,13 +4,14 @@
 **Entrada**: [spec.md](spec.md), V01–V05; constitución 2.0.0.
 **Base**: `c24dcdbe0cac72d85fc17585615240188c8dee96`, merge del PR #5.
 
-**Estado: T001–T031 completadas (31/86); gestión probada con E2E real y carreras.**
+**Estado: T001–T033 completadas (33/86); gestión y aula mínima probadas con API real.**
+[T032–T033: consulta del alumno y video deshabilitado](evidence/us2-access.md). Sigue T034–T035.
 [Checkpoint T027–T029](evidence/us1-checkpoint.md). Commits locales; sin push hasta terminar 005.
 [Gestión web T024–T026](evidence/t024-t026.md): cliente cerrado, confirmaciones, recuperación y navegación por rol.
 [Lecturas T030–T031](evidence/t030-t031.md): grupos, listas, detalle y video deshabilitado, sin reproducción real.
 [Evidencia T020–T023](evidence/t020-t023.md): dominio, persistencia, casos de uso y seis rutas reales.
 Las 44 pruebas puras y 55 HTTP de T018–T019 ya pasan; su [checkpoint previo](evidence/t018-t019.md) se conserva.
-Faltan aula del alumno, chat, sockets y reproducción real. US1.4 y la historia global siguen parciales; FR-001–FR-003 y SC-001 probados.
+El aula mínima del alumno está disponible; faltan chat, sockets, referencia/player y reproducción real. US1.4 y la historia global siguen parciales; FR-001–FR-003 y SC-001 probados.
 Orden corregido sin ampliar alcance: T030–T031 tras T023 aporta las consultas
 compartidas que necesita T024–T026. Se conservan sus IDs y clasificación US2;
 T032 espera T029 y T031. [Dependencias](tasks.md).

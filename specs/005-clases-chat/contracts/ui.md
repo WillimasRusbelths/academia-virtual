@@ -3,7 +3,7 @@
 2026-11-18. Gestión para docente/admin implementada en T024–T026:
 [pruebas unitarias y navegador con API simulada](../evidence/t024-t026.md).
 T027–T029 verifica [E2E con API real y carreras](../evidence/us1-checkpoint.md).
-Aula del alumno y chat siguen pendientes. Pulido global/paneles quedan en 006;
+T032–T033 incorpora [aula mínima del alumno y video deshabilitado](../evidence/us2-access.md); el chat sigue pendiente. Pulido global/paneles quedan en 006;
 estas pantallas sí requieren teclado, móvil y estados accesibles al entregarse.
 
 ## Navegación por rol
@@ -30,8 +30,10 @@ Una clase en curso no demuestra señal disponible. Terminales no muestran reinic
 Resultado incierto conserva intención y ofrece consultar; nunca crea otro commandId
 solo por timeout. Recurso actualizado no pierde atribución original.
 
-Las rutas actuales exigen classes-manager (docente/admin); alumno se incorpora
-en T032. Inicio y grupos de oferta/asignación enlazan a gestión por composición.
+Las rutas se componen según el rol: classes-manager para docente/admin y
+enrollment (solo alumno) para consultas del alumno. Inicio y grupos de
+oferta/asignación enlazan a gestión; las matrículas vigentes enlazan a clases
+mediante callbacks suministrados por app, sin importaciones laterales entre features.
 La generación de sesión forma parte de la identidad del render; consulta de sesión
 o logout desmonta/aborta la gestión, sin transferir borradores a otro contexto.
 Una escritura confirmada refresca solo la lista, sin repetir comandos; una
@@ -48,6 +50,12 @@ señal; eventos del player y observación real distinguen reproducción/pausa/fa
 Al perder autoridad o recibir cierre/cambio de referencia, destruir iframe y
 reautorizar; sin reutilizar callbacks de otra generación. Emisión/detención en
 OBS/YouTube son manuales. No prometer corte del enlace externo.
+
+T032–T033 solo entrega estado de clase y video deshabilitado, sin iframe ni carga
+del proveedor. Cada consulta manual limpia los datos previos; error no equivale a
+lista vacía. 401/403/404 retiran aula/lista. La generación de sesión desmonta y
+aborta consultas; respuestas anteriores no recuperan datos. La consulta pasiva
+de video no renueva actividad. Sondeo y retirada de player esperan T038.
 
 ## Chat, recuperación y moderación
 
