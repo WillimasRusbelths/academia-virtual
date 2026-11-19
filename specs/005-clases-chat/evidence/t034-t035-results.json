@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-19",
+  "timezone": "America/Lima",
+  "baselineCommit": "4dc5f091e134a2ab124cf3ce83191414de3cc951",
+  "branch": "feat/005-clases-chat",
+  "block": [
+    "T034",
+    "T035"
+  ],
+  "status": "REVISION_DOCUMENTAL_APROBADA_PRODUCTO_PENDIENTE",
+  "completedTasks": 35,
+  "totalTasks": 86,
+  "checks": [
+    "Principio VIII idéntico al texto aprobado",
+    "Constitución 2.0.0 sin edición",
+    "Checkpoint preservado: evidence/video-scope-proposal.md",
+    "Checkpoint preservado: evidence/video-scope-adoption-results.json",
+    "Checkpoint preservado: evidence/t032-t033-results.json",
+    "Checkpoint preservado: evidence/us2-access.md",
+    "Propuesta original 2486034 preservada",
+    "Adopción histórica solo ampliada",
+    "Aprobación expresa registrada",
+    "Sin cambios de producto, herramientas, constitución o specs cerrados",
+    "FR-005 conserva pendiente integral",
+    "FR-006 conserva pendiente integral",
+    "FR-008 conserva pendiente integral",
+    "FR-009 conserva pendiente integral",
+    "FR-021 conserva pendiente integral",
+    "FR-023 conserva pendiente integral",
+    "SC-002 conserva pendiente integral",
+    "SC-003 conserva pendiente integral",
+    "SC-007 conserva pendiente integral",
+    "Puerta real pendiente",
+    "Persistencia existente contrastada",
+    "Receipt permite revisión ausente",
+    "Contrato/modelo concretan ausente y NO_CHANGE",
+    "Política de referrer actual identificada",
+    "Fuentes oficiales consignadas",
+    "86 tareas en orden sin nuevas tareas",
+    "Avance coherente con fase de revisión",
+    "Comprobación de espacios"
+  ],
+  "review": {
+    "manualRequirementMatrix": "evidence/t034-t035.md",
+    "officialSourcesCheckedOn": "2026-11-19",
+    "automatedChecks": "estructura, preservación y comparación exacta; no prueban comportamiento del producto"
+  },
+  "productTestsExecuted": false,
+  "realVideoExecuted": false,
+  "constitutionModified": false,
+  "migrationModified": false,
+  "professorValidation": "NO_COMUNICADA_SI_AFECTA_EVALUACION",
+  "SC003": "PENDIENTE",
+  "SC007": "PENDIENTE",
+  "videoGate": "PRUEBA_REAL_PENDIENTE",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "ciExecuted": false
+  },
+  "next": [
+    "T036"
+  ],
+  "sources": [
+    {
+      "file": "specs/005-clases-chat/evidence/video-scope-adoption.md",
+      "sha256": "aea70b9c039a385fac82769869611b8904c1fec20e343e614091e7fd15bba7af",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/evidence/t034-t035.md",
+      "sha256": "b5f9b76aa3ede4e3d023c1bed16a1b266e45f4c7254d036952fcac11bce404dc",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/contracts/video.md",
+      "sha256": "432c0f221dfc84744c87c0667f196ab9c7bf511f1fa54c94351b134726579880",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/contracts/api.md",
+      "sha256": "c197f69570f917c1bfd0e087de9630810a392d77283cc6c522bed0fcaa4e5d87",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/data-model.md",
+      "sha256": "a370ab120ffe90cd8a9b94714b1726e23a2636ea2477c59b403ca616e7854913",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/research.md",
+      "sha256": "d71bf2c8e101c9ca21141b2a16a84f23ef00ac3255ebae18413b01dd1a78dc06",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/tasks.md",
+      "sha256": "213edbfa029c7f043720433977b201a98b4eddc0f1e9e7674d026937a35574b8",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/verification.md",
+      "sha256": "6d1bae020bdbd19a5b3e3aaa23ccf8b932cbecff84b2ed5fa69e4b80bf7c9d76",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/plan.md",
+      "sha256": "f6b175bb0f961edffd1473a1e10cd8548388571fd7bb530185cb7372c148678f",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/spec.md",
+      "sha256": "2f8692efed822baa0495e15678f12e71b644c63dd3fc25ac01275c09652a2d81",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/quickstart.md",
+      "sha256": "34c01c5323d3a5fc671cdead63e4bfe629865da6fcd52f436c856db7d555c85d",
+      "normalization": "UTF-8 LF"
+    },
+    {
+      "file": "specs/005-clases-chat/evidence/tasks-coverage.json",
+      "sha256": "c3b68f6dcf02d6083a6c1dd58dd84d5e935bc7a36135d84c70049016ddf7d286",
+      "normalization": "UTF-8 LF"
+    }
+  ]
+}

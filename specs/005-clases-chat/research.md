@@ -167,3 +167,16 @@ embedding. Un gestor externo o SRS/HLS requieren otro incremento, no este MVP.
 **Pendientes**: ejecución real de G-V005, observación humana, D10/D13 y validación
 del profesor si el cambio afecta evaluación. La protección futura completa sigue
 exigiendo entrega directa/vencida autorizada antes de anunciarse como tal.
+
+## R005-10 — revisión T034–T035, 2026-11-19
+
+[Revisión y fuentes reconsultadas](evidence/t034-t035.md). Aprobación V05 y enmienda
+2.0.0 verificadas sin reescribir la propuesta. Se concreta NO_CHANGE/revisión 0,
+replay actual autorizado, cancelación de grupo y configuración histórica en el
+[contrato de video](contracts/video.md). Productor de referencia/player aún pendientes.
+
+La web actual conserva no-referrer y CSP sin YouTube. Para T038 se decide política
+strict-origin por elemento en iframe/script y allowlist mínima; verificar Referer
+efectivo y error 153, sin prometer que origin sustituya la identificación web.
+Evitar un player menor de 200 px de alto en móvil aunque el contenedor sea 16:9.
+Las decisiones se comprobarán con T036–T039; esta revisión no ejecuta reproducción.

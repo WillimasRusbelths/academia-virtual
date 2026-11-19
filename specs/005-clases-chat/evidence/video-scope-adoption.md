@@ -85,3 +85,24 @@ inmutables y pueden describir la constitución 1.2.1 o el bloqueo que existía e
 Después de guardar esta sincronización se hará análisis `speckit-analyze` de solo
 lectura sobre los documentos actuales. Este registro no anticipa su conclusión.
 El próximo bloque técnico independiente es T001–T004.
+
+## Verificación T034 — 2026-11-19
+
+El texto anterior y video-scope-adoption-results.json son el checkpoint histórico
+del commit `cf01666c86c1a5cd56d9cbf9e6634f85d9a6a3b4`, posterior a la propuesta
+`2486034`. Se conservan íntegros: sus cero tareas completadas y comandos de
+validación describen aquella adopción, no el avance actual. No volver a ejecutar
+el validador histórico como si fuera un gate de implementación; el índice actual
+se mantiene con `node ops/specs/update-005-coverage.mjs --write`.
+
+T034 verifica la respuesta expresa ya registrada, el principio VIII aprobado
+contra su propuesta exacta y la constitución 2.0.0 vigente, sin una nueva enmienda.
+La matriz T003 conserva FR-005/006/008/009/021/023 y SC-002/003/007 pendientes de su
+evidencia integral; la consulta US2.1 aprobada en T033 no equivale a video real.
+Se contrastaron controles propios/externos, matriz por rol, instantes originales,
+retirada del player, operación manual, observación humana y validación académica
+condicional. [Matriz de revisión y resultados T034–T035](t034-t035.md).
+
+**Aprobación del responsable confirmada; profesor no comunicado; reproducción real
+no ejecutada; G-V005/SC-003/SC-007 pendientes.** Esta revisión documental no pide
+participantes para continuar con pruebas propias ni autoriza emisión/contratación.

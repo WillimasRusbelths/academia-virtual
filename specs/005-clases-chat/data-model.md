@@ -119,11 +119,12 @@ no sobrevive reinicio/restore ni autoriza contenido por sí mismo.
 PK classId, FK RESTRICT a ClassSession. provider constante YOUTUBE_DEMO;
 videoId null o 11 caracteres ASCII `[A-Za-z0-9_-]`, sin URL/HTML/secretos;
 revision bigint ≥1, updatedBy FK User y updatedAt timestamptz(6). Sin fila se
-proyecta revisión 0 y referencia no configurada. Retirar referencia conserva fila
+proyecta revisión 0 y referencia no configurada. Retirar una referencia existente conserva fila
 con videoId null e incrementa revisión. No modifica estado o revisión de gestión.
 
 PUT usa commandId/expectedRevision y clase UPDATE; evento VIDEO_REFERENCE_CHANGED,
-ledger/auditoría atómicos. Añadir el tipo al log ClassChange, con referencia/revisión,
+ledger/auditoría atómicos. El tipo ya existe en ClassChange desde 0010; su productor
+de configuración sigue pendiente. El delta incluye revisión,
 sin ID multimedia en deltas a alumnos cuando no puedan obtener reproducción. El
 delta invalida el player; el ID se pide de nuevo por consulta autorizada LIVE.
 Gestor actual edita solo PREPARED/LIVE de grupo no cancelado; no hereda secretos
@@ -134,6 +135,20 @@ VideoAccess devuelve CONFIGURED/NOT_CONFIGURED/CLASS_NOT_LIVE bajo permiso actua
 según [contrato](contracts/video.md). CONFIGURED no acredita señal o protección.
 Emisión/detención y credencial OBS se gestionan manualmente en el proveedor.
 Cloudflare/protección multimedia posterior quedan fuera del modelo del MVP.
+
+Revisión T035 (2026-11-19): la fila ausente es una vista virtual
+`{classId,provider:'YOUTUBE_DEMO',videoId:null,revision:'0',updatedAt:null}`.
+Asignar null cuando no existe fila es NO_CHANGE y conserva ausencia/revisión 0;
+receipt appliedRevision/appliedEventSeq null. Con fila, mismo ID/null es NO_CHANGE
+solo con revisión coincidente: conserva revisión/atribución/fecha y no crea evento.
+Cada intención aceptada conserva un receipt y una auditoría, incluso NO_CHANGE.
+Replay no duplica hechos. Cambiar/retirar ID con fila incrementa revisión y
+lastEventSeq, sin cambiar revisión/viewVersion/fechas de metadatos de clase.
+El receipt conserva referencias/resultado, no el ID original; la respuesta vuelve
+a proyectar la configuración actual permitida. Campo updatedBy queda interno.
+La vista gestor histórica no es entrega de reproducción y se deniega también al
+admin si el grupo está cancelado. [Decisiones completas](contracts/video.md#referencia-resultado-sin-cambios-y-replay).
+Sin migración nueva ni modificación retroactiva de 0010 en esta revisión documental.
 
 ## Recuperación e integridad
 

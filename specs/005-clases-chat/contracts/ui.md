@@ -39,6 +39,10 @@ o logout desmonta/aborta la gestión, sin transferir borradores a otro contexto.
 Una escritura confirmada refresca solo la lista, sin repetir comandos; una
 intención incierta bloquea cambios hasta consultar y decidir un reintento manual.
 
+T034–T035 revisa [contrato/modelo de video](../evidence/t034-t035.md): configuración
+versionada y replay sin efectos duplicados, player con referrer por elemento y
+CSP explícita. Son decisiones documentales; T036 escribe pruebas antes de API/player.
+
 ## Aula y video
 
 Separar estado de clase, transporte de chat y reproducción. Estados vacío/cargando,

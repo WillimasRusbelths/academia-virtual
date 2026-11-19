@@ -66,6 +66,12 @@ Query cerrado; vacío autorizado devuelve 200 con items[], diferente de indispon
 - Silenciar/rehabilitar: `{commandId,expectedRevision}` de restricción (0 si no existe).
   NO_CHANGE solo si revisión coincide; alumno objetivo se revalida como participante.
 - Ticket: `{}`; nunca acepta actor, sesión, rol o vencimiento del cliente.
+- Configurar video: `{commandId,expectedRevision,videoId}` según
+  [contrato revisado T035](video.md#referencia-resultado-sin-cambios-y-replay).
+  Revisión 0 solo para fila ausente; null ausente es NO_CHANGE sin crear fila,
+  receipt con appliedRevision null y vista revisión `'0'`. Una escritura efectiva
+  responde 200; GET configuración/replay histórico no concede reproducción y un
+  grupo cancelado no entrega referencias ni siquiera al admin. Implementación T037 pendiente.
 
 UUID canónico; revisiones/cursors como decimal string, no number. Texto según
 [modelo](../data-model.md): puntos de código, trim uniforme, límites del spec y

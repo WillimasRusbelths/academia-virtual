@@ -78,7 +78,13 @@ Pasan **32 E2E reales** (18 de gestión y 14 del alumno) a 360/1280 px,
 **690 unitarias web**, **887 API**, **323 integraciones seleccionadas**
 y **6 de privacidad**. US2.1 acredita consulta sin reproducción; el resto de US2,
 FR/SC de video y **SC-003** conservan PENDIENTE. No hay ensayo YouTube ni
-observación humana. Sigue T034–T035; sin push.
+observación humana. Sin push.
+
+Avance T034–T035 (2026-11-19): [alcance y contrato revisados](evidence/t034-t035.md).
+Aprobación V05 y principio VIII exacto verificados; referencia/NO_CHANGE/replay,
+permisos históricos, CSP/referrer y retirada del player precisados. Solo revisión
+documental: sin nuevas pruebas de producto ni filas FR/SC aprobadas. G-V005,
+SC-003/007 y profesor si afecta evaluación siguen pendientes. Avance 35/86; sigue T036.
 
 ## Estados y evidencia
 
