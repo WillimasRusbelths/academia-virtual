@@ -181,3 +181,6 @@ T051–T052 (2026-11-20): [tickets y proxy exacto](evidence/t051-t052.md), **50/
 
 
 T053–T054 (2026-11-20): [adaptador y cliente de conexión](evidence/t053-t054.md), **52/86**. Pasan 941 unitarias API, 829 web, 13 casos Socket.IO/PG reales en montaje aislado, 52 HTTP/sync, 14 E2E afectados (12 con API/PG real y dos sondas de transporte) y seis de privacidad. Cliente de snapshot/delta, reconexión y sondeo probado con puertos controlados; sigue sin conectarse al aula, que mantiene actualización manual. Siguiente T055/T056: límites, barrido y composición. Sin nueva aceptación FR/SC global, WSS o carga. T039/T040 externos.
+
+
+T055–T056 (2026-11-20): [admisión y chat automático integrados](evidence/t055-t056.md), **54/86**. Pasan 948 unitarias API, 835 web, 183 integraciones enfocadas (28 Socket.IO compuesto), seis de privacidad, 56 E2E completos y 12 afectados repetidos tras el último ajuste; dos regresiones de identidad. Límites, reautorización, cierre previo a BD y retiro inmediato de generación verificados. Sin aceptación global, WSS, carga o video real. Siguiente T057/T058; T039/T040 externos. Los párrafos anteriores conservan sus checkpoints históricos.

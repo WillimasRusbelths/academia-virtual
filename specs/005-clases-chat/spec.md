@@ -21,11 +21,12 @@ T041–T042 añade [pruebas previas de chat](evidence/t041-t042.md): 36 de domin
 T043–T044 añade [contratos previos de sincronización y sockets](evidence/t043-t044.md): 42 y 27 casos en rojo esperado; sin sincronización o admisión real observada.
 T045–T046 implementa [reglas y envío scoped](evidence/t045-t046.md): 36 contratos puros ahora verdes y 16 casos finales de persistencia real. HTTP/historial/sockets y aceptación global quedaban pendientes en ese checkpoint.
 T047–T048 verifica [envío, historial y sincronización HTTP](evidence/t047-t048.md): 92 contratos API/PG verdes. La interfaz de chat y Socket.IO quedaban pendientes en ese checkpoint.
-T049–T050 implementa y verifica [cliente y chat web con actualización manual](evidence/t049-t050.md), con confirmación/recuperación e historial por rol. Transporte y moderación siguen pendientes.
-T051–T052 verifica [tickets HTTP y proxy exacto](evidence/t051-t052.md); la conexión Socket.IO real y actualización automática siguen pendientes.
-T053–T054 verifica [adaptador y cliente de conexión por separado](evidence/t053-t054.md); falta admisión/composición de T055/T056 y el aula continúa manual.
-Índice: 52/86 (T001–T038 y T041–T054; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
-global siguen parciales. El aula, el reproductor y el chat manual están disponibles; Socket.IO, moderación
+T049–T050 implementa y verifica [cliente y chat web con actualización manual](evidence/t049-t050.md), con confirmación/recuperación e historial por rol. Transporte y moderación seguían pendientes en ese checkpoint.
+T051–T052 verifica [tickets HTTP y proxy exacto](evidence/t051-t052.md); la conexión Socket.IO real y actualización automática seguían pendientes en ese checkpoint.
+T053–T054 verifica [adaptador y cliente de conexión por separado](evidence/t053-t054.md); en ese checkpoint faltaba admisión/composición de T055/T056 y el aula continuaba manual.
+T055–T056 verifica [admisión y chat automático integrados](evidence/t055-t056.md); siguiente matriz ampliada y UI de T057/T058.
+Índice: 54/86 (T001–T038 y T041–T056; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+global siguen parciales. El aula, el reproductor y el chat automático están disponibles; matriz ampliada, moderación
 y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 
