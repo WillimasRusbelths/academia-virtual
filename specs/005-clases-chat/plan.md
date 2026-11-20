@@ -4,7 +4,7 @@
 **Entrada**: [spec.md](spec.md), V01–V05; constitución 2.0.0.
 **Base**: `c24dcdbe0cac72d85fc17585615240188c8dee96`, merge del PR #5.
 
-**Estado: T001–T038 y T041–T048 completadas (46/86); gestión y aula mínima probadas con API real.**
+**Estado: T001–T038 y T041–T050 completadas (48/86); gestión y aula mínima probadas con API real.**
 [T032–T033: consulta del alumno y video deshabilitado](evidence/us2-access.md).
 [T034–T035: adopción y contrato de video revisados](evidence/t034-t035.md). [T036: pruebas escritas y protocolo](evidence/t036.md), 68 API y 42 player en rojo esperado. El checkpoint rojo se conserva; [T037–T038](evidence/t037-t038.md) implementan y verifican referencia/player con proveedor simulado.
 [Checkpoint T027–T029](evidence/us1-checkpoint.md). Commits locales; sin push hasta terminar 005.
@@ -35,7 +35,9 @@ pendiente si cambia criterios de evaluación; D10/D13 conservan sus puertas.
 
 [T045–T046](evidence/t045-t046.md): reglas puras y SEND scoped implementados. Pasan 931 unitarias, 16 casos finales de persistencia real, regresiones seleccionadas y privacidad. En ese checkpoint los 114 contratos HTTP/sync/socket seguían detenidos por endpoints ausentes; no se acepta chat completo.
 
-[T047–T048](evidence/t047-t048.md): historial/snapshot/delta bajo clase SHARE y tres rutas HTTP de chat reales. Pasan 931 unitarias, 92 contratos HTTP/sync, 63 regresiones de gestión/ledger, 127 regresiones ampliadas y 6 de privacidad. Los 27 contratos de socket siguen detenidos por la ruta de tickets ausente. Cliente/UI pendientes de T049/T050.
+[T047–T048](evidence/t047-t048.md): historial/snapshot/delta bajo clase SHARE y tres rutas HTTP de chat reales. Pasan 931 unitarias, 92 contratos HTTP/sync, 63 regresiones de gestión/ledger, 127 regresiones ampliadas y 6 de privacidad. Los 27 contratos de socket siguen detenidos por la ruta de tickets ausente. Cliente/UI quedaban pendientes de T049/T050 en ese checkpoint.
+
+[T049–T050](evidence/t049-t050.md): cliente cerrado, reductor de versiones/tombstones e interfaz de chat manual para alumno y gestor. Pasan 808 unitarias web, 50 E2E reales escritorio/móvil, 931 unitarias API y 6 de privacidad, con lint/build/tipos verdes. No hay actualización automática o socket todavía; siguen T051/T052.
 
 ## Summary
 
@@ -116,8 +118,8 @@ specs/005-clases-chat/
   evidence/planning-review.{md,json}
 ```
 
-La lista [tasks.md](tasks.md) organiza T001–T086: 46 tareas
-completadas (T001–T038 y T041–T048), 40 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
+La lista [tasks.md](tasks.md) organiza T001–T086: 48 tareas
+completadas (T001–T038 y T041–T050), 38 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
 acredita aceptación funcional. G-V005 exige ensayo real del alcance aprobado.
 
 ### Source Code (repository root)

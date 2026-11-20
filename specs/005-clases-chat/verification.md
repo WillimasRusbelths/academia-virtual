@@ -102,6 +102,8 @@ Avance T045–T046 (2026-11-20): [reglas y SEND scoped](evidence/t045-t046.md), 
 
 Avance T047–T048 (2026-11-20): [chat HTTP y sincronización](evidence/t047-t048.md), 46/86. Pasan 931 unitarias, 45 HTTP de chat y 47 de sync (42 previas +5 nuevas), 63 gestión/ledger, 127 ampliadas y 6 de privacidad; lint/build/tipos PASS. Las 87 pruebas HTTP/sync antes rojas ya pasan; cinco adicionales comprueban autor/restricción/video actuales y orden numérico al paginar. No se aceptan FR/SC globales todavía: faltan cliente/UI, transporte y aceptación. Los 27 contratos de socket siguen en su puerta positiva ausente, sin admisión observada. Siguiente T049/T050; T039/T040 pendientes externos.
 
+Avance T049–T050 (2026-11-20): [cliente y chat web manual](evidence/t049-t050.md), 48/86. Pasan 808 unitarias web (41 nuevas), 931 unitarias API, 50 E2E reales (42 regresiones +8 de chat en escritorio/móvil), 6 de privacidad y lint/build/tipos. Envío alumno/docente, texto inerte, commit real con respuesta perdida/lookup sin otro POST, historial/foco, FINISHED y revocación verificados. HIDE se introduce como hecho de fixture; no prueba comandos/UI de moderación. No hay chat automático, socket, carga, CI verde o nuevos FR/SC globales aceptados. Siguen T051/T052. T039/T040 pendientes externos.
+
 ## Estados y evidencia
 
 Cada fila empieza PENDIENTE. Cambiar a PROBADO solo con commit, configuración
