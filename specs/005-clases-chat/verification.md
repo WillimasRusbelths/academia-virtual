@@ -100,6 +100,8 @@ Avance T043–T044 (2026-11-20): [contratos previos de sincronización y sockets
 
 Avance T045–T046 (2026-11-20): [reglas y SEND scoped](evidence/t045-t046.md), 44/86. Pasan 931 unitarias (incluidas las 36 de T041), 16 casos finales PostgreSQL SEND, 115 del checkpoint de store/autoridad/carreras (incluye 15 SEND anteriores; no sumar solapados), 63 de gestión/ledger y 6 de privacidad. Lint/build/tipos pasan. Persistencia parcial de FR-010–FR-014/018/020, sin completar sus filas: faltan HTTP, consultas y transporte. Los 114 contratos de T042–T044 continúan con rojo esperado en puertas ausentes. T039/T040 pendientes externos; sigue T047/T048.
 
+Avance T047–T048 (2026-11-20): [chat HTTP y sincronización](evidence/t047-t048.md), 46/86. Pasan 931 unitarias, 45 HTTP de chat y 47 de sync (42 previas +5 nuevas), 63 gestión/ledger, 127 ampliadas y 6 de privacidad; lint/build/tipos PASS. Las 87 pruebas HTTP/sync antes rojas ya pasan; cinco adicionales comprueban autor/restricción/video actuales y orden numérico al paginar. No se aceptan FR/SC globales todavía: faltan cliente/UI, transporte y aceptación. Los 27 contratos de socket siguen en su puerta positiva ausente, sin admisión observada. Siguiente T049/T050; T039/T040 pendientes externos.
+
 ## Estados y evidencia
 
 Cada fila empieza PENDIENTE. Cambiar a PROBADO solo con commit, configuración

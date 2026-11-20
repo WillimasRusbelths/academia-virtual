@@ -19,9 +19,10 @@ T036 prepara [pruebas previas y protocolo](evidence/t036.md): 68 casos API y 42 
 T037–T038 implementa y verifica [referencia y reproductor](evidence/t037-t038.md) con API/PG reales y proveedor simulado.
 T041–T042 añade [pruebas previas de chat](evidence/t041-t042.md): 36 de dominio y 45 HTTP con rojo esperado en ese checkpoint; aceptación de chat pendiente.
 T043–T044 añade [contratos previos de sincronización y sockets](evidence/t043-t044.md): 42 y 27 casos en rojo esperado; sin sincronización o admisión real observada.
-T045–T046 implementa [reglas y envío scoped](evidence/t045-t046.md): 36 contratos puros ahora verdes y 16 casos finales de persistencia real. HTTP/historial/sockets y aceptación global siguen pendientes.
-Índice: 44/86 (T001–T038 y T041–T046; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
-global siguen parciales. El aula y el reproductor están disponibles; chat, Socket.IO
+T045–T046 implementa [reglas y envío scoped](evidence/t045-t046.md): 36 contratos puros ahora verdes y 16 casos finales de persistencia real. HTTP/historial/sockets y aceptación global quedaban pendientes en ese checkpoint.
+T047–T048 verifica [envío, historial y sincronización HTTP](evidence/t047-t048.md): 92 contratos API/PG verdes. La interfaz de chat y Socket.IO siguen pendientes.
+Índice: 46/86 (T001–T038 y T041–T048; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+global siguen parciales. El aula y el reproductor están disponibles; la interfaz de chat, Socket.IO
 y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 

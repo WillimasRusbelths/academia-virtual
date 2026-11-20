@@ -1,7 +1,7 @@
 # Tareas: clases en vivo y chat por grupo — 005
 
 **Fecha**: 2026-11-17, America/Lima. **Rama**: `feat/005-clases-chat`.
-**Estado**: 44/86 completadas: T001–T038 y T041–T046; reglas de texto/cuota y SEND scoped verificados localmente con PostgreSQL real. Historial, HTTP de chat y transporte pendientes. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
+**Estado**: 46/86 completadas: T001–T038 y T041–T048; envío, historial y sincronización HTTP de chat verificados localmente con API/PG reales. Cliente/UI y transporte pendientes. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
 Las 44 pruebas de dominio y 55 HTTP de T018–T019 ya pasan con T020–T023; su checkpoint previo se conserva.
 T027–T029 acredita US1.1–3/5/6, FR-001–FR-003 y SC-001. US1.4 y la historia global siguen parciales por chat/video pendientes.
 T032–T033 incorpora el aula mínima del alumno y video deshabilitado: [evidencia](evidence/us2-access.md). Chat, reproducción real y demás FR/SC conservan sus pendientes.
@@ -65,10 +65,11 @@ T027–T029: [gestión con E2E real y carreras](evidence/us1-checkpoint.md).
 T034–T035: [aprobación y contrato de video revisados](evidence/t034-t035.md), sin emisión ni player implementados.
 T036: [68 contratos API y 42 del player escritos, con rojo esperado](evidence/t036.md); no se declara implementación o CI verde.
 T037–T038: [implementación y verificación local](evidence/t037-t038.md), API/PG reales y proveedor simulado.
-T041–T042: [contratos previos de texto/cuota y envío/recuperación](evidence/t041-t042.md), con rojo esperado por T045/T048 pendientes.
+T041–T042: [contratos previos de texto/cuota y envío/recuperación](evidence/t041-t042.md), con rojo esperado en su checkpoint histórico; ahora pasan con T045/T048.
 T043–T044: [pruebas previas de sincronización y Socket.IO](evidence/t043-t044.md): 42 y 27 contratos respectivamente, con rojo esperado y sin admisión real observada.
 T045–T046: [reglas de texto/cuota y envío scoped](evidence/t045-t046.md), 931 unitarias verdes y 16 casos finales de persistencia real; los 114 contratos HTTP/sync/socket siguen con rojo esperado.
-Siguiente bloque local: **T047–T048**, snapshot/historial/delta y aplicación/rutas HTTP de chat. T051–T056 habilitan el transporte. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
+T047–T048: [historial y sincronización HTTP](evidence/t047-t048.md): 92 contratos API/PG de chat/sync pasan; 27 de sockets conservan rojo esperado.
+Siguiente bloque local: **T049–T050**, cliente/reductor de sincronización e interfaz de chat. T051–T056 habilitan el transporte. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
 El aula mínima ya permite consultas autorizadas; todavía faltan chat y ensayo de video real y sus recorridos completos.
 Actualizar el índice vigente con `node ops/specs/update-005-coverage.mjs --write`;
 el validador de adopción anterior conserva su checkpoint de cero tareas ejecutadas.
@@ -153,8 +154,8 @@ Prueba independiente con clases ficticias LIVE sin necesitar video.
 - [x] T044 [P] [US3] Escribir pruebas con socket.io-client real en `apps/api/tests/integration/classes-socket.spec.ts`: Origin/Upgrade, cookie y ticket ligado/uniuso/TTL, dos conexiones, cuota de plazas, revocación/vencimiento con socket abierto, sin texto en avisos o renovación por tráfico de fondo. FR-006/014/019/021. Tras T033.
 - [x] T045 [US3] Implementar reglas puras en `apps/api/src/modules/classes/domain/message.ts` y `apps/api/src/modules/classes/domain/message-limits.ts`; conteo uniforme y ventana móvil sobre confirmados con reloj μs y rechazo seguro al retroceder. FR-010/011. Tras T041–T044.
 - [x] T046 [US3] Implementar envío en `apps/api/src/modules/classes/infrastructure/chat-store.ts` y cambios en `apps/api/src/modules/classes/infrastructure/change-store.ts`: clase UPDATE desde inicio, contador/eventSeq bajo lock, ledger antes de cuota/estado de nueva intención tras autoridad, commit conjunto sin aviso prematuro, sin DTO original en resultado/log. FR-010–FR-014/018/020. Tras T045.
-- [ ] T047 [US3] Implementar snapshot/historial/delta en `apps/api/src/modules/classes/infrastructure/chat-queries.ts`: «UNIQUE(classId,messageSeq)», holes válidos, clase SHARE, highWatermark y nextCursor, mensajes actuales/tombstones y audiencia filtrada, cursors inválidos explícitos; lectura FINISHED con matrícula vigente. FR-014–FR-016/019. Tras T046.
-- [ ] T048 [US3] Exponer HTTP messages/changes en `apps/api/src/modules/classes/entrypoints/http/classes.controller.ts` con aplicación en `apps/api/src/modules/classes/application/chat.ts`; límites cerrados y errores/chat-muted/429/503, sin autoridad de room; ampliar inventarios de rutas y ejecutar T042–T043. FR-010–FR-015/019. Tras T047.
+- [x] T047 [US3] Implementar snapshot/historial/delta en `apps/api/src/modules/classes/infrastructure/chat-queries.ts`: «UNIQUE(classId,messageSeq)», holes válidos, clase SHARE, highWatermark y nextCursor, mensajes actuales/tombstones y audiencia filtrada, cursors inválidos explícitos; lectura FINISHED con matrícula vigente. FR-014–FR-016/019. Tras T046.
+- [x] T048 [US3] Exponer HTTP messages/changes en `apps/api/src/modules/classes/entrypoints/http/classes.controller.ts` con aplicación en `apps/api/src/modules/classes/application/chat.ts`; límites cerrados y errores/chat-muted/429/503, sin autoridad de room; ampliar inventarios de rutas y ejecutar T042–T043. FR-010–FR-015/019. Tras T047.
 - [ ] T049 [US3] Implementar cliente/reductor de sincronización en `apps/web/src/features/classes/chat-api.ts` y `apps/web/src/features/classes/chat-state.ts`: IDs/versiones, tombstone dominante, cursor solo tras aplicar página completa, beforeSeq no mueve cursor y NOT_CONFIRMED no crea otro ID; allowlists de clases por familia. FR-012–FR-016/021. Tras T048.
 - [ ] T050 [US3] Crear chat en `apps/web/src/features/classes/chat.tsx`: texto inerte, composer LIVE, pendiente/confirmado/incierto/rechazado, historial por páginas, FINISHED solo lectura y acceso perdido; foco/scroll controlados y no mostrar borrador como entregado. FR-010–FR-015/021. Tras T049.
 - [ ] T051 [US3] Implementar tickets en `apps/api/src/modules/classes/infrastructure/socket-tickets.ts` y endpoint HTTP: «Hash de secreto aleatorio de 256 bits», «TTL 30 s; uniuso, proceso único», «mapa máximo 3.000 entradas y 4 pendientes por sesión», ligado a sesión/authVersion/clase, sin URL/log, caducidad/consumo atómicos y sin accept por emitir/reconectar. FR-006/014/019. Tras T048.
