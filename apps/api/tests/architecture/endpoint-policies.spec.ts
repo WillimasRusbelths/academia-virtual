@@ -16,8 +16,8 @@ const classesRoutes = ['POST /api/v1/classes/groups/:groupId/sessions', 'PATCH /
   'GET /api/v1/classes/sessions/:classId', 'GET /api/v1/classes/sessions/:classId/video',
   'GET /api/v1/classes/sessions/:classId/video-reference', 'PUT /api/v1/classes/sessions/:classId/video-reference',
   'GET /api/v1/classes/sessions/:classId/messages', 'POST /api/v1/classes/sessions/:classId/messages',
-  'GET /api/v1/classes/sessions/:classId/changes'];
-const classesPolicy = (route: string) => route.endsWith('/messages') || route.startsWith('GET ') && !route.endsWith('/video-reference')
+  'GET /api/v1/classes/sessions/:classId/changes', 'POST /api/v1/classes/sessions/:classId/socket-tickets'];
+const classesPolicy = (route: string) => route.endsWith('/socket-tickets') || route.endsWith('/messages') || route.startsWith('GET ') && !route.endsWith('/video-reference')
   ? CLASSES_PARTICIPATION_POLICY : CLASSES_MANAGEMENT_POLICY;
 
 const materialsRoutes = ['GET /api/v1/materials/groups', 'GET /api/v1/materials/groups/:groupId',

@@ -10,13 +10,15 @@ import type { ClassesVideoManagement } from './application/video.js';
 import { VideoController } from './entrypoints/http/video.controller.js';
 import { CLASSES_CHAT } from './application/chat.js';
 import type { ClassesChatApplication } from './application/chat.js';
+import { CLASSES_TICKETS, type ClassesTicketsApplication } from './application/tickets.js';
 
 @Module({})
 export class ClassesModule {
-  static forRoot(management: ClassesManagement, queries: ClassesReadQueries, video: ClassesVideoManagement, chat: ClassesChatApplication): DynamicModule {
+  static forRoot(management: ClassesManagement, queries: ClassesReadQueries, video: ClassesVideoManagement, chat: ClassesChatApplication, tickets: ClassesTicketsApplication): DynamicModule {
     return { module: ClassesModule, controllers: [ClassesController, VideoController], providers: [
       { provide: CLASSES_VIDEO, useValue: video },
       { provide: CLASSES_CHAT, useValue: chat },
+      { provide: CLASSES_TICKETS, useValue: tickets },
       { provide: CLASSES_MANAGEMENT, useValue: management }, { provide: CLASSES_READ, useValue: queries }] };
   }
 }

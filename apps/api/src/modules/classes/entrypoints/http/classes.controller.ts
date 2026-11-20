@@ -9,6 +9,7 @@ import type { ClassesReadQueries } from '../../application/queries.js';
 import { ClassError } from '../../public/errors.js';
 import { CLASSES_CHAT } from '../../application/chat.js';
 import type { ClassesChatApplication } from '../../application/chat.js';
+import { CLASSES_TICKETS, type ClassesTicketsApplication } from '../../application/tickets.js';
 
 type ActorRequest = Request & { actor: SessionActor };
 function closedQuery(input: unknown) {
@@ -35,7 +36,16 @@ function readQuery(request: ActorRequest, input: unknown, paginated = false, fil
 export class ClassesController {
   constructor(@Inject(CLASSES_MANAGEMENT) private readonly management: ClassesManagement,
     @Inject(CLASSES_READ) private readonly reads: ClassesReadQueries,
-    @Inject(CLASSES_CHAT) private readonly chat: ClassesChatApplication) {}
+    @Inject(CLASSES_CHAT) private readonly chat: ClassesChatApplication,
+    @Inject(CLASSES_TICKETS) private readonly tickets: ClassesTicketsApplication) {}
+  @Post('sessions/:classId/socket-tickets')
+  @HttpCode(200)
+  @SetMetadata(ACCESS_POLICY, CLASSES_PARTICIPATION_POLICY)
+  async socketTicket(@Req() request: ActorRequest, @Param('classId') id: string, @Body() input: unknown, @Query() query: unknown,
+    @Res({ passthrough: true }) response: Response) {
+    closedQuery(query); response.setHeader('Cache-Control', 'no-store');
+    return { data: await this.tickets.issue(request.actor, id, input) };
+  }
   @Get('sessions/:classId/messages')
   @SetMetadata(ACCESS_POLICY, CLASSES_PARTICIPATION_POLICY)
   async messages(@Req() request: ActorRequest, @Param('classId') id: string, @Query() query: unknown) {

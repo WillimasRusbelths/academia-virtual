@@ -50,7 +50,9 @@ test('CV02 player oficial con proveedor simulado: CSP, origen, referer, sin auto
   expect(await page.evaluate(()=>Reflect.get(window,'__videoTest').plays)).toBe(0);
   const size=await iframe.boundingBox();expect(size!.width).toBeGreaterThanOrEqual(200);expect(size!.height).toBeGreaterThanOrEqual(200);
   await page.getByRole('button',{name:'Reproducir video',exact:true}).click();await expect(page.getByText('Reproduciendo video.',{exact:true})).toBeVisible();
-  await f.pool.query(`UPDATE "ClassSession" SET state='FINISHED',revision=revision+1,"finishedAt"=clock_timestamp(),"updatedAt"=clock_timestamp() WHERE id=$1`,[f.live.id]);
+  await f.pool.query(`WITH instant AS MATERIALIZED (SELECT clock_timestamp() AS at)
+    UPDATE "ClassSession" SET state='FINISHED',revision=revision+1,"finishedAt"=instant.at,"updatedAt"=instant.at
+    FROM instant WHERE id=$1`,[f.live.id]);
   await expect(iframe).toHaveCount(0,{timeout:12000});await expect(page.getByText('La clase no está en curso.',{exact:true})).toBeVisible();
   expect(await page.evaluate(()=>Reflect.get(window,'__videoTest').destroys)).toBe(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

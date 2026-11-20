@@ -76,11 +76,14 @@ import { createClassesVideoStore, createClassVideoAccess } from './modules/class
 import { createClassChatStore } from './modules/classes/infrastructure/chat-store.js';
 import { createClassChatQueries } from './modules/classes/infrastructure/chat-queries.js';
 import { createClassesChat } from './modules/classes/application/chat.js';
+import { createClassesTickets } from './modules/classes/application/tickets.js';
+import { createClassSocketTickets } from './modules/classes/infrastructure/socket-tickets.js';
 
 export const CLASSES_FOUNDATION = 'CLASSES_FOUNDATION';
 /** Shared transaction, management and authorized metadata/video reads.
  * Chat reads and SEND share current authority; moderation awaits its tasks. */
 export function createClassesFoundation(_environment: Environment, pool: Parameters<typeof createClassesTransaction>[0]) {
+  const socketTickets = createClassSocketTickets();
   const sessions = new PostgresSessionStore(pool);
   const transaction = createClassesTransaction(pool, {
     revalidateInTransaction: sessions.revalidateInTransaction.bind(sessions),
@@ -105,7 +108,8 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
     return apply(capabilities);
   });
   return Object.freeze({ run, transaction, queries: createClassesQueries(transaction), management: createClassesCommands(createClassesManagementStore(transaction)),
-    video: createClassesVideo(createClassesVideoStore(transaction)), chat: createClassesChat({ run }) });
+    video: createClassesVideo(createClassesVideoStore(transaction)), chat: createClassesChat({ run }),
+    tickets: createClassesTickets({ run }, socketTickets), socketTickets });
 }
 
 export const MATERIALS_FOUNDATION = 'MATERIALS_FOUNDATION';
@@ -144,7 +148,7 @@ export class AppModule {
     const classes = createClassesFoundation(environment, database.pool);
     return { module: AppModule,
       imports: [AuthorizationModule.forRoot(sessions,cookie),
-        ClassesModule.forRoot(classes.management, classes.queries, classes.video, classes.chat),
+        ClassesModule.forRoot(classes.management, classes.queries, classes.video, classes.chat, classes.tickets),
         MaterialsModule.forRoot(materials, materials.receiveContent, materials.readContent),
         EnrollmentModule.forRoot(new EnrollmentPrices(createEnrollmentPriceStore(database.pool,academicAuthorization,createCourseReferenceParticipant)),
           createEnrollmentQueries(database.pool,academicAuthorization,createReservationOfferingParticipant),createReservationAdmission(database.pool,academicAuthorization),

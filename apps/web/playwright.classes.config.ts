@@ -2,7 +2,7 @@ import { defineConfig,devices } from '@playwright/test';
 import identity from './playwright.identity.config';
 
 export default defineConfig(identity,{
-  testMatch:['classes-management.spec.ts','classes-student.spec.ts','classes-video.spec.ts','classes-chat-ui.spec.ts'],
+  testMatch:['classes-management.spec.ts','classes-student.spec.ts','classes-video.spec.ts','classes-chat-ui.spec.ts','classes-transport.spec.ts'],
   timeout:30000,
   use:{baseURL:'http://localhost:5173',trace:'off',screenshot:'off',video:'off'},
   projects:[

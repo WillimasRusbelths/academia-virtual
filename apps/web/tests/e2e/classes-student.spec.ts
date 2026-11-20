@@ -51,7 +51,11 @@ test('CS06 oferta retirada conserva aula autorizada y logout retira el aula',asy
 });
 test('CS07 sesión revocada retira datos al volver a consultar',async({page,classes:f})=>{
   await page.goto(`/clases/sesiones/${f.live.id}`);await expect(page.getByText('Estado: En curso.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Chat de la clase'}).getByLabel('Mensaje',{exact:true})).toBeEnabled();
+  // A passive read may retire the view before the manual action. Keep the
+  // positive gate, and allow that earlier denial instead of chasing its button.
+  await page.getByRole('button',{name:'Consultar clase',exact:true}).focus();
   await f.pool.query('UPDATE "Session" SET "revokedAt"=clock_timestamp() WHERE id=$1',[f.student.sessionId]);
-  await page.getByRole('button',{name:'Consultar clase',exact:true}).click();await expect(page.getByRole('heading',{name:'Iniciar sesión'})).toBeVisible();
+  await page.keyboard.press('Enter');await expect(page.getByRole('heading',{name:'Iniciar sesión'})).toBeVisible();
   await expect(page.getByLabel('Clase del alumno')).toHaveCount(0);
 });

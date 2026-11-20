@@ -1,6 +1,9 @@
 # Ensayos US1: mismo origen localhost y datos aislados; no cambia servicios de desarrollo.
 services:
   browser-tests:
+    # Runtime proxy configuration, shared by class journeys and Upgrade probes.
+    volumes:
+      - ../../apps/web/vite.config.ts:/workspace/apps/web/vite.config.ts:ro
     environment:
       APP_ENV: test
       APP_ORIGIN: http://localhost:5173

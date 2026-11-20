@@ -3,6 +3,26 @@ import react from '@vitejs/plugin-react';
 import { createHash } from 'node:crypto';
 export default defineConfig({
   plugins: [react(),{
+    name:'academia-classes-transport',
+    configureServer(server){
+      // Only this API path can upgrade. Other API WebSockets must fail closed;
+      // Vite HMR keeps its own path and is not a business transport.
+      server.httpServer?.prependListener('upgrade',(request,socket)=>{
+        const url=new URL(request.url??'/', 'http://localhost');
+        if(url.pathname.startsWith('/api/')&&(!/^\/api\/v1\/classes\/socket\.io\/?$/.test(url.pathname)
+          ||url.searchParams.get('transport')!=='websocket')){
+          socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
+        }
+      });
+      server.middlewares.use((request,response,next)=>{
+        const url=new URL(request.url??'/', 'http://localhost');
+        if(/^\/api\/v1\/classes\/socket\.io\/?$/.test(url.pathname)&&url.searchParams.get('transport')==='polling'){
+          response.statusCode=400;response.setHeader('Cache-Control','no-store');response.end();return;
+        }
+        next();
+      });
+    },
+  },{
     name:'academia-content-policy',
     transformIndexHtml:{order:'post',handler(html,context){
       // Autorizar solo los scripts inline que introduce la herramienta (preamble de React/HMR).
@@ -16,7 +36,10 @@ export default defineConfig({
     }},
   }],
   server: { host: 'localhost', port: 5173, strictPort: true, cors:false,
-    proxy: { '/api': { target: process.env.API_PROXY_TARGET ?? 'http://api:3000', changeOrigin: false } } },
+    proxy: {
+      '^/api/v1/classes/socket\\.io/?(?:\\?|$)':{target:process.env.API_PROXY_TARGET??'http://api:3000',ws:true,changeOrigin:false},
+      '/api': { target: process.env.API_PROXY_TARGET ?? 'http://api:3000', changeOrigin: false,ws:false },
+    } },
   preview:{cors:false},
   test: { environment: 'node' }
 });
