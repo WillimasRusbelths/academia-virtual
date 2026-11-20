@@ -19,6 +19,7 @@ export interface ClassesTransactionContext {
   readonly commandId?: string;
   readonly mode: 'READ' | 'WRITE';
   readonly decision: ClassDecision;
+  messageAuthors(ids: readonly string[]): Promise<Awaited<ReturnType<ClassAuthors['byIds']>>>;
   assertActive(): void;
   assertDecision(decision: { readonly at: bigint }): void;
   use<T>(operation: () => Promise<T>): Promise<T>;
@@ -118,6 +119,16 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
           UNION ALL SELECT "occurredAt" FROM "ClassChange" WHERE "classId"=ANY($1::uuid[])) known`, [found.classIds])).rows[0].at;
         if (facts !== null && (!/^-?\d+$/.test(facts) || BigInt(facts) > decision.at)) throw new ClassError('TEMPORARILY_UNAVAILABLE');
         const context: ClassesTransactionContext = Object.freeze({ ...scope, client, actor, groups: Object.freeze(groups),
+          async messageAuthors(ids: readonly string[]) {
+            return scope.use(async () => {
+              if (!found.classIds.length || !ids.every(isAccountId)) throw new ClassError('NOT_FOUND');
+              const references = (await client.query<{ authorId: string }>(
+                'SELECT DISTINCT "authorId" FROM "ClassMessage" WHERE "classId"=$1 AND "authorId"=ANY($2::uuid[])',
+                [found.classIds[0], ids])).rows.map(row => row.authorId);
+              if (ids.some(id => !references.includes(id))) throw new ClassError('NOT_FOUND');
+              return dependencies.authors(client, assertActive, references).byIds(ids);
+            });
+          },
           classId: found.classIds[0] ?? null, mode, ...(target.kind === 'COMMAND' ? { commandId: target.id } : {}) });
         let result: Awaited<ReturnType<typeof apply>>;
         try { result = await apply(context); }

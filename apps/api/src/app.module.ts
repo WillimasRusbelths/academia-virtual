@@ -73,10 +73,11 @@ import { createClassesManagementStore, createClassSessionStore } from './modules
 import { ClassesModule } from './modules/classes/classes.module.js';
 import { createClassesVideo } from './modules/classes/application/video.js';
 import { createClassesVideoStore, createClassVideoAccess } from './modules/classes/infrastructure/video-access.js';
+import { createClassChatStore } from './modules/classes/infrastructure/chat-store.js';
 
 export const CLASSES_FOUNDATION = 'CLASSES_FOUNDATION';
 /** Shared transaction, management and authorized metadata/video reads.
- * Chat and moderation remain unavailable until their dedicated tasks. */
+ * SEND is scoped; history, HTTP chat and moderation await their dedicated tasks. */
 export function createClassesFoundation(_environment: Environment, pool: Parameters<typeof createClassesTransaction>[0]) {
   const sessions = new PostgresSessionStore(pool);
   const transaction = createClassesTransaction(pool, {
@@ -96,7 +97,7 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
     const capabilities: ClassesCapabilities = Object.freeze({ decision: context.decision,
       queries: Object.freeze({ groups: queries.groups, group: queries.group, sessions: queries.sessions, session: queries.session, command: store.command }),
       commands: store.commands,
-      chat: Object.freeze({ send: unavailable, history: unavailable, changes: unavailable }),
+      chat: Object.freeze({ send: createClassChatStore(context).send, history: unavailable, changes: unavailable }),
       moderation: Object.freeze({ hide: unavailable, mute: unavailable, unmute: unavailable }),
       video: createClassVideoAccess(context), audit: createClassCommandStore(context).audit });
     return apply(capabilities);

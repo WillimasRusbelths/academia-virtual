@@ -4,6 +4,8 @@
  * UTCInstant conserva seis decimales de timestamptz(6); no usar Date para autoridad.
  */
 export { normalizeClassTexts, prepareClassSession, transitionClassSession } from '../domain/class-session.js';
+export { normalizeClassMessageText, prepareClassMessage } from '../domain/message.js';
+export { checkClassMessageQuota } from '../domain/message-limits.js';
 import type { ClassState, ClassTexts } from '../domain/class-session.js';
 export type { ClassState, ClassTexts } from '../domain/class-session.js';
 export type UUID = string;
