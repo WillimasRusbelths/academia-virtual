@@ -33,6 +33,8 @@ están verificadas, junto con las lecturas de grupos/sesiones; chat y su transpo
 
 T041–T042 escribe [contratos previos de chat](evidence/t041-t042.md): `message.test.ts` y `classes-chat.spec.ts`. Las suites normales los ejecutan; actualmente fallan explícitamente por funciones de T045 y rutas de T048 aún ausentes. No omitirlos ni interpretar el 404 de una ruta sin handler como permiso denegado probado. T043/T044 prepara las pruebas de sincronización/transporte antes de implementar.
 
+T043–T044 añade [pruebas previas de snapshot/delta y Socket.IO](evidence/t043-t044.md). `classes-sync.spec.ts` exige lecturas reales positivas antes de comprobar cursores o negativas; `classes-socket.spec.ts` usa socket.io-client y exige ticket HTTP más admisión real antes de probar el protocolo. Ahora se detienen por endpoints ausentes, sin acreditar conexiones o seguridad del gateway. Siguen T045/T046 para implementar reglas y envío; rutas y transporte se habilitan en sus tareas posteriores.
+
 ## Preparación segura
 
 Usar Node/npm y lockfile existentes, PostgreSQL 16 y el

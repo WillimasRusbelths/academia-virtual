@@ -96,6 +96,8 @@ Avance T037–T038 (2026-11-19): [referencia y reproductor implementados](eviden
 
 Avance T041–T042 (2026-11-20): [pruebas previas de chat](evidence/t041-t042.md), 40/86 (T001–T038 y T041–T042). Dominio: 36 fallos esperados por funciones ausentes; HTTP: 45 fallos esperados en la puerta positiva GET messages. No se alcanzan las negativas funcionales ni la comprobación de efectos. Lint/build/tipos pasan; las 895 unitarias previas, 63 regresiones seleccionadas y 6 de privacidad pasan. No se declara chat implementado, CI verde ni nuevos FR/SC aceptados. T039/T040 conservan su pendiente externo por confirmación del responsable; sigue T043/T044.
 
+Avance T043–T044 (2026-11-20): [contratos previos de sincronización y sockets](evidence/t043-t044.md), 42/86 (T001–T038 y T041–T044). Nuevos: 42 de snapshot/delta y 27 de Socket.IO, en rojo esperado por puertas HTTP ausentes. No se observa admisión, heartbeat, cierre de socket o sincronización funcional. Se conservan los 36 fallos puros y 45 HTTP de T041/T042. Lint/build/tipos pasan; 895 unitarias previas, 63 regresiones seleccionadas y 6 de privacidad pasan. Sin CI verde ni FR/SC adicionales aceptados; siguen T045/T046.
+
 ## Estados y evidencia
 
 Cada fila empieza PENDIENTE. Cambiar a PROBADO solo con commit, configuración

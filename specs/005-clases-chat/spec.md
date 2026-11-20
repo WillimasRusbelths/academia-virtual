@@ -18,7 +18,8 @@ T034–T035 verifica [aprobación V05 y contrato/modelo de video](evidence/t034-
 T036 prepara [pruebas previas y protocolo](evidence/t036.md): 68 casos API y 42 del player en el checkpoint rojo histórico.
 T037–T038 implementa y verifica [referencia y reproductor](evidence/t037-t038.md) con API/PG reales y proveedor simulado.
 T041–T042 añade [pruebas previas de chat](evidence/t041-t042.md): 36 de dominio y 45 HTTP con rojo esperado; implementación y aceptación de chat pendientes.
-Índice: 40/86 (T001–T038 y T041–T042; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+T043–T044 añade [contratos previos de sincronización y sockets](evidence/t043-t044.md): 42 y 27 casos en rojo esperado; sin sincronización o admisión real observada.
+Índice: 42/86 (T001–T038 y T041–T044; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
 global siguen parciales. El aula y el reproductor están disponibles; chat, Socket.IO
 y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
