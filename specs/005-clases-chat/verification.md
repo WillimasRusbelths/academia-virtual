@@ -281,3 +281,6 @@ T061–T062 (2026-11-20): [checkpoint US3](evidence/us3-checkpoint.md), **60/86*
 
 
 T063–T064 (2026-11-20): [pruebas previas de moderación](evidence/t063-t064.md), **62/86**. 23 reglas puras, 18 casos HTTP/PG y 17 UI escritos en rojo esperado por funciones/rutas/vista ausentes. Regresión previa: 948 unitarias API, 846 web, 116 integraciones y seis de privacidad; lint/build/tipos aprobados. No se acredita US4 ni se cambia la aceptación FR/SC. Sin E2E o CI nuevo; los comandos unitarios normales incluyen los contratos rojos. Siguiente bloque: **T065–T066**, reglas y ocultación transaccional. T039/T040, humanos, restore, D10/D13 y aceptación global conservan pendientes.
+
+
+T065–T066 (2026-11-20): [reglas y ocultación transaccional](evidence/t065-t066.md), **64/86**. 32 reglas puras y 16 casos de persistencia HIDE con coordinador/PG reales; 980 unitarias API, 116 integraciones de regresión y seis de privacidad aprobadas; lint/build/tipos verdes. Sin aplicación/rutas/UI de moderación: 18 contratos HTTP siguen en rojo esperado, 17 UI previos pendientes. No se amplía aceptación US4/FR/SC ni se repiten web/E2E/CI. Siguiente **T067–T068**, persistencia de silencio/rehabilitación y composición de moderación/proyecciones. Pendientes externos y aceptación global conservados.
