@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "9de5c39",
+  "sourceCommit": "c9c14d220f45533d54969a055143b4a1e86af861",
+  "block": [
+    "T051",
+    "T052"
+  ],
+  "completedTasks": 50,
+  "totalTasks": 86,
+  "status": "TICKETS_HTTP_Y_PROXY_EXACTO_VERIFICADOS_GATEWAY_PENDIENTE",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "ciExecuted": false,
+    "production": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "apiFullUnit": {
+      "report": "t051-t052-api-final-api-unit.json",
+      "sha256": "dba3079af55c36bab3cc4b7e338f44e1d76c5077dd8ddfc17cef88be7e56f462",
+      "passed": 941,
+      "failed": 0,
+      "pending": 0
+    },
+    "webFullUnit": {
+      "report": "t051-t052-web-unit.json",
+      "sha256": "42e36383ea25e3bc9a7cbc9aee51f0dc4046b7378aec507551cc592af4d9a25c",
+      "passed": 808,
+      "failed": 0,
+      "pending": 0
+    },
+    "httpTicketsAndSync": {
+      "report": "t051-t052-api-final-tickets.json",
+      "sha256": "9e4516edfdf8a6042fbf53d48765eecfe3ad1860323f0316d89982a9d2eafbe1",
+      "passed": 52,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t051-t052-api-final-privacy.json",
+      "sha256": "8227b874a47bd654807a2953b9cc82566e8f9601742b29bfa0204b4b1bc02bc9",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "browser": {
+      "initialReport": "t051-t052-e2e.log",
+      "initialSha256": "e2290d8c7dc127b44fa29c51f78517469c662ba150f6f79f196c470dd82c932c",
+      "initialPassed": 49,
+      "initialFailed": 3,
+      "affectedRepeatReport": "t051-t052-regression-e2e.log",
+      "affectedRepeatSha256": "f97d320bb798a389b9ecff8e084fda5f42ddebf966523cf073aefe364e34ce85",
+      "affectedRepeatPassed": 6,
+      "consolidated": true,
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0,
+      "realApiPostgresRegressionCases": 50,
+      "controlledTransportProbeCases": 2,
+      "projects": [
+        "desktop 1280x900",
+        "mobile 360x800"
+      ]
+    },
+    "apiBuild": "PASS",
+    "apiClassesTypes": "PASS",
+    "webLint": "PASS",
+    "webBuild": "PASS",
+    "webClassesTypes": "PASS",
+    "finalWebChecks": {
+      "lint": {
+        "report": "t051-t052-regression-web-lint.log",
+        "sha256": "cf3f7ae7b60362c052317aa0266c49bcaa648cb3d87bb4f85e9b7c6ad3f0c4c3"
+      },
+      "types": {
+        "report": "t051-t052-regression-web-types.log",
+        "sha256": "a8839cb9654b906706d6ea7af9aba209e1b396c2607a3394137539819011547c"
+      }
+    }
+  },
+  "sourceHashes": {
+    "apps/api/src/app.module.ts": "04d3c4b2ed7f861fa83d71ad2da2cc68443b8e10116fe3fc33373d5965354175",
+    "apps/api/src/modules/classes/application/tickets.ts": "e29865b5e9f4bece41a063b614cb031a425685bbc2e31f410689e02aac08b6b8",
+    "apps/api/src/modules/classes/classes.module.ts": "adaecd05e9c1c7cc1d074c7fa8cbf3c8349f4c8fc4a3cd27af6f1930240fc025",
+    "apps/api/src/modules/classes/entrypoints/http/classes.controller.ts": "3a7d18712adc52ed9819d0d145154c7e958996be83459de65aa3999e99c6e3a9",
+    "apps/api/src/modules/classes/infrastructure/socket-tickets.test.ts": "2f1d1cd43c2874ac94ef091731644cc362963c8dff1863f6bccaaa850d3e5034",
+    "apps/api/src/modules/classes/infrastructure/socket-tickets.ts": "a51c5083cb01356aa75817a3388811c0fffde5eb1dca617a0b2b48e321bc547a",
+    "apps/api/tests/architecture/endpoint-policies.spec.ts": "a44233cb41a5639f31c0dd80000d1c47e70004266f1603fad12925cb32dd71d3",
+    "apps/api/tests/integration/classes-tickets.spec.ts": "6eee618b5acc344d1e5962ca9460f9e600f3d6125d4c8df48de6dc337acac9ba",
+    "apps/web/playwright.classes.config.ts": "3ab9ab6f8c071fbc3e449d1b14ba214a21551d1dcc08b16c4f04ff698c60c928",
+    "apps/web/tests/e2e/classes-student.spec.ts": "872d5677897b158402d10729aa81b57ac30dd0a2e01603d3cca854ee85ff9052",
+    "apps/web/tests/e2e/classes-transport.spec.ts": "81eab8809fbbea16e7cadfab2778a79bacec8db037bd3a3c3268bf834b9cb573",
+    "apps/web/tests/e2e/classes-video.spec.ts": "03a78e1daa0dea49f74ec37eb3633a9f6573855ab62ff1c3ae57721993043c09",
+    "apps/web/tests/support/classes-fixture.ts": "1f7897049f58ade5ebde543ab6102222873baac223600df4d10b8dea900a0d7d",
+    "apps/web/tests/support/classes-vite.ts": "e4ef435d554a1d5fd96bf3a68c233ee7e79225344b170239f23065e0ba977af5",
+    "apps/web/tsconfig.classes.json": "bfe857da3bfaf08878f8a32ba67cc940846ba2eb2c02ff76bd4be0c2cadb67de",
+    "apps/web/vite.config.ts": "92cfa5b16962663b6345c5ee99f9480daf941df06d07c17114cf5a8d5fa8c1aa",
+    "ops/docker/compose.identity-tests.yml": "ab1327a879aae43c9b16817544c2972e27ef52bfff7239fed53b8af988b4794a"
+  },
+  "limits": [
+    "Consumo del ticket verificado directamente; todavía no hay gateway Socket.IO de clases (T053–T056).",
+    "Los dos casos de transporte usan un upstream RFC6455 controlado: no acreditan autenticación Socket.IO, chat automático, WSS real o despliegue HTTPS.",
+    "Las 50 regresiones de navegador sí usan API/PostgreSQL reales. Video externo continúa simulado.",
+    "27 contratos de aceptación Socket.IO no repetidos en este bloque; no se declara verde la suite completa de integración o CI.",
+    "T039/T040 pendientes externos. Sin carga, producción, GitHub ni inicio de 006/007."
+  ]
+}

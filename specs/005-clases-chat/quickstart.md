@@ -175,3 +175,6 @@ VPS propio deberá contarse en su tráfico/recursos, sin llamarlo externo.
 
 Cerrar solo con FR/SC trazados a evidencia real; no cerrar US2 ni el spec con
 G-V005 pendiente, no aprobar recuperación/capacidad por documentación o mocks.
+
+
+T051–T052 (2026-11-20): [tickets y proxy exacto](evidence/t051-t052.md), **50/86**. Emisión HTTP autorizada y pasiva, 30 s/uniuso, límites 4 por sesión y 3.000 por proceso. Pasan 941 unitarias API, 808 web, 52 HTTP/sync, 50 E2E reales más dos sondas de transporte y seis de privacidad; lint/build/tipos verdes. Las sondas no acreditan gateway Socket.IO ni WSS real. Siguiente T053/T054; T039/T040 externos y FR/SC globales pendientes.

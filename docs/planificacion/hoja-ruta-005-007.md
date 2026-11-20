@@ -9,14 +9,14 @@ permanece en 005; esta hoja no sustituye specify/plan/tasks de los futuros specs
 Actualización de implementación (2026-11-19): T001–T017 de 005 completadas
 (base, contratos/persistencia, fixtures, permisos/participantes y fundamentos).
 T018–T019 conserva el checkpoint de escritura; sus suites ya pasan con T020–T023.
-El índice alcanza 48/86 (T001–T038 y T041–T050; T039/T040 pendientes): gestión y aula mínima del alumno probadas con API real;
+El índice alcanza 50/86 (T001–T038 y T041–T052; T039/T040 pendientes): gestión y aula mínima del alumno probadas con API real;
 El checkpoint T033 conserva sus 32 E2E de gestión/alumno; no se repiten en T036.
 FR-001–FR-003 y SC-001 acreditados; US1 global sigue parcial por chat/video.
 T032–T033 verifica consulta y video deshabilitado; T034–T035 verifica adopción/contrato.
 T036 escribe 68 casos API y 42 player en rojo esperado y prepara el ensayo.
 T037/T038 implementa referencia/player y verifica los controles propios con API/PG reales y proveedor simulado. T039/T040 conserva el ensayo y aceptación real pendientes. No hay CI ni emisión real. Trabajo local,
-sin push hasta terminar 005. [Último bloque](../../specs/005-clases-chat/evidence/t049-t050.md). [Resultados](../../specs/005-clases-chat/evidence/t005-t007.md).
-T041/T042 prepara 36 pruebas puras y 45 HTTP de chat con rojo esperado en su checkpoint histórico. El 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo de video y autorizó continuar el chat; T043/T044 ya preparan 42 contratos de sincronización y 27 de Socket.IO con rojo esperado, sin admisión real observada; T045/T046 ya implementan y verifican reglas de texto/cuota y SEND scoped con PostgreSQL real (931 unitarias y 16 casos finales de persistencia). T047/T048 ya implementan y verifican consultas/rutas (92 contratos HTTP/sync verdes); quedan 27 de sockets en rojo esperado. T049/T050 ya verifican cliente e interfaz de chat con actualización manual (808 unitarias web y 50 E2E). Siguen T051/T052 para tickets/proxy; transporte automático y moderación siguen pendientes. Clases/chat y su aceptación siguen pendientes; no se inició 006/007.
+sin push hasta terminar 005. [Último bloque](../../specs/005-clases-chat/evidence/t051-t052.md). [Resultados](../../specs/005-clases-chat/evidence/t005-t007.md).
+T041/T042 prepara 36 pruebas puras y 45 HTTP de chat con rojo esperado en su checkpoint histórico. El 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo de video y autorizó continuar el chat; T043/T044 ya preparan 42 contratos de sincronización y 27 de Socket.IO con rojo esperado, sin admisión real observada; T045/T046 ya implementan y verifican reglas de texto/cuota y SEND scoped con PostgreSQL real (931 unitarias y 16 casos finales de persistencia). T047/T048 ya implementan y verifican consultas/rutas (92 contratos HTTP/sync verdes); quedan 27 de sockets en rojo esperado. T049/T050 ya verifican cliente e interfaz de chat con actualización manual (808 unitarias web y 50 E2E). T051/T052 verifican tickets/proxy (941 unitarias API, 808 web, 52 HTTP/sync, 50 E2E reales más dos sondas de transporte y seis de privacidad); siguen T053/T054 para gateway/conexión; transporte automático y moderación siguen pendientes. Clases/chat y su aceptación siguen pendientes; no se inició 006/007.
 
 ## Secuencia y dependencias
 
@@ -31,7 +31,7 @@ pendientes de evidencia real. Validación académica pendiente si afecta evaluac
 
 | Incremento | Alcance y salida exigida | Qué puede avanzar sin esperar otras brechas |
 | --- | --- | --- |
-| 005 — Clases en vivo y chat por grupo | [Spec, plan y tareas preparados](../../specs/005-clases-chat/spec.md); T001–T038 y T041–T050 completadas; gestión/aula/referencia/player verificadas con proveedor simulado; API de chat/sync probada con PostgreSQL real; chat manual verificado; transporte/moderación y ensayo de reproducción real pendientes | Gestión/chat pueden avanzar sin cuenta/señal de ensayo YouTube; el enlace externo compartible no se presenta como video protegido |
+| 005 — Clases en vivo y chat por grupo | [Spec, plan y tareas preparados](../../specs/005-clases-chat/spec.md); T001–T038 y T041–T052 completadas; gestión/aula/referencia/player verificadas con proveedor simulado; API de chat/sync probada con PostgreSQL real; chat manual verificado; transporte/moderación y ensayo de reproducción real pendientes | Gestión/chat pueden avanzar sin cuenta/señal de ensayo YouTube; el enlace externo compartible no se presenta como video protegido |
 | 006 — Pulido de la aplicación | Revisión de paneles por rol, clasificación de consultas y brechas; alcance final acotado, diseño coherente y regresión de pantallas anteriores/005 operativas | Pulir pantallas existentes y componentes comunes aunque una tarjeta de clases o función nueva siga pendiente |
 | 007 — Despliegue y validación del MVP | Spec separado para entorno de pruebas, seguridad/configuración, migración/recuperación, costo, recorridos e integraciones y volumen/carga | Preparar documentación y pruebas aisladas; no contratar/publicar ni acreditar el MVP completo con funciones o puertas sin validar |
 
