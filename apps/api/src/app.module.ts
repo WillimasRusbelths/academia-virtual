@@ -82,10 +82,13 @@ import { createClassSocketLifecycle, CLASS_SOCKET_LIMITS } from './modules/class
 import { attachClassSocket } from './modules/classes/entrypoints/realtime/class-socket.js';
 import type { ClassesTransaction } from './infrastructure/database/classes-transaction.js';
 import type { Server as HttpServer } from 'node:http';
+import { createClassModerationStore } from './modules/classes/infrastructure/moderation-store.js';
+import { createClassRestrictionStore } from './modules/classes/infrastructure/restriction-store.js';
+import { createClassesModeration } from './modules/classes/application/moderation.js';
 
 export const CLASSES_FOUNDATION = 'CLASSES_FOUNDATION';
 /** Shared transaction, management and authorized metadata/video reads.
- * Chat reads and SEND share current authority; moderation awaits its tasks. */
+ * Chat and moderation share current authority and post-commit invalidation. */
 export function createClassesFoundation(_environment: Environment, pool: Parameters<typeof createClassesTransaction>[0]) {
   let gateway:ReturnType<typeof attachClassSocket>|undefined;
   const socketTickets = createClassSocketTickets();
@@ -106,21 +109,20 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
     // Lost notices never alter a durable result; passive delta polling repairs them.
     if(mode==='WRITE'&&result&&typeof result==='object'&&'command'in result&&result.command&&typeof result.command==='object'
       &&'replayed'in result.command&&!result.command.replayed&&'result'in result.command&&result.command.result==='APPLIED'){
-      const id=target.kind==='CLASS'?target.id:'resource'in result&&result.resource&&typeof result.resource==='object'
+      const id=target.kind==='CLASS'?target.id:target.kind==='STUDENT'?target.classId:'resource'in result&&result.resource&&typeof result.resource==='object'
         &&'id'in result.resource&&typeof result.resource.id==='string'?result.resource.id:undefined;
       if(id)try{gateway?.changed(id);}catch{/* committed; polling remains authoritative */}
     }
     return result;
   };
   const run: ClassesCoordinator['run'] = (actor, permission, target, mode, apply) => transaction(actor, permission, target, mode, async context => {
-    const unavailable = async (): Promise<never> => { context.assertActive(); throw new ClassError('TEMPORARILY_UNAVAILABLE'); };
     const store = createClassSessionStore(context);
     const queries = createScopedClassQueries(context);
     const capabilities: ClassesCapabilities = Object.freeze({ decision: context.decision,
       queries: Object.freeze({ groups: queries.groups, group: queries.group, sessions: queries.sessions, session: queries.session, command: store.command }),
       commands: store.commands,
       chat: Object.freeze({ send: createClassChatStore(context).send, ...createClassChatQueries(context) }),
-      moderation: Object.freeze({ hide: unavailable, mute: unavailable, unmute: unavailable }),
+      moderation: Object.freeze({ ...createClassModerationStore(context), mute: createClassRestrictionStore(context).mute, unmute: createClassRestrictionStore(context).unmute }),
       video: createClassVideoAccess(context), audit: createClassCommandStore(context).audit });
     return apply(capabilities);
   });
@@ -140,7 +142,7 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
     close(){if(closing)return closing;stopped=true;sockets.stopAdmission();closing=(async()=>{await gateway?.close();await sockets.close();})();return closing;},
   });
   return Object.freeze({ run, transaction, queries: createClassesQueries(transaction), management: createClassesCommands(createClassesManagementStore(transaction)),
-    video: createClassesVideo(createClassesVideoStore(transaction)), chat: createClassesChat({ run }),
+    video: createClassesVideo(createClassesVideoStore(transaction)), chat: createClassesChat({ run }), moderation: createClassesModeration({ run }),
     tickets: createClassesTickets({ run }, socketTickets), socketTickets, socketRuntime });
 }
 

@@ -17,6 +17,7 @@ export interface ClassesTransactionContext {
   readonly groups: readonly ClassesGroupSnapshot[];
   readonly classId: string | null;
   readonly commandId?: string;
+  readonly targetStudentId?: string;
   readonly mode: 'READ' | 'WRITE';
   readonly decision: ClassDecision;
   messageAuthors(ids: readonly string[]): Promise<Awaited<ReturnType<ClassAuthors['byIds']>>>;
@@ -36,12 +37,13 @@ export type ClassesTransaction = <T>(actor: SessionActor, permission: ClassesPer
 class TopologyChanged extends Error { readonly transactionAborted = true; }
 const keys = ['accountIds', 'courseIds', 'groupIds', 'classIds'] as const;
 async function discover(client: PoolClient, offering: ClassesGroupAccess, actor: SessionActor, target: ClassesTarget,
-  dependencies: ClassesTransactionDependencies): Promise<ClassesTopology> {
+  dependencies: ClassesTransactionDependencies): Promise<ClassesTopology & { readonly targetStudentId?: string }> {
   // Discovery exposes references only, not a receipt or stored payload. Re-read
   // after actor/resource locks before any result is projected.
-  const classId = target.kind === 'CLASS' ? target.id : target.kind === 'STUDENT' ? target.classId
-    : target.kind === 'COMMAND' ? (await client.query<{ classId: string }>(
-      'SELECT "classId" FROM "ClassCommand" WHERE "actorId"=$1 AND "commandId"=$2', [actor.userId, target.id])).rows[0]?.classId : null;
+  const command = target.kind === 'COMMAND' ? (await client.query<{ classId: string; targetStudentId: string | null }>(
+    'SELECT "classId","targetStudentId" FROM "ClassCommand" WHERE "actorId"=$1 AND "commandId"=$2', [actor.userId, target.id])).rows[0] : undefined;
+  const classId = target.kind === 'CLASS' ? target.id : target.kind === 'STUDENT' ? target.classId : command?.classId ?? null;
+  const targetStudentId = target.kind === 'STUDENT' ? target.studentId : command?.targetStudentId ?? undefined;
   const groupId = target.kind === 'GROUP' ? target.id :
     (await client.query<{ groupId: string }>('SELECT "groupId" FROM "ClassSession" WHERE id=$1', [classId])).rows[0]?.groupId;
   const groups = target.kind !== 'GROUPS' ? await offering.discover(groupId ? [groupId] : [])
@@ -49,9 +51,10 @@ async function discover(client: PoolClient, offering: ClassesGroupAccess, actor:
       : await offering.managedReferences(actor.userId, actor.role as 'ADMIN' | 'TEACHER');
   return Object.freeze({
     accountIds: canonicalLockIds([actor.userId, ...(actor.role === 'STUDENT' ? [] : groups.flatMap(g => g.teacherUserId ? [g.teacherUserId] : [])),
-      ...(target.kind === 'STUDENT' ? [target.studentId] : [])]),
+      ...(targetStudentId ? [targetStudentId] : [])]),
     courseIds: canonicalLockIds(groups.map(g => g.courseId)), groupIds: canonicalLockIds(groups.map(g => g.groupId)),
     classIds: canonicalLockIds(classId && groups.length ? [classId] : []),
+    ...(targetStudentId ? { targetStudentId } : {}),
   });
 }
 /** One accountTransaction budget. Discovery never authorizes. UUID accounts →
@@ -83,7 +86,7 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
         if (result.rowCount !== values.length) throw new TopologyChanged();
       }
       const current = await discover(client, offering, actor, target, dependencies);
-      if (!keys.every(key => found[key].length === current[key].length && found[key].every((id, i) => id === current[key][i]))) throw new TopologyChanged();
+      if (found.targetStudentId !== current.targetStudentId || !keys.every(key => found[key].length === current[key].length && found[key].every((id, i) => id === current[key][i]))) throw new TopologyChanged();
       const at = (await client.query<{ at: string }>('SELECT (extract(epoch FROM clock_timestamp())*1000000)::numeric(30,0)::text AS at')).rows[0].at;
       if (!/^-?\d+$/.test(at)) throw new ClassError('TEMPORARILY_UNAVAILABLE');
       const decision = Object.freeze({ at: BigInt(at) }) as ClassDecision;
@@ -107,9 +110,9 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
         const group = groups[0];
         if (actor.role === 'STUDENT' && found.classIds.length && (await client.query<{ state: string }>(
           'SELECT state FROM "ClassSession" WHERE id=$1', [found.classIds[0]])).rows[0]?.state === 'CANCELLED') throw new ClassError('NOT_FOUND');
-        if (target.kind === 'STUDENT') {
-          const students = await dependencies.authors(client, assertActive, [target.studentId]).byIds([target.studentId]);
-          if (students[0]?.role !== 'STUDENT' || !await enrollment.hasAccess(target.studentId, group.groupId, decision)) throw new ClassError('NOT_FOUND');
+        if (current.targetStudentId) {
+          if (actor.role === 'STUDENT' || !group || !await dependencies.authors(client, assertActive, [current.targetStudentId]).isEligibleStudent(current.targetStudentId)
+            || !await enrollment.hasAccess(current.targetStudentId, group.groupId, decision)) throw new ClassError('NOT_FOUND');
         }
         const facts = (await client.query<{ at: string | null }>(`SELECT (extract(epoch FROM max(at))*1000000)::numeric(30,0)::text AS at FROM (
           SELECT GREATEST("createdAt","updatedAt","startedAt","finishedAt","cancelledAt") AS at FROM "ClassSession" WHERE id=ANY($1::uuid[])
@@ -129,7 +132,8 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
               return dependencies.authors(client, assertActive, references).byIds(ids);
             });
           },
-          classId: found.classIds[0] ?? null, mode, ...(target.kind === 'COMMAND' ? { commandId: target.id } : {}) });
+          classId: found.classIds[0] ?? null, mode, ...(target.kind === 'COMMAND' ? { commandId: target.id } : {}),
+          ...(current.targetStudentId ? { targetStudentId: current.targetStudentId } : {}) });
         let result: Awaited<ReturnType<typeof apply>>;
         try { result = await apply(context); }
         catch (error) { if (error instanceof Error && !('code' in error)) callbackError = error; throw error; }

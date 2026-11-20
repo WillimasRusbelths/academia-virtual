@@ -21,6 +21,10 @@ function decimal(value: string, zero = false): bigint {
     || BigInt(value) > 9223372036854775807n || BigInt(value).toString() !== value) throw new ClassError('VALIDATION_ERROR', ['expectedRevision']);
   return BigInt(value);
 }
+export function classRestrictionRevision(value: unknown): string {
+  if (typeof value !== 'string') throw new ClassError('VALIDATION_ERROR', ['expectedRevision']);
+  decimal(value, true); return value;
+}
 /** Pure transitions over internal facts. The coordinator owns current authority,
  * enrollment and locks; the store owns sequence allocation and atomic persistence. */
 export function hideClassMessage<T extends ModeratedClassMessage>(current: T, context: ClassModerationContext): {

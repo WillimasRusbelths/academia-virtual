@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { createClassChatStore } from './chat-store.js';
+import { createClassRestrictionStore } from './restriction-store.js';
 import type { ClassesTransaction, ClassesTransactionContext } from '../../../infrastructure/database/classes-transaction.js';
 import type { SessionActor } from '../../authorization/public/session.js';
 import { isAccountId } from '../../users/public/account.js';
@@ -154,6 +155,10 @@ export function createClassSessionStore(context: ClassesTransactionContext) {
       if (replay.record.operation === 'SEND' && replay.record.messageId) return Object.freeze({ result: 'APPLIED',
         response: Object.freeze({ resource: await createClassChatStore(context).message(context.classId, replay.record.messageId), command: replay.command }) });
       if (context.actor.role === 'STUDENT') throw new ClassError('NOT_FOUND');
+      if (replay.record.operation === 'HIDE' && replay.record.messageId) return Object.freeze({ result: 'APPLIED',
+        response: Object.freeze({ resource: await createClassChatStore(context).message(context.classId, replay.record.messageId), command: replay.command }) });
+      if (['MUTE', 'UNMUTE'].includes(replay.record.operation) && replay.record.targetStudentId) return Object.freeze({ result: 'APPLIED',
+        response: Object.freeze({ resource: await createClassRestrictionStore(context).view(context.classId, replay.record.targetStudentId), command: replay.command }) });
       if (replay.record.operation === 'VIDEO_REFERENCE_SET') return { result: 'APPLIED', response: { resource: await createClassVideoAccess(context).reference(context.classId), command: replay.command } };
       if (!['CREATE', 'EDIT', 'START', 'FINISH', 'CANCEL'].includes(replay.record.operation)) throw new ClassError('TEMPORARILY_UNAVAILABLE');
       return Object.freeze({ result: 'APPLIED', response: Object.freeze({ resource: await view(context.classId), command: replay.command }) });

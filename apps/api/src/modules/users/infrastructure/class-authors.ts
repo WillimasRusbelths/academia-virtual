@@ -17,5 +17,15 @@ export function createClassAuthors(client: PoolClient, scope: ClassAuthorsScope)
         return Object.freeze(rows.map(row => Object.freeze({ id: row.id, name: row.name, role: row.role })));
       } catch { throw new ClassAuthorsUnavailable(); }
     });
+  }, async isEligibleStudent(studentId: string) {
+    if (!isAccountId(studentId)) throw new ClassAuthorsInvalid();
+    scope.assertReferences([studentId]);
+    return scope.use(async () => {
+      try {
+        return (await client.query<{ eligible: boolean }>(`SELECT EXISTS (SELECT 1 FROM "User" WHERE id=$1
+          AND role='STUDENT' AND status='ACTIVE' AND "emailVerifiedAt" IS NOT NULL
+          AND isfinite("emailVerifiedAt") AND NOT "mustSetPassword" AND "passwordHash" IS NOT NULL) AS eligible`, [studentId])).rows[0].eligible;
+      } catch { throw new ClassAuthorsUnavailable(); }
+    });
   } });
 }

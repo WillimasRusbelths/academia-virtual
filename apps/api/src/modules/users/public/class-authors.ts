@@ -9,7 +9,11 @@ export interface ClassAuthorsScope {
   assertReferences(authorIds: readonly string[]): void;
   use<T>(operation: () => Promise<T>): Promise<T>;
 }
-export interface ClassAuthors { byIds(authorIds: readonly string[]): Promise<readonly ClassAuthor[]> }
+export interface ClassAuthors {
+  byIds(authorIds: readonly string[]): Promise<readonly ClassAuthor[]>;
+  /** Internal boolean for a locked moderation target, never private account facts. */
+  isEligibleStudent(studentId: string): Promise<boolean>;
+}
 export class ClassAuthorsInvalid extends Error {
   readonly code = 'VALIDATION_ERROR';
   constructor() { super('Referencias de autores inválidas. Valores omitidos.'); }

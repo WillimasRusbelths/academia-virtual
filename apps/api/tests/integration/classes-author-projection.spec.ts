@@ -63,6 +63,15 @@ test('capacidad de autores expira al cerrar la transacción, incluso con lote va
   await run([f.student.userId], async value => { leaked = value; });
   await expect(leaked!.byIds([f.student.userId])).rejects.toThrow('Unauthorized author references');
   await expect(leaked!.byIds([])).rejects.toThrow('Unauthorized author references');
+  await expect(leaked!.isEligibleStudent(f.student.userId)).rejects.toThrow('Unauthorized author references');
+});
+test('moderation target eligibility exposes only a scoped boolean, not account status or credentials', async () => {
+  await run([f.student.userId, f.disabledStudent.userId, f.teacher.userId], async value => {
+    expect(await value.isEligibleStudent(f.student.userId)).toBe(true);
+    expect(await value.isEligibleStudent(f.disabledStudent.userId)).toBe(false);
+    expect(await value.isEligibleStudent(f.teacher.userId)).toBe(false);
+    await expect(value.isEligibleStudent(f.otherStudent.userId)).rejects.toThrow('Unauthorized author references');
+  });
 });
 test('consulta parametrizada mínima; sin locks ni BEGIN propio y fallo BD con mensaje seguro', async () => {
   await run([f.student.userId], async (value, client) => {
