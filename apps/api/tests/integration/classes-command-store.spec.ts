@@ -15,7 +15,7 @@ beforeAll(async () => {
 }, 120000);
 afterAll(async () => { await f?.cleanup(); });
 const foundation = () => createClassesFoundation(f.environment, f.pool);
-test('foundation composes authorized unconfigured video and keeps future handlers closed', async () => {
+test('foundation composes authorized video/chat/moderation and keeps READ capabilities nonmutating', async () => {
   await foundation().run(admin, 'classes:manage-all', { kind: 'CLASS', id: f.live.id }, 'READ', async capability => {
     expect(await capability.video.access(f.live.id)).toEqual({ status: 'NOT_CONFIGURED' });
     await expect(capability.video.access(f.otherLive.id)).rejects.toMatchObject({ code: 'NOT_FOUND' });
@@ -24,7 +24,8 @@ test('foundation composes authorized unconfigured video and keeps future handler
     const history = await capability.chat.history(f.live.id, { limit: 20 });
     expect(history.items.map(message => message.id)).toEqual([f.message.id, f.secondMessage.id]);
     expect(history.highWatermark).toBe('2');
-    await expect(capability.moderation.hide(f.live.id, randomUUID(), { commandId: randomUUID() })).rejects.toMatchObject({ code: 'TEMPORARILY_UNAVAILABLE' });
+    await expect(capability.moderation.hide(f.live.id, f.message.id, { commandId: randomUUID() })).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    expect((await capability.chat.history(f.live.id, { limit: 20 })).items[0]).toMatchObject({ id: f.message.id, hidden: false });
   });
 });
 function input(commandId = randomUUID()): ClassCommandAppend {
