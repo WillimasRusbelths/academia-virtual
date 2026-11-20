@@ -48,6 +48,11 @@ export function createChatApi(client:ApiClient,audience:'STUDENT'|'MANAGER',sign
   }
   return {
     scope:(next:AbortSignal)=>createChatApi(client,audience,signal?AbortSignal.any([signal,next]):next),
+    async ticket(classId:string):Promise<{readonly ticket:string;readonly expiresAt:string}> {
+      const r=chatRecord(await client.request('/classes/sessions/'+id(classId)+'/socket-tickets',{method:'POST',body:{},signal}),['ticket','expiresAt']);
+      if(typeof r.ticket!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(r.ticket)||!time(r.expiresAt))return chatUnavailable();
+      return Object.freeze({ticket:r.ticket,expiresAt:r.expiresAt as string});
+    },
     async history(classId:string,beforeSeq?:string):Promise<ChatSnapshot> {
       if(beforeSeq!==undefined&&!chatSeq(beforeSeq))return chatUnavailable();
       const r=chatRecord(await client.request('/classes/sessions/'+id(classId)+'/messages',{query:{limit:50,beforeSeq},signal}),

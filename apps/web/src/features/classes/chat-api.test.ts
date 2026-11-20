@@ -3,6 +3,12 @@ import {createChatApi} from './chat-api';
 import type {ApiClient} from '../../shared/api-client';
 import {chatSnapshot,chatMessage,chatClassId,chatCommandId,chatAuthorId,chatAt} from './chat.test-data';
 const request=()=>vi.fn<ApiClient['request']>();
+test.each([{ticket:'short',expiresAt:'2027-01-01T00:00:30.000000Z'},
+  {ticket:'a'.repeat(43),expiresAt:'invalid'},
+  {ticket:'a'.repeat(43),expiresAt:'2027-01-01T00:00:30.000000Z',secret:'extra'}])('ticket response is closed and validated',async value=>{
+  const api=createChatApi({request:request().mockResolvedValue(value) as ApiClient['request']},'STUDENT');
+  await expect(api.ticket(chatClassId)).rejects.toMatchObject({code:'TEMPORARILY_UNAVAILABLE'});
+});
 test('snapshot and older history use a scoped GET without advancing a command',async()=>{
   const fn=request().mockResolvedValue(chatSnapshot()),abort=new AbortController(),api=createChatApi({request:fn as ApiClient['request']},'STUDENT').scope(abort.signal);
   expect((await api.history(chatClassId)).items).toHaveLength(1);await api.history(chatClassId,'2');

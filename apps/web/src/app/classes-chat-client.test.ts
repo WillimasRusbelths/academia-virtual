@@ -2,6 +2,14 @@ import {expect,test,vi} from 'vitest';
 import {createApiClient,classChatApi} from './http';
 import {chatClassId,chatCommandId,chatSnapshot,chatMessage} from '../features/classes/chat.test-data';
 
+test('tickets use a closed same-origin CSRF POST; credentials never enter query/URL',async()=>{
+  const ticket={ticket:'a'.repeat(43),expiresAt:'2027-01-01T00:00:30.000000Z'};
+  const fetcher=vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({data:ticket})));
+  expect(await classChatApi(createApiClient(vi.fn(),fetcher),'STUDENT').ticket(chatClassId)).toEqual(ticket);
+  expect(fetcher.mock.calls[0][0]).toBe('/api/v1/classes/sessions/'+chatClassId+'/socket-tickets');
+  expect(fetcher.mock.calls[0][1]).toMatchObject({method:'POST',body:'{}',credentials:'same-origin',cache:'no-store',headers:{'X-CSRF-Protection':'1'}});
+});
+
 test('chat transport keeps JSON, CSRF, no-store, same-origin and closed request fields',async()=>{
   const fetcher=vi.fn<typeof fetch>().mockResolvedValueOnce(new Response(JSON.stringify({data:chatSnapshot()}))).mockResolvedValueOnce(new Response(JSON.stringify({data:{resource:chatMessage(),command:{id:chatCommandId,replayed:false,result:'APPLIED',appliedRevision:null,appliedEventSeq:'1'}}}),{status:201}));
   const client=createApiClient(vi.fn(),fetcher),api=classChatApi(client,'STUDENT');await api.history(chatClassId);await api.send(chatClassId,chatCommandId,'Pregunta');

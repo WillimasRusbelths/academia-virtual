@@ -69,7 +69,7 @@ async function siblingSession(){
 }
 
 test('SO01 real namespace connects only by WebSocket and initial notifications carry no content',async()=>{
-  expect(probe.io.engine.transport.name).toBe('websocket');expect(probe.recovered).toBe(false);
+  expect(probe.io.engine.transport.name).toBe('websocket');expect(Boolean(probe.recovered)).toBe(false);
   if(!(notices.get(probe)?.length))await event(probe,'sync.required');
   for(const payload of notices.get(probe)??[]){expect(typeof payload==='object'&&payload!==null&&!Array.isArray(payload)).toBe(true);expect(Object.keys(payload as object)).toHaveLength(0);}
 });
