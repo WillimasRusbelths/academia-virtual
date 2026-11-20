@@ -25,8 +25,9 @@ T049–T050 implementa y verifica [cliente y chat web con actualización manual]
 T051–T052 verifica [tickets HTTP y proxy exacto](evidence/t051-t052.md); la conexión Socket.IO real y actualización automática seguían pendientes en ese checkpoint.
 T053–T054 verifica [adaptador y cliente de conexión por separado](evidence/t053-t054.md); en ese checkpoint faltaba admisión/composición de T055/T056 y el aula continuaba manual.
 T055–T056 verifica [admisión y chat automático integrados](evidence/t055-t056.md); siguiente matriz ampliada y UI de T057/T058.
-Índice: 54/86 (T001–T038 y T041–T056; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
-global siguen parciales. El aula, el reproductor y el chat automático están disponibles; matriz ampliada, moderación
+T057–T058 verifica [sesión y respuestas tardías](evidence/t057-t058.md); preservación de tombstones/cursor corregida. Siguen E2E ampliados y carreras T059/T060.
+Índice: 56/86 (T001–T038 y T041–T058; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+global siguen parciales. El aula, el reproductor y el chat automático están disponibles; aceptación completa, moderación
 y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 

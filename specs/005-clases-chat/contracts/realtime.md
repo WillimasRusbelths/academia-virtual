@@ -1,7 +1,7 @@
 # Contrato Socket.IO — avisos de clase
 
 Contrato de 2026-11-17. Transporte integrado y verificado localmente el 2026-11-20:
-[T055–T056](../evidence/t055-t056.md). Matriz ampliada, WSS y carga pendientes. Mensajes/comandos y recuperación
+[T055–T056](../evidence/t055-t056.md). Matriz ampliada de sesión verificada en [T057–T058](../evidence/t057-t058.md); WSS y carga pendientes. Mensajes/comandos y recuperación
 autoritativa usan [HTTP](api.md); ningún evento de socket envía un texto de chat.
 
 ## Conexión y procedencia

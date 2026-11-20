@@ -269,3 +269,6 @@ T053–T054 (2026-11-20): [adaptador y cliente de conexión](evidence/t053-t054.
 
 
 T055–T056 (2026-11-20): [admisión y chat automático integrados](evidence/t055-t056.md), **54/86**. Pasan 948 unitarias API, 835 web, 183 integraciones enfocadas (28 Socket.IO compuesto), seis de privacidad, 56 E2E completos y 12 afectados repetidos tras el último ajuste; dos regresiones de identidad. Límites, reautorización, cierre previo a BD y retiro inmediato de generación verificados. Sin aceptación global, WSS, carga o video real. Siguiente T057/T058; T039/T040 externos. Los párrafos anteriores conservan sus checkpoints históricos.
+
+
+T057–T058 (2026-11-20): [sesión y respuestas tardías](evidence/t057-t058.md), **56/86**. Ocho casos nuevos con API/PG y sockets reales, caída TCP limitada a la API de ensayo y límites temporales con reloj SQL; se conserva aceptación previa. Once regresiones web nuevas y corrección de snapshot que podía restaurar texto ocultado/retroceder cursor. Pasan 170 integraciones; tras aislar logs del ensayo se repiten ocho casos de sesión y seis de privacidad juntos (14/14). Pasan 948 unitarias API, 846 web, 12 E2E afectados y dos de identidad. Foco/historial/logout se repiten en navegador; respuestas antiguas se ordenan en unitarias. Sin aceptación global, carga, WSS o video real; sigue T059/T060, T039/T040 externos.

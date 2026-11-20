@@ -1,0 +1,171 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "2c253c2",
+  "sourceCommit": "1d9ac1348b3436ae3819ec64ab437e1f6093904b",
+  "block": [
+    "T057",
+    "T058"
+  ],
+  "completedTasks": 56,
+  "totalTasks": 86,
+  "status": "MATRIZ_SESION_Y_RESPUESTAS_TARDIAS_VERIFICADAS",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "apiFullUnit": {
+      "report": "t057-t058-api-final-api-unit.json",
+      "sha256": "dd70ec926ffc5f17b849de4f4b6848a839770ab8169fd47a2f603b9106921233",
+      "passed": 948,
+      "failed": 0,
+      "pending": 0
+    },
+    "webFullUnit": {
+      "report": "t057-t058-web-final-web-unit.json",
+      "sha256": "cc3e6937be32a2a0fa6897f3d48aa085f72087b8156468404e62d5b188be5c08",
+      "passed": 846,
+      "failed": 0,
+      "pending": 0
+    },
+    "sessionFirst": {
+      "report": "t057-t058-session-first-session.json",
+      "sha256": "cfee2f34a64ae6de9383e6c379cb77b64e343dbc4910ef299d9855bf1e3597eb",
+      "passed": 8,
+      "failed": 0,
+      "pending": 0
+    },
+    "integrationMatrix": {
+      "report": "t057-t058-api-final-matrix.json",
+      "sha256": "1cd5160a3ffb5141647ba07304d8dbc8a0d18e03905fcc430759edec1670cdee",
+      "passed": 170,
+      "failed": 0,
+      "pending": 0,
+      "suites": {
+        "classes-chat.spec.ts": 45,
+        "classes-session-activity.spec.ts": 7,
+        "classes-session.spec.ts": 8,
+        "classes-socket.spec.ts": 28,
+        "classes-sync.spec.ts": 47,
+        "session-lifecycle.spec.ts": 15,
+        "session-store.spec.ts": 20
+      }
+    },
+    "finalIsolation": {
+      "report": "t057-t058-isolation-final-session-privacy.json",
+      "sha256": "7ca86347ea18483eea7de5b583204f637e150a89db7f3e9675d79172030fee52",
+      "passed": 14,
+      "failed": 0,
+      "pending": 0,
+      "suites": {
+        "classes-session.spec.ts": 8,
+        "secret-redaction.spec.ts": 6
+      }
+    },
+    "browserAffected": {
+      "report": "t057-t058-web-final-e2e.log",
+      "sha256": "94e2e971117292f65573844ae59d32f6381950c74be2e0ad1ac7b5f768eb1e72",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0
+    },
+    "identityFinal": {
+      "report": "t057-t058-web-final-identity.log",
+      "sha256": "02a47ac8c0678b9bdd3449db53e00ac56852faca692a30919d284ab50c4708c1",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0
+    },
+    "privacy": {
+      "report": "t057-t058-isolation-final-session-privacy.json",
+      "sha256": "7ca86347ea18483eea7de5b583204f637e150a89db7f3e9675d79172030fee52",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "subset": "secret-redaction.spec.ts"
+    },
+    "apiBuild": {
+      "status": "PASS",
+      "report": "t057-t058-isolation-final-api-build.log",
+      "sha256": "34fc8f532e8455212c5eeba2f44af8dd0d5a13e2138025e81ecd8272dd2f48fa"
+    },
+    "apiClassesTypes": {
+      "status": "PASS",
+      "report": "t057-t058-isolation-final-api-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "apiFocusedTestLint": {
+      "status": "PASS",
+      "report": "t057-t058-isolation-final-api-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "webBuild": {
+      "status": "PASS",
+      "report": "t057-t058-web-final-web-build.log",
+      "sha256": "5db57a398c32a1c32bf95c0a2e29b43abb27912797a2e12cb4758d7d653bf396"
+    },
+    "webLint": {
+      "status": "PASS",
+      "report": "t057-t058-web-final-web-lint.log",
+      "sha256": "cf3f7ae7b60362c052317aa0266c49bcaa648cb3d87bb4f85e9b7c6ad3f0c4c3"
+    },
+    "webClassesTypes": {
+      "status": "PASS",
+      "report": "t057-t058-web-final-web-types.log",
+      "sha256": "a8839cb9654b906706d6ea7af9aba209e1b396c2607a3394137539819011547c"
+    },
+    "initialWebRegression": {
+      "report": "t057-t058-web-red-web-selected.json",
+      "sha256": "4f91c6e24fe694e0a521a28b9efdad016f23143c34e3bf537f6a9d0108e80afc",
+      "passed": 33,
+      "failed": 2,
+      "reason": "Snapshot antiguo retrocedía cursor y recuperación desde estado vacío restauraba texto ya ocultado. Corrección conserva versiones/tombstones y cursor aplicado; se añadió además la variante de recuperación tras ERROR."
+    },
+    "initialPrivacyIsolation": {
+      "report": "t057-t058-api-final-privacy.json",
+      "sha256": "873303218097b89bc42aab7d59004bf68be4103df114eac5c48cc24e1b6da784",
+      "passed": 0,
+      "failed": 6,
+      "reason": "El segundo servidor del ensayo TCP usaba logs globales y contaminaba el inventario de identidad con targetKind CLASS. Se inyecta SecurityEvents en un directorio privado propio; no se modifica ni relaja la suite de privacidad. Repetición conjunta: ocho casos de sesión y seis de privacidad."
+    },
+    "orderedSession": {
+      "report": "t057-t058-ordered-final-session.json",
+      "sha256": "b6f18498f8c2e7d7e16bbef752ccf04d7b39e1639ea049f85d3da6cdac8c2854",
+      "passed": 8,
+      "failed": 0,
+      "pending": 0
+    },
+    "orderedPrivacy": {
+      "report": "t057-t058-ordered-final-privacy.json",
+      "sha256": "79947d58799c7b08d6e8b0621bca62a5da46213073a7440d1878a7a287a53ae1",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "after": "orderedSession; same disposable container, no log deletion between commands"
+    }
+  },
+  "sourceHashes": {
+    "apps/api/tests/integration/classes-session.spec.ts": "027864bdd5c12fc929f128c545c5ac0c4c3df0849b2f17d3465d4b60a412c42f",
+    "apps/web/src/features/classes/chat-state.test.ts": "6c898140b8967b039692656011d213f34917871aed78ebef9203a20e63311c0a",
+    "apps/web/src/features/classes/chat-state.ts": "83c0d8236a2a9167c20424d0df453a1448fdf32b8b28cf20daa2892bb69f2872",
+    "apps/web/src/features/classes/chat.test.tsx": "6825cb4ba210e3c4814b83339c9eba346a933845527bb3473d2dbb5e5b095321",
+    "apps/web/src/features/classes/chat.tsx": "032bd5e4cf07b38a187b92550d39568c33b0c8cd0c043b00781379bc167cc578"
+  },
+  "limits": [
+    "La inactividad y caducidad absoluta usan el reloj SQL aislado sin renovar las sesiones; se comprueban el milisegundo anterior y el límite exacto de identidad. No es una espera de 30 minutos/ocho horas reales.",
+    "La caída usa un proxy TCP transparente que corta solo conexiones API→PG del ensayo. PostgreSQL y el observador independiente permanecen disponibles; no equivale a apagar el servidor o ensayar un restore.",
+    "Snapshots/respuestas tardíos usan puertos controlados en unitarias; foco e historial y logout fallido se repiten en navegador con API/PG reales y fallo de transporte controlado donde corresponde.",
+    "170 casos integrados pasaron antes del ajuste de aislamiento de logs en el segundo servidor de ensayo; después se repiten juntos los ocho casos afectados de sesión y seis de privacidad (14/14). Los conteos se superponen.",
+    "Solo se repiten los 12 recorridos afectados de chat y dos de identidad; los 56 E2E completos anteriores conservan su checkpoint T055/T056. No se ejecuta CI ni toda la integración.",
+    "T059/T060 siguen pendientes para E2E ampliados y carreras con barreras; moderación, aceptación global, WSS, carga, video real y producción pendientes. T039/T040 externos; 006/007 sin iniciar."
+  ]
+}

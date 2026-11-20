@@ -4,7 +4,7 @@
 **Entrada**: [spec.md](spec.md), V01–V05; constitución 2.0.0.
 **Base**: `c24dcdbe0cac72d85fc17585615240188c8dee96`, merge del PR #5.
 
-**Estado: T001–T038 y T041–T056 completadas (54/86); gestión y aula mínima probadas con API real.**
+**Estado: T001–T038 y T041–T058 completadas (56/86); gestión y aula mínima probadas con API real.**
 [T032–T033: consulta del alumno y video deshabilitado](evidence/us2-access.md).
 [T034–T035: adopción y contrato de video revisados](evidence/t034-t035.md). [T036: pruebas escritas y protocolo](evidence/t036.md), 68 API y 42 player en rojo esperado. El checkpoint rojo se conserva; [T037–T038](evidence/t037-t038.md) implementan y verifican referencia/player con proveedor simulado.
 [Checkpoint T027–T029](evidence/us1-checkpoint.md). Commits locales; sin push hasta terminar 005.
@@ -12,7 +12,7 @@
 [Lecturas T030–T031](evidence/t030-t031.md): grupos, listas, detalle y video deshabilitado, sin reproducción real.
 [Evidencia T020–T023](evidence/t020-t023.md): dominio, persistencia, casos de uso y seis rutas reales.
 Las 44 pruebas puras y 55 HTTP de T018–T019 ya pasan; su [checkpoint previo](evidence/t018-t019.md) se conserva.
-El aula del alumno dispone de chat automático integrado; faltan matriz ampliada, moderación y ensayo de reproducción real. US1.4 y la historia global siguen parciales; FR-001–FR-003 y SC-001 probados.
+El aula del alumno dispone de chat automático integrado; faltan E2E ampliados, carreras, moderación y ensayo de reproducción real. US1.4 y la historia global siguen parciales; FR-001–FR-003 y SC-001 probados.
 Orden corregido sin ampliar alcance: T030–T031 tras T023 aporta las consultas
 compartidas que necesita T024–T026. Se conservan sus IDs y clasificación US2;
 T032 espera T029 y T031. [Dependencias](tasks.md).
@@ -45,6 +45,8 @@ pendiente si cambia criterios de evaluación; D10/D13 conservan sus puertas.
 
 [T055–T056](evidence/t055-t056.md): admisión, reautorización, cierre y chat automático compuestos. Pasan 948 unitarias API, 835 web, 183 integraciones, seis de privacidad, 56 E2E completos y repetición final de 12 afectados; dos regresiones de identidad. Siguiente T057/T058; no hay aceptación global, carga, WSS o video real.
 
+[T057–T058](evidence/t057-t058.md): ocho casos de sesión/caída TCP y once regresiones web; corregida recuperación que perdía tombstones/cursor. Pasan 170 integraciones; tras aislar logs del ensayo se repiten ocho casos de sesión y seis de privacidad juntos (14/14). Pasan 948 unitarias API, 846 web, 12 E2E afectados y dos de identidad. Siguiente T059/T060; aceptación global pendiente.
+
 ## Summary
 
 Añadir `classes` al monolito: sesiones manuales por grupo, una sola en curso;
@@ -69,7 +71,7 @@ los dobles locales. [Investigación actualizada](research.md).
 **Primary Dependencies**: NestJS/platform-express 12.1.0, Prisma 7.10.0, pg,
 React 19 y Vite 8. Socket.IO y socket.io-client **4.8.4** fijados en T004,
 instalación con npm ci, tipos y protocolo básico comprobados en Linux;
-[dependencias](evidence/dependencies.md). Transporte funcional todavía pendiente.
+[dependencias](evidence/dependencies.md). Transporte integrado en T055/T056; matriz ampliada de sesión verificada en T057/T058.
 Integración en servidor HTTP existente, sin requerir adaptador Nest adicional.
 **Storage**: PostgreSQL 16, mismo pool; migración aditiva propuesta
 `0010_classes_chat`, después de 0009, sin modificar migraciones aplicadas.
@@ -124,8 +126,8 @@ specs/005-clases-chat/
   evidence/planning-review.{md,json}
 ```
 
-La lista [tasks.md](tasks.md) organiza T001–T086: 54 tareas
-completadas (T001–T038 y T041–T056), 32 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
+La lista [tasks.md](tasks.md) organiza T001–T086: 56 tareas
+completadas (T001–T038 y T041–T058), 30 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
 acredita aceptación funcional. G-V005 exige ensayo real del alcance aprobado.
 
 ### Source Code (repository root)
