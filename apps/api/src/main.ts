@@ -12,4 +12,6 @@ const app = await NestFactory.create<NestExpressApplication>(AppModule.forRoot(e
   { logger: false, bodyParser: false });
 configureTransport(app, environment);
 app.enableShutdownHooks();
+// Bootstrap attaches the class transport before the HTTP socket starts listening.
+await app.init();
 await app.listen(3000, process.env.API_HOST ?? '127.0.0.1');

@@ -9,13 +9,13 @@ import { SecurityEvents } from '../../src/infrastructure/logging/security-events
 
 /** Synthetic facts, primary PostgreSQL, real composition. Fixture writes never
  * substitute a controller, authorization participant or notifier. */
-export async function classesChatFixture(label:'sync'|'socket') {
+export async function classesChatFixture(label:'sync'|'socket',options:{isolatedAdapter?:boolean}={}) {
   const f=await classesTemporalFixture();
   let http:Awaited<ReturnType<typeof us1Http>>|undefined,directory:string|undefined,logs:SecurityEvents|undefined;
   try {
     await f.set(f.confirmedAt+1n);const financial=await financialFingerprint(f.pool);
     directory=mkdtempSync(path.join(tmpdir(),`classes-${label}-`));logs=new SecurityEvents(directory);
-    http=await us1Http({context:f,clock:f.clock},f.environment.appOrigin,logs);
+    http=await us1Http({context:f,clock:f.clock,classSockets:!options.isolatedAdapter},f.environment.appOrigin,logs);
     const server=http;
     const request=(method:'GET'|'POST',route:string,body?:unknown,secret=f.student.secret,overrides:Record<string,string|undefined>={})=>{
       const headers:Record<string,string>=server.headers(secret);

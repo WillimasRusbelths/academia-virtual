@@ -11,7 +11,7 @@ export const materialsApi=(client:ApiClient)=>createMaterialsApi(client);
 export const classesApi=(client:ApiClient)=>createClassesApi(client);
 export const studentClassesApi=(client:ApiClient)=>createStudentClassesApi(client);
 export const classVideoApi=(client:ApiClient)=>createClassVideoApi(client);
-export const classChatApi=(client:ApiClient,audience:'STUDENT'|'MANAGER')=>createChatApi(client,audience);
+export const classChatApi=(client:ApiClient,audience:'STUDENT'|'MANAGER',signal?:AbortSignal)=>createChatApi(client,audience,signal);
 
 const codes:Readonly<Record<number,readonly ApiCode[]>> = {
   400:['VALIDATION_ERROR','INVALID_ACTION_LINK'],401:['INVALID_CREDENTIALS','AUTH_REQUIRED'],

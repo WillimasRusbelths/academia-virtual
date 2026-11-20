@@ -78,14 +78,19 @@ import { createClassChatQueries } from './modules/classes/infrastructure/chat-qu
 import { createClassesChat } from './modules/classes/application/chat.js';
 import { createClassesTickets } from './modules/classes/application/tickets.js';
 import { createClassSocketTickets } from './modules/classes/infrastructure/socket-tickets.js';
+import { createClassSocketLifecycle, CLASS_SOCKET_LIMITS } from './modules/classes/infrastructure/socket-lifecycle.js';
+import { attachClassSocket } from './modules/classes/entrypoints/realtime/class-socket.js';
+import type { ClassesTransaction } from './infrastructure/database/classes-transaction.js';
+import type { Server as HttpServer } from 'node:http';
 
 export const CLASSES_FOUNDATION = 'CLASSES_FOUNDATION';
 /** Shared transaction, management and authorized metadata/video reads.
  * Chat reads and SEND share current authority; moderation awaits its tasks. */
 export function createClassesFoundation(_environment: Environment, pool: Parameters<typeof createClassesTransaction>[0]) {
+  let gateway:ReturnType<typeof attachClassSocket>|undefined;
   const socketTickets = createClassSocketTickets();
   const sessions = new PostgresSessionStore(pool);
-  const transaction = createClassesTransaction(pool, {
+  const rawTransaction = createClassesTransaction(pool, {
     revalidateInTransaction: sessions.revalidateInTransaction.bind(sessions),
     offering: client => createClassesGroupParticipant(client, new PostgresTeachingDirectory(client)),
     enrollment: createClassesEnrollmentParticipant,
@@ -95,6 +100,18 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
       async use(operation) { assertActive(); const result = await operation(); assertActive(); return result; },
     }),
   });
+  const transaction:ClassesTransaction=async(actor,permission,target,mode,apply)=>{
+    const result=await rawTransaction(actor,permission,target,mode,apply);
+    // The underlying account transaction has committed before this point.
+    // Lost notices never alter a durable result; passive delta polling repairs them.
+    if(mode==='WRITE'&&result&&typeof result==='object'&&'command'in result&&result.command&&typeof result.command==='object'
+      &&'replayed'in result.command&&!result.command.replayed&&'result'in result.command&&result.command.result==='APPLIED'){
+      const id=target.kind==='CLASS'?target.id:'resource'in result&&result.resource&&typeof result.resource==='object'
+        &&'id'in result.resource&&typeof result.resource.id==='string'?result.resource.id:undefined;
+      if(id)try{gateway?.changed(id);}catch{/* committed; polling remains authoritative */}
+    }
+    return result;
+  };
   const run: ClassesCoordinator['run'] = (actor, permission, target, mode, apply) => transaction(actor, permission, target, mode, async context => {
     const unavailable = async (): Promise<never> => { context.assertActive(); throw new ClassError('TEMPORARILY_UNAVAILABLE'); };
     const store = createClassSessionStore(context);
@@ -107,9 +124,24 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
       video: createClassVideoAccess(context), audit: createClassCommandStore(context).audit });
     return apply(capabilities);
   });
+  const cookie=new SessionCookie(_environment);
+  const sockets=createClassSocketLifecycle({
+    async authenticate(request){const secret=cookie.read(request.headers.cookie);return secret?sessions.lookup(secret):null;},
+    authorize(actor,id){return run(actor,actor.role==='ADMIN'?'classes:manage-all':actor.role==='TEACHER'?'classes:manage-own':'classes:participate-enrolled',
+      {kind:'CLASS',id},'READ',async c=>{
+        const view=await c.queries.session(id),group=await c.queries.group(view.groupId);
+        if('state'in group&&group.state==='CANCELLED'||!['LIVE','FINISHED'].includes(view.state))throw new ClassError('NOT_FOUND');
+        return c.decision.at;
+      });},consume:socketTickets.consume,
+  },_environment.classes??CLASS_SOCKET_LIMITS);
+  let stopped=false,closing:Promise<void>|undefined;
+  const socketRuntime=Object.freeze({
+    start(server:HttpServer){if(stopped||gateway)return;gateway=attachClassSocket(server,_environment.appOrigin,sockets.admission);sockets.start();},
+    close(){if(closing)return closing;stopped=true;sockets.stopAdmission();closing=(async()=>{await gateway?.close();await sockets.close();})();return closing;},
+  });
   return Object.freeze({ run, transaction, queries: createClassesQueries(transaction), management: createClassesCommands(createClassesManagementStore(transaction)),
     video: createClassesVideo(createClassesVideoStore(transaction)), chat: createClassesChat({ run }),
-    tickets: createClassesTickets({ run }, socketTickets), socketTickets });
+    tickets: createClassesTickets({ run }, socketTickets), socketTickets, socketRuntime });
 }
 
 export const MATERIALS_FOUNDATION = 'MATERIALS_FOUNDATION';
@@ -148,7 +180,7 @@ export class AppModule {
     const classes = createClassesFoundation(environment, database.pool);
     return { module: AppModule,
       imports: [AuthorizationModule.forRoot(sessions,cookie),
-        ClassesModule.forRoot(classes.management, classes.queries, classes.video, classes.chat, classes.tickets),
+        ClassesModule.forRoot(classes.management, classes.queries, classes.video, classes.chat, classes.tickets, classes.socketRuntime),
         MaterialsModule.forRoot(materials, materials.receiveContent, materials.readContent),
         EnrollmentModule.forRoot(new EnrollmentPrices(createEnrollmentPriceStore(database.pool,academicAuthorization,createCourseReferenceParticipant)),
           createEnrollmentQueries(database.pool,academicAuthorization,createReservationOfferingParticipant),createReservationAdmission(database.pool,academicAuthorization),

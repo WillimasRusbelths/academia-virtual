@@ -3,14 +3,15 @@ import {ApiFailure} from '../../shared/api-client';
 import type {ChatApi,ChatResult} from './chat-api';
 import {emptyChat,applyChatSnapshot,applyChatChanges,mergeChatMessages} from './chat-state';
 import type {ChatData} from './chat-state';
+import {createChatConnection} from './chat-connection';
 import './chat.css';
 
 export interface ChatViewState {readonly phase:'LOADING'|'READY'|'ERROR'|'DENIED'|'DISPOSED';readonly busy:boolean;readonly data:ChatData;readonly draft:string;readonly delivery:'IDLE'|'PENDING'|'CONFIRMED'|'UNCERTAIN'|'REJECTED';readonly commandId?:string;readonly sentText?:string;readonly canRetry?:boolean;readonly notice:string;readonly retryAt?:number}
 export function createChatController(api:ChatApi,classId:string,options:{readonly commandId?:()=>string;readonly onDenied?:()=>void}={}) {
-  let state:ChatViewState=Object.freeze({phase:'LOADING',busy:false,data:emptyChat(),draft:'',delivery:'IDLE',notice:''}),disposed=false,request:AbortController|undefined;
+  let state:ChatViewState=Object.freeze({phase:'LOADING',busy:false,data:emptyChat(),draft:'',delivery:'IDLE',notice:''}),disposed=false,request:AbortController|undefined,syncAbort:AbortController|undefined;
   const listeners=new Set<()=>void>();
   const update=(s:ChatViewState)=>{if(disposed)return;state=Object.freeze(s);for(const f of listeners)f();};
-  const deny=()=>{request?.abort();update({phase:'DENIED',busy:false,data:emptyChat(),draft:'',delivery:'IDLE',notice:'El chat ya no está disponible para esta sesión.'});options.onDenied?.();};
+  const deny=()=>{if(disposed||state.phase==='DENIED')return;request?.abort();syncAbort?.abort();update({phase:'DENIED',busy:false,data:emptyChat(),draft:'',delivery:'IDLE',notice:'El chat ya no está disponible para esta sesión.'});options.onDenied?.();};
   async function execute<T>(work:(scoped:ChatApi)=>Promise<T>):Promise<T> {
     const abort=new AbortController();request=abort;
     let rejectAbort!:(e:unknown)=>void;
@@ -35,11 +36,43 @@ export function createChatController(api:ChatApi,classId:string,options:{readonl
         notice:certain?error instanceof ApiFailure&&error.code==='CHAT_MUTED'?'Estás silenciado en esta clase. Actualiza el chat.':error instanceof ApiFailure&&error.status===429?'Se alcanzó el límite de mensajes. Espera antes de reintentar.':'El mensaje fue rechazado. Revisa el texto y actualiza el chat.':'No se pudo confirmar el envío. Consulta su resultado antes de reintentar.'});
     }
   }
+  const dispose=()=>{if(disposed)return;request?.abort();syncAbort?.abort();api.generationSignal?.removeEventListener('abort',dispose);
+    state=Object.freeze({phase:'DISPOSED',busy:false,data:emptyChat(),draft:'',delivery:'IDLE',notice:''});disposed=true;for(const f of listeners)f();listeners.clear();};
+  api.generationSignal?.addEventListener('abort',dispose,{once:true});if(api.generationSignal?.aborted)dispose();
   return {
     snapshot:()=>state,subscribe(f:()=>void){listeners.add(f);return()=>{listeners.delete(f);};},
+    invalidate:deny,
+    async synchronize(signal:AbortSignal,initial=false){
+      const abort=new AbortController(),combined=AbortSignal.any([signal,abort.signal,...(api.generationSignal?[api.generationSignal]:[])]);syncAbort=abort;
+      const cancelled=()=>new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','Consulta cancelada.');
+      try{
+        if(state.busy)await new Promise<void>((resolve,reject)=>{
+          const cleanup=()=>{listeners.delete(ready);combined.removeEventListener('abort',stop);};
+          const ready=()=>{if(!state.busy){cleanup();resolve();}},stop=()=>{cleanup();reject(cancelled());};
+          listeners.add(ready);combined.addEventListener('abort',stop,{once:true});if(combined.aborted)stop();else ready();
+        });
+        if(!active()||combined.aborted)throw cancelled();
+        const scoped=api.scope(combined);
+        if(initial&&state.data.cursor===undefined){
+          const snapshot=await scoped.history(classId);
+          if(!active()||combined.aborted)throw cancelled();
+          update({...state,phase:'READY',data:applyChatSnapshot(state.data,snapshot),notice:'Conversación actualizada.'});
+        }else{
+          for(let page=0;page<10;page++){
+            if(state.data.cursor===undefined)throw cancelled();
+            const changes=await scoped.changes(classId,state.data.cursor);
+            if(!active()||combined.aborted)throw cancelled();
+            update({...state,phase:'READY',data:applyChatChanges(state.data,changes)});
+            if(!changes.hasMore)break;
+          }
+        }
+      }catch(error){if(!combined.aborted&&active()&&denied(error))deny();throw error;}
+      finally{if(syncAbort===abort)syncAbort=undefined;}
+    },
     draft(text:string){if(active()&&!state.busy&&state.delivery!=='UNCERTAIN')update({...state,draft:text,delivery:'IDLE',notice:'',retryAt:state.retryAt});},
     async refresh(older=false){
       if(!active()||state.busy||state.delivery==='UNCERTAIN')return;
+      syncAbort?.abort();
       update({...state,busy:true,notice:'Consultando chat…'});
       try{
         const data=await execute(async scoped=>{
@@ -55,7 +88,7 @@ export function createChatController(api:ChatApi,classId:string,options:{readonl
           }
           catch(e){if(e instanceof ApiFailure&&e.code==='CHAT_SYNC_REQUIRED')return applyChatSnapshot(emptyChat(),await scoped.history(classId));throw e;}
         });
-        if(active())update({...state,busy:false,phase:'READY',data,notice:data.hasMoreChanges?'Quedan cambios por consultar. Pulsa Actualizar chat para continuar.':'Consulta completada. Actualización manual; vuelve a actualizar para comprobar nuevos cambios.'});
+        if(active())update({...state,busy:false,phase:'READY',data,notice:data.hasMoreChanges?'Quedan cambios por consultar. Pulsa Actualizar chat para continuar.':'Conversación actualizada.'});
       }catch(e){if(!active())return;if(denied(e))deny();else update({...state,busy:false,phase:'ERROR',notice:'No se pudo actualizar el chat. Vuelve a consultar.'});}
     },
     async send(){
@@ -74,7 +107,7 @@ export function createChatController(api:ChatApi,classId:string,options:{readonl
       }catch(e){if(!active())return;if(denied(e))deny();else update({...state,busy:false,canRetry:false,notice:'No se pudo consultar el envío. Conserva la misma intención y vuelve a consultar.'});}
     },
     async retry(){if(active()&&!state.busy&&state.delivery==='UNCERTAIN'&&state.canRetry&&state.commandId&&state.sentText)await write(state.commandId,state.sentText);},
-    dispose(){if(disposed)return;request?.abort();state=Object.freeze({phase:'DISPOSED',busy:false,data:emptyChat(),draft:'',delivery:'IDLE',notice:''});disposed=true;for(const f of listeners)f();listeners.clear();},
+    dispose,
   };
 }
 export type ChatController=ReturnType<typeof createChatController>;
@@ -86,7 +119,7 @@ export function ChatView({controller,forceReadOnly=false}:{readonly controller:C
   return <section className="class-chat" aria-label="Chat de la clase"><h2>Chat de la clase</h2>
     <p id="chat-notice" role="status" aria-live="polite">{state.phase==='LOADING'?'Consultando chat…':state.notice}</p>
     {state.phase!=='DENIED'&&state.phase!=='DISPOSED'&&<button type="button" disabled={state.busy||uncertain} onClick={()=>void controller.refresh()}>Actualizar chat</button>}
-    {state.phase==='READY'&&<><p>Actualización manual. Los mensajes se muestran después de su confirmación.</p>
+    {state.phase==='READY'&&<><p>Los mensajes se muestran después de su confirmación.</p>
       {state.data.hasOlder&&<button type="button" disabled={state.busy||uncertain} onClick={()=>{const node=list.current;if(node)anchor.current={height:node.scrollHeight,top:node.scrollTop};void controller.refresh(true);}}>Cargar mensajes anteriores</button>}
       {!state.data.messages.length&&<p>No hay mensajes todavía.</p>}
       <ol ref={list} className="chat-messages" tabIndex={0} aria-label="Mensajes confirmados" onScroll={e=>{const n=e.currentTarget;nearBottom.current=n.scrollHeight-n.scrollTop-n.clientHeight<40;}}>
@@ -106,7 +139,12 @@ export function ChatView({controller,forceReadOnly=false}:{readonly controller:C
 export function Chat({api,classId,onDenied,state}:{readonly api:ChatApi;readonly classId:string;readonly onDenied?:()=>void;readonly state?:string}) {
   const denied=useRef(onDenied);useEffect(()=>{denied.current=onDenied;},[onDenied]);
   const controller=useMemo(()=>createChatController(api,classId,{onDenied:()=>denied.current?.()}),[api,classId]);
-  useEffect(()=>{void controller.refresh();return()=>controller.dispose();},[controller]);
+  const connection=useMemo(()=>createChatConnection({api,classId,signal:api.generationSignal,snapshot:signal=>controller.synchronize(signal,true),
+    delta:signal=>controller.synchronize(signal),onDenied:()=>controller.invalidate()}),[api,classId,controller]);
+  const status=useSyncExternalStore(connection.subscribe,connection.snapshot,connection.snapshot);
+  useEffect(()=>{connection.start();return()=>{connection.dispose();controller.dispose();};},[connection,controller]);
   useEffect(()=>{if(state==='FINISHED')void controller.refresh();},[controller,state]);
-  return <ChatView controller={controller} forceReadOnly={state==='FINISHED'}/>;
+  return <><p role="status" aria-live="polite">{({CONNECTING:'Conectando avisos del chat…',CONNECTED:'Chat conectado. Las actualizaciones se consultan automáticamente.',
+    DEGRADED:'Sin avisos en tiempo real. El chat consulta cambios por HTTP mientras esta página esté visible.',STOPPED:'Conexión del chat detenida.'} as const)[status]}</p>
+    <ChatView controller={controller} forceReadOnly={state==='FINISHED'}/></>;
 }

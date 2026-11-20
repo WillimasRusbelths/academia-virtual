@@ -19,6 +19,7 @@ const socketFactory=(auth:{classId:string;ticket:string}):ChatSignalSocket=>io('
  * T056 composes these ports with the classroom and session generation. */
 export function createChatConnection(options:{
   readonly api:Pick<ChatApi,'scope'>;readonly classId:string;
+  readonly signal?:AbortSignal;
   readonly snapshot:(signal:AbortSignal)=>Promise<void>;
   readonly delta:(signal:AbortSignal)=>Promise<void>;
   readonly onDenied:()=>void;
@@ -42,7 +43,7 @@ export function createChatConnection(options:{
     const stop=()=>reject(new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','Consulta no disponible.'));
     abort.signal.addEventListener('abort',stop,{once:true});
     const timer=setTimeout(()=>abort.abort(),15000);
-    try{return await Promise.race([Promise.resolve().then(work),stopped]);}
+    try{return await Promise.race([Promise.resolve().then(()=>{if(abort.signal.aborted)throw new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','Consulta cancelada.');return work();}),stopped]);}
     finally{clearTimeout(timer);abort.signal.removeEventListener('abort',stop);}
   }
   function closeSocket(){const old=socket;socket=undefined;connected=false;old?.removeAllListeners();old?.disconnect();}
@@ -104,9 +105,11 @@ export function createChatConnection(options:{
   };
   const unwatch=options.watchVisibility?options.watchVisibility(visibilityChanged):typeof document==='undefined'?()=>{}:
     (()=>{document.addEventListener('visibilitychange',visibilityChanged);return()=>document.removeEventListener('visibilitychange',visibilityChanged);})();
+  function dispose(){if(disposed)return;disposed=true;halt();unwatch();options.signal?.removeEventListener('abort',dispose);update('STOPPED');listeners.clear();}
+  options.signal?.addEventListener('abort',dispose,{once:true});if(options.signal?.aborted)dispose();
   return Object.freeze({
     snapshot:()=>state,subscribe(listener:()=>void){listeners.add(listener);return()=>{listeners.delete(listener);};},
     start(){if(started||disposed)return;started=true;update('CONNECTING');void read();},
-    dispose(){if(disposed)return;disposed=true;halt();unwatch();update('STOPPED');listeners.clear();},
+    dispose,
   });
 }

@@ -14,14 +14,14 @@ const active:Array<ReturnType<typeof createChatConnection>>=[];
 beforeEach(()=>vi.useFakeTimers());
 afterEach(()=>{for(const c of active.splice(0))c.dispose();vi.useRealTimers();});
 const flush=async()=>{for(let i=0;i<20;i++)await Promise.resolve();};
-function setup(){
+function setup(signal?:AbortSignal){
   let visible=true,visibility=()=>{};
   const request=vi.fn<ApiClient['request']>().mockResolvedValue({ticket:'a'.repeat(43),expiresAt:'2027-01-01T00:00:30.000000Z'});
   const snapshot=vi.fn<(signal:AbortSignal)=>Promise<void>>().mockResolvedValue(undefined);
   const delta=vi.fn<(signal:AbortSignal)=>Promise<void>>().mockResolvedValue(undefined),onDenied=vi.fn();
   const sockets:SignalSocket[]=[],factory=vi.fn(()=>{const socket=new SignalSocket();sockets.push(socket);return socket;});
   const c=createChatConnection({api:createChatApi({request:request as ApiClient['request']},'STUDENT'),classId:chatClassId,
-    snapshot,delta,onDenied,socket:factory,visible:()=>visible,watchVisibility:f=>{visibility=f;return()=>{visibility=()=>{};};}});
+    snapshot,delta,onDenied,signal,socket:factory,visible:()=>visible,watchVisibility:f=>{visibility=f;return()=>{visibility=()=>{};};}});
   active.push(c);
   return {c,request,snapshot,delta,onDenied,sockets,factory,visibility(show:boolean){visible=show;visibility();}};
 }
@@ -94,4 +94,14 @@ test('a stalled ticket aborts and reconnects with a fresh request while passive 
 test('transport is same-origin WebSocket only, explicit reconnect and zero retries/offline writes',()=>{
   expect(classSocketOptions).toMatchObject({path:'/api/v1/classes/socket.io',transports:['websocket'],reconnection:false,autoConnect:false,retries:0,upgrade:false,withCredentials:true});
   expect(classSocketOptions).not.toHaveProperty('query');
+});
+test('session retirement closes immediately and old socket callbacks cannot schedule reads/tickets',async()=>{
+  const retirement=new AbortController(),f=setup(retirement.signal);f.c.start();await flush();f.sockets[0].fire('connect');await flush();
+  const count=f.delta.mock.calls.length;retirement.abort();expect(f.sockets[0].disconnect).toHaveBeenCalledTimes(1);
+  f.sockets[0].fire('sync.required',{});await vi.advanceTimersByTimeAsync(60000);
+  expect(f.c.snapshot()).toBe('STOPPED');expect(f.request).toHaveBeenCalledTimes(1);expect(f.delta).toHaveBeenCalledTimes(count);
+});
+test('an already retired generation never starts a snapshot, ticket or socket',async()=>{
+  const retirement=new AbortController();retirement.abort();const f=setup(retirement.signal);f.c.start();await flush();
+  expect(f.snapshot).not.toHaveBeenCalled();expect(f.request).not.toHaveBeenCalled();expect(f.factory).not.toHaveBeenCalled();
 });

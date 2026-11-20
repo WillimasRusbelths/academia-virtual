@@ -15,7 +15,7 @@ let root: ReturnType<typeof createClassesFoundation>, releases=0;
 let negativeTicket:string;
 const sockets: Socket[]=[];
 beforeAll(async()=>{
-  f=await classesChatFixture('socket');root=f.http.app.get('CLASSES_FOUNDATION');
+  f=await classesChatFixture('socket',{isolatedAdapter:true});root=f.http.app.get('CLASSES_FOUNDATION');
   const sessions=new PostgresSessionStore(f.http.database.pool),cookie=new SessionCookie(f.f.environment);
   async function authorize(actor:SessionActor,id:string){
     return root.run(actor,actor.role==='ADMIN'?'classes:manage-all':actor.role==='TEACHER'?'classes:manage-own':'classes:participate-enrolled',

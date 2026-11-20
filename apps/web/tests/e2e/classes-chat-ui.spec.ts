@@ -1,12 +1,19 @@
 import {test,expect} from '../support/classes-fixture';
+import {randomUUID} from 'node:crypto';
 
 test.beforeEach(async({context,classes:f})=>{
   await context.addCookies([{name:f.cookieName,value:f.student.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
 });
 
-test('CHUI01 alumno y docente intercambian mensajes confirmados con actualización manual',async({page,browser,classes:f})=>{
+test('CHUI01 alumno y docente reciben cambios automáticamente con avisos Socket.IO vacíos',async({page,browser,classes:f})=>{
+  const notices:unknown[]=[];
+  page.on('websocket',socket=>{if(new URL(socket.url()).pathname!=='/api/v1/classes/socket.io/')return;
+    expect(new URL(socket.url()).searchParams.has('ticket')).toBe(false);
+    socket.on('framereceived',frame=>{if(typeof frame.payload==='string'&&frame.payload.startsWith('42/classes,'))notices.push(JSON.parse(frame.payload.slice('42/classes,'.length)));});
+  });
   await page.goto('/clases/sesiones/'+f.live.id);
   const chat=page.getByRole('region',{name:'Chat de la clase'});await expect(chat.getByLabel('Mensaje',{exact:true})).toBeEnabled();
+  await expect(page.getByText('Chat conectado. Las actualizaciones se consultan automáticamente.',{exact:true})).toBeVisible();
   const literal='<script>window.chatExecuted=true</script> https://example.invalid/';
   await chat.getByLabel('Mensaje',{exact:true}).fill(literal);await chat.getByRole('button',{name:'Enviar mensaje',exact:true}).focus();await page.keyboard.press('Enter');
   await expect(chat.getByRole('list',{name:'Mensajes confirmados'}).getByText(literal,{exact:true})).toBeVisible();expect(await page.evaluate(()=>Reflect.get(window,'chatExecuted'))).toBeUndefined();await expect(chat.locator('a')).toHaveCount(0);
@@ -14,12 +21,13 @@ test('CHUI01 alumno y docente intercambian mensajes confirmados con actualizaci�
     await teacher.addCookies([{name:f.cookieName,value:f.teacher.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
     const other=await teacher.newPage();await other.goto('/clases/sesiones/'+f.live.id);const discussion=other.getByRole('region',{name:'Chat de la clase'});
     await expect(discussion.getByRole('list',{name:'Mensajes confirmados'}).getByText(literal,{exact:true})).toBeVisible();await discussion.getByLabel('Mensaje',{exact:true}).fill('Respuesta ficticia del docente');await discussion.getByRole('button',{name:'Enviar mensaje',exact:true}).click();
-    await expect(discussion.getByRole('list',{name:'Mensajes confirmados'}).getByText('Respuesta ficticia del docente',{exact:true})).toBeVisible();await chat.getByRole('button',{name:'Actualizar chat',exact:true}).click();await expect(chat.getByRole('list',{name:'Mensajes confirmados'}).getByText('Respuesta ficticia del docente',{exact:true})).toBeVisible();
+    await expect(discussion.getByRole('list',{name:'Mensajes confirmados'}).getByText('Respuesta ficticia del docente',{exact:true})).toBeVisible();await expect(chat.getByRole('list',{name:'Mensajes confirmados'}).getByText('Respuesta ficticia del docente',{exact:true})).toBeVisible({timeout:10000});
+    expect(notices.length).toBeGreaterThan(0);for(const notice of notices)expect(notice).toEqual(['sync.required',{}]);
     // Fixture facts only: the moderation command/UI is a later block. The
     // current message projections must still remove text for both audiences.
     const message=(await f.pool.query('SELECT id FROM "ClassMessage" WHERE "classId"=$1 AND text=$2',[f.live.id,literal])).rows[0].id;
     const client=await f.pool.connect();try{
-      await client.query('BEGIN');const seq=(await client.query('UPDATE "ClassSession" SET "lastEventSeq"="lastEventSeq"+1 WHERE id=$1 RETURNING "lastEventSeq"::text AS seq',[f.live.id])).rows[0].seq;
+      await client.query('BEGIN');await client.query('SELECT id FROM "User" ORDER BY id FOR UPDATE');const seq=(await client.query('UPDATE "ClassSession" SET "lastEventSeq"="lastEventSeq"+1 WHERE id=$1 RETURNING "lastEventSeq"::text AS seq',[f.live.id])).rows[0].seq;
       await client.query('UPDATE "ClassMessage" SET "hiddenAt"=clock_timestamp(),"hiddenBy"=$2,"hiddenEventSeq"=$3 WHERE id=$1',[message,f.teacher.userId,seq]);
       await client.query(`INSERT INTO "ClassChange" ("classId","eventSeq",type,"actorId","messageId","occurredAt") VALUES ($1,$2,'MESSAGE_HIDDEN',$3,$4,clock_timestamp())`,[f.live.id,seq,f.teacher.userId,message]);await client.query('COMMIT');
     }catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
@@ -27,6 +35,29 @@ test('CHUI01 alumno y docente intercambian mensajes confirmados con actualizaci�
     await discussion.getByRole('button',{name:'Actualizar chat',exact:true}).click();await expect(discussion.getByText(literal,{exact:true})).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }finally{await teacher.close();}
+});
+test('CHUI05 logout fallido conserva la sesión pero no restaura el borrador o conexión de la generación anterior',async({page,classes:f})=>{
+  await page.goto('/clases/sesiones/'+f.live.id);const chat=page.getByRole('region',{name:'Chat de la clase'});
+  await chat.getByLabel('Mensaje',{exact:true}).fill('Borrador anterior al cierre');
+  await page.getByRole('link',{name:'Inicio',exact:true}).click();
+  await page.route('**/api/v1/auth/logout',route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:{code:'TEMPORARILY_UNAVAILABLE',message:'Fallo controlado de transporte'}})}));
+  await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible();await expect(page.getByRole('button',{name:'Cerrar sesión',exact:true})).toBeEnabled();
+  await page.getByRole('link',{name:'Mis clases',exact:true}).click();
+  await page.locator('a[href="/clases/grupos/'+f.groupId+'"]').click();await page.locator('a[href="/clases/sesiones/'+f.live.id+'"]').click();
+  await expect(page.getByRole('region',{name:'Chat de la clase'}).getByLabel('Mensaje',{exact:true})).toHaveValue('');
+  await expect(page.getByText('Chat conectado. Las actualizaciones se consultan automáticamente.',{exact:true})).toBeVisible();
+});
+test('CHUI06 Upgrade bloqueado conserva sondeo HTTP y borrador sin reenviar mensajes',async({page,classes:f})=>{
+  await page.routeWebSocket('**/api/v1/classes/socket.io/**',socket=>socket.close({code:1013,reason:'Ensayo de degradación'}));
+  await page.goto('/clases/sesiones/'+f.live.id);const chat=page.getByRole('region',{name:'Chat de la clase'});
+  await chat.getByLabel('Mensaje',{exact:true}).fill('Borrador local sin envío');
+  const response=await page.request.post('/api/v1/classes/sessions/'+f.live.id+'/messages',{
+    headers:{origin:'http://localhost:5173','x-csrf-protection':'1',cookie:`${f.cookieName}=${f.teacher.secret}`},
+    data:{commandId:randomUUID(),text:'Mensaje durante degradación'}});
+  expect(response.status()).toBe(201);
+  await expect(chat.getByRole('list',{name:'Mensajes confirmados'}).getByText('Mensaje durante degradación',{exact:true})).toBeVisible({timeout:12000});
+  await expect(chat.getByLabel('Mensaje',{exact:true})).toHaveValue('Borrador local sin envío');
+  expect((await f.pool.query('SELECT count(*)::int AS n FROM "ClassMessage" WHERE "classId"=$1 AND text=$2',[f.live.id,'Borrador local sin envío'])).rows[0].n).toBe(0);
 });
 
 test('CHUI02 respuesta perdida tras commit real se recupera sin otro POST',async({page,classes:f})=>{
@@ -38,7 +69,10 @@ test('CHUI02 respuesta perdida tras commit real se recupera sin otro POST',async
   await page.goto('/clases/sesiones/'+f.live.id);const chat=page.getByRole('region',{name:'Chat de la clase'});
   await chat.getByLabel('Mensaje',{exact:true}).fill('Envío con respuesta perdida');await chat.getByRole('button',{name:'Enviar mensaje',exact:true}).click();
   await expect(chat.getByText('Resultado incierto.',{exact:true})).toBeVisible();await expect(chat.getByRole('button',{name:'Enviar mensaje',exact:true})).toBeDisabled();
-  await expect(chat.getByRole('list',{name:'Mensajes confirmados'}).getByText('Envío con respuesta perdida',{exact:true})).toHaveCount(0);
+  // The committed projection can arrive by delta while this command's response
+  // is uncertain. Only command lookup resolves that local intention.
+  await expect(chat.getByRole('list',{name:'Mensajes confirmados'}).getByText('Envío con respuesta perdida',{exact:true})).toBeVisible({timeout:10000});
+  await expect(chat.getByText('Resultado incierto.',{exact:true})).toBeVisible();
   await chat.getByRole('button',{name:'Consultar envío',exact:true}).click();await expect(chat.getByRole('list',{name:'Mensajes confirmados'}).getByText('Envío con respuesta perdida',{exact:true})).toBeVisible();expect(writes).toBe(1);
   expect(Number((await f.pool.query('SELECT count(*)::text AS n FROM "ClassMessage" WHERE "classId"=$1 AND text=$2',[f.live.id,'Envío con respuesta perdida'])).rows[0].n)).toBe(1);
 });
@@ -47,8 +81,8 @@ test('CHUI03 finalizada solo lectura y revocación retira chat y borrador',async
   await page.goto('/clases/sesiones/'+f.finished.id);let chat=page.getByRole('region',{name:'Chat de la clase'});
   await expect(chat.getByText(/Historial de solo lectura/)).toBeVisible();await expect(chat.getByLabel('Mensaje',{exact:true})).toBeDisabled();
   await page.goto('/clases/sesiones/'+f.live.id);chat=page.getByRole('region',{name:'Chat de la clase'});await chat.getByLabel('Mensaje',{exact:true}).fill('Borrador que debe desaparecer');
-  await f.pool.query('UPDATE "Session" SET "revokedAt"=clock_timestamp() WHERE id=$1',[f.student.sessionId]);await chat.getByRole('button',{name:'Actualizar chat',exact:true}).click();
-  await expect(page.getByRole('region',{name:'Chat de la clase'})).toHaveCount(0);await expect(page.getByText('Borrador que debe desaparecer')).toHaveCount(0);
+  await f.pool.query('UPDATE "Session" SET "revokedAt"=clock_timestamp() WHERE id=$1',[f.student.sessionId]);
+  await expect(page.getByRole('region',{name:'Chat de la clase'})).toHaveCount(0,{timeout:10000});await expect(page.getByText('Borrador que debe desaparecer')).toHaveCount(0);
 });
 
 test('CHUI04 historial anterior conserva foco y no provoca desbordamiento',async({page,classes:f})=>{

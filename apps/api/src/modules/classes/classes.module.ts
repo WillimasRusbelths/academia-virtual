@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
 import type { DynamicModule } from '@nestjs/common';
+import { HttpAdapterHost } from '@nestjs/core';
+import type { Server } from 'node:http';
 import { CLASSES_MANAGEMENT } from './application/commands.js';
 import type { ClassesManagement } from './application/commands.js';
 import { ClassesController } from './entrypoints/http/classes.controller.js';
@@ -11,11 +13,17 @@ import { VideoController } from './entrypoints/http/video.controller.js';
 import { CLASSES_CHAT } from './application/chat.js';
 import type { ClassesChatApplication } from './application/chat.js';
 import { CLASSES_TICKETS, type ClassesTicketsApplication } from './application/tickets.js';
+export const CLASSES_SOCKET_LIFECYCLE='CLASSES_SOCKET_LIFECYCLE';
 
 @Module({})
 export class ClassesModule {
-  static forRoot(management: ClassesManagement, queries: ClassesReadQueries, video: ClassesVideoManagement, chat: ClassesChatApplication, tickets: ClassesTicketsApplication): DynamicModule {
+  static forRoot(management: ClassesManagement, queries: ClassesReadQueries, video: ClassesVideoManagement, chat: ClassesChatApplication, tickets: ClassesTicketsApplication,
+    runtime?:{start(server:Server):void;close():Promise<void>}): DynamicModule {
     return { module: ClassesModule, controllers: [ClassesController, VideoController], providers: [
+      {provide:CLASSES_SOCKET_LIFECYCLE,inject:[HttpAdapterHost],useFactory:(host:HttpAdapterHost)=>({
+        onApplicationBootstrap:()=>runtime?.start(host.httpAdapter.getHttpServer() as Server),
+        beforeApplicationShutdown:()=>runtime?.close(),
+      })},
       { provide: CLASSES_VIDEO, useValue: video },
       { provide: CLASSES_CHAT, useValue: chat },
       { provide: CLASSES_TICKETS, useValue: tickets },

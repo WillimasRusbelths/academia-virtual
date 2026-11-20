@@ -47,6 +47,7 @@ export function createChatApi(client:ApiClient,audience:'STUDENT'|'MANAGER',sign
     return Object.freeze({resource:m,command:Object.freeze({...c})}) as unknown as ChatResult;
   }
   return {
+    generationSignal:signal,
     scope:(next:AbortSignal)=>createChatApi(client,audience,signal?AbortSignal.any([signal,next]):next),
     async ticket(classId:string):Promise<{readonly ticket:string;readonly expiresAt:string}> {
       const r=chatRecord(await client.request('/classes/sessions/'+id(classId)+'/socket-tickets',{method:'POST',body:{},signal}),['ticket','expiresAt']);

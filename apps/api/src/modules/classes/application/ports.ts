@@ -93,3 +93,4 @@ export interface ClassesCoordinator {
 /** Ticket/admisión son efímeros; no fuentes de autoridad o contenido del chat. */
 export interface ClassesTickets { issue(actor: SessionActor, classId: UUID): Promise<ClassSocketTicket> }
 export interface ClassesNotifier { changed(classId: UUID): Promise<void> }
+export interface ClassSocketLease { revalidate():Promise<void>;release():void;bindClose?(close:()=>void):void }

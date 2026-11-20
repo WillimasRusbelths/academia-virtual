@@ -7,6 +7,32 @@ import {createChatController,ChatView} from './chat';
 import {chatSnapshot,chatMessage,chatClassId,chatCommandId,chatAt} from './chat.test-data';
 const pending=<T,>()=>{let resolve!:(v:T)=>void;const promise=new Promise<T>(r=>{resolve=r;});return {promise,resolve};};
 const result=()=>({resource:chatMessage(),command:{id:chatCommandId,replayed:false,result:'APPLIED',appliedRevision:null,appliedEventSeq:'1'}});
+const emptyChanges={items:[],nextCursor:'1',highWatermark:'1',hasMore:false};
+test('passive deltas keep draft and uncertain command while applying confirmed messages',async()=>{
+  const {request,controller}=setup();await controller.synchronize(new AbortController().signal,true);controller.draft('Privado');
+  request.mockRejectedValueOnce(new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','lost'));await controller.send();
+  request.mockResolvedValueOnce({...emptyChanges,items:[{type:'MESSAGE_SENT',eventSeq:'2',occurredAt:chatAt,message:chatMessage('2')}],nextCursor:'2',highWatermark:'2'});
+  await controller.synchronize(new AbortController().signal);
+  expect(controller.snapshot()).toMatchObject({draft:'Privado',delivery:'UNCERTAIN',commandId:chatCommandId,data:{cursor:'2'}});
+  expect(controller.snapshot().data.messages).toHaveLength(2);expect(request.mock.calls.filter(c=>c[1]?.method==='POST')).toHaveLength(1);controller.dispose();
+});
+test('typing during a delta remains enabled and its late completion preserves the current draft',async()=>{
+  const {request,controller}=setup();await controller.refresh();const wait=pending<unknown>();request.mockImplementationOnce(()=>wait.promise as never);
+  const read=controller.synchronize(new AbortController().signal);controller.draft('Borrador nuevo');expect(controller.snapshot().busy).toBe(false);
+  wait.resolve(emptyChanges);await read;expect(controller.snapshot().draft).toBe('Borrador nuevo');controller.dispose();
+});
+test('generation abort prevents a late snapshot from adopting text',async()=>{
+  const retirement=new AbortController(),wait=pending<unknown>();const request=vi.fn<ApiClient['request']>().mockImplementation(()=>wait.promise as never);
+  const controller=createChatController(createChatApi({request:request as ApiClient['request']},'STUDENT',retirement.signal),chatClassId);
+  const read=controller.synchronize(new AbortController().signal,true),cancelled=expect(read).rejects.toMatchObject({code:'TEMPORARILY_UNAVAILABLE'});
+  retirement.abort();wait.resolve(chatSnapshot());await cancelled;expect(controller.snapshot().data.messages).toEqual([]);controller.dispose();
+});
+test('retiring a mounted generation immediately clears confirmed content and draft before React unmount',async()=>{
+  const retirement=new AbortController(),request=vi.fn<ApiClient['request']>().mockResolvedValue(chatSnapshot());
+  const controller=createChatController(createChatApi({request:request as ApiClient['request']},'STUDENT',retirement.signal),chatClassId);
+  await controller.refresh();controller.draft('Borrador privado');retirement.abort();
+  expect(controller.snapshot()).toMatchObject({phase:'DISPOSED',draft:'',data:{messages:[]}});
+});
 function setup(){const request=vi.fn<ApiClient['request']>().mockResolvedValue(chatSnapshot());const controller=createChatController(createChatApi({request:request as ApiClient['request']},'STUDENT'),chatClassId,{commandId:()=>chatCommandId});return {request,controller};}
 test('pending draft is never rendered as a delivered message; confirmed result keeps cursor',async()=>{
   const {request,controller}=setup();request.mockResolvedValueOnce(chatSnapshot({items:[],highWatermark:'0'}));await controller.refresh();controller.draft('Mi borrador');

@@ -28,6 +28,7 @@ export interface Environment {
   readonly mailKeyId: string;
   readonly trustedProxy: string | false;
   readonly materials?: Readonly<{ transferLimit: number; actorTransferLimit: number; uploadTimeoutMs: number }>;
+  readonly classes?: Readonly<{socketLimit:number;actorSocketLimit:number;sweepMs:number}>;
 }
 
 export function repositoryRoot(start = process.cwd()): string {
@@ -157,6 +158,11 @@ export function loadEnvironment(input: NodeJS.ProcessEnv = process.env, root = r
     smtp: Object.freeze({ host, port, secure, requireTls, user: values.SMTP_USER || undefined,
       password: values.SMTP_PASSWORD || undefined, from }), mailPayloadKey, rateHmacKey, mailKeyId,
     trustedProxy: proxy || false,
+    classes:Object.freeze({
+      socketLimit:integer(values.CLASSES_SOCKET_LIMIT??'3000','CLASSES_SOCKET_LIMIT',1,3000),
+      actorSocketLimit:integer(values.CLASSES_ACTOR_SOCKET_LIMIT??'4','CLASSES_ACTOR_SOCKET_LIMIT',1,4),
+      sweepMs:integer(values.CLASSES_SOCKET_SWEEP_MS??'5000','CLASSES_SOCKET_SWEEP_MS',100,5000),
+    }),
     materials: Object.freeze({
       transferLimit: integer(values.MATERIALS_TRANSFER_LIMIT ?? '2', 'MATERIALS_TRANSFER_LIMIT', 1, 2),
       actorTransferLimit: integer(values.MATERIALS_ACTOR_TRANSFER_LIMIT ?? '1', 'MATERIALS_ACTOR_TRANSFER_LIMIT', 1, 1),

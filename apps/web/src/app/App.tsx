@@ -36,7 +36,7 @@ function SessionRoutes() {
   const materials=useMemo(()=>materialsApi(session.api),[session.api]);
   const classes=useMemo(()=>classesApi(session.api),[session.api]);
   const studentClasses=useMemo(()=>studentClassesApi(session.api),[session.api]);
-  const chat=useMemo(()=>classChatApi(session.api,session.user?.role==='STUDENT'?'STUDENT':'MANAGER'),[session.api,session.user?.role]);
+  const chat=useMemo(()=>classChatApi(session.api,session.user?.role==='STUDENT'?'STUDENT':'MANAGER',session.signal),[session.api,session.user?.role,session.signal]);
   const video=useMemo(()=>classVideoApi(session.api),[session.api]);
   const courseCatalog=useMemo<CourseCatalog>(()=>({async courses(input,signal){const page=await academicOfferingApi(session.api).courses(input,signal);return {page:page.page,pageSize:page.pageSize,total:page.total,items:page.items.map(course=>({id:course.id,name:course.name}))};}}),[session.api]);
   const reservationHref=session.user?.role==='STUDENT'?'/reservar':undefined;

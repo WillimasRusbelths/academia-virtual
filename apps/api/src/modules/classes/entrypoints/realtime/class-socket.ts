@@ -2,12 +2,14 @@ import type { Server as HttpServer, IncomingMessage } from 'node:http';
 import { Server } from 'socket.io';
 import type { SessionActor } from '../../../authorization/public/session.js';
 import { isAccountId } from '../../../users/public/account.js';
+import type { ClassSocketLease } from '../../application/ports.js';
+export type { ClassSocketLease } from '../../application/ports.js';
 
 export const CLASS_SOCKET_PATH = '/api/v1/classes/socket.io';
 /** Mandatory authority boundary. T055 supplies bounded admission/revalidation;
  * a room, an old cookie lookup or a ticket alone never grants delivery rights. */
-export interface ClassSocketLease { revalidate(): Promise<void>; release(): void }
 export interface ClassSocketAdmission {
+  reserveUpgrade?():()=>void;
   authenticate(request: IncomingMessage): Promise<SessionActor | null>;
   open(actor: SessionActor, classId: string, ticket: string): Promise<ClassSocketLease>;
 }
@@ -16,6 +18,12 @@ function safeError(error: unknown) {
   const code = typeof candidate === 'string' && ['AUTH_REQUIRED','NOT_FOUND','RATE_LIMITED'].includes(candidate)
     ? candidate : 'TEMPORARILY_UNAVAILABLE';
   return Object.assign(new Error('Conexión de clase no disponible.'), { data: { code } });
+}
+function closeRejected(connection:{close():unknown;once(event:'close',listener:()=>void):unknown}){
+  // Namespace middleware dispatches CONNECT_ERROR on the next tick. Closing
+  // synchronously prevents that packet from being sent, leaving a silent timeout.
+  const timer=setTimeout(()=>connection.close(),100);timer.unref();
+  connection.once('close',()=>clearTimeout(timer));
 }
 /** Attaches only when explicitly composed. No default admission, PG ownership,
  * business writes, room authority, payload replay or recovery cache. */
@@ -31,11 +39,12 @@ export function attachClassSocket(server: HttpServer, origin: string, admission:
           && [CLASS_SOCKET_PATH, CLASS_SOCKET_PATH + '/'].includes(url.pathname)
           && url.searchParams.get('transport') === 'websocket' && url.searchParams.get('EIO') === '4'
           && keys.length === new Set(keys).size && keys.every(key => ['EIO','transport','t'].includes(key));
+        if(valid){const release=admission.reserveUpgrade?.();if(release)request.socket.once('close',release);}
         done(valid ? null : 'Solicitud no permitida.', valid);
       } catch { done('Solicitud no permitida.', false); }
     },
   });
-  io.use((socket, next) => { next(safeError({ code: 'NOT_FOUND' })); socket.conn.close(); });
+  io.use((socket, next) => { next(safeError({ code: 'NOT_FOUND' })); closeRejected(socket.conn); });
   const namespace = io.of('/classes');
   type Member = { classId: string; notify(): void; close(): void };
   const members = new Set<Member>();
@@ -63,7 +72,7 @@ export function attachClassSocket(server: HttpServer, origin: string, admission:
     } catch (error) {
       socket.handshake.auth = {}; release(); next(safeError(error));
       // No idle Engine.IO connection survives a failed namespace admission.
-      socket.conn.close();
+      closeRejected(socket.conn);
     }
   });
   namespace.on('connection', socket => {
@@ -89,6 +98,7 @@ export function attachClassSocket(server: HttpServer, origin: string, admission:
       close() { if (!stopped) { stopped = true; members.delete(member); release(); socket.disconnect(true); } },
     };
     members.add(member);
+    lease.bindClose?.(()=>member.close());
     socket.once('disconnect', () => { stopped = true; members.delete(member); release(); });
     socket.onAny(() => member.close());
     // Let CONNECT flush before the first volatile advisory notice.

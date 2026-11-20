@@ -64,7 +64,7 @@ const activity=async()=>(await fixture.f.pool.query('SELECT "lastAcceptedAt"::te
 const micros=(value:string)=>{const m=/^(.*)\.(\d{6})Z$/.exec(value);if(!m)throw new Error('Expected a microsecond UTC instant');return BigInt(Date.parse(m[1]+'Z'))*1000n+BigInt(m[2]);};
 async function siblingSession(){
   const issued=accessSecrets.issue();await fixture.f.pool.query(`INSERT INTO "Session" ("tokenHash","userId","authVersion","createdAt","lastAcceptedAt","absoluteExpiresAt")
-    SELECT $1,"userId","authVersion",clock_timestamp()-interval '1 minute',clock_timestamp()-interval '1 minute',clock_timestamp()+interval '7 hours' FROM "Session" WHERE id=$2`,[Buffer.from(issued.digest),fixture.f.student.sessionId]);
+    SELECT $1,"userId","authVersion","createdAt","lastAcceptedAt","absoluteExpiresAt" FROM "Session" WHERE id=$2`,[Buffer.from(issued.digest),fixture.f.student.sessionId]);
   return issued.secret;
 }
 
@@ -167,4 +167,13 @@ test('SO25 even a sibling session of the same account cannot consume the origina
 });
 test('SO26 a changed authorization version invalidates a ticket issued before the change',async()=>{
   const ticket=await issue();await fixture.f.pool.query('UPDATE "User" SET "authVersion"="authVersion"+1 WHERE id=$1',[fixture.f.student.userId]);await deny(client(ticket));
+});
+test('SO27 real application shutdown closes the socket server before closing its database',async()=>{
+  const order:string[]=[],database=fixture.http.database,original=database.close.bind(database);
+  fixture.http.app.getHttpServer().once('close',()=>order.push('HTTP_CLOSED'));
+  database.close=async()=>{order.push('DATABASE_CLOSE');await original();};
+  try{
+    const closed=event(probe,'disconnect');await fixture.http.app.close();await closed;
+    expect(order.slice(0,2)).toEqual(['HTTP_CLOSED','DATABASE_CLOSE']);expect(probe.connected).toBe(false);
+  }finally{database.close=original;}
 });
