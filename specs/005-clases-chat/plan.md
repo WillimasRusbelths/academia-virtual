@@ -4,7 +4,7 @@
 **Entrada**: [spec.md](spec.md), V01–V05; constitución 2.0.0.
 **Base**: `c24dcdbe0cac72d85fc17585615240188c8dee96`, merge del PR #5.
 
-**Estado: T001–T038 y T041–T044 completadas (42/86); gestión y aula mínima probadas con API real.**
+**Estado: T001–T038 y T041–T046 completadas (44/86); gestión y aula mínima probadas con API real.**
 [T032–T033: consulta del alumno y video deshabilitado](evidence/us2-access.md).
 [T034–T035: adopción y contrato de video revisados](evidence/t034-t035.md). [T036: pruebas escritas y protocolo](evidence/t036.md), 68 API y 42 player en rojo esperado. El checkpoint rojo se conserva; [T037–T038](evidence/t037-t038.md) implementan y verifican referencia/player con proveedor simulado.
 [Checkpoint T027–T029](evidence/us1-checkpoint.md). Commits locales; sin push hasta terminar 005.
@@ -31,7 +31,9 @@ pendiente si cambia criterios de evaluación; D10/D13 conservan sus puertas.
 
 [T041–T042](evidence/t041-t042.md): 36 pruebas puras y 45 HTTP de chat escritas con rojo esperado. Las 895 unitarias previas siguen pasando; no se declara chat funcional ni CI verde. T039/T040 se conservan pendientes por confirmación del responsable del 2026-11-20. Las pruebas de T043/T044 previstas en ese checkpoint ya están escritas; sigue implementar T045–T048.
 
-[T043–T044](evidence/t043-t044.md): 42 contratos de snapshot/delta y 27 de Socket.IO escritos con rojo esperado. No hubo admisión de sockets ni sincronización funcional: faltan rutas/gateway de T048/T051–T056. Las pruebas de T041/T042 siguen en rojo esperado. Sigue implementar T045/T046; T039/T040 conservan su pendiente externo.
+[T043–T044](evidence/t043-t044.md): 42 contratos de snapshot/delta y 27 de Socket.IO escritos con rojo esperado. No hubo admisión de sockets ni sincronización funcional: faltan rutas/gateway de T048/T051–T056. En ese checkpoint las pruebas de T041/T042 seguían en rojo esperado; T039/T040 conservan su pendiente externo.
+
+[T045–T046](evidence/t045-t046.md): reglas puras y SEND scoped implementados. Pasan 931 unitarias, 16 casos finales de persistencia real, regresiones seleccionadas y privacidad. Los 114 contratos HTTP/sync/socket siguen detenidos por endpoints ausentes; no se acepta chat completo. Siguiente: T047/T048.
 
 ## Summary
 
@@ -112,8 +114,8 @@ specs/005-clases-chat/
   evidence/planning-review.{md,json}
 ```
 
-La lista [tasks.md](tasks.md) organiza T001–T086: 42 tareas
-completadas (T001–T038 y T041–T044), 44 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
+La lista [tasks.md](tasks.md) organiza T001–T086: 44 tareas
+completadas (T001–T038 y T041–T046), 42 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
 acredita aceptación funcional. G-V005 exige ensayo real del alcance aprobado.
 
 ### Source Code (repository root)

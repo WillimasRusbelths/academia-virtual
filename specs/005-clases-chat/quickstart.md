@@ -31,9 +31,11 @@ T005–T007 implementan contratos/puertos, pruebas SQL y migración 0010:
 [evidencia](evidence/t005-t007.md). Las fixtures compartidas y la gestión de API
 están verificadas, junto con las lecturas de grupos/sesiones; chat y su transporte aún pendientes. La persistencia no acredita reproducción real.
 
-T041–T042 escribe [contratos previos de chat](evidence/t041-t042.md): `message.test.ts` y `classes-chat.spec.ts`. Las suites normales los ejecutan; actualmente fallan explícitamente por funciones de T045 y rutas de T048 aún ausentes. No omitirlos ni interpretar el 404 de una ruta sin handler como permiso denegado probado. T043/T044 prepara las pruebas de sincronización/transporte antes de implementar.
+T041–T042 escribe [contratos previos de chat](evidence/t041-t042.md): `message.test.ts` y `classes-chat.spec.ts`. Las suites normales los ejecutan; en ese checkpoint fallaban explícitamente por funciones de T045 y rutas de T048 aún ausentes. Las 36 pruebas puras ahora pasan con T045; HTTP sigue pendiente de T048. No omitirlos ni interpretar el 404 de una ruta sin handler como permiso denegado probado. T043/T044 prepara las pruebas de sincronización/transporte antes de implementar.
 
-T043–T044 añade [pruebas previas de snapshot/delta y Socket.IO](evidence/t043-t044.md). `classes-sync.spec.ts` exige lecturas reales positivas antes de comprobar cursores o negativas; `classes-socket.spec.ts` usa socket.io-client y exige ticket HTTP más admisión real antes de probar el protocolo. Ahora se detienen por endpoints ausentes, sin acreditar conexiones o seguridad del gateway. Siguen T045/T046 para implementar reglas y envío; rutas y transporte se habilitan en sus tareas posteriores.
+T043–T044 añade [pruebas previas de snapshot/delta y Socket.IO](evidence/t043-t044.md). `classes-sync.spec.ts` exige lecturas reales positivas antes de comprobar cursores o negativas; `classes-socket.spec.ts` usa socket.io-client y exige ticket HTTP más admisión real antes de probar el protocolo. Ahora se detienen por endpoints ausentes, sin acreditar conexiones o seguridad del gateway. Las reglas y SEND scoped ya pasan con T045/T046; faltan consultas y rutas de T047/T048, además del transporte.
+
+T045–T046 verifica [dominio y SEND scoped](evidence/t045-t046.md): 931 unitarias y 16 casos finales PostgreSQL pasan. La capacidad interna `foundation.run(..., WRITE, c => c.chat.send(...))` está compuesta; el agente no abre endpoints provisionales. `classes-chat-store.spec.ts` prueba efectos/replay/cuota/autoridad/rollback/commit incierto sin sustituir el store. Los 114 contratos posteriores permanecen en rojo esperado, sin omitirlos. Sigue T047/T048.
 
 ## Preparación segura
 
