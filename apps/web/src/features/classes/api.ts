@@ -27,7 +27,7 @@ function record(v:unknown,keys:readonly string[]):Record<string,unknown> {
 }
 const text=(v:unknown,max:number):v is string=>typeof v==='string'&&!!v.trim()&&v.trim()===v&&[...v].length<=max&&!v.includes('\0')&&!/\p{Surrogate}/u.test(v);
 const instant=(v:unknown):v is string=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{6}Z$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,23)===v.slice(0,23);
-function readSession(v:unknown):ManagedClass {
+export function readSession(v:unknown):ManagedClass {
   const r=record(v,['id','groupId','title','description','state','revision','viewVersion','createdBy','updatedBy','createdAt','updatedAt','startedAt','finishedAt','cancelledAt','actions']);
   const a=record(r.actions,['edit','start','finish','cancel']);
   if(![r.id,r.groupId,r.createdBy,r.updatedBy].every(uuid)||!text(r.title,160)||!(r.description===null||text(r.description,2000))
@@ -136,7 +136,7 @@ function readStudentGroup(value:unknown):StudentClassGroup {
   if(!uuid(r.id)||!text(r.name,1000)||!text(r.courseName,1000))return unavailable();
   return Object.freeze({...r}) as unknown as StudentClassGroup;
 }
-function readStudentClass(value:unknown):StudentClass {
+export function readStudentClass(value:unknown):StudentClass {
   const r=record(value,['id','groupId','title','description','state','revision','viewVersion','createdAt','updatedAt','startedAt','finishedAt','cancelledAt']);
   if(r.state==='CANCELLED')return unavailable();
   // Reuse lifecycle validation without accepting management fields on the wire.

@@ -3,6 +3,7 @@ import type { ApiClient, ApiCode, ApiField, ApiRequest, BinaryUploadClient, Bina
 import { createEnrollmentApi,createEnrollmentAdminApi } from '../features/enrollment/api';
 import { createMaterialsApi } from '../features/materials/api';
 import { createClassesApi,createStudentClassesApi,createClassVideoApi } from '../features/classes/api';
+import { createChatApi } from '../features/classes/chat-api';
 
 export const enrollmentApi=(client:ApiClient)=>createEnrollmentApi(client);
 export const enrollmentAdminApi=(client:ApiClient)=>createEnrollmentAdminApi(client);
@@ -10,6 +11,7 @@ export const materialsApi=(client:ApiClient)=>createMaterialsApi(client);
 export const classesApi=(client:ApiClient)=>createClassesApi(client);
 export const studentClassesApi=(client:ApiClient)=>createStudentClassesApi(client);
 export const classVideoApi=(client:ApiClient)=>createClassVideoApi(client);
+export const classChatApi=(client:ApiClient,audience:'STUDENT'|'MANAGER')=>createChatApi(client,audience);
 
 const codes:Readonly<Record<number,readonly ApiCode[]>> = {
   400:['VALIDATION_ERROR','INVALID_ACTION_LINK'],401:['INVALID_CREDENTIALS','AUTH_REQUIRED'],
@@ -17,6 +19,8 @@ const codes:Readonly<Record<number,readonly ApiCode[]>> = {
   413:['VALIDATION_ERROR'],415:['UNSUPPORTED_MEDIA_TYPE'],429:['RATE_LIMITED'],503:['TEMPORARILY_UNAVAILABLE'],
 };
 const messages:Readonly<Record<ApiCode,string>> = {
+  CHAT_SYNC_REQUIRED:'Vuelve a consultar el historial del chat.',
+  CHAT_MUTED:'Estás silenciado en esta clase. Puedes consultar el historial.',
   CLASS_VERSION_CONFLICT:'La clase cambió. Consulta y compara antes de confirmar otra acción.',
   CLASS_STATE_CONFLICT:'El estado de la clase no permite esta acción.',
   CLASS_ALREADY_LIVE:'El grupo ya tiene una clase en curso. Consulta sus clases antes de iniciar otra.',
@@ -94,12 +98,15 @@ function classesContract(path:string,method:string):EnrollmentContract|undefined
   const matches=(suffix:string)=>new RegExp('^/classes/'+suffix+'$','i').test(path);
   const entry=(fields:readonly ApiField[]=[],conflicts:readonly ApiCode[]=[]):EnrollmentContract=>({fields,conflicts});
   if(method==='GET') {
+    if(matches('sessions/'+uuid+'/messages'))return entry(['beforeSeq','limit'],['CLASS_STATE_CONFLICT']);
+    if(matches('sessions/'+uuid+'/changes'))return entry(['after','limit'],['CLASS_STATE_CONFLICT','CHAT_SYNC_REQUIRED']);
     if(matches('sessions/'+uuid+'/(?:video|video-reference)'))return entry();
     if(path==='/classes/groups')return entry(['page','pageSize']);
     if(matches('groups/'+uuid+'/sessions'))return entry(['page','pageSize','state']);
     if(matches('(?:groups|sessions|commands)/'+uuid))return entry();
   }
   if(method==='POST'&&matches('groups/'+uuid+'/sessions'))return entry(['commandId','title','description'],['CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);
+  if(method==='POST'&&matches('sessions/'+uuid+'/messages'))return entry(['commandId','text'],['CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT','CHAT_MUTED']);
   if(method==='PUT'&&matches('sessions/'+uuid+'/video-reference'))return entry(['commandId','expectedRevision','videoId'],['CLASS_VERSION_CONFLICT','CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);
   if(method==='PATCH'&&matches('sessions/'+uuid))return entry(['commandId','expectedRevision','title','description'],['CLASS_VERSION_CONFLICT','CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);
   if(method==='POST'&&matches('sessions/'+uuid+'/(?:start|finish|cancel)'))return entry(['commandId','expectedRevision'],
@@ -210,7 +217,7 @@ export function createApiClient(onAuthRequired:()=>void, transport:typeof fetch 
         if (controller.signal.aborted || generation!==started) throw new RequestCancelled();
         if (!body || !Object.hasOwn(body,'data') || (enrollmentFamily(path)||material||classes)&&Object.keys(body).length!==1) throw unavailable(path);
         if(classes) {
-          const creation=method==='POST'&&/\/groups\//.test(path);
+          const creation=method==='POST'&&(/\/groups\//.test(path)||path.endsWith('/messages'));
           if(!creation&&response.status!==200||creation&&![200,201].includes(response.status))throw unavailable(path);
           if(creation) {
             const replayed=object(object(body.data)?.command)?.replayed;

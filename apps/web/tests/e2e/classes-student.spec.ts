@@ -30,8 +30,12 @@ test('CS03 referencias ajenas o canceladas no muestran datos de aula',async({pag
 });
 test('CS04 grupo cancelado después de abrir retira los datos en la próxima consulta',async({page,classes:f})=>{
   await page.goto(`/clases/sesiones/${f.live.id}`);await expect(page.getByText('Estado: En curso.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Chat de la clase'}).getByLabel('Mensaje',{exact:true})).toBeEnabled();
+  // Another authorized read (video/chat) may already withdraw the classroom
+  // before the manual query is pressed. Earlier withdrawal is also correct.
+  await page.getByRole('button',{name:'Consultar clase',exact:true}).focus();
   await f.pool.query(`UPDATE "AcademicGroup" SET state='CANCELLED',"cancellationReason"='Cancelación de ensayo',"cancelledAt"=clock_timestamp() WHERE id=$1`,[f.groupId]);
-  await page.getByRole('button',{name:'Consultar clase',exact:true}).click();await expect(page.getByRole('alert')).toContainText('ya no está disponible');
+  await page.keyboard.press('Enter');await expect(page.getByRole('alert')).toContainText('ya no está disponible');
   await expect(page.getByLabel('Clase del alumno')).toHaveCount(0);await expect(page.locator('iframe')).toHaveCount(0);
 });
 test('CS05 reasignar docente conserva el acceso del alumno con matrícula vigente',async({page,classes:f})=>{

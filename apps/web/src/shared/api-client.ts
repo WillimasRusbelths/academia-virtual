@@ -6,12 +6,12 @@ export type ApiCode = 'VALIDATION_ERROR' | 'INVALID_ACTION_LINK' | 'INVALID_CRED
   | 'ENROLLMENT_VERSION_CONFLICT' | 'ACTIVE_ORDER_EXISTS' | 'COURSE_COMMITMENT_EXISTS' | 'OFFERING_NOT_RESERVABLE'
   | 'CAPACITY_UNAVAILABLE' | 'STUDENT_SCHEDULE_CONFLICT' | 'RESERVATION_EXPIRED' | 'PAYMENT_NOT_ALLOWED'
   | 'MATERIAL_VERSION_CONFLICT' | 'MATERIAL_STATE_CONFLICT'
-  | 'CLASS_VERSION_CONFLICT' | 'CLASS_STATE_CONFLICT' | 'CLASS_ALREADY_LIVE';
+  | 'CLASS_VERSION_CONFLICT' | 'CLASS_STATE_CONFLICT' | 'CLASS_ALREADY_LIVE' | 'CHAT_SYNC_REQUIRED' | 'CHAT_MUTED';
 export type ApiField = 'name' | 'email' | 'password' | 'provisionalPassword' | 'newPassword' | 'role' | 'status' | 'token'
   | 'description' | 'periodStart' | 'periodEnd' | 'timeZone' | 'capacity' | 'teacherUserId' | 'schedule'
   | 'cancellationReason' | 'expectedRevision' | 'commandId' | 'q' | 'state' | 'page' | 'pageSize'
   | 'amountMinor' | 'currency' | 'intentionId' | 'groupIds' | 'initiationId' | 'content' | 'studentId'
-  | 'title' | 'downloadName' | 'mediaType' | 'byteSize' | 'sha256' | 'videoId';
+  | 'title' | 'downloadName' | 'mediaType' | 'byteSize' | 'sha256' | 'videoId' | 'text' | 'after' | 'beforeSeq' | 'limit';
 export class ApiFailure extends Error {
   constructor(readonly status:number,readonly code:ApiCode,message:string,
     readonly retryAfterSeconds?:number,readonly fields:readonly ApiField[] = [],

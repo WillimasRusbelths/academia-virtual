@@ -58,7 +58,7 @@ test('command recovery accepts NOT_CONFIRMED or a currently authorized managed r
   expect(await client.command(commandId)).toMatchObject({result:'APPLIED',response:{command:{id:commandId}}});
   expect(transport.mock.calls.every(call=>call[0]==='/api/v1/classes/commands/'+commandId&&call[1]?.method==='GET')).toBe(true);
 });
-test.each(['/classes/sessions/'+id+'/messages','/classes/sessions/'+id+'/reopen','/classes/anything'])(
+test.each(['/classes/sessions/'+id+'/socket-tickets','/classes/sessions/'+id+'/reopen','/classes/anything'])(
   'unimplemented route %s is rejected before fetch',async path=>{
     const transport=vi.fn<typeof fetch>(),client=http.createApiClient(vi.fn(),transport);
     for(const target of [path,path.toUpperCase()])await expect(client.request(target)).rejects.toBeDefined();

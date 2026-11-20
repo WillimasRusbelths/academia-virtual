@@ -1,0 +1,69 @@
+import {expect,test,vi} from 'vitest';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {ApiFailure} from '../../shared/api-client';
+import {createChatApi} from './chat-api';
+import type {ApiClient} from '../../shared/api-client';
+import {createChatController,ChatView} from './chat';
+import {chatSnapshot,chatMessage,chatClassId,chatCommandId,chatAt} from './chat.test-data';
+const pending=<T,>()=>{let resolve!:(v:T)=>void;const promise=new Promise<T>(r=>{resolve=r;});return {promise,resolve};};
+const result=()=>({resource:chatMessage(),command:{id:chatCommandId,replayed:false,result:'APPLIED',appliedRevision:null,appliedEventSeq:'1'}});
+function setup(){const request=vi.fn<ApiClient['request']>().mockResolvedValue(chatSnapshot());const controller=createChatController(createChatApi({request:request as ApiClient['request']},'STUDENT'),chatClassId,{commandId:()=>chatCommandId});return {request,controller};}
+test('pending draft is never rendered as a delivered message; confirmed result keeps cursor',async()=>{
+  const {request,controller}=setup();request.mockResolvedValueOnce(chatSnapshot({items:[],highWatermark:'0'}));await controller.refresh();controller.draft('Mi borrador');
+  const wait=pending<unknown>();request.mockImplementationOnce(()=>wait.promise as never);const send=controller.send();
+  expect(controller.snapshot().data.messages).toEqual([]);expect(controller.snapshot().delivery).toBe('PENDING');
+  wait.resolve(result());await send;expect(controller.snapshot().delivery).toBe('CONFIRMED');expect(controller.snapshot().draft).toBe('');expect(controller.snapshot().data.cursor).toBe('0');controller.dispose();
+});
+test('uncertain outcome only permits lookup, then an explicit retry with the identical key and text',async()=>{
+  const {request,controller}=setup();await controller.refresh();controller.draft('Pregunta');request.mockRejectedValueOnce(new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','unsafe'));await controller.send();
+  expect(controller.snapshot().delivery).toBe('UNCERTAIN');const calls=request.mock.calls.length;await controller.send();controller.draft('Otro');expect(request).toHaveBeenCalledTimes(calls);
+  request.mockResolvedValueOnce({result:'NOT_CONFIRMED'});await controller.recover();expect(controller.snapshot().commandId).toBe(chatCommandId);expect(request).toHaveBeenCalledTimes(calls+1);
+  request.mockResolvedValueOnce(result());await controller.retry();const post=request.mock.calls.filter(c=>c[1]?.method==='POST');expect(post.map(c=>c[1]?.body)).toEqual([{commandId:chatCommandId,text:'Pregunta'},{commandId:chatCommandId,text:'Pregunta'}]);controller.dispose();
+});
+test('lookup of a confirmed hidden result never restores the original or posts again',async()=>{
+  const {request,controller}=setup();await controller.refresh();controller.draft('Pregunta');request.mockRejectedValueOnce(new Error('lost'));await controller.send();
+  const {text:_,...message}=chatMessage();void _;
+  request.mockResolvedValueOnce({result:'APPLIED',response:{...result(),resource:{...message,hidden:true,viewVersion:'2'}}});await controller.recover();
+  expect(controller.snapshot().data.messages[0]).not.toHaveProperty('text');expect(request.mock.calls.filter(c=>c[1]?.method==='POST')).toHaveLength(1);controller.dispose();
+});
+test.each([401,403,404])('denial %i clears messages, draft, intention and cursor',async status=>{
+  const {request,controller}=setup();await controller.refresh();controller.draft('privado');request.mockRejectedValueOnce(new ApiFailure(status,'NOT_FOUND','unsafe'));await controller.refresh();
+  expect(controller.snapshot()).toMatchObject({phase:'DENIED',draft:'',data:{messages:[]}});expect(controller.snapshot().commandId).toBeUndefined();expect(controller.snapshot().data.cursor).toBeUndefined();controller.dispose();
+});
+test('dispose aborts the current read and ignores a response from an old context',async()=>{
+  const {request,controller}=setup(),wait=pending<unknown>();request.mockImplementationOnce(()=>wait.promise as never);const read=controller.refresh();const signal=request.mock.calls[0][1]!.signal!;
+  controller.dispose();expect(signal.aborted).toBe(true);wait.resolve(chatSnapshot());await read;expect(controller.snapshot()).toMatchObject({phase:'DISPOSED',draft:'',data:{messages:[]}});
+});
+test.each(['FINISHED','MUTED'] as const)('%s cannot send and keeps an explanatory read-only composer',async mode=>{
+  const {request,controller}=setup(),s=chatSnapshot();request.mockResolvedValueOnce(mode==='FINISHED'?{...s,session:{...s.session,state:'FINISHED',finishedAt:s.session.startedAt}}:{...s,ownRestriction:{studentId:chatMessage().author.id,muted:true,revision:'1',viewVersion:'1'}});
+  await controller.refresh();controller.draft('Pregunta');await controller.send();expect(request).toHaveBeenCalledTimes(1);
+  const html=renderToStaticMarkup(<ChatView controller={controller}/>);expect(html).toContain('disabled');expect(html).toContain(mode==='FINISHED'?'solo lectura':'silenciado');controller.dispose();
+});
+test('inert text, named controls and bounded scroll region render without executable markup',async()=>{
+  const {controller}=setup();await controller.refresh();const html=renderToStaticMarkup(<ChatView controller={controller}/>);
+  expect(html).toContain('&lt;script&gt;');expect(html).not.toContain('<script>');expect(html).toContain('Mensajes confirmados');expect(html).toContain('aria-describedby');controller.dispose();
+});
+test('deadline turns a stuck write uncertain without automatically retrying it',async()=>{
+  vi.useFakeTimers();try{const {request,controller}=setup();await controller.refresh();controller.draft('Pregunta');request.mockImplementationOnce(()=>new Promise(()=>{}));const send=controller.send();await vi.advanceTimersByTimeAsync(15001);await send;
+    expect(controller.snapshot().delivery).toBe('UNCERTAIN');expect(request.mock.calls.filter(c=>c[1]?.method==='POST')).toHaveLength(1);controller.dispose();
+  }finally{vi.useRealTimers();}
+});
+test('refresh drains complete delta pages and retains the old cursor when a later page fails',async()=>{
+  const {request,controller}=setup();await controller.refresh();
+  const change=(seq:string)=>({type:'MESSAGE_SENT',eventSeq:seq,occurredAt:chatAt,message:chatMessage(seq)});
+  request.mockResolvedValueOnce({items:[change('2')],nextCursor:'2',highWatermark:'3',hasMore:true}).mockRejectedValueOnce(new Error('failure'));
+  await controller.refresh();expect(controller.snapshot().data.cursor).toBe('1');expect(controller.snapshot().data.messages).toHaveLength(1);
+  request.mockResolvedValueOnce(chatSnapshot());await controller.refresh();
+  request.mockResolvedValueOnce({items:[change('2')],nextCursor:'2',highWatermark:'3',hasMore:true}).mockResolvedValueOnce({items:[change('3')],nextCursor:'3',highWatermark:'3',hasMore:false});
+  await controller.refresh();expect(controller.snapshot().data.cursor).toBe('3');expect(controller.snapshot().data.messages).toHaveLength(3);controller.dispose();
+});
+test('sync-required resets by an authorized snapshot without sending a draft',async()=>{
+  const {request,controller}=setup();await controller.refresh();controller.draft('Borrador');request.mockRejectedValueOnce(new ApiFailure(409,'CHAT_SYNC_REQUIRED','unsafe')).mockResolvedValueOnce(chatSnapshot({highWatermark:'5'}));
+  await controller.refresh();expect(controller.snapshot().data.cursor).toBe('5');expect(controller.snapshot().draft).toBe('Borrador');expect(request.mock.calls.every(c=>c[1]?.method!=='POST')).toBe(true);controller.dispose();
+});
+test('429 retains the draft and honors Retry-After without scheduling a POST',async()=>{
+  vi.useFakeTimers();try{const {request,controller}=setup();await controller.refresh();controller.draft('Pregunta');request.mockRejectedValueOnce(new ApiFailure(429,'RATE_LIMITED','unsafe',10));await controller.send();
+    expect(controller.snapshot().draft).toBe('Pregunta');expect(controller.snapshot().delivery).toBe('REJECTED');await controller.send();expect(request.mock.calls.filter(c=>c[1]?.method==='POST')).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(11000);expect(request.mock.calls.filter(c=>c[1]?.method==='POST')).toHaveLength(1);controller.dispose();
+  }finally{vi.useRealTimers();}
+});

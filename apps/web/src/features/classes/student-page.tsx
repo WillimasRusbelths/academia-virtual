@@ -1,10 +1,11 @@
 import { useEffect,useMemo,useSyncExternalStore } from 'react';
 import type { StudentClassesApi,StudentClassGroup,StudentClass,Page } from './api';
 import { Classroom,createStudentReadController,StudentReadNotice,studentClassLabels } from './classroom';
+import type {ChatApi} from './chat-api';
 
 interface Listing {readonly groups?:Page<StudentClassGroup>;readonly group?:StudentClassGroup;readonly sessions?:Page<StudentClass>}
-export function StudentClassesPage({api,groupId,classId}:{readonly api:StudentClassesApi;readonly groupId?:string;readonly classId?:string}) {
-  return classId?<Classroom api={api} classId={classId}/>:<StudentClassList api={api} groupId={groupId}/>;
+export function StudentClassesPage({api,groupId,classId,chatApi}:{readonly api:StudentClassesApi;readonly groupId?:string;readonly classId?:string;readonly chatApi?:ChatApi}) {
+  return classId?<Classroom api={api} classId={classId} chatApi={chatApi}/>:<StudentClassList api={api} groupId={groupId}/>;
 }
 function StudentClassList({api,groupId}:{readonly api:StudentClassesApi;readonly groupId?:string}) {
   const controller=useMemo(()=>createStudentReadController<Listing>(api,async(scoped,page)=>groupId

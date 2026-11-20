@@ -3,6 +3,8 @@ import { ApiFailure } from '../../shared/api-client';
 import type { StudentClassesApi,StudentClass,ClassVideoAccess } from './api';
 import { VideoPlayer } from './video-player';
 import './management.css';
+import {Chat} from './chat';
+import type {ChatApi} from './chat-api';
 
 export const studentClassLabels={PREPARED:'Preparada',LIVE:'En curso',FINISHED:'Finalizada'} as const;
 export interface StudentReadState<T> {readonly phase:'LOADING'|'READY'|'ERROR'|'DENIED'|'DISPOSED';readonly value?:T}
@@ -37,10 +39,9 @@ export function ClassroomContent({session,video,videoStatus=true}:{readonly sess
   return <section aria-label="Clase del alumno"><h2>{session.title}</h2>{session.description&&<p>{session.description}</p>}
     <p>Estado: {studentClassLabels[session.state]}.</p>
     {(videoStatus||changed)&&<p role="status">{changed?'El estado de la clase cambió. Vuelve a consultar.':session.state==='PREPARED'?'La clase todavía no ha comenzado.':session.state==='FINISHED'?'La clase ha finalizado. No hay reproducción disponible.':video.status==='CONFIGURED'?'Referencia de video disponible. Comprueba la señal en el reproductor.':'Video aún no habilitado. Estar en curso no confirma una señal de video.'}</p>}
-    <p>El chat todavía no está disponible.</p>
   </section>;
 }
-export function Classroom({api,classId}:{readonly api:StudentClassesApi;readonly classId:string}) {
+export function Classroom({api,classId,chatApi}:{readonly api:StudentClassesApi;readonly classId:string;readonly chatApi?:ChatApi}) {
   const controller=useMemo(()=>createClassroomController(api,classId),[api,classId]);
   const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot);
   useEffect(()=>{void controller.load();return()=>controller.dispose();},[controller]);
@@ -50,5 +51,6 @@ export function Classroom({api,classId}:{readonly api:StudentClassesApi;readonly
     <button type="button" disabled={state.phase==='LOADING'||state.phase==='DENIED'} onClick={()=>void controller.load()}>Consultar clase</button>
     {state.phase==='READY'&&state.value&&<ClassroomContent {...state.value} videoStatus={state.value.session.state!=='LIVE'}/>}
     {state.phase==='READY'&&state.value?.session.state==='LIVE'&&<VideoPlayer api={api} classId={classId} onDenied={controller.deny}/>}
+    {chatApi&&state.phase==='READY'&&state.value&&['LIVE','FINISHED'].includes(state.value.session.state)&&<Chat api={chatApi} classId={classId} state={state.value.session.state} onDenied={controller.deny}/>}
   </main>;
 }
