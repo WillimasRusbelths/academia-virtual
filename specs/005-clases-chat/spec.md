@@ -23,7 +23,8 @@ T045–T046 implementa [reglas y envío scoped](evidence/t045-t046.md): 36 contr
 T047–T048 verifica [envío, historial y sincronización HTTP](evidence/t047-t048.md): 92 contratos API/PG verdes. La interfaz de chat y Socket.IO quedaban pendientes en ese checkpoint.
 T049–T050 implementa y verifica [cliente y chat web con actualización manual](evidence/t049-t050.md), con confirmación/recuperación e historial por rol. Transporte y moderación siguen pendientes.
 T051–T052 verifica [tickets HTTP y proxy exacto](evidence/t051-t052.md); la conexión Socket.IO real y actualización automática siguen pendientes.
-Índice: 50/86 (T001–T038 y T041–T052; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+T053–T054 verifica [adaptador y cliente de conexión por separado](evidence/t053-t054.md); falta admisión/composición de T055/T056 y el aula continúa manual.
+Índice: 52/86 (T001–T038 y T041–T054; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
 global siguen parciales. El aula, el reproductor y el chat manual están disponibles; Socket.IO, moderación
 y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.

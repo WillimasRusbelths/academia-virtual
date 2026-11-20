@@ -4,7 +4,7 @@
 **Entrada**: [spec.md](spec.md), V01–V05; constitución 2.0.0.
 **Base**: `c24dcdbe0cac72d85fc17585615240188c8dee96`, merge del PR #5.
 
-**Estado: T001–T038 y T041–T052 completadas (50/86); gestión y aula mínima probadas con API real.**
+**Estado: T001–T038 y T041–T054 completadas (52/86); gestión y aula mínima probadas con API real.**
 [T032–T033: consulta del alumno y video deshabilitado](evidence/us2-access.md).
 [T034–T035: adopción y contrato de video revisados](evidence/t034-t035.md). [T036: pruebas escritas y protocolo](evidence/t036.md), 68 API y 42 player en rojo esperado. El checkpoint rojo se conserva; [T037–T038](evidence/t037-t038.md) implementan y verifican referencia/player con proveedor simulado.
 [Checkpoint T027–T029](evidence/us1-checkpoint.md). Commits locales; sin push hasta terminar 005.
@@ -40,6 +40,8 @@ pendiente si cambia criterios de evaluación; D10/D13 conservan sus puertas.
 [T049–T050](evidence/t049-t050.md): cliente cerrado, reductor de versiones/tombstones e interfaz de chat manual para alumno y gestor. Pasan 808 unitarias web, 50 E2E reales escritorio/móvil, 931 unitarias API y 6 de privacidad, con lint/build/tipos verdes. No hay actualización automática o socket todavía; siguen T051/T052.
 
 [T051–T052](evidence/t051-t052.md): tickets HTTP uniuso y proxy exacto verificados. Pasan 941 unitarias API, 808 web, 52 HTTP/sync, 50 recorridos reales de navegador, dos sondas de transporte y seis de privacidad. El gateway y la conexión automática siguen pendientes; próximo T053/T054.
+
+[T053–T054](evidence/t053-t054.md): adaptador Socket.IO probado con API/PG reales en montaje explícito aislado y cliente de conexión/sondeo probado con puertos controlados. Pasan 941 unitarias API, 829 web, 65 de integración, 14 E2E afectados y seis de privacidad. El aula sigue manual; faltan admisión y composición de T055/T056.
 
 ## Summary
 
@@ -120,8 +122,8 @@ specs/005-clases-chat/
   evidence/planning-review.{md,json}
 ```
 
-La lista [tasks.md](tasks.md) organiza T001–T086: 50 tareas
-completadas (T001–T038 y T041–T052), 36 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
+La lista [tasks.md](tasks.md) organiza T001–T086: 52 tareas
+completadas (T001–T038 y T041–T054), 34 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
 acredita aceptación funcional. G-V005 exige ensayo real del alcance aprobado.
 
 ### Source Code (repository root)
