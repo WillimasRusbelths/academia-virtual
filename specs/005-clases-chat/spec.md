@@ -26,8 +26,9 @@ T051–T052 verifica [tickets HTTP y proxy exacto](evidence/t051-t052.md); la co
 T053–T054 verifica [adaptador y cliente de conexión por separado](evidence/t053-t054.md); en ese checkpoint faltaba admisión/composición de T055/T056 y el aula continuaba manual.
 T055–T056 verifica [admisión y chat automático integrados](evidence/t055-t056.md); siguiente matriz ampliada y UI de T057/T058.
 T057–T058 verifica [sesión y respuestas tardías](evidence/t057-t058.md); preservación de tombstones/cursor corregida. En ese checkpoint seguían E2E ampliados y carreras T059/T060.
-T059–T060 verifica [recorridos de chat y carreras con barreras](evidence/t059-t060.md); seis E2E nuevos y 25 carreras, sin ampliar funciones de producto. Sigue historial/reinicio y checkpoint US3 T061/T062.
-Índice: 58/86 (T001–T038 y T041–T060; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+T059–T060 verifica [recorridos de chat y carreras con barreras](evidence/t059-t060.md); seis E2E nuevos y 25 carreras, sin ampliar funciones de producto. En ese checkpoint seguía historial/reinicio y checkpoint US3 T061/T062.
+T061–T062 acredita [US3.1–6 y chat/historial con reinicio](evidence/us3-checkpoint.md), FR-010/011/012/015 y SC-004. Moderación, restore, reproducción real y capacidad conservan pendientes.
+Índice: 60/86 (T001–T038 y T041–T062; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
 global siguen parciales. El aula, el reproductor y el chat automático están disponibles; aceptación completa, moderación
 y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.

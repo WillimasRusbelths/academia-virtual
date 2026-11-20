@@ -3,7 +3,7 @@
 2026-11-18. Gestión para docente/admin implementada en T024–T026:
 [pruebas unitarias y navegador con API simulada](../evidence/t024-t026.md).
 T027–T029 verifica [E2E con API real y carreras](../evidence/us1-checkpoint.md).
-T032–T033 incorpora [aula mínima del alumno y video deshabilitado](../evidence/us2-access.md); el chat sigue pendiente. Pulido global/paneles quedan en 006;
+T032–T033 incorpora [aula mínima del alumno y video deshabilitado](../evidence/us2-access.md); el chat de US3 ya está verificado en el [checkpoint T061/T062](../evidence/us3-checkpoint.md). Moderación pendiente. Pulido global/paneles quedan en 006;
 estas pantallas sí requieren teclado, móvil y estados accesibles al entregarse.
 
 ## Navegación por rol

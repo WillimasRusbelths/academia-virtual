@@ -8,7 +8,7 @@ COMMAND descubre referencias propias, revalida topología/autoridad bajo locks y
 solo después lee receipts. T030–T031 añade GROUPS con descubrimiento público,
 locks canónicos y filtrado de derechos antes de contar/paginar; las lecturas de
 clase comparten la conexión y proyección de gestión. [Evidencia](../evidence/t030-t031.md).
-Aula web/chat y su transporte siguen en tareas posteriores.
+Aula/chat y su transporte verificados en [US3 T061–T062](../evidence/us3-checkpoint.md); moderación y restore conservan pendientes.
 
 ## Fronteras públicas
 

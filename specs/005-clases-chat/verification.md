@@ -132,12 +132,12 @@ Permisos, carreras, repetición y estado persistido son parte de cada verificaci
 | US2.5 | **Given** oferta retirada o cambio docente, **When** mantiene matrícula vigente, **Then** conserva su derecho; la gestión de referencia exige responsable actual. Continuación/revocación de la emisión YouTube se opera y registra manualmente. | T030–T040 y T081 | PENDIENTE |
 | US2.6 | **Given** cierre/revocación/deshabilitación, **When** había aula/conexión abierta, **Then** se deniegan entregas propias nuevas y se descartan respuestas y player de la sesión anterior; reproducción externa no se presenta como controlada. | T030–T040 y T081 | PENDIENTE |
 | US2.7 | **Given** finalización de clase, **When** pide nueva referencia desde Academia, **Then** se deniega y el player se retira al detectar el cierre; el responsable detiene YouTube manualmente y registra resultado, sin prometer revocar el enlace. | T030–T040 y T081 | PENDIENTE |
-| US3.1 | **Given** clase en curso y participantes autorizados, **When** uno envía texto válido, **Then** se confirma una sola vez y los demás autorizados de esa clase pueden leerlo con autor visible, rol y orden confirmado. | T041–T062 | PENDIENTE |
-| US3.2 | **Given** referencia de otra clase o matrícula vencida, **When** se intenta conectar, enviar, consultar historial o reconectar, **Then** se deniega sin mensajes ajenos; una conexión ya abierta no mantiene permisos caducados. | T041–T062 | PENDIENTE |
-| US3.3 | **Given** confirmación perdida, **When** se reenvía la misma intención de mensaje, **Then** se recupera el resultado sin duplicarlo; el mismo identificador con otro contenido se rechaza como conflicto. | T041–T062 | PENDIENTE |
-| US3.4 | **Given** desconexión entre mensajes, **When** se reconecta con permiso vigente, **Then** se recuperan confirmados en orden, sin omisiones silenciosas ni duplicados; no se reenvían automáticamente borradores o mensajes de una sesión anterior. | T041–T062 | PENDIENTE |
-| US3.5 | **Given** clase finalizada y matrícula todavía vigente, **When** el alumno abre su chat, **Then** lee historial confirmado y no puede enviar mensajes nuevos. | T041–T062 | PENDIENTE |
-| US3.6 | **Given** texto vacío, excesivo, solo espacios o exceso de frecuencia, **When** se intenta enviar, **Then** se rechaza con mensaje comprensible, sin confirmar ni distribuirlo y permitiendo corregir o esperar según corresponda. | T041–T062 | PENDIENTE |
+| US3.1 | **Given** clase en curso y participantes autorizados, **When** uno envía texto válido, **Then** se confirma una sola vez y los demás autorizados de esa clase pueden leerlo con autor visible, rol y orden confirmado. | T041–T062 | [PROBADO](evidence/us3-checkpoint.md) |
+| US3.2 | **Given** referencia de otra clase o matrícula vencida, **When** se intenta conectar, enviar, consultar historial o reconectar, **Then** se deniega sin mensajes ajenos; una conexión ya abierta no mantiene permisos caducados. | T041–T062 | [PROBADO](evidence/us3-checkpoint.md) |
+| US3.3 | **Given** confirmación perdida, **When** se reenvía la misma intención de mensaje, **Then** se recupera el resultado sin duplicarlo; el mismo identificador con otro contenido se rechaza como conflicto. | T041–T062 | [PROBADO](evidence/us3-checkpoint.md) |
+| US3.4 | **Given** desconexión entre mensajes, **When** se reconecta con permiso vigente, **Then** se recuperan confirmados en orden, sin omisiones silenciosas ni duplicados; no se reenvían automáticamente borradores o mensajes de una sesión anterior. | T041–T062 | [PROBADO](evidence/us3-checkpoint.md) |
+| US3.5 | **Given** clase finalizada y matrícula todavía vigente, **When** el alumno abre su chat, **Then** lee historial confirmado y no puede enviar mensajes nuevos. | T041–T062 | [PROBADO](evidence/us3-checkpoint.md) |
+| US3.6 | **Given** texto vacío, excesivo, solo espacios o exceso de frecuencia, **When** se intenta enviar, **Then** se rechaza con mensaje comprensible, sin confirmar ni distribuirlo y permitiendo corregir o esperar según corresponda. | T041–T062 | [PROBADO](evidence/us3-checkpoint.md) |
 | US4.1 | **Given** mensaje confirmado, **When** un responsable autorizado lo oculta, **Then** los participantes reciben un indicador de mensaje ocultado sin su texto; el cambio también se refleja en posteriores consultas y reconexiones. | T063–T074 | PENDIENTE |
 | US4.2 | **Given** alumno participante, **When** se lo silencia, **Then** se rechazan sus mensajes nuevos desde cualquiera de sus conexiones a esa clase, pero conserva lectura y video si sigue autorizado; se le explica el motivo funcional. | T063–T074 | PENDIENTE |
 | US4.3 | **Given** alumno silenciado, **When** el responsable revierte el silenciamiento, **Then** puede volver a enviar si la clase está en curso y su permiso sigue vigente. | T063–T074 | PENDIENTE |
@@ -220,12 +220,12 @@ presencia de un ID en esta tabla no acredita su implementación.
 | FR-007 | T008, T009, T011, T012, T014, T030, T031, T032, T040, T060 | PENDIENTE |
 | FR-008 | T016, T030, T033, T034, T035, T036, T037, T038, T039, T040, T081 | PENDIENTE |
 | FR-009 | T016, T030, T033, T034, T035, T036, T037, T038, T039, T040, T081 | PENDIENTE |
-| FR-010 | T010, T041, T042, T045, T046, T048, T050, T059 | PENDIENTE |
-| FR-011 | T041, T042, T045, T046, T048, T050, T059, T060, T079 | PENDIENTE |
-| FR-012 | T006, T007, T015, T021, T041, T042, T046, T048, T049, T050, T059, T060 | PENDIENTE |
+| FR-010 | T010, T041, T042, T045, T046, T048, T050, T059 | [PROBADO](evidence/us3-checkpoint.md) |
+| FR-011 | T041, T042, T045, T046, T048, T050, T059, T060, T079 | [PROBADO](evidence/us3-checkpoint.md) |
+| FR-012 | T006, T007, T015, T021, T041, T042, T046, T048, T049, T050, T059, T060 | [PROBADO](evidence/us3-checkpoint.md) |
 | FR-013 | T005, T006, T007, T014, T015, T019, T021, T022, T023, T024, T027, T028, T037, T041, T042, T046, T048, T049, T050, T059, T060, T061, T066, T067, T071 | PENDIENTE |
 | FR-014 | T004, T042, T043, T044, T046, T047, T048, T049, T050, T051, T053, T054, T055, T056, T057, T058, T059, T060, T068, T079 | PENDIENTE |
-| FR-015 | T042, T043, T047, T048, T049, T050, T057, T059, T060, T061 | PENDIENTE |
+| FR-015 | T042, T043, T047, T048, T049, T050, T057, T059, T060, T061 | [PROBADO](evidence/us3-checkpoint.md) |
 | FR-016 | T006, T007, T043, T047, T049, T058, T063, T064, T065, T066, T068, T069, T070, T071, T072 | PENDIENTE |
 | FR-017 | T006, T007, T009, T012, T063, T064, T065, T067, T068, T069, T070, T071, T072 | PENDIENTE |
 | FR-018 | T005, T007, T009, T014, T015, T018, T019, T021, T022, T023, T024, T025, T027, T028, T046, T060, T063, T065, T067, T069, T071, T072 | PENDIENTE |
@@ -237,7 +237,7 @@ presencia de un ID en esta tabla no acredita su implementación.
 | SC-001 | T027, T028, T029 | [PROBADO](evidence/us1-checkpoint.md) |
 | SC-002 | T027, T028, T029, T030, T034, T035, T036, T037, T038, T039, T040, T057, T072 | PENDIENTE |
 | SC-003 | T033, T034, T035, T036, T037, T038, T039, T040, T081 | PENDIENTE |
-| SC-004 | T042, T043, T057, T059, T062 | PENDIENTE |
+| SC-004 | T042, T043, T057, T059, T062 | [PROBADO](evidence/us3-checkpoint.md) |
 | SC-005 | T042, T043, T059, T061, T062, T071, T072, T074 | PENDIENTE |
 | SC-006 | T061, T077, T078, T082 | PENDIENTE |
 | SC-007 | T027, T029, T034, T059, T072, T080, T081 | PENDIENTE |
@@ -275,3 +275,6 @@ T057–T058 (2026-11-20): [sesión y respuestas tardías](evidence/t057-t058.md)
 
 
 T059–T060 (2026-11-20): [recorridos y carreras con barreras](evidence/t059-t060.md), **58/86**. Seis E2E nuevos desktop/móvil; repetición de 18 casos de chat. API/PG/Socket.IO reales con fallos de red controlados. Veinticinco carreras verifican bloqueos PostgreSQL, ambos órdenes y persistencia frente a cambios de acceso/estado y cuota. Pasan 142 integraciones enfocadas, seis de privacidad y lint/build/tipos. Sin cambios de producto/migración o nueva aceptación global. No se repiten unitarias completas, 62 E2E totales o CI; sin video real, WSS o carga. Sigue T061/T062; T039/T040 externos.
+
+
+T061–T062 (2026-11-20): [checkpoint US3](evidence/us3-checkpoint.md), **60/86**. Historial/replay y estados terminales tras reinicio de procesos Node: cinco casos nuevos, 174 integraciones y seis de privacidad. Se acreditan US3.1–6, FR-010/011/012/015 y SC-004; otras filas conservan su pendiente. Muestras RSS/heap/pool/TCP con dos sockets no acreditan carga, costo o 2.500 usuarios. Fuente previa de 18 E2E sin cambios, no repetidos aquí. Restore, moderación, humanos, G-V005, D10/D13 y aceptación global pendientes; T039/T040 externos. Sigue T063/T064: pruebas previas de moderación.

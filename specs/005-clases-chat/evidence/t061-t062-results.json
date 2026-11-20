@@ -1,0 +1,186 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "d41c703",
+  "sourceCommit": "234a47a993f32b4deb7ac71ab5816e9179c8ee91",
+  "block": [
+    "T061",
+    "T062"
+  ],
+  "completedTasks": 60,
+  "totalTasks": 86,
+  "status": "US3_VERIFICADA_HISTORIAL_Y_REINICIO_PROBADOS",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "integration": {
+      "report": "t061-t062-final-matrix.json",
+      "sha256": "d7db20908bd8da52647032bc2f8bcd73a4300d650bd2d08ddce1f5c0506b6018",
+      "passed": 174,
+      "failed": 0,
+      "pending": 0,
+      "suites": {
+        "classes-chat-races.spec.ts": 25,
+        "classes-chat-store.spec.ts": 16,
+        "classes-chat.spec.ts": 45,
+        "classes-history.spec.ts": 5,
+        "classes-session.spec.ts": 8,
+        "classes-socket.spec.ts": 28,
+        "classes-sync.spec.ts": 47
+      }
+    },
+    "privacy": {
+      "report": "t061-t062-final-privacy.json",
+      "sha256": "b9578a34d91f267a3a620e797ee72f6fae34468766fe8b512b35482d5c37f125",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "apiBuild": {
+      "status": "PASS",
+      "report": "t061-t062-final-api-build.log",
+      "sha256": "34fc8f532e8455212c5eeba2f44af8dd0d5a13e2138025e81ecd8272dd2f48fa"
+    },
+    "apiClassesTypes": {
+      "status": "PASS",
+      "report": "t061-t062-final-api-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "apiFocusedLint": {
+      "status": "PASS",
+      "report": "t061-t062-final-api-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initialHistory": {
+      "report": "t061-t062-first-history.json",
+      "sha256": "a7aeb74365c65df9e74b8c9954146e8c11adfaa39f17eb8122cd5342713c58d4",
+      "passed": 3,
+      "failed": 2,
+      "reason": "Dos expectativas del nuevo ensayo exigían 201 para un replay; el contrato devuelve 200 al recuperar un confirmado y 201 al crearlo. Se corrigen solo esas expectativas; no cambia código de producto."
+    },
+    "priorSources": {
+      "filesUnchanged": 30,
+      "checkpoints": [
+        {
+          "artifact": "t055-t056-results.json",
+          "sha256": "37c09fa6af16bd3607302e11dc564cb27993ff6b0db6168d10c14e72d02ec66f",
+          "sourceCommit": "08f861daa31575a094bab5d21b6cb5f4486aa047"
+        },
+        {
+          "artifact": "t057-t058-results.json",
+          "sha256": "16d9460c340cf9be70183ea7a5a74c232a5d8a8143f6155d3b879d4781db458a",
+          "sourceCommit": "1d9ac1348b3436ae3819ec64ab437e1f6093904b"
+        },
+        {
+          "artifact": "t059-t060-results.json",
+          "sha256": "f492434f3d246fa58852879085e96d161fd8e0b21ede3e9e1ab8bb50d67ca7b4",
+          "sourceCommit": "7f3d0a5d611383fb58ec00cef6c489669ef5c1cb"
+        }
+      ]
+    },
+    "browserPriorCheckpoint": {
+      "report": "t059-t060-browser-final-e2e.log",
+      "sha256": "15e2099217022cd3874923ce38c0294174f9cd012723ccee42ea9ee1d0f05e5a",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0,
+      "executedThisBlock": false,
+      "evidence": "t059-t060-results.json",
+      "reason": "Sin cambios en los archivos previamente verificados; 18 casos de chat en escritorio/móvil."
+    },
+    "resourceObservations": {
+      "report": "t061-t062-resources.json",
+      "sha256": "fcad2b9a2dbe765674c48cd7ece58ea0f0231a2f6a95ca366080de719d2f36ff",
+      "scope": "Two authorized class sockets; controlled Node process restart; no load or capacity claim",
+      "samples": [
+        {
+          "phase": "before-restart-without-class-sockets",
+          "observedClassSockets": 0,
+          "sample": {
+            "rssBytes": 163074048,
+            "heapUsedBytes": 51483648,
+            "heapTotalBytes": 76529664,
+            "pool": {
+              "total": 1,
+              "idle": 1,
+              "waiting": 0
+            },
+            "tcpConnections": 2
+          }
+        },
+        {
+          "phase": "before-restart-with-two-class-sockets",
+          "observedClassSockets": 2,
+          "sample": {
+            "rssBytes": 163336192,
+            "heapUsedBytes": 53818360,
+            "heapTotalBytes": 77053952,
+            "pool": {
+              "total": 1,
+              "idle": 1,
+              "waiting": 0
+            },
+            "tcpConnections": 4
+          }
+        },
+        {
+          "phase": "after-restart-without-class-sockets",
+          "observedClassSockets": 0,
+          "sample": {
+            "rssBytes": 159961088,
+            "heapUsedBytes": 52849808,
+            "heapTotalBytes": 76529664,
+            "pool": {
+              "total": 1,
+              "idle": 1,
+              "waiting": 0
+            },
+            "tcpConnections": 2
+          }
+        }
+      ]
+    }
+  },
+  "acceptance": {
+    "scenarios": [
+      "US3.1",
+      "US3.2",
+      "US3.3",
+      "US3.4",
+      "US3.5",
+      "US3.6"
+    ],
+    "requirements": [
+      "FR-010",
+      "FR-011",
+      "FR-012",
+      "FR-015"
+    ],
+    "criteria": [
+      "SC-004"
+    ],
+    "scope": "Automatización propia de chat; no aceptación del spec completo, video, moderación, restauración, humanos o capacidad."
+  },
+  "sourceHashes": {
+    "apps/api/tests/integration/classes-history.spec.ts": "0379e5646b76cb48fa667e806a1cc31c00907b0420ce3fca3749061894f09b46",
+    "apps/api/tests/support/classes-process.mjs": "1e9085709b731684e33cccd27603c6929f2e67b3084097b186b166c1c68eb3eb",
+    "apps/api/tests/support/classes-process.ts": "de1a3379561f0b44b589966e0456aeafb5c7fad8d5980c8e6947168afec4d66e"
+  },
+  "limits": [
+    "Proceso Node separado con composición HTTP/Socket.IO productiva de clases, esquema de ensayo y reloj SQL. Workers ajenos pausados como en us1Http; no es un ensayo del main de producción o despliegue VPS.",
+    "Reinicio ordenado SIGTERM con salida 0 y PID distinto; no se apaga PostgreSQL, fuerza crash, restaura copia ni invalidan accesos restaurados. SC-006 permanece pendiente.",
+    "Ocultación de un mensaje se prepara como hecho SQL; su proyección/tombstone persiste pero no acepta comandos o UI de moderación de T063–T074.",
+    "Ausencia de avisos en replay observada en ventana quieta de 200 ms junto con fingerprint durable idéntico; no es un SLA de latencia.",
+    "Muestras puntuales RSS/heap/pool/TCP de dos procesos Node, con máximo observado de dos sockets de clase; TCP incluye keep-alive HTTP. No se mide pico, duración de carga, throughput, WAL/BD, generador externo, reproducción o costo.",
+    "Se reutiliza el checkpoint previo de 18 E2E con 30 archivos fuente verificados sin cambios; no se repiten navegador, unitarias completas, integración total o CI en este bloque.",
+    "15.000 cuentas y 2.500 concurrentes siguen siendo metas no alcanzadas. D10/D13 y presupuesto S/300 pendientes; T039/T040 externos. Sin publicación o implementación 006/007."
+  ]
+}

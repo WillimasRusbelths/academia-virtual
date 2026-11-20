@@ -190,3 +190,6 @@ T057–T058 (2026-11-20): [sesión y respuestas tardías](evidence/t057-t058.md)
 
 
 T059–T060 (2026-11-20): [recorridos y carreras con barreras](evidence/t059-t060.md), **58/86**. Seis E2E nuevos desktop/móvil; repetición de 18 casos de chat. API/PG/Socket.IO reales con fallos de red controlados. Veinticinco carreras verifican bloqueos PostgreSQL, ambos órdenes y persistencia frente a cambios de acceso/estado y cuota. Pasan 142 integraciones enfocadas, seis de privacidad y lint/build/tipos. Sin cambios de producto/migración o nueva aceptación global. No se repiten unitarias completas, 62 E2E totales o CI; sin video real, WSS o carga. Sigue T061/T062; T039/T040 externos.
+
+
+T061–T062 (2026-11-20): [checkpoint US3](evidence/us3-checkpoint.md), **60/86**. Historial/replay y estados terminales tras reinicio de procesos Node: cinco casos nuevos, 174 integraciones y seis de privacidad. Se acreditan US3.1–6, FR-010/011/012/015 y SC-004; otras filas conservan su pendiente. Muestras RSS/heap/pool/TCP con dos sockets no acreditan carga, costo o 2.500 usuarios. Fuente previa de 18 E2E sin cambios, no repetidos aquí. Restore, moderación, humanos, G-V005, D10/D13 y aceptación global pendientes; T039/T040 externos. Sigue T063/T064: pruebas previas de moderación.
