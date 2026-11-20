@@ -74,10 +74,12 @@ import { ClassesModule } from './modules/classes/classes.module.js';
 import { createClassesVideo } from './modules/classes/application/video.js';
 import { createClassesVideoStore, createClassVideoAccess } from './modules/classes/infrastructure/video-access.js';
 import { createClassChatStore } from './modules/classes/infrastructure/chat-store.js';
+import { createClassChatQueries } from './modules/classes/infrastructure/chat-queries.js';
+import { createClassesChat } from './modules/classes/application/chat.js';
 
 export const CLASSES_FOUNDATION = 'CLASSES_FOUNDATION';
 /** Shared transaction, management and authorized metadata/video reads.
- * SEND is scoped; history, HTTP chat and moderation await their dedicated tasks. */
+ * Chat reads and SEND share current authority; moderation awaits its tasks. */
 export function createClassesFoundation(_environment: Environment, pool: Parameters<typeof createClassesTransaction>[0]) {
   const sessions = new PostgresSessionStore(pool);
   const transaction = createClassesTransaction(pool, {
@@ -97,12 +99,13 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
     const capabilities: ClassesCapabilities = Object.freeze({ decision: context.decision,
       queries: Object.freeze({ groups: queries.groups, group: queries.group, sessions: queries.sessions, session: queries.session, command: store.command }),
       commands: store.commands,
-      chat: Object.freeze({ send: createClassChatStore(context).send, history: unavailable, changes: unavailable }),
+      chat: Object.freeze({ send: createClassChatStore(context).send, ...createClassChatQueries(context) }),
       moderation: Object.freeze({ hide: unavailable, mute: unavailable, unmute: unavailable }),
       video: createClassVideoAccess(context), audit: createClassCommandStore(context).audit });
     return apply(capabilities);
   });
-  return Object.freeze({ run, transaction, queries: createClassesQueries(transaction), management: createClassesCommands(createClassesManagementStore(transaction)), video: createClassesVideo(createClassesVideoStore(transaction)) });
+  return Object.freeze({ run, transaction, queries: createClassesQueries(transaction), management: createClassesCommands(createClassesManagementStore(transaction)),
+    video: createClassesVideo(createClassesVideoStore(transaction)), chat: createClassesChat({ run }) });
 }
 
 export const MATERIALS_FOUNDATION = 'MATERIALS_FOUNDATION';
@@ -141,7 +144,7 @@ export class AppModule {
     const classes = createClassesFoundation(environment, database.pool);
     return { module: AppModule,
       imports: [AuthorizationModule.forRoot(sessions,cookie),
-        ClassesModule.forRoot(classes.management, classes.queries, classes.video),
+        ClassesModule.forRoot(classes.management, classes.queries, classes.video, classes.chat),
         MaterialsModule.forRoot(materials, materials.receiveContent, materials.readContent),
         EnrollmentModule.forRoot(new EnrollmentPrices(createEnrollmentPriceStore(database.pool,academicAuthorization,createCourseReferenceParticipant)),
           createEnrollmentQueries(database.pool,academicAuthorization,createReservationOfferingParticipant),createReservationAdmission(database.pool,academicAuthorization),

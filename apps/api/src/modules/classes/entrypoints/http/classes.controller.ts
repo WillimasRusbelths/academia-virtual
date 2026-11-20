@@ -7,6 +7,8 @@ import type { ClassesManagement } from '../../application/commands.js';
 import { CLASSES_READ } from '../../application/queries.js';
 import type { ClassesReadQueries } from '../../application/queries.js';
 import { ClassError } from '../../public/errors.js';
+import { CLASSES_CHAT } from '../../application/chat.js';
+import type { ClassesChatApplication } from '../../application/chat.js';
 
 type ActorRequest = Request & { actor: SessionActor };
 function closedQuery(input: unknown) {
@@ -32,7 +34,27 @@ function readQuery(request: ActorRequest, input: unknown, paginated = false, fil
 @SetMetadata(ACCESS_POLICY, CLASSES_MANAGEMENT_POLICY)
 export class ClassesController {
   constructor(@Inject(CLASSES_MANAGEMENT) private readonly management: ClassesManagement,
-    @Inject(CLASSES_READ) private readonly reads: ClassesReadQueries) {}
+    @Inject(CLASSES_READ) private readonly reads: ClassesReadQueries,
+    @Inject(CLASSES_CHAT) private readonly chat: ClassesChatApplication) {}
+  @Get('sessions/:classId/messages')
+  @SetMetadata(ACCESS_POLICY, CLASSES_PARTICIPATION_POLICY)
+  async messages(@Req() request: ActorRequest, @Param('classId') id: string, @Query() query: unknown) {
+    if (request.body !== undefined) throw new ClassError('VALIDATION_ERROR');
+    return { data: await this.chat.history(request.actor, id, query) };
+  }
+  @Get('sessions/:classId/changes')
+  @SetMetadata(ACCESS_POLICY, CLASSES_PARTICIPATION_POLICY)
+  async changes(@Req() request: ActorRequest, @Param('classId') id: string, @Query() query: unknown) {
+    if (request.body !== undefined) throw new ClassError('VALIDATION_ERROR');
+    return { data: await this.chat.changes(request.actor, id, query) };
+  }
+  @Post('sessions/:classId/messages')
+  @SetMetadata(ACCESS_POLICY, CLASSES_PARTICIPATION_POLICY)
+  async send(@Req() request: ActorRequest, @Param('classId') id: string, @Body() input: unknown, @Query() query: unknown,
+    @Res({ passthrough: true }) response: Response) {
+    closedQuery(query); const data = await this.chat.send(request.actor, id, input);
+    response.status(data.command.replayed ? 200 : 201); return { data };
+  }
   @Get('groups')
   @SetMetadata(ACCESS_POLICY, CLASSES_PARTICIPATION_POLICY)
   async groups(@Req() request: ActorRequest, @Query() query: unknown) {

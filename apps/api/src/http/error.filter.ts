@@ -104,7 +104,8 @@ export class SafeErrorFilter implements ExceptionFilter {
     const classRoute = classesRoute(request.method, template), classFamily = classesFamily(template);
     const classManager = request.actor?.role === 'ADMIN' || request.actor?.role === 'TEACHER';
     const classAudience = classManager || request.actor?.role === 'STUDENT'
-      && ['POST /classes/sessions/:classId/messages', 'GET /classes/sessions/:classId/changes'].includes(`${request.method} ${template}`);
+      && ['POST /classes/sessions/:classId/messages', 'GET /classes/sessions/:classId/messages',
+        'GET /classes/sessions/:classId/changes'].includes(`${request.method} ${template}`);
     if (error instanceof ClassError) {
       if (classFamily) {
         code = error.code;

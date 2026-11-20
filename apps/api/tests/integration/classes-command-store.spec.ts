@@ -21,7 +21,10 @@ test('foundation composes authorized unconfigured video and keeps future handler
     await expect(capability.video.access(f.otherLive.id)).rejects.toMatchObject({ code: 'NOT_FOUND' });
     expect(await capability.queries.session(f.live.id)).toMatchObject({ id: f.live.id, state: 'LIVE' });
     await expect(capability.queries.session(f.otherLive.id)).rejects.toMatchObject({ code: 'NOT_FOUND' });
-    await expect(capability.chat.history(f.live.id, { limit: 20 })).rejects.toMatchObject({ code: 'TEMPORARILY_UNAVAILABLE' });
+    const history = await capability.chat.history(f.live.id, { limit: 20 });
+    expect(history.items.map(message => message.id)).toEqual([f.message.id, f.secondMessage.id]);
+    expect(history.highWatermark).toBe('2');
+    await expect(capability.moderation.hide(f.live.id, randomUUID(), { commandId: randomUUID() })).rejects.toMatchObject({ code: 'TEMPORARILY_UNAVAILABLE' });
   });
 });
 function input(commandId = randomUUID()): ClassCommandAppend {

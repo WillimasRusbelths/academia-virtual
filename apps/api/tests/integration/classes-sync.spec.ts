@@ -128,3 +128,51 @@ test('SY20 sequence and cursor values above Number.MAX_SAFE_INTEGER retain exact
   expect(row.messageSeq).toBe('9007199254741001');expect(s.highWatermark).toBe(row.messageSeq);expect(s.items[0].messageSeq).toBe(row.messageSeq);
   expect(d.nextCursor).toBe(row.messageSeq);expect(d.items[0].eventSeq).toBe(row.messageSeq);
 });
+
+test('SY21 snapshots and old SEND events project the current minimal author',async()=>{
+  await message();const original=(await fixture.f.pool.query('SELECT name FROM "User" WHERE id=$1',[fixture.f.student.userId])).rows[0].name;
+  try{
+    await fixture.f.pool.query('UPDATE "User" SET name=$2 WHERE id=$1',[fixture.f.student.userId,'Autor actualizado ficticio']);
+    const s=await snapshot(),d=await delta();
+    expect(s.items[0].author).toEqual({id:fixture.f.student.userId,name:'Autor actualizado ficticio',role:'STUDENT'});
+    expect(d.items[0]).toMatchObject({type:'MESSAGE_SENT',message:{author:s.items[0].author}});
+    expect(Object.keys(s.items[0].author).sort()).toEqual(['id','name','role']);
+  }finally{await fixture.f.pool.query('UPDATE "User" SET name=$2 WHERE id=$1',[fixture.f.student.userId,original]);}
+});
+
+test('SY22 old mute events use the current restriction and a final filtered page still advances to H',async()=>{
+  await fixture.mute(classId,fixture.f.student.userId);
+  await fixture.f.pool.query('UPDATE "ClassSession" SET "lastEventSeq"=2 WHERE id=$1',[classId]);
+  await fixture.f.pool.query(`UPDATE "ClassStudentRestriction" SET muted=false,revision=2,"lastEventSeq"=2,"updatedAt"=clock_timestamp() WHERE "classId"=$1 AND "studentId"=$2`,[classId,fixture.f.student.userId]);
+  await fixture.f.pool.query(`INSERT INTO "ClassChange" ("classId","eventSeq",type,"actorId","targetStudentId",revision,"occurredAt") VALUES ($1,2,'STUDENT_UNMUTED',$2,$3,2,clock_timestamp())`,[classId,fixture.f.teacher.userId,fixture.f.student.userId]);
+  const d=await delta();expect(d.items).toHaveLength(2);
+  for(const item of d.items)expect(item).toMatchObject({restriction:{muted:false,revision:'2',viewVersion:'2'}});
+  await fixture.mute(classId,fixture.f.secondStudent.userId);
+  expect(await delta('2',1)).toEqual({items:[],nextCursor:'3',highWatermark:'3',hasMore:false});
+});
+
+test('SY23 old video change events expose only the current reference revision, never its ID',async()=>{
+  const actor=(await new PostgresSessionStore(fixture.f.pool).lookup(fixture.f.teacher.secret))!;
+  const api=createClassesFoundation(fixture.f.environment,fixture.f.pool);
+  const {randomUUID}=await import('node:crypto');
+  await api.video.setReference(actor,classId,{commandId:randomUUID(),expectedRevision:'0',videoId:'abcdefghijk'});
+  await api.video.setReference(actor,classId,{commandId:randomUUID(),expectedRevision:'1',videoId:null});
+  const d=await delta();expect(d.items).toHaveLength(2);
+  for(const item of d.items)expect(item).toMatchObject({type:'VIDEO_REFERENCE_CHANGED',revision:'2'});
+  expect(JSON.stringify(d)).not.toContain('abcdefghijk');
+});
+
+test('SY24 history orders bigint columns numerically across digit boundaries on every page',async()=>{
+  const rows=[];for(let i=0;i<12;i++)rows.push(await message());
+  const recent=await snapshot('limit=4');expect(recent.items.map(m=>m.id)).toEqual(rows.slice(8).map(m=>m.id));
+  expect(recent.nextBeforeSeq).toBe('9');
+  const older=await snapshot(`limit=4&beforeSeq=${recent.nextBeforeSeq}`);
+  expect(older.items.map(m=>m.id)).toEqual(rows.slice(4,8).map(m=>m.id));expect(older.nextBeforeSeq).toBe('5');
+});
+
+test('SY25 delta orders bigint event columns numerically without omitting events after pagination',async()=>{
+  for(let i=0;i<12;i++)await message();
+  const first=await delta('0',10);expect(first.items.map(m=>m.eventSeq)).toEqual(Array.from({length:10},(_,i)=>(i+1).toString()));
+  expect(first).toMatchObject({nextCursor:'10',highWatermark:'12',hasMore:true});
+  const rest=await delta(first.nextCursor,10);expect(rest.items.map(m=>m.eventSeq)).toEqual(['11','12']);expect(rest.hasMore).toBe(false);
+});
