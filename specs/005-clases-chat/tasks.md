@@ -1,7 +1,7 @@
 # Tareas: clases en vivo y chat por grupo — 005
 
 **Fecha**: 2026-11-17, America/Lima. **Rama**: `feat/005-clases-chat`.
-**Estado**: 56/86 completadas: T001–T038 y T041–T058; chat automático, confirmación/recuperación e historial verificados con API/PG reales en escritorio/móvil. Matriz de sesión y respuestas tardías verificadas; E2E ampliados, carreras y moderación pendientes. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
+**Estado**: 58/86 completadas: T001–T038 y T041–T060; chat automático, confirmación/recuperación e historial verificados con API/PG reales en escritorio/móvil. Matriz de sesión y respuestas tardías verificadas; E2E ampliados y carreras con barreras verificados; historial/reinicio y moderación pendientes. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
 Las 44 pruebas de dominio y 55 HTTP de T018–T019 ya pasan con T020–T023; su checkpoint previo se conserva.
 T027–T029 acredita US1.1–3/5/6, FR-001–FR-003 y SC-001. US1.4 y la historia global siguen parciales por chat/video pendientes.
 T032–T033 incorpora el aula mínima del alumno y video deshabilitado: [evidencia](evidence/us2-access.md). Chat, reproducción real y demás FR/SC conservan sus pendientes.
@@ -74,8 +74,9 @@ T051–T052: [tickets y proxy exacto](evidence/t051-t052.md) verificados; gatewa
 T053–T054: [adaptador y cliente de conexión](evidence/t053-t054.md) probados por separado; falta admisión/composición principal.
 T055–T056: [admisión y chat automático integrados](evidence/t055-t056.md), 183 integraciones y 56 E2E completos; 12 afectados repetidos al final.
 T057–T058: [sesión y respuestas tardías verificadas](evidence/t057-t058.md); preservación de tombstones/cursor corregida y once nuevas regresiones web.
-Siguiente bloque local: **T059–T060**, E2E ampliados de dos grupos/conexiones y carreras con barreras. T051–T056 habilitan el transporte. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
-El aula permite consultas y chat automático autorizados; faltan E2E ampliados, carreras, moderación, ensayo de video real y aceptación de recorridos completos.
+T059–T060: [recorridos y carreras con barreras verificados](evidence/t059-t060.md), seis E2E nuevos y 25 carreras.
+Siguiente bloque local: **T061–T062**, historial/replay/reinicio y checkpoint de US3 con sus límites. T051–T056 habilitan el transporte. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
+El aula permite consultas y chat automático autorizados; faltan historial/reinicio, checkpoint de US3, moderación, ensayo de video real y aceptación de recorridos completos.
 Actualizar el índice vigente con `node ops/specs/update-005-coverage.mjs --write`;
 el validador de adopción anterior conserva su checkpoint de cero tareas ejecutadas.
 
@@ -171,8 +172,8 @@ Prueba independiente con clases ficticias LIVE sin necesitar video.
 - [x] T056 [US3] Componer servidor/cierre ordenado en `apps/api/src/app.module.ts`, `apps/api/src/main.ts` y `apps/api/src/modules/classes/classes.module.ts`; conectar antes de listen y cerrar sockets antes de BD; integrar generación de cuenta/logout/abort en `apps/web/src/app/session.tsx` y aula. FR-006/014/021. Tras T055.
 - [x] T057 [US3] Ejecutar matriz HTTP/socket de T042–T044 y pruebas de no renovación por GET changes/GET video/POST tickets, inactividad real/absoluta y BD caída en `apps/api/tests/integration/classes-session.spec.ts`; comprobar contenido denegado con socket abierto y aceptación intencional previa intacta. FR-006/014/015/021; SC-002/004. Tras T056.
 - [x] T058 [US3] Escribir/ejecutar UI con respuestas tardías/snapshot viejo/tombstone, generación cambiada, logout fallido, historial y foco en `apps/web/src/features/classes/chat-state.test.ts` y `apps/web/src/features/classes/chat.test.tsx`; ninguna respuesta anterior restaura texto ocultado o borrador de otra sesión. FR-014/016/021. Tras T057.
-- [ ] T059 [US3] Ejecutar E2E de dos grupos, dos conexiones, historial finalizado, caída/reconexión e intención incierta en `apps/web/tests/e2e/classes-chat.spec.ts`; comprobar desktop/móvil y teclado sin confundir simulación de señal con reproducción real. FR-010–FR-015/021/023; SC-004/005/007 parcial. Tras T058.
-- [ ] T060 [US3] Añadir/ejecutar carreras con barreras en `apps/api/tests/integration/classes-chat-races.spec.ts`: dos cuentas, cuota simultánea, finalize/revoke/reassign/cancel/fin exacto contra envío/lectura; verificar ambos órdenes, sin deadlock de promoción o efecto duplicado, estado persistido final. FR-006/007/011–FR-015/018. Tras T059.
+- [x] T059 [US3] Ejecutar E2E de dos grupos, dos conexiones, historial finalizado, caída/reconexión e intención incierta en `apps/web/tests/e2e/classes-chat.spec.ts`; comprobar desktop/móvil y teclado sin confundir simulación de señal con reproducción real. FR-010–FR-015/021/023; SC-004/005/007 parcial. Tras T058.
+- [x] T060 [US3] Añadir/ejecutar carreras con barreras en `apps/api/tests/integration/classes-chat-races.spec.ts`: dos cuentas, cuota simultánea, finalize/revoke/reassign/cancel/fin exacto contra envío/lectura; verificar ambos órdenes, sin deadlock de promoción o efecto duplicado, estado persistido final. FR-006/007/011–FR-015/018. Tras T059.
 - [ ] T061 [US3] Verificar lectura sin nuevos envíos al finalizar y denegación al vencer matrícula en `apps/api/tests/integration/classes-history.spec.ts`; replay anterior autorizado no emite otra vez ni consume cuota, terminal no reabre tras reinicio. FR-013/015/022; US3.5; SC-005/006 parcial. Tras T060.
 - [ ] T062 [US3] Registrar resultados y límites de chat/Socket.IO en `specs/005-clases-chat/evidence/us3-checkpoint.md` y `specs/005-clases-chat/verification.md`; incluir protocolo real, pérdida de avisos, matriz y recursos observados, sin afirmar 2.500 activos. FR-023; SC-004/005/008 parcial. Tras T061.
 

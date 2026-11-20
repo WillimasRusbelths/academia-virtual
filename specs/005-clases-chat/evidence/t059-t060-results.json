@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "a8980ed",
+  "sourceCommit": "7f3d0a5d611383fb58ec00cef6c489669ef5c1cb",
+  "block": [
+    "T059",
+    "T060"
+  ],
+  "completedTasks": 58,
+  "totalTasks": 86,
+  "status": "E2E_CHAT_Y_CARRERAS_CON_BARRERAS_VERIFICADOS",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "integration": {
+      "report": "t059-t060-api-final-matrix.json",
+      "sha256": "8a552214dbd009b2fd6a4081ab709934f1b0883dab75321591601cc8aeae36de",
+      "passed": 142,
+      "failed": 0,
+      "pending": 0,
+      "suites": {
+        "classes-chat-races.spec.ts": 25,
+        "classes-chat-store.spec.ts": 16,
+        "classes-chat.spec.ts": 45,
+        "classes-management-races.spec.ts": 9,
+        "classes-sync.spec.ts": 47
+      }
+    },
+    "privacy": {
+      "report": "t059-t060-api-final-privacy.json",
+      "sha256": "4e81b1e910a95d7393af9a820e55fd416625c3fa53161c3c9819cf6e1975f921",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "browserFirst": {
+      "report": "t059-t060-browser-first-e2e.log",
+      "sha256": "682172b7806c28fda7cbb1eabf484f80b6da70f44c7896b4a18ed7953351b7aa",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0
+    },
+    "browserFinal": {
+      "report": "t059-t060-browser-final-e2e.log",
+      "sha256": "15e2099217022cd3874923ce38c0294174f9cd012723ccee42ea9ee1d0f05e5a",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0
+    },
+    "apiBuild": {
+      "status": "PASS",
+      "report": "t059-t060-api-final-api-build.log",
+      "sha256": "34fc8f532e8455212c5eeba2f44af8dd0d5a13e2138025e81ecd8272dd2f48fa"
+    },
+    "apiClassesTypes": {
+      "status": "PASS",
+      "report": "t059-t060-api-final-api-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "apiFocusedTestLint": {
+      "status": "PASS",
+      "report": "t059-t060-api-final-api-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "webBuild": {
+      "status": "PASS",
+      "report": "t059-t060-browser-first-web-build.log",
+      "sha256": "19c68b9ccb4b93ff5383cef59cc489e231c260c260385d35d65552ca0f2053d1"
+    },
+    "webLint": {
+      "status": "PASS",
+      "report": "t059-t060-browser-first-web-lint.log",
+      "sha256": "cf3f7ae7b60362c052317aa0266c49bcaa648cb3d87bb4f85e9b7c6ad3f0c4c3"
+    },
+    "webClassesTypes": {
+      "status": "PASS",
+      "report": "t059-t060-browser-first-web-types.log",
+      "sha256": "a8839cb9654b906706d6ea7af9aba209e1b396c2607a3394137539819011547c"
+    },
+    "initialIntegration": {
+      "report": "t059-t060-api-first-matrix.json",
+      "sha256": "77d6c212655a7a9e90641eb1ef72739c63aa244b839c1dbb6e8cadf24b3b9a3c",
+      "passed": 129,
+      "failed": 13,
+      "reason": "La limpieza de la fixture intentaba reabrir un grupo CANCELLED. El trigger terminal lo rechazó y contaminó casos posteriores. Se descarta el esquema de esos casos tras comprobar huella financiera y se crea otro; no se relajan triggers ni reglas."
+    }
+  },
+  "sourceHashes": {
+    "apps/api/tests/integration/classes-chat-races.spec.ts": "fa0be294570ae975dee01920af94e096a5197a3284cf9480f9cfe2c51965fc8c",
+    "apps/web/playwright.classes.config.ts": "37a3fd6da7785986c2d0c3cfe94dc413ec095f463ade5ebd690923c76173dc5b",
+    "apps/web/tests/e2e/classes-chat.spec.ts": "32ee21e4087965c54450c6cc66c34d52af1bb23c4567c5463a18737f6324966b"
+  },
+  "limits": [
+    "Cambios de esta pasada: pruebas y configuración que las incluye; sin código de producto nuevo, migraciones o cambios financieros.",
+    "El navegador utiliza API/PG/Socket.IO reales; pérdida de respuesta/aviso y cierre de conexión son fallos deliberados controlados. Video externo no ensayado.",
+    "Carreras en el coordinador/persistencia reales, con barreras y pg_blocking_pids. Reasignación/cancelación/revocación/reloj se preparan como hechos SQL bajo locks; no aceptan la validación de comandos de esos propietarios.",
+    "Finalización sí usa el store/comando real. Tiempo de matrícula controlado en SQL: decisión a fin−1 μs, límite exacto y nueva petición a fin+1 μs; no se altera Enrollment.",
+    "Los 18 E2E finales contienen los seis nuevos ya observados en el primer ensayo; no son 24 casos únicos. No se repiten los 62 E2E totales ni toda integración, CI o unitarias completas en este bloque.",
+    "T061/T062 siguen pendientes para historial/reinicio y checkpoint US3. Sin aceptación global FR/SC, observación humana, WSS, carga, video real o producción. T039/T040 externos; 006/007 sin iniciar."
+  ]
+}
