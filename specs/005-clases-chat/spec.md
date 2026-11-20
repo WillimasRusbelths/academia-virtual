@@ -28,7 +28,7 @@ T055–T056 verifica [admisión y chat automático integrados](evidence/t055-t05
 T057–T058 verifica [sesión y respuestas tardías](evidence/t057-t058.md); preservación de tombstones/cursor corregida. En ese checkpoint seguían E2E ampliados y carreras T059/T060.
 T059–T060 verifica [recorridos de chat y carreras con barreras](evidence/t059-t060.md); seis E2E nuevos y 25 carreras, sin ampliar funciones de producto. En ese checkpoint seguía historial/reinicio y checkpoint US3 T061/T062.
 T061–T062 acredita [US3.1–6 y chat/historial con reinicio](evidence/us3-checkpoint.md), FR-010/011/012/015 y SC-004. Moderación, restore, reproducción real y capacidad conservan pendientes.
-Índice: 60/86 (T001–T038 y T041–T062; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+Índice: 62/86 (T001–T038 y T041–T064; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
 global siguen parciales. El aula, el reproductor y el chat automático están disponibles; aceptación completa, moderación
 y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
@@ -472,3 +472,6 @@ y límites definidos en la hoja de ruta y contrastados con la rúbrica D10 antes
 de aceptación. El tráfico de la academia se mide separado del video externo.
 Nada de ello se presenta como alcanzado por cerrar este documento ni modifica
 retroactivamente especificaciones o resultados anteriores.
+
+
+T063–T064 (2026-11-20): [pruebas previas de moderación](evidence/t063-t064.md), **62/86**. 23 reglas puras, 18 casos HTTP/PG y 17 UI escritos en rojo esperado por funciones/rutas/vista ausentes. Regresión previa: 948 unitarias API, 846 web, 116 integraciones y seis de privacidad; lint/build/tipos aprobados. No se acredita US4 ni se cambia la aceptación FR/SC. Sin E2E o CI nuevo; los comandos unitarios normales incluyen los contratos rojos. Siguiente bloque: **T065–T066**, reglas y ocultación transaccional. T039/T040, humanos, restore, D10/D13 y aceptación global conservan pendientes.

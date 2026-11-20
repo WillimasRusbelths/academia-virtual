@@ -1,7 +1,7 @@
 # Tareas: clases en vivo y chat por grupo — 005
 
 **Fecha**: 2026-11-17, America/Lima. **Rama**: `feat/005-clases-chat`.
-**Estado**: 60/86 completadas: T001–T038 y T041–T062; chat automático, confirmación/recuperación e historial verificados con API/PG reales en escritorio/móvil. Matriz de sesión y respuestas tardías verificadas; US3 verificada en automatización propia; moderación y verificaciones transversales pendientes. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
+**Estado**: 62/86 completadas: T001–T038 y T041–T064; chat automático, confirmación/recuperación e historial verificados con API/PG reales en escritorio/móvil. Matriz de sesión y respuestas tardías verificadas; US3 verificada en automatización propia; moderación y verificaciones transversales pendientes. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
 Las 44 pruebas de dominio y 55 HTTP de T018–T019 ya pasan con T020–T023; su checkpoint previo se conserva.
 T027–T029 acredita US1.1–3/5/6, FR-001–FR-003 y SC-001. US1.4 y US1 global siguen parciales por reproducción real y aceptación transversal pendientes.
 T032–T033 incorpora el aula mínima del alumno y video deshabilitado: [evidencia](evidence/us2-access.md). Ese checkpoint conserva sus pendientes históricos; la aceptación actual de chat figura en T061–T062.
@@ -76,7 +76,8 @@ T055–T056: [admisión y chat automático integrados](evidence/t055-t056.md), 1
 T057–T058: [sesión y respuestas tardías verificadas](evidence/t057-t058.md); preservación de tombstones/cursor corregida y once nuevas regresiones web.
 T059–T060: [recorridos y carreras con barreras verificados](evidence/t059-t060.md), seis E2E nuevos y 25 carreras.
 T061–T062: [historial/reinicio y checkpoint de US3](evidence/us3-checkpoint.md), cinco casos nuevos y 174 integraciones. US3.1–6, FR-010/011/012/015 y SC-004 acreditados; resto mantiene pendientes.
-Siguiente bloque local: **T063–T064**, pruebas previas de moderación (reglas/API/PG y UI). T051–T056 habilitan el transporte. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
+T063–T064: [pruebas previas de moderación](evidence/t063-t064.md), 23 reglas, 18 HTTP y 17 UI en rojo esperado; regresión previa verde, sin aceptación de US4.
+Siguiente bloque local: **T065–T066**, reglas y ocultación transaccional. T051–T056 habilitan el transporte. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
 El aula permite consultas y chat automático autorizados; faltan moderación, verificaciones transversales, ensayo de video real y aceptación completa del spec.
 Actualizar el índice vigente con `node ops/specs/update-005-coverage.mjs --write`;
 el validador de adopción anterior conserva su checkpoint de cero tareas ejecutadas.
@@ -184,8 +185,8 @@ Objetivo: ocultar/silenciar/rehabilitar sin cambiar cuenta/matrícula u otra cla
 Prueba independiente: dos alumnos/conexiones, ocultación y restricción persisten
 tras reconectar; otra clase no hereda silencio; FINISHED permite ocultar.
 
-- [ ] T063 [P] [US4] Escribir reglas y matriz PG/HTTP en `apps/api/src/modules/classes/domain/moderation.test.ts` y `apps/api/tests/integration/classes-moderation.spec.ts`: ocultación irreversible, sin original incluso moderador, silencio solo alumno vigente/LIVE, rehabilitación, revisión obsoleta/NO_CHANGE y responsable actual. FR-016–FR-020; US4.1–US4.5. Tras T062.
-- [ ] T064 [P] [US4] Escribir UI de moderación en `apps/web/src/features/classes/moderation.test.tsx`: confirmaciones/foco, ocultación sin restore, silencio legible al propio alumno y objetivo de conversación autorizada sin roster global o causas privadas. FR-016/017/019/021. Tras T062.
+- [x] T063 [P] [US4] Escribir reglas y matriz PG/HTTP en `apps/api/src/modules/classes/domain/moderation.test.ts` y `apps/api/tests/integration/classes-moderation.spec.ts`: ocultación irreversible, sin original incluso moderador, silencio solo alumno vigente/LIVE, rehabilitación, revisión obsoleta/NO_CHANGE y responsable actual. FR-016–FR-020; US4.1–US4.5. Tras T062.
+- [x] T064 [P] [US4] Escribir UI de moderación en `apps/web/src/features/classes/moderation.test.tsx`: confirmaciones/foco, ocultación sin restore, silencio legible al propio alumno y objetivo de conversación autorizada sin roster global o causas privadas. FR-016/017/019/021. Tras T062.
 - [ ] T065 [US4] Implementar reglas en `apps/api/src/modules/classes/domain/moderation.ts`: restricción PK(classId,studentId), muted/revision/updatedBy/updatedAt/lastEventSeq, no silenciar responsables, ocultación en LIVE/FINISHED; rehabilitar y silenciar solo LIVE, sin cambiar cuenta/derecho. FR-016/017/018. Tras T063–T064.
 - [ ] T066 [US4] Implementar ocultación transaccional en `apps/api/src/modules/classes/infrastructure/moderation-store.ts`: hiddenAt/hiddenBy/hiddenEventSeq como «Nulos o terna completa», original interno inmutable, evento/receipt/auditoría juntos y sin texto original en replay/delta/consulta de moderador. FR-013/016/019/020. Tras T065.
 - [ ] T067 [US4] Implementar silencio/rehabilitación en `apps/api/src/modules/classes/infrastructure/restriction-store.ts`: bloquear alumno objetivo en orden de cuentas, revalidar matrícula/rol/clase/gestor, revisión esperada 0 si inexistente/≥1 persistida, NO_CHANGE idempotente; todas sus conexiones obedecen sin bloquear lectura/video autorizados. FR-006/013/017/018. Tras T066.

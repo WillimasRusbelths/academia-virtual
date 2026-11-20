@@ -278,3 +278,6 @@ T059–T060 (2026-11-20): [recorridos y carreras con barreras](evidence/t059-t06
 
 
 T061–T062 (2026-11-20): [checkpoint US3](evidence/us3-checkpoint.md), **60/86**. Historial/replay y estados terminales tras reinicio de procesos Node: cinco casos nuevos, 174 integraciones y seis de privacidad. Se acreditan US3.1–6, FR-010/011/012/015 y SC-004; otras filas conservan su pendiente. Muestras RSS/heap/pool/TCP con dos sockets no acreditan carga, costo o 2.500 usuarios. Fuente previa de 18 E2E sin cambios, no repetidos aquí. Restore, moderación, humanos, G-V005, D10/D13 y aceptación global pendientes; T039/T040 externos. Sigue T063/T064: pruebas previas de moderación.
+
+
+T063–T064 (2026-11-20): [pruebas previas de moderación](evidence/t063-t064.md), **62/86**. 23 reglas puras, 18 casos HTTP/PG y 17 UI escritos en rojo esperado por funciones/rutas/vista ausentes. Regresión previa: 948 unitarias API, 846 web, 116 integraciones y seis de privacidad; lint/build/tipos aprobados. No se acredita US4 ni se cambia la aceptación FR/SC. Sin E2E o CI nuevo; los comandos unitarios normales incluyen los contratos rojos. Siguiente bloque: **T065–T066**, reglas y ocultación transaccional. T039/T040, humanos, restore, D10/D13 y aceptación global conservan pendientes.

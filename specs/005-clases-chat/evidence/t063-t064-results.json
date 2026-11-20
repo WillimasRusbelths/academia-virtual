@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "d83cbc6",
+  "sourceCommit": "2b78c748da3e951de58d0e06e8887067aac256c0",
+  "block": [
+    "T063",
+    "T064"
+  ],
+  "completedTasks": 62,
+  "totalTasks": 86,
+  "status": "PRUEBAS_PREVIAS_DE_MODERACION_EN_ROJO_ESPERADO",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "domain-red": {
+      "report": "t063-t064-domain-red.json",
+      "sha256": "0b2d5a29ae2226dd4b0b1238b1b68a9274f22a34c9353c0e2c6dd3456d62516d",
+      "passed": 0,
+      "failed": 23,
+      "pending": 0,
+      "expectedFailureGate": "T065 pending:"
+    },
+    "http-red": {
+      "report": "t063-t064-http-red.json",
+      "sha256": "4bc07897e61e704c744068fbacf217e728cf998a3b9aa9f9956c9c7d4a797ee9",
+      "passed": 0,
+      "failed": 18,
+      "pending": 0,
+      "expectedFailureGate": "T069 pending:"
+    },
+    "web-red": {
+      "report": "t063-t064-web-red.json",
+      "sha256": "f71144fa754e321770a08330f4f0b81598d69256b5f6c65011dedfb096968eb6",
+      "passed": 0,
+      "failed": 17,
+      "pending": 0,
+      "expectedFailureGate": "T070 pending:"
+    },
+    "api-unit": {
+      "report": "t063-t064-api-unit.json",
+      "sha256": "89410c9c5e0f2dbe7a240a36952024f0871756b33d99c29e88ae9d923d22cc81",
+      "passed": 948,
+      "failed": 0,
+      "pending": 0,
+      "expectedFailureGate": null
+    },
+    "web-unit": {
+      "report": "t063-t064-web-unit.json",
+      "sha256": "b2df67a8f63e60a4c66a5158a6c07815ffd18846df08fc2e6905a3a6cc424af1",
+      "passed": 846,
+      "failed": 0,
+      "pending": 0,
+      "expectedFailureGate": null
+    },
+    "matrix": {
+      "report": "t063-t064-matrix.json",
+      "sha256": "90a12e158ce6861e8f7115b05b69f745a91bdf7570f2562a54081916eedcbcd9",
+      "passed": 116,
+      "failed": 0,
+      "pending": 0,
+      "expectedFailureGate": null
+    },
+    "privacy": {
+      "report": "t063-t064-privacy.json",
+      "sha256": "7b1548ede18ee3e23e59d3c544b623268a0c1d32aec2386045a8e99b459dd9d2",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "expectedFailureGate": null
+    }
+  },
+  "sourceHashes": {
+    "apps/api/src/modules/classes/domain/moderation.test.ts": "c4e93f9b80cb422d38d40129a173e7f19542bfc3a99c9043b73fac22bd4b1a2c",
+    "apps/api/tests/integration/classes-moderation.spec.ts": "e420034211fdf06bb3c15bc547d6fd57700256953630c0ca6efd586463254aa8",
+    "apps/web/src/features/classes/moderation.test.tsx": "bb3bf14fa2bc35cf621f5584eb219369ef5fbabe84add2d18610d247e041fd01"
+  },
+  "limitations": [
+    "No se implementan T065–T070. Las aserciones posteriores a las puertas positivas de moderación no se alcanzan; no prueban autorización, atomicidad ni UI funcional.",
+    "Los comandos unitarios normales incluyen las pruebas nuevas y permanecen en rojo; excluirlas solo delimita la regresión anterior, no declara CI verde.",
+    "El foco se especifica por un puerto del controlador y markup estático; teclado, foco DOM, móvil y reconexión requieren T072. No se ejecutan E2E en esta pasada.",
+    "Primer typecheck web falló por dist API antiguo dentro del contenedor. Repetición genera Prisma y compila API antes de typecheck, que pasa sin modificar producto.",
+    "US3 conserva su evidencia; US4, FR-016/017 y SC-005 pendientes. Video real T039/T040, restore, humanos, D10/D13, carga 15.000/2.500 y costo siguen pendientes."
+  ]
+}
