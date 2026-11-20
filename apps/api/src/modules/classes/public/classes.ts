@@ -6,6 +6,7 @@
 export { normalizeClassTexts, prepareClassSession, transitionClassSession } from '../domain/class-session.js';
 export { normalizeClassMessageText, prepareClassMessage } from '../domain/message.js';
 export { checkClassMessageQuota } from '../domain/message-limits.js';
+export { hideClassMessage, transitionClassRestriction } from '../domain/moderation.js';
 import type { ClassState, ClassTexts } from '../domain/class-session.js';
 export type { ClassState, ClassTexts } from '../domain/class-session.js';
 export type UUID = string;

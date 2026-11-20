@@ -63,7 +63,7 @@ test.each(['PREPARED','FINISHED','CANCELLED'] as const)('MD10 restriction comman
 test.each(['ADMIN','TEACHER'] as const)('MD11 never restricts a responsible %s',targetRole=>{
   expect(()=>transition(null,{operation:'MUTE',expectedRevision:'0'},{...context,targetRole})).toThrow(expect.objectContaining({code:'NOT_FOUND'}));
 });
-test.each(['00','-1','1.0','9223372036854775808'])('MD12 rejects malformed expected revision %s',expectedRevision=>{
+test.each(['00','-1','1.0','9223372036854775808','1\n',' 1','1 ','0\n'])('MD12 rejects malformed expected revision %s',expectedRevision=>{
   expect(()=>transition(null,{operation:'MUTE',expectedRevision})).toThrow(expect.objectContaining({code:'VALIDATION_ERROR'}));
 });
 test('MD13 revision exhaustion cannot wrap or mutate an existing restriction',()=>{
@@ -71,4 +71,21 @@ test('MD13 revision exhaustion cannot wrap or mutate an existing restriction',()
 });
 test('MD14 a clock behind the restriction fails safely',()=>{
   expect(()=>transition(restriction,{operation:'UNMUTE',expectedRevision:restriction.revision},{...context,at:restriction.updatedAt-1n})).toThrow(expect.objectContaining({code:'TEMPORARILY_UNAVAILABLE'}));
+});
+test('MD15 cross-class messages and restrictions, or another target student, cannot be changed',()=>{
+  expect(()=>hide(message,{...context,classId:'other'})).toThrow(expect.objectContaining({code:'NOT_FOUND'}));
+  for(const c of [{...context,classId:'other'},{...context,studentId:'other'}])expect(()=>transition(restriction,{operation:'UNMUTE',expectedRevision:restriction.revision},c)).toThrow(expect.objectContaining({code:'NOT_FOUND'}));
+});
+test.each([{hiddenAt:at,hiddenBy:null,hiddenEventSeq:null},{hiddenAt:null,hiddenBy:'teacher',hiddenEventSeq:'2'}])('MD16 an incomplete hidden triple is not a valid NO_CHANGE: %#',fields=>{
+  expect(()=>hide({...message,...fields})).toThrow(expect.objectContaining({code:'TEMPORARILY_UNAVAILABLE'}));
+});
+test('MD17 hidden and restriction NO_CHANGE reject a regressive clock without changing attribution',()=>{
+  const hidden=hide().resource;expect(()=>hide(hidden,{...context,at:at-1n})).toThrow(expect.objectContaining({code:'TEMPORARILY_UNAVAILABLE'}));
+  expect(()=>transition(restriction,{operation:'MUTE',expectedRevision:restriction.revision},{...context,at:restriction.updatedAt-1n})).toThrow(expect.objectContaining({code:'TEMPORARILY_UNAVAILABLE'}));
+});
+test('MD18 new effects require a sequence newer than their resource; NO_CHANGE needs no free sequence',()=>{
+  expect(()=>hide(message,{...context,eventSeq:'1'})).toThrow(expect.objectContaining({code:'CLASS_STATE_CONFLICT'}));
+  expect(()=>transition(restriction,{operation:'UNMUTE',expectedRevision:restriction.revision},{...context,eventSeq:restriction.lastEventSeq})).toThrow(expect.objectContaining({code:'CLASS_STATE_CONFLICT'}));
+  const maximum={...restriction,revision:'9223372036854775807',lastEventSeq:'9223372036854775807'};
+  expect(transition(maximum,{operation:'MUTE',expectedRevision:maximum.revision},{...context,eventSeq:maximum.lastEventSeq})).toEqual({result:'NO_CHANGE',resource:maximum});
 });
