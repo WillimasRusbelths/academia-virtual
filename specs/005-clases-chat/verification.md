@@ -284,3 +284,6 @@ T063–T064 (2026-11-20): [pruebas previas de moderación](evidence/t063-t064.md
 
 
 T065–T066 (2026-11-20): [reglas y ocultación transaccional](evidence/t065-t066.md), **64/86**. 32 reglas puras y 16 casos de persistencia HIDE con coordinador/PG reales; 980 unitarias API, 116 integraciones de regresión y seis de privacidad aprobadas; lint/build/tipos verdes. Sin aplicación/rutas/UI de moderación: 18 contratos HTTP siguen en rojo esperado, 17 UI previos pendientes. No se amplía aceptación US4/FR/SC ni se repiten web/E2E/CI. Siguiente **T067–T068**, persistencia de silencio/rehabilitación y composición de moderación/proyecciones. Pendientes externos y aceptación global conservados.
+
+
+T067–T068 (2026-11-20): [restricciones y composición](evidence/t067-t068.md), **66/86**. Silencio/rehabilitación scoped y aplicación HIDE/MUTE/UNMUTE integrados; replay/GET commands, proyecciones actuales y avisos vacíos tras COMMIT. Pasan 980 unitarias API, 25 integraciones nuevas, 215 casos de regresión consolidados y seis de privacidad; lint/build/tipos aprobados. Rutas POST y UI pendientes: 18 contratos HTTP en rojo esperado y 17 UI previos sin repetir. No se amplía aceptación US4/FR/SC ni se repiten web/E2E/CI. Siguiente **T069–T070**, rutas y controles web. Pendientes externos y aceptación global conservados.

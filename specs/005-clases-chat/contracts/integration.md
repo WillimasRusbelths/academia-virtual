@@ -118,3 +118,6 @@ ClassVideoReference se gestiona con clase UPDATE y revisión independiente, ledg
 evento/auditoría conjuntos. Cambiar/retirar asociación no controla la cuenta YouTube
 o señal externa. Deltas no incluyen ID de video a alumnos; notifican revisión para
 invalidar player y consultar referencia autorizada LIVE. [Contrato](video.md).
+
+
+T067/T068: [restricciones y composición verificadas](../evidence/t067-t068.md). STUDENT y COMMAND de restricción descubren/bloquean también al objetivo y revalidan elegibilidad/matrícula antes de emitir contexto. Usuarios devuelve solo booleano interno. HIDE/MUTE/UNMUTE están en el puerto de aplicación con avisos vacíos tras COMMIT; replay/lookup/delta proyectan estado actual. Rutas POST y UI siguen T069/T070; sin aceptación global.
