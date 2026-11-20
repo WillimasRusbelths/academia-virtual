@@ -94,6 +94,8 @@ ningún FR/SC adicional aprobado y sin CI verde. Este checkpoint se conserva.
 
 Avance T037–T038 (2026-11-19): [referencia y reproductor implementados](evidence/t037-t038.md), 38/86. Pruebas locales: 895 unitarias API, 73 HTTP de video, 155 de regresión API, seis de privacidad, 767 unitarias web y 42 E2E escritorio/móvil. API y PG reales; proveedor de video simulado. Se verifican revisión independiente, replay, rollback, concurrencia, permisos, sondeo pasivo, CSP/referrer, retirada y callbacks tardíos. El ensayo real, G-V005, T039/T040 y SC-003/007 conservan sus pendientes; no es CI ni evidencia de reproducción externa real.
 
+Avance T041–T042 (2026-11-20): [pruebas previas de chat](evidence/t041-t042.md), 40/86 (T001–T038 y T041–T042). Dominio: 36 fallos esperados por funciones ausentes; HTTP: 45 fallos esperados en la puerta positiva GET messages. No se alcanzan las negativas funcionales ni la comprobación de efectos. Lint/build/tipos pasan; las 895 unitarias previas, 63 regresiones seleccionadas y 6 de privacidad pasan. No se declara chat implementado, CI verde ni nuevos FR/SC aceptados. T039/T040 conservan su pendiente externo por confirmación del responsable; sigue T043/T044.
+
 ## Estados y evidencia
 
 Cada fila empieza PENDIENTE. Cambiar a PROBADO solo con commit, configuración

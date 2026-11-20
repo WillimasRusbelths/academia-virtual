@@ -5,6 +5,8 @@ prueba; no producción. Este archivo no habilita una emisión, no registra una c
 disponible ni acredita SC-003/007. Rigen [contrato](../contracts/video.md),
 [G-V005](../video-gate.md) y el consentimiento específico de este ensayo.
 
+Actualización 2026-11-20: el responsable confirma «Todavía no; conservar pendiente y avanzar con el chat». Cuenta/contenido/participación del ensayo real siguen sin confirmar. T037/T038 ya tienen verificación local con proveedor simulado; la comprobación real de R01–R10 no se sustituye por ella.
+
 ## Antes de ejecutar T039/T081
 
 - [ ] T037/T038 implementadas; contratos de API/player en verde, CSP y cabeceras
@@ -36,7 +38,7 @@ que dependan de personas, cuenta, contenido o entorno real.
 El titular prepara una fuente ficticia reconocible, por ejemplo una tarjeta con
 contador y texto de ensayo; no se genera ni publica señal desde este protocolo.
 La cuenta emisora se opera fuera de Academia. El gestor asociará únicamente el ID
-mediante la futura interfaz, sin URL/HTML/streamKey. Usar etiquetas de referencia
+mediante la interfaz de gestión, sin URL/HTML/streamKey. Usar etiquetas de referencia
 en la evidencia, nunca el ID/enlace real en documentos versionados.
 
 Registrar fecha/zona, versión/commit de web y API, origen saneado, navegador y

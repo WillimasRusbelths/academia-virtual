@@ -9,14 +9,14 @@ permanece en 005; esta hoja no sustituye specify/plan/tasks de los futuros specs
 Actualización de implementación (2026-11-19): T001–T017 de 005 completadas
 (base, contratos/persistencia, fixtures, permisos/participantes y fundamentos).
 T018–T019 conserva el checkpoint de escritura; sus suites ya pasan con T020–T023.
-El índice alcanza 38/86: gestión y aula mínima del alumno probadas con API real;
+El índice alcanza 40/86 (T001–T038 y T041–T042; T039/T040 pendientes): gestión y aula mínima del alumno probadas con API real;
 El checkpoint T033 conserva sus 32 E2E de gestión/alumno; no se repiten en T036.
 FR-001–FR-003 y SC-001 acreditados; US1 global sigue parcial por chat/video.
 T032–T033 verifica consulta y video deshabilitado; T034–T035 verifica adopción/contrato.
 T036 escribe 68 casos API y 42 player en rojo esperado y prepara el ensayo.
 T037/T038 implementa referencia/player y verifica los controles propios con API/PG reales y proveedor simulado. T039/T040 conserva el ensayo y aceptación real pendientes. No hay CI ni emisión real. Trabajo local,
-sin push hasta terminar 005. [Último bloque](../../specs/005-clases-chat/evidence/t037-t038.md). [Resultados](../../specs/005-clases-chat/evidence/t005-t007.md).
-Clases/chat y su aceptación siguen pendientes; no se inició 006/007.
+sin push hasta terminar 005. [Último bloque](../../specs/005-clases-chat/evidence/t041-t042.md). [Resultados](../../specs/005-clases-chat/evidence/t005-t007.md).
+T041/T042 prepara 36 pruebas puras y 45 HTTP de chat con rojo esperado, sin implementación todavía. El 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo de video y autorizó continuar el chat; siguen T043/T044. Clases/chat y su aceptación siguen pendientes; no se inició 006/007.
 
 ## Secuencia y dependencias
 
@@ -31,7 +31,7 @@ pendientes de evidencia real. Validación académica pendiente si afecta evaluac
 
 | Incremento | Alcance y salida exigida | Qué puede avanzar sin esperar otras brechas |
 | --- | --- | --- |
-| 005 — Clases en vivo y chat por grupo | [Spec, plan y tareas preparados](../../specs/005-clases-chat/spec.md); T001–T038 completadas; gestión/aula/referencia/player verificadas localmente con proveedor simulado; chat y ensayo de reproducción real pendientes | Gestión/chat pueden avanzar sin cuenta/señal de ensayo YouTube; el enlace externo compartible no se presenta como video protegido |
+| 005 — Clases en vivo y chat por grupo | [Spec, plan y tareas preparados](../../specs/005-clases-chat/spec.md); T001–T038 y T041–T042 completadas; gestión/aula/referencia/player verificadas con proveedor simulado y pruebas previas de chat escritas; chat funcional y ensayo de reproducción real pendientes | Gestión/chat pueden avanzar sin cuenta/señal de ensayo YouTube; el enlace externo compartible no se presenta como video protegido |
 | 006 — Pulido de la aplicación | Revisión de paneles por rol, clasificación de consultas y brechas; alcance final acotado, diseño coherente y regresión de pantallas anteriores/005 operativas | Pulir pantallas existentes y componentes comunes aunque una tarjeta de clases o función nueva siga pendiente |
 | 007 — Despliegue y validación del MVP | Spec separado para entorno de pruebas, seguridad/configuración, migración/recuperación, costo, recorridos e integraciones y volumen/carga | Preparar documentación y pruebas aisladas; no contratar/publicar ni acreditar el MVP completo con funciones o puertas sin validar |
 

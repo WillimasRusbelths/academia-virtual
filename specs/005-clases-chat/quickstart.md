@@ -31,6 +31,8 @@ T005–T007 implementan contratos/puertos, pruebas SQL y migración 0010:
 [evidencia](evidence/t005-t007.md). Las fixtures compartidas y la gestión de API
 están verificadas, junto con las lecturas de grupos/sesiones; chat y su transporte aún pendientes. La persistencia no acredita reproducción real.
 
+T041–T042 escribe [contratos previos de chat](evidence/t041-t042.md): `message.test.ts` y `classes-chat.spec.ts`. Las suites normales los ejecutan; actualmente fallan explícitamente por funciones de T045 y rutas de T048 aún ausentes. No omitirlos ni interpretar el 404 de una ruta sin handler como permiso denegado probado. T043/T044 prepara las pruebas de sincronización/transporte antes de implementar.
+
 ## Preparación segura
 
 Usar Node/npm y lockfile existentes, PostgreSQL 16 y el

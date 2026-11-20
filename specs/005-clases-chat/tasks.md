@@ -1,7 +1,7 @@
 # Tareas: clases en vivo y chat por grupo — 005
 
 **Fecha**: 2026-11-17, America/Lima. **Rama**: `feat/005-clases-chat`.
-**Estado**: 38/86 completadas: T001–T038; referencia y reproductor verificados localmente con proveedor simulado. Trabajo local, sin push hasta terminar 005.
+**Estado**: 40/86 completadas: T001–T038 y T041–T042; referencia/player verificados localmente y pruebas previas de chat escritas con rojo esperado. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
 Las 44 pruebas de dominio y 55 HTTP de T018–T019 ya pasan con T020–T023; su checkpoint previo se conserva.
 T027–T029 acredita US1.1–3/5/6, FR-001–FR-003 y SC-001. US1.4 y la historia global siguen parciales por chat/video pendientes.
 T032–T033 incorpora el aula mínima del alumno y video deshabilitado: [evidencia](evidence/us2-access.md). Chat, reproducción real y demás FR/SC conservan sus pendientes.
@@ -65,7 +65,8 @@ T027–T029: [gestión con E2E real y carreras](evidence/us1-checkpoint.md).
 T034–T035: [aprobación y contrato de video revisados](evidence/t034-t035.md), sin emisión ni player implementados.
 T036: [68 contratos API y 42 del player escritos, con rojo esperado](evidence/t036.md); no se declara implementación o CI verde.
 T037–T038: [implementación y verificación local](evidence/t037-t038.md), API/PG reales y proveedor simulado.
-Siguiente bloque: **T039–T040**, integración/ensayo y aceptación; la parte de emisión real sigue pendiente de cuenta/contenido/entorno autorizados.
+T041–T042: [contratos previos de texto/cuota y envío/recuperación](evidence/t041-t042.md), con rojo esperado por T045/T048 pendientes.
+Siguiente bloque local: **T043–T044**, pruebas de sincronización/historial y sockets. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
 El aula mínima ya permite consultas autorizadas; todavía faltan chat y ensayo de video real y sus recorridos completos.
 Actualizar el índice vigente con `node ops/specs/update-005-coverage.mjs --write`;
 el validador de adopción anterior conserva su checkpoint de cero tareas ejecutadas.
@@ -144,8 +145,8 @@ dependencia. US2/SC-003 solo se aceptan con evidencia real del ensayo.
 Objetivo: intercambio autorizado y persistido, reconexión e historial de solo lectura.
 Prueba independiente con clases ficticias LIVE sin necesitar video.
 
-- [ ] T041 [P] [US3] Escribir dominio de mensajes/cuota en `apps/api/src/modules/classes/domain/message.test.ts`: «Texto trim 1–1000, original interno inmutable», Unicode/control, límite 10 nuevos por usuario/clase en `(t−10 s,t]`, múltiples conexiones, ocultos cuentan, replay no cuenta. FR-010–FR-013; US3.1/US3.3/US3.6. Tras T033.
-- [ ] T042 [P] [US3] Escribir pruebas PG/HTTP de confirmación/replay/COMMIT incierto en `apps/api/tests/integration/classes-chat.spec.ts`: efecto/messageSeq/eventSeq/receipt atómicos, cero mensajes ajenos, LIVE para intención nueva y replay previamente confirmado en FINISHED con lectura vigente. FR-010–FR-015; SC-004/005. Tras T033.
+- [x] T041 [P] [US3] Escribir dominio de mensajes/cuota en `apps/api/src/modules/classes/domain/message.test.ts`: «Texto trim 1–1000, original interno inmutable», Unicode/control, límite 10 nuevos por usuario/clase en `(t−10 s,t]`, múltiples conexiones, ocultos cuentan, replay no cuenta. FR-010–FR-013; US3.1/US3.3/US3.6. Tras T033.
+- [x] T042 [P] [US3] Escribir pruebas PG/HTTP de confirmación/replay/COMMIT incierto en `apps/api/tests/integration/classes-chat.spec.ts`: efecto/messageSeq/eventSeq/receipt atómicos, cero mensajes ajenos, LIVE para intención nueva y replay previamente confirmado en FINISHED con lectura vigente. FR-010–FR-015; SC-004/005. Tras T033.
 - [ ] T043 [P] [US3] Escribir pruebas de snapshot/delta/historial y cambios filtrados en `apps/api/tests/integration/classes-sync.spec.ts`: watermark coherente, after≥0/limit 1–100 (50), hasMore/cursor, evento de ocultación sin SEND posterior, beforeSeq no avanza cursor global, proyección actual sin payload original. FR-014–FR-016/019; SC-004/005. Tras T033.
 - [ ] T044 [P] [US3] Escribir pruebas con socket.io-client real en `apps/api/tests/integration/classes-socket.spec.ts`: Origin/Upgrade, cookie y ticket ligado/uniuso/TTL, dos conexiones, cuota de plazas, revocación/vencimiento con socket abierto, sin texto en avisos o renovación por tráfico de fondo. FR-006/014/019/021. Tras T033.
 - [ ] T045 [US3] Implementar reglas puras en `apps/api/src/modules/classes/domain/message.ts` y `apps/api/src/modules/classes/domain/message-limits.ts`; conteo uniforme y ventana móvil sobre confirmados con reloj μs y rechazo seguro al retroceder. FR-010/011. Tras T041–T044.
