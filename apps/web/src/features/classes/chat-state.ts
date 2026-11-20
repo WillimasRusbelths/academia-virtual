@@ -17,8 +17,9 @@ export function mergeChatMessages(current:readonly ChatMessage[],incoming:readon
 }
 const newer=<T extends {readonly viewVersion:string}>(old:T|null|undefined,next:T)=>old&&BigInt(old.viewVersion)>BigInt(next.viewVersion)?old:next;
 export function applyChatSnapshot(state:ChatData,page:ChatSnapshot,older=false):ChatData {
+  const keepCursor=older||(state.cursor!==undefined&&BigInt(page.highWatermark)<BigInt(state.cursor));
   return Object.freeze({...state,messages:mergeChatMessages(state.messages,page.items),session:newer(state.session,page.session),
-    cursor:older?state.cursor:page.highWatermark,nextBeforeSeq:page.nextBeforeSeq,hasOlder:page.hasOlder,hasMoreChanges:older?state.hasMoreChanges:false,
+    cursor:keepCursor?state.cursor:page.highWatermark,nextBeforeSeq:page.nextBeforeSeq,hasOlder:page.hasOlder,hasMoreChanges:keepCursor?state.hasMoreChanges:false,
     ownRestriction:page.ownRestriction?newer(state.ownRestriction,page.ownRestriction):state.ownRestriction});
 }
 export function applyChatChanges(state:ChatData,page:ChatChanges):ChatData {

@@ -93,3 +93,56 @@ test('429 retains the draft and honors Retry-After without scheduling a POST',as
     await vi.advanceTimersByTimeAsync(11000);expect(request.mock.calls.filter(c=>c[1]?.method==='POST')).toHaveLength(1);controller.dispose();
   }finally{vi.useRealTimers();}
 });
+
+const hiddenChange=()=>{const {text:_,...base}=chatMessage();void _;return {items:[{type:'MESSAGE_HIDDEN',eventSeq:'2',occurredAt:chatAt,
+  message:{...base,hidden:true,viewVersion:'2'}}],nextCursor:'2',highWatermark:'2',hasMore:false};};
+
+test.each(['CURSOR','ERROR'] as const)('explicit snapshot recovery after %s never reveals text already hidden by an applied delta',async mode=>{
+  const {request,controller}=setup();await controller.refresh();request.mockResolvedValueOnce(hiddenChange());await controller.synchronize(new AbortController().signal);
+  if(mode==='ERROR'){request.mockRejectedValueOnce(new Error('temporary'));await controller.refresh();request.mockResolvedValueOnce(chatSnapshot());}
+  else request.mockRejectedValueOnce(new ApiFailure(409,'CHAT_SYNC_REQUIRED','resync')).mockResolvedValueOnce(chatSnapshot());
+  await controller.refresh();expect(controller.snapshot().data.messages[0]).not.toHaveProperty('text');
+  expect(controller.snapshot().data.cursor).toBe('2');controller.dispose();
+});
+
+test('an old SEND acknowledgement confirms the intention without restoring text hidden while it was in flight',async()=>{
+  const {request,controller}=setup();await controller.refresh();
+  const delta=pending<unknown>();request.mockImplementationOnce(()=>delta.promise as never);const sync=controller.synchronize(new AbortController().signal);
+  controller.draft('Pregunta');const ack=pending<unknown>();request.mockImplementationOnce(()=>ack.promise as never);const send=controller.send();
+  delta.resolve(hiddenChange());await sync;ack.resolve(result());await send;
+  expect(controller.snapshot().delivery).toBe('CONFIRMED');expect(controller.snapshot().data.messages[0]).not.toHaveProperty('text');controller.dispose();
+});
+
+test('late history of a retired account cannot populate either its disposed controller or the next account',async()=>{
+  const generation=new AbortController(),request=vi.fn<ApiClient['request']>().mockResolvedValue(chatSnapshot({items:[chatMessage('3')],highWatermark:'3',hasOlder:true,nextBeforeSeq:'3'}));
+  const old=createChatController(createChatApi({request:request as ApiClient['request']},'STUDENT',generation.signal),chatClassId);
+  await old.refresh();old.draft('Cuenta anterior');const wait=pending<unknown>();
+  request.mockImplementationOnce(()=>wait.promise as never);const previous=old.refresh(true);generation.abort();
+  const current=setup();await current.controller.refresh();current.controller.draft('Cuenta actual');
+  wait.resolve(chatSnapshot({items:[chatMessage('1',{text:'Texto de la cuenta anterior'})],highWatermark:'3'}));await previous;
+  expect(old.snapshot()).toMatchObject({phase:'DISPOSED',draft:'',data:{messages:[]}});
+  expect(current.controller.snapshot().draft).toBe('Cuenta actual');expect(current.controller.snapshot().data.messages.map(m=>m.messageSeq)).toEqual(['1']);
+  current.controller.dispose();
+});
+
+test('denial while a POST is pending discards its late acknowledgement, draft and command identity',async()=>{
+  const {request,controller}=setup();await controller.refresh();controller.draft('No restaurar');
+  const wait=pending<unknown>();request.mockImplementationOnce(()=>wait.promise as never);const send=controller.send();controller.invalidate();
+  wait.resolve(result());await send;
+  expect(controller.snapshot()).toMatchObject({phase:'DENIED',draft:'',delivery:'IDLE',data:{messages:[]}});
+  expect(controller.snapshot().commandId).toBeUndefined();controller.dispose();
+});
+
+test('a passive response cancelled by explicit refresh cannot overwrite the newer tombstone',async()=>{
+  const {request,controller}=setup();await controller.refresh();const wait=pending<unknown>();request.mockImplementationOnce(()=>wait.promise as never);
+  const sync=controller.synchronize(new AbortController().signal),cancelled=expect(sync).rejects.toMatchObject({code:'TEMPORARILY_UNAVAILABLE'});
+  request.mockResolvedValueOnce(hiddenChange());await controller.refresh();wait.resolve(emptyChanges);await cancelled;
+  expect(controller.snapshot().data.cursor).toBe('2');expect(controller.snapshot().data.messages[0]).not.toHaveProperty('text');controller.dispose();
+});
+
+test('a new class controller starts empty after leaving a class with an uncertain message',async()=>{
+  const previous=setup();await previous.controller.refresh();previous.controller.draft('Intención anterior');
+  previous.request.mockRejectedValueOnce(new Error('lost'));await previous.controller.send();previous.controller.dispose();
+  const next=setup();await next.controller.refresh();expect(next.controller.snapshot()).toMatchObject({draft:'',delivery:'IDLE'});
+  expect(next.controller.snapshot().commandId).toBeUndefined();expect(next.request.mock.calls.every(c=>c[1]?.method!=='POST')).toBe(true);next.controller.dispose();
+});

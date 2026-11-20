@@ -77,7 +77,7 @@ export function createChatController(api:ChatApi,classId:string,options:{readonl
       try{
         const data=await execute(async scoped=>{
           if(older){if(!state.data.hasOlder||!state.data.nextBeforeSeq)return state.data;return applyChatSnapshot(state.data,await scoped.history(classId,state.data.nextBeforeSeq),true);}
-          if(state.data.cursor===undefined||state.phase==='ERROR')return applyChatSnapshot(emptyChat(),await scoped.history(classId));
+          if(state.data.cursor===undefined||state.phase==='ERROR')return applyChatSnapshot(state.data,await scoped.history(classId));
           try{
             let data=state.data;
             for(let page=0;page<10;page++){
@@ -86,7 +86,7 @@ export function createChatController(api:ChatApi,classId:string,options:{readonl
             }
             return data;
           }
-          catch(e){if(e instanceof ApiFailure&&e.code==='CHAT_SYNC_REQUIRED')return applyChatSnapshot(emptyChat(),await scoped.history(classId));throw e;}
+          catch(e){if(e instanceof ApiFailure&&e.code==='CHAT_SYNC_REQUIRED')return applyChatSnapshot(state.data,await scoped.history(classId));throw e;}
         });
         if(active())update({...state,busy:false,phase:'READY',data,notice:data.hasMoreChanges?'Quedan cambios por consultar. Pulsa Actualizar chat para continuar.':'Conversación actualizada.'});
       }catch(e){if(!active())return;if(denied(e))deny();else update({...state,busy:false,phase:'ERROR',notice:'No se pudo actualizar el chat. Vuelve a consultar.'});}
