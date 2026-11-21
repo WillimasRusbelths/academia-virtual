@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "eslint src tests playwright.config.ts playwright.academic-offering.config.ts playwright.enrollment.config.ts playwright.materials.config.ts playwright.classes.config.ts vite.config.ts eslint.config.js",
+    "lint": "eslint src tests playwright*.config.ts vite.config.ts eslint.config.js",
     "typecheck:enrollment": "tsc -p tsconfig.enrollment.json",
     "typecheck:materials": "tsc -p tsconfig.materials.json",
     "typecheck:classes": "tsc -p tsconfig.classes.json",

@@ -63,10 +63,15 @@ jobs:
           docker compose exec -T api npm exec --workspace apps/api -- tsc -p tsconfig.materials.json
           docker compose exec -T api npm run typecheck:materials --workspace @academia/web
       - name: Integración - API y PostgreSQL
-        run: docker compose exec -T api npm run test:integration
+        # Incluye todas las suites classes-* (HTTP, carreras, Socket.IO y auditoría).
+        # No sustituir por la suite enfocada: mantener la regresión 001–004.
+        run: |
+          docker compose exec -T api npm run probe:generate
+          docker compose exec -T api npm run db:generate
+          docker compose exec -T api npm run test:integration --workspace @academia/api -- --maxWorkers=1
       - name: Tipos - clases, soportes y configuración
         run: |
-          docker compose exec -T api npm exec --workspace apps/api -- tsc -p tsconfig.classes.json
+          docker compose exec -T api npm run typecheck:classes --workspace @academia/api
           docker compose exec -T api npm run typecheck:classes --workspace @academia/web
       - name: Compatibilidad - Argon2 y SMTP
         run: docker compose exec -T api npm run test:crypto-mail
@@ -125,7 +130,8 @@ jobs:
         run: >-
           docker compose --profile tests run --rm --no-deps browser-tests
           npm run test:e2e:materials --workspace @academia/web
-      - name: E2E - gestión de clases
+      # API/PG y Socket.IO reales; player doble local, sin emisión YouTube externa.
+      - name: E2E - clases, chat y moderación (video simulado)
         run: >-
           docker compose --profile tests run --rm --no-deps browser-tests
           npm run test:e2e:classes --workspace @academia/web
