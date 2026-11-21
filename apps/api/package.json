@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "eslint src tests eslint.config.js",
+    "lint": "eslint src tests vitest.config.ts eslint.config.js",
     "build": "tsc -p tsconfig.json",
     "typecheck:classes": "tsc -p tsconfig.classes.json",
     "dev": "npm run build && node dist/src/main.js",
-    "test:unit": "vitest run tests/architecture src/modules",
+    "test:unit": "vitest run tests/architecture tests/contracts src/modules",
     "test:integration": "vitest run tests/compatibility/runtime.spec.ts tests/compatibility/postgres.spec.ts tests/integration",
     "test:integration:classes": "vitest run tests/integration/classes- --maxWorkers=1",
     "test:smoke": "vitest run tests/compatibility/runtime.spec.ts",
