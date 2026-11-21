@@ -102,3 +102,9 @@ test('MU13 conversation author names remain inert in confirmation',async()=>{
   const s=await setup({messages:[chatMessage('1',{acceptedAt:chatAt,author:{id:chatAuthorId,name:'<script>private()</script>',role:'STUDENT'}})]});
   s.controller.choose({operation:'MUTE',studentId:chatAuthorId});expect(s.html()).not.toContain('<script>');expect(s.html()).toContain('&lt;script&gt;');
 });
+test('MU14 passive restriction updates do not silently adopt a new revision in an open confirmation',async()=>{
+  const s=await setup();s.controller.choose({operation:'MUTE',studentId:chatAuthorId});
+  (s.controller as Controller&{update(value:Pick<Options,'messages'|'restrictions'|'ownRestriction'|'state'>):void}).update({messages:[chatMessage()],restrictions:[{studentId:chatAuthorId,muted:true,revision:'1',viewVersion:'2'}],ownRestriction:null,state:'LIVE'});
+  s.api.mute.mockRejectedValueOnce(new ApiFailure(409,'CLASS_VERSION_CONFLICT','private'));await s.controller.confirm();
+  expect(s.api.mute).toHaveBeenCalledWith(chatClassId,chatAuthorId,{commandId:chatCommandId,expectedRevision:'0'});expect(s.controller.snapshot().phase).toBe('CONFLICT');
+});

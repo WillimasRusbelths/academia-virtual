@@ -13,12 +13,13 @@ import { VideoController } from './entrypoints/http/video.controller.js';
 import { CLASSES_CHAT } from './application/chat.js';
 import type { ClassesChatApplication } from './application/chat.js';
 import { CLASSES_TICKETS, type ClassesTicketsApplication } from './application/tickets.js';
+import { CLASSES_MODERATION, type ClassesModerationApplication } from './application/moderation.js';
 export const CLASSES_SOCKET_LIFECYCLE='CLASSES_SOCKET_LIFECYCLE';
 
 @Module({})
 export class ClassesModule {
   static forRoot(management: ClassesManagement, queries: ClassesReadQueries, video: ClassesVideoManagement, chat: ClassesChatApplication, tickets: ClassesTicketsApplication,
-    runtime?:{start(server:Server):void;close():Promise<void>}): DynamicModule {
+    moderation:ClassesModerationApplication, runtime?:{start(server:Server):void;close():Promise<void>}): DynamicModule {
     return { module: ClassesModule, controllers: [ClassesController, VideoController], providers: [
       {provide:CLASSES_SOCKET_LIFECYCLE,inject:[HttpAdapterHost],useFactory:(host:HttpAdapterHost)=>({
         onApplicationBootstrap:()=>runtime?.start(host.httpAdapter.getHttpServer() as Server),
@@ -27,6 +28,7 @@ export class ClassesModule {
       { provide: CLASSES_VIDEO, useValue: video },
       { provide: CLASSES_CHAT, useValue: chat },
       { provide: CLASSES_TICKETS, useValue: tickets },
+      { provide: CLASSES_MODERATION, useValue: moderation },
       { provide: CLASSES_MANAGEMENT, useValue: management }, { provide: CLASSES_READ, useValue: queries }] };
   }
 }

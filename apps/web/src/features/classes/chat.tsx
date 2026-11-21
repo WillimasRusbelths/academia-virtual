@@ -1,10 +1,12 @@
 import {useEffect,useMemo,useRef,useSyncExternalStore} from 'react';
 import {ApiFailure} from '../../shared/api-client';
-import type {ChatApi,ChatResult} from './chat-api';
-import {emptyChat,applyChatSnapshot,applyChatChanges,mergeChatMessages} from './chat-state';
+import type {ChatApi,ChatResult,ModerationResult} from './chat-api';
+import {emptyChat,applyChatSnapshot,applyChatChanges,mergeChatMessages,mergeChatRestrictions} from './chat-state';
 import type {ChatData} from './chat-state';
 import {createChatConnection} from './chat-connection';
 import './chat.css';
+import {createModerationController,ModerationActions,ModerationView} from './moderation';
+import type {ModerationController} from './moderation';
 
 export interface ChatViewState {readonly phase:'LOADING'|'READY'|'ERROR'|'DENIED'|'DISPOSED';readonly busy:boolean;readonly data:ChatData;readonly draft:string;readonly delivery:'IDLE'|'PENDING'|'CONFIRMED'|'UNCERTAIN'|'REJECTED';readonly commandId?:string;readonly sentText?:string;readonly canRetry?:boolean;readonly notice:string;readonly retryAt?:number}
 export function createChatController(api:ChatApi,classId:string,options:{readonly commandId?:()=>string;readonly onDenied?:()=>void}={}) {
@@ -42,6 +44,9 @@ export function createChatController(api:ChatApi,classId:string,options:{readonl
   return {
     snapshot:()=>state,subscribe(f:()=>void){listeners.add(f);return()=>{listeners.delete(f);};},
     invalidate:deny,
+    applyModeration(result:ModerationResult){if(!active())return;const resource=result.resource;
+      update({...state,data:{...state.data,messages:'id'in resource?mergeChatMessages(state.data.messages,[resource]):state.data.messages,
+        restrictions:'studentId'in resource?mergeChatRestrictions(state.data.restrictions,[resource]):state.data.restrictions}});},
     async synchronize(signal:AbortSignal,initial=false){
       const abort=new AbortController(),combined=AbortSignal.any([signal,abort.signal,...(api.generationSignal?[api.generationSignal]:[])]);syncAbort=abort;
       const cancelled=()=>new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','Consulta cancelada.');
@@ -88,7 +93,7 @@ export function createChatController(api:ChatApi,classId:string,options:{readonl
           }
           catch(e){if(e instanceof ApiFailure&&e.code==='CHAT_SYNC_REQUIRED')return applyChatSnapshot(state.data,await scoped.history(classId));throw e;}
         });
-        if(active())update({...state,busy:false,phase:'READY',data,notice:data.hasMoreChanges?'Quedan cambios por consultar. Pulsa Actualizar chat para continuar.':'Conversación actualizada.'});
+        if(active())update({...state,busy:false,phase:'READY',data:{...data,messages:mergeChatMessages(state.data.messages,data.messages),restrictions:mergeChatRestrictions(state.data.restrictions,data.restrictions)},notice:data.hasMoreChanges?'Quedan cambios por consultar. Pulsa Actualizar chat para continuar.':'Conversación actualizada.'});
       }catch(e){if(!active())return;if(denied(e))deny();else update({...state,busy:false,phase:'ERROR',notice:'No se pudo actualizar el chat. Vuelve a consultar.'});}
     },
     async send(){
@@ -111,7 +116,7 @@ export function createChatController(api:ChatApi,classId:string,options:{readonl
   };
 }
 export type ChatController=ReturnType<typeof createChatController>;
-export function ChatView({controller,forceReadOnly=false}:{readonly controller:ChatController;readonly forceReadOnly?:boolean}) {
+export function ChatView({controller,forceReadOnly=false,moderation,rememberFocus}:{readonly controller:ChatController;readonly forceReadOnly?:boolean;readonly moderation?:ModerationController;readonly rememberFocus?:(node:HTMLElement)=>void}) {
   const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot),list=useRef<HTMLOListElement>(null),nearBottom=useRef(true),anchor=useRef<{height:number;top:number}|null>(null);
   useEffect(()=>{const node=list.current;if(!node)return;if(anchor.current){node.scrollTop=anchor.current.top+node.scrollHeight-anchor.current.height;anchor.current=null;node.focus({preventScroll:true});}else if(nearBottom.current)node.scrollTop=node.scrollHeight;},[state.data.messages]);
   const uncertain=state.delivery==='UNCERTAIN',readonly=forceReadOnly||state.data.session?.state==='FINISHED',muted=state.data.ownRestriction?.muted;
@@ -123,7 +128,7 @@ export function ChatView({controller,forceReadOnly=false}:{readonly controller:C
       {state.data.hasOlder&&<button type="button" disabled={state.busy||uncertain} onClick={()=>{const node=list.current;if(node)anchor.current={height:node.scrollHeight,top:node.scrollTop};void controller.refresh(true);}}>Cargar mensajes anteriores</button>}
       {!state.data.messages.length&&<p>No hay mensajes todavía.</p>}
       <ol ref={list} className="chat-messages" tabIndex={0} aria-label="Mensajes confirmados" onScroll={e=>{const n=e.currentTarget;nearBottom.current=n.scrollHeight-n.scrollTop-n.clientHeight<40;}}>
-        {state.data.messages.map(m=><li key={m.id}><p><strong>{m.author.name}</strong> · {({ADMIN:'Administrador',TEACHER:'Docente',STUDENT:'Alumno'} as const)[m.author.role]} · <time dateTime={m.acceptedAt}>{new Date(m.acceptedAt).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})}</time></p><p className="chat-text">{m.hidden?'Mensaje ocultado.':m.text}</p></li>)}
+        {state.data.messages.map(m=><li key={m.id} data-message-id={m.id}><p><strong>{m.author.name}</strong> · {({ADMIN:'Administrador',TEACHER:'Docente',STUDENT:'Alumno'} as const)[m.author.role]} · <time dateTime={m.acceptedAt}>{new Date(m.acceptedAt).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})}</time></p><p className="chat-text">{m.hidden?'Mensaje ocultado.':m.text}</p>{moderation&&<ModerationActions controller={moderation} message={m} rememberFocus={rememberFocus}/>}</li>)}
       </ol></>}
     {readonly&&<p>Historial de solo lectura mientras conserves el acceso.</p>}
     {muted&&<p>Estás silenciado en esta clase. Puedes consultar el historial.</p>}
@@ -138,13 +143,21 @@ export function ChatView({controller,forceReadOnly=false}:{readonly controller:C
 }
 export function Chat({api,classId,onDenied,state}:{readonly api:ChatApi;readonly classId:string;readonly onDenied?:()=>void;readonly state?:string}) {
   const denied=useRef(onDenied);useEffect(()=>{denied.current=onDenied;},[onDenied]);
+  const lastFocus=useRef<HTMLElement|null>(null),fallback=useRef<HTMLDivElement>(null);
   const controller=useMemo(()=>createChatController(api,classId,{onDenied:()=>denied.current?.()}),[api,classId]);
+  const moderation=useMemo(()=>createModerationController(api.moderation,{classId,manager:api.audience==='MANAGER',state:'LIVE',messages:[],restrictions:[],ownRestriction:null,
+    restoreFocus:()=>requestAnimationFrame(()=>{if(api.generationSignal?.aborted||!fallback.current?.isConnected)return;const node=lastFocus.current;
+      (node?.isConnected&&!node.hasAttribute('disabled')?node:fallback.current)?.focus({preventScroll:true});}),
+    onConfirmed:result=>controller.applyModeration(result),onDenied:()=>controller.invalidate()}),[api,classId,controller]);
+  useEffect(()=>{const sync=()=>{const s=controller.snapshot();if(s.phase==='DENIED')moderation.invalidate();else if(s.phase==='DISPOSED')moderation.dispose();
+    else moderation.update({messages:s.data.messages,restrictions:s.data.restrictions,ownRestriction:s.data.ownRestriction,state:state==='FINISHED'||s.data.session?.state==='FINISHED'?'FINISHED':'LIVE'});};sync();return controller.subscribe(sync);},[controller,moderation,state]);
   const connection=useMemo(()=>createChatConnection({api,classId,signal:api.generationSignal,snapshot:signal=>controller.synchronize(signal,true),
     delta:signal=>controller.synchronize(signal),onDenied:()=>controller.invalidate()}),[api,classId,controller]);
   const status=useSyncExternalStore(connection.subscribe,connection.snapshot,connection.snapshot);
-  useEffect(()=>{connection.start();return()=>{connection.dispose();controller.dispose();};},[connection,controller]);
+  useEffect(()=>{connection.start();return()=>{connection.dispose();controller.dispose();moderation.dispose();};},[connection,controller,moderation]);
   useEffect(()=>{if(state==='FINISHED')void controller.refresh();},[controller,state]);
   return <><p role="status" aria-live="polite">{({CONNECTING:'Conectando avisos del chat…',CONNECTED:'Chat conectado. Las actualizaciones se consultan automáticamente.',
     DEGRADED:'Sin avisos en tiempo real. El chat consulta cambios por HTTP mientras esta página esté visible.',STOPPED:'Conexión del chat detenida.'} as const)[status]}</p>
-    <ChatView controller={controller} forceReadOnly={state==='FINISHED'}/></>;
+    <div ref={fallback} role="group" aria-label="Conversación y moderación" tabIndex={-1}><ChatView controller={controller} forceReadOnly={state==='FINISHED'} moderation={moderation} rememberFocus={node=>{lastFocus.current=node;}}/>
+      <ModerationView controller={moderation} inline/></div></>;
 }

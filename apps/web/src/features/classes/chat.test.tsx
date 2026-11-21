@@ -6,6 +6,12 @@ import type {ApiClient} from '../../shared/api-client';
 import {createChatController,ChatView} from './chat';
 import {chatSnapshot,chatMessage,chatClassId,chatCommandId,chatAt} from './chat.test-data';
 const pending=<T,>()=>{let resolve!:(v:T)=>void;const promise=new Promise<T>(r=>{resolve=r;});return {promise,resolve};};
+test('a late explicit refresh cannot replace an acknowledged moderation tombstone or restriction',async()=>{
+  const {request,controller}=setup();await controller.refresh();const wait=pending<unknown>();request.mockImplementationOnce(()=>wait.promise as never);const read=controller.refresh();
+  const {text:_,...message}=chatMessage();void _;controller.applyModeration({resource:{...message,hidden:true,viewVersion:'2'},command:{id:chatCommandId,replayed:false,result:'APPLIED',appliedRevision:null,appliedEventSeq:'2'}});
+  wait.resolve({items:[],nextCursor:'1',highWatermark:'1',hasMore:false});await read;
+  expect(controller.snapshot().data.messages[0]).not.toHaveProperty('text');expect(controller.snapshot().data.cursor).toBe('1');controller.dispose();
+});
 const result=()=>({resource:chatMessage(),command:{id:chatCommandId,replayed:false,result:'APPLIED',appliedRevision:null,appliedEventSeq:'1'}});
 const emptyChanges={items:[],nextCursor:'1',highWatermark:'1',hasMore:false};
 test('passive deltas keep draft and uncertain command while applying confirmed messages',async()=>{

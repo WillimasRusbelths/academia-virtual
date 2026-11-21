@@ -182,7 +182,7 @@ export class AppModule {
     const classes = createClassesFoundation(environment, database.pool);
     return { module: AppModule,
       imports: [AuthorizationModule.forRoot(sessions,cookie),
-        ClassesModule.forRoot(classes.management, classes.queries, classes.video, classes.chat, classes.tickets, classes.socketRuntime),
+        ClassesModule.forRoot(classes.management, classes.queries, classes.video, classes.chat, classes.tickets, classes.moderation, classes.socketRuntime),
         MaterialsModule.forRoot(materials, materials.receiveContent, materials.readContent),
         EnrollmentModule.forRoot(new EnrollmentPrices(createEnrollmentPriceStore(database.pool,academicAuthorization,createCourseReferenceParticipant)),
           createEnrollmentQueries(database.pool,academicAuthorization,createReservationOfferingParticipant),createReservationAdmission(database.pool,academicAuthorization),

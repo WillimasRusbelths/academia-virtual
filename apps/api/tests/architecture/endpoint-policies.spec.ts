@@ -16,7 +16,9 @@ const classesRoutes = ['POST /api/v1/classes/groups/:groupId/sessions', 'PATCH /
   'GET /api/v1/classes/sessions/:classId', 'GET /api/v1/classes/sessions/:classId/video',
   'GET /api/v1/classes/sessions/:classId/video-reference', 'PUT /api/v1/classes/sessions/:classId/video-reference',
   'GET /api/v1/classes/sessions/:classId/messages', 'POST /api/v1/classes/sessions/:classId/messages',
-  'GET /api/v1/classes/sessions/:classId/changes', 'POST /api/v1/classes/sessions/:classId/socket-tickets'];
+  'GET /api/v1/classes/sessions/:classId/changes', 'POST /api/v1/classes/sessions/:classId/socket-tickets',
+  'POST /api/v1/classes/sessions/:classId/messages/:messageId/hide',
+  'POST /api/v1/classes/sessions/:classId/students/:studentId/mute', 'POST /api/v1/classes/sessions/:classId/students/:studentId/unmute'];
 const classesPolicy = (route: string) => route.endsWith('/socket-tickets') || route.endsWith('/messages') || route.startsWith('GET ') && !route.endsWith('/video-reference')
   ? CLASSES_PARTICIPATION_POLICY : CLASSES_MANAGEMENT_POLICY;
 
@@ -189,7 +191,7 @@ test('T023 classes management routes require their exact closed policy and futur
     for (const policy of [undefined, 'public', 'profile:read', [], ['classes:manage-all'], opposite,
       ['classes:manage-all', 'classes:manage-own', 'profile:read'], new Array(2)]) expect(validPolicy(route, policy)).toBe(false);
   }
-  for (const route of ['POST /api/v1/classes/sessions/:classId/messages/:messageId/hide', 'POST /api/v1/classes/sessions/:classId/video-reference',
+  for (const route of ['POST /api/v1/classes/sessions/:classId/messages/:messageId/restore', 'POST /api/v1/classes/sessions/:classId/video-reference',
     'POST /api/v1/classes/sessions/:classId/reopen', 'DELETE /api/v1/classes/sessions/:classId'])
     for (const policy of [CLASSES_MANAGEMENT_POLICY, CLASSES_PARTICIPATION_POLICY]) expect(validPolicy(route, policy)).toBe(false);
 });

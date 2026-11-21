@@ -107,6 +107,8 @@ function classesContract(path:string,method:string):EnrollmentContract|undefined
   }
   if(method==='POST'&&matches('groups/'+uuid+'/sessions'))return entry(['commandId','title','description'],['CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);
   if(method==='POST'&&matches('sessions/'+uuid+'/messages'))return entry(['commandId','text'],['CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT','CHAT_MUTED']);
+  if(method==='POST'&&matches('sessions/'+uuid+'/messages/'+uuid+'/hide'))return entry(['commandId'],['CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);
+  if(method==='POST'&&matches('sessions/'+uuid+'/students/'+uuid+'/(?:mute|unmute)'))return entry(['commandId','expectedRevision'],['CLASS_VERSION_CONFLICT','CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);
   if(method==='POST'&&matches('sessions/'+uuid+'/socket-tickets'))return entry();
   if(method==='PUT'&&matches('sessions/'+uuid+'/video-reference'))return entry(['commandId','expectedRevision','videoId'],['CLASS_VERSION_CONFLICT','CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);
   if(method==='PATCH'&&matches('sessions/'+uuid))return entry(['commandId','expectedRevision','title','description'],['CLASS_VERSION_CONFLICT','CLASS_STATE_CONFLICT','IDEMPOTENCY_CONFLICT']);

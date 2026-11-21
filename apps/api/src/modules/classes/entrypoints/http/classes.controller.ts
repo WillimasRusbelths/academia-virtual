@@ -10,6 +10,7 @@ import { ClassError } from '../../public/errors.js';
 import { CLASSES_CHAT } from '../../application/chat.js';
 import type { ClassesChatApplication } from '../../application/chat.js';
 import { CLASSES_TICKETS, type ClassesTicketsApplication } from '../../application/tickets.js';
+import { CLASSES_MODERATION, type ClassesModerationApplication } from '../../application/moderation.js';
 
 type ActorRequest = Request & { actor: SessionActor };
 function closedQuery(input: unknown) {
@@ -37,7 +38,26 @@ export class ClassesController {
   constructor(@Inject(CLASSES_MANAGEMENT) private readonly management: ClassesManagement,
     @Inject(CLASSES_READ) private readonly reads: ClassesReadQueries,
     @Inject(CLASSES_CHAT) private readonly chat: ClassesChatApplication,
-    @Inject(CLASSES_TICKETS) private readonly tickets: ClassesTicketsApplication) {}
+    @Inject(CLASSES_TICKETS) private readonly tickets: ClassesTicketsApplication,
+    @Inject(CLASSES_MODERATION) private readonly moderation: ClassesModerationApplication) {}
+  @Post('sessions/:classId/messages/:messageId/hide')
+  @HttpCode(200)
+  async hide(@Req() request: ActorRequest, @Param('classId') id: string, @Param('messageId') messageId: string,
+    @Body() input: unknown, @Query() query: unknown) {
+    closedQuery(query); return { data: await this.moderation.hide(request.actor, id, messageId, input) };
+  }
+  @Post('sessions/:classId/students/:studentId/mute')
+  @HttpCode(200)
+  async mute(@Req() request: ActorRequest, @Param('classId') id: string, @Param('studentId') studentId: string,
+    @Body() input: unknown, @Query() query: unknown) {
+    closedQuery(query); return { data: await this.moderation.mute(request.actor, id, studentId, input) };
+  }
+  @Post('sessions/:classId/students/:studentId/unmute')
+  @HttpCode(200)
+  async unmute(@Req() request: ActorRequest, @Param('classId') id: string, @Param('studentId') studentId: string,
+    @Body() input: unknown, @Query() query: unknown) {
+    closedQuery(query); return { data: await this.moderation.unmute(request.actor, id, studentId, input) };
+  }
   @Post('sessions/:classId/socket-tickets')
   @HttpCode(200)
   @SetMetadata(ACCESS_POLICY, CLASSES_PARTICIPATION_POLICY)
