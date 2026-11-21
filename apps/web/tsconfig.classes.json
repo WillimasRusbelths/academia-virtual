@@ -1,4 +1,4 @@
 {
   "extends":"./tsconfig.enrollment.json",
-  "include":["playwright.classes.config.ts","tests/support/classes-fixture.ts","tests/e2e/classes-management.spec.ts","tests/e2e/classes-student.spec.ts","tests/e2e/classes-video.spec.ts","tests/e2e/classes-chat-ui.spec.ts","tests/e2e/classes-transport.spec.ts","tests/e2e/classes-moderation-controls.spec.ts"]
+  "include":["playwright.classes.config.ts","tests/support/classes-fixture.ts","tests/e2e/classes-management.spec.ts","tests/e2e/classes-student.spec.ts","tests/e2e/classes-video.spec.ts","tests/e2e/classes-chat-ui.spec.ts","tests/e2e/classes-transport.spec.ts","tests/e2e/classes-moderation-controls.spec.ts","tests/e2e/classes-moderation.spec.ts"]
 }

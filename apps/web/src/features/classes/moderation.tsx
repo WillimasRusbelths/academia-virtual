@@ -87,7 +87,7 @@ export function ModerationActions({controller,message,rememberFocus}:{readonly c
   </span>;
 }
 export function ModerationView({controller,inline=false}:{readonly controller:ModerationController;readonly inline?:boolean}) {
-  const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot),dialog=useRef<HTMLDialogElement>(null),cancel=useRef<HTMLButtonElement>(null),label=useId(),description=useId();
+  const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot),dialog=useRef<HTMLDialogElement>(null),cancel=useRef<HTMLButtonElement>(null),confirm=useRef<HTMLButtonElement>(null),label=useId(),description=useId();
   useEffect(()=>{if(state.phase!=='CONFIRMING')return;const node=dialog.current;if(!node)return;
     if(typeof node.showModal==='function'){if(node.open)node.close();node.showModal();}cancel.current?.focus();return()=>{if(node.open)node.close();};},[state.phase]);
   if(['DENIED','DISPOSED'].includes(state.phase))return <p role="status">{state.notice}</p>;
@@ -96,10 +96,13 @@ export function ModerationView({controller,inline=false}:{readonly controller:Mo
     {!inline&&!state.manager&&state.ownRestriction?.muted&&<p>Estás silenciado en esta clase. Puedes seguir consultando el historial y el video autorizado.</p>}
     {!inline&&state.manager&&state.messages.map(m=><div key={m.id}><span>{m.author.name}: {m.hidden?'Mensaje ocultado.':''}</span><ModerationActions controller={controller} message={m}/></div>)}
     <p role="status" aria-live="polite">{state.notice}</p>
-    {state.phase==='CONFIRMING'&&<dialog className="chat-moderation-dialog" open ref={dialog} role="dialog" aria-modal="true" aria-labelledby={label} aria-describedby={description} onCancel={e=>{e.preventDefault();controller.cancel();}}>
+    {state.phase==='CONFIRMING'&&<dialog className="chat-moderation-dialog" open ref={dialog} role="dialog" aria-modal="true" aria-labelledby={label} aria-describedby={description} onCancel={e=>{e.preventDefault();controller.cancel();}}
+      onKeyDown={e=>{if(e.key!=='Tab')return;const active=e.currentTarget.ownerDocument.activeElement;
+        if(e.shiftKey&&active===cancel.current){e.preventDefault();confirm.current?.focus();}
+        else if(!e.shiftKey&&active===confirm.current){e.preventDefault();cancel.current?.focus();}}}>
       <h3 id={label}>{state.intent?.operation==='HIDE'?'Ocultar mensaje':state.intent?.operation==='MUTE'?'Silenciar alumno':'Rehabilitar alumno'}</h3>
       <p id={description}>{target?.name}. {state.intent?.operation==='HIDE'?'La ocultación es irreversible. El texto dejará de mostrarse a todos los participantes.':'La acción se limita a esta clase y no cambia la cuenta ni la matrícula.'}</p>
-      <button type="button" ref={cancel} onClick={()=>controller.cancel()}>Cancelar</button><button type="button" onClick={()=>void controller.confirm()}>Confirmar moderación</button>
+      <button type="button" ref={cancel} onClick={()=>controller.cancel()}>Cancelar</button><button type="button" ref={confirm} onClick={()=>void controller.confirm()}>Confirmar moderación</button>
     </dialog>}
     {['UNCERTAIN','RETRY_READY'].includes(state.phase)&&<button type="button" onClick={()=>void controller.recover()}>Consultar moderación pendiente</button>}
     {state.phase==='RETRY_READY'&&<button type="button" onClick={()=>void controller.retry()}>Reintentar la misma moderación</button>}
