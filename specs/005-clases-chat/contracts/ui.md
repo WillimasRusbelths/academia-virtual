@@ -98,3 +98,6 @@ para mensajes recientes. Operación moderadora devuelve foco a posición estable
 Nombres/textos inertes; no HTML ni activación automática de URL. UI móvil no exige
 hover. Observación humana registra dispositivo, modalidad, ayuda y dificultad sin
 identificadores; teclado/móvil no observados permanecen señalados como pendientes.
+
+
+T069/T070: [rutas y controles verificados](../evidence/t069-t070.md). POST hide/mute/unmute, confirmación explícita, consulta de intención incierta sin reenvío automático, proyecciones actuales y foco estable. La revisión de restricción queda capturada al abrir la confirmación. El transporte web permite solo las rutas previstas. T071/T072 conservan carreras y E2E ampliados; aceptación global pendiente.

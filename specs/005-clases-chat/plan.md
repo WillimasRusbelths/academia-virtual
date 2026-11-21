@@ -4,7 +4,7 @@
 **Entrada**: [spec.md](spec.md), V01–V05; constitución 2.0.0.
 **Base**: `c24dcdbe0cac72d85fc17585615240188c8dee96`, merge del PR #5.
 
-**Estado: T001–T038 y T041–T068 completadas (66/86); gestión y aula mínima probadas con API real.**
+**Estado: T001–T038 y T041–T070 completadas (68/86); gestión y aula mínima probadas con API real.**
 [T032–T033: consulta del alumno y video deshabilitado](evidence/us2-access.md).
 [T034–T035: adopción y contrato de video revisados](evidence/t034-t035.md). [T036: pruebas escritas y protocolo](evidence/t036.md), 68 API y 42 player en rojo esperado. El checkpoint rojo se conserva; [T037–T038](evidence/t037-t038.md) implementan y verifican referencia/player con proveedor simulado.
 [Checkpoint T027–T029](evidence/us1-checkpoint.md). Commits locales; sin push hasta terminar 005.
@@ -12,7 +12,7 @@
 [Lecturas T030–T031](evidence/t030-t031.md): grupos, listas, detalle y video deshabilitado, sin reproducción real.
 [Evidencia T020–T023](evidence/t020-t023.md): dominio, persistencia, casos de uso y seis rutas reales.
 Las 44 pruebas puras y 55 HTTP de T018–T019 ya pasan; su [checkpoint previo](evidence/t018-t019.md) se conserva.
-El aula del alumno dispone de chat automático integrado; US3 está verificada en automatización; faltan moderación, verificaciones transversales y ensayo de reproducción real. US1.4 y la historia global siguen parciales; FR-001–FR-003 y SC-001 probados.
+El aula del alumno dispone de chat automático integrado; US3 está verificada en automatización; faltan carreras y aceptación ampliada de moderación, verificaciones transversales y ensayo de reproducción real. US1.4 y la historia global siguen parciales; FR-001–FR-003 y SC-001 probados.
 Orden corregido sin ampliar alcance: T030–T031 tras T023 aporta las consultas
 compartidas que necesita T024–T026. Se conservan sus IDs y clasificación US2;
 T032 espera T029 y T031. [Dependencias](tasks.md).
@@ -130,8 +130,8 @@ specs/005-clases-chat/
   evidence/planning-review.{md,json}
 ```
 
-La lista [tasks.md](tasks.md) organiza T001–T086: 66 tareas
-completadas (T001–T038 y T041–T068), 20 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
+La lista [tasks.md](tasks.md) organiza T001–T086: 68 tareas
+completadas (T001–T038 y T041–T070), 18 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
 acredita aceptación funcional. G-V005 exige ensayo real del alcance aprobado.
 
 ### Source Code (repository root)
@@ -230,3 +230,6 @@ T065–T066 (2026-11-20): [reglas y ocultación transaccional](evidence/t065-t06
 
 
 T067–T068 (2026-11-20): [restricciones y composición](evidence/t067-t068.md), **66/86**. Silencio/rehabilitación scoped y aplicación HIDE/MUTE/UNMUTE integrados; replay/GET commands, proyecciones actuales y avisos vacíos tras COMMIT. Pasan 980 unitarias API, 25 integraciones nuevas, 215 casos de regresión consolidados y seis de privacidad; lint/build/tipos aprobados. Rutas POST y UI pendientes: 18 contratos HTTP en rojo esperado y 17 UI previos sin repetir. No se amplía aceptación US4/FR/SC ni se repiten web/E2E/CI. Siguiente **T069–T070**, rutas y controles web. Pendientes externos y aceptación global conservados.
+
+
+T069–T070 (2026-11-21): [rutas y controles de moderación](evidence/t069-t070.md), **68/86**. HIDE/MUTE/UNMUTE con confirmación, recuperación incierta, foco y alcance por clase. Pasan 980 unitarias API, 18 HTTP de moderación, 193 integraciones de regresión, seis de privacidad, 884 unitarias web y 22 E2E afectados (4 nuevos + 18 de regresión); lint/build/tipos aprobados. Transporte web corregido tras el fallo inicial 0/4. No se amplía aceptación US4/FR/SC ni se ejecuta CI global. Siguiente **T071–T072**, carreras y moderación E2E ampliada. Pendientes externos y aceptación global conservados.

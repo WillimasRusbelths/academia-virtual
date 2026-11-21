@@ -287,3 +287,6 @@ T065–T066 (2026-11-20): [reglas y ocultación transaccional](evidence/t065-t06
 
 
 T067–T068 (2026-11-20): [restricciones y composición](evidence/t067-t068.md), **66/86**. Silencio/rehabilitación scoped y aplicación HIDE/MUTE/UNMUTE integrados; replay/GET commands, proyecciones actuales y avisos vacíos tras COMMIT. Pasan 980 unitarias API, 25 integraciones nuevas, 215 casos de regresión consolidados y seis de privacidad; lint/build/tipos aprobados. Rutas POST y UI pendientes: 18 contratos HTTP en rojo esperado y 17 UI previos sin repetir. No se amplía aceptación US4/FR/SC ni se repiten web/E2E/CI. Siguiente **T069–T070**, rutas y controles web. Pendientes externos y aceptación global conservados.
+
+
+T069–T070 (2026-11-21): [rutas y controles de moderación](evidence/t069-t070.md), **68/86**. HIDE/MUTE/UNMUTE con confirmación, recuperación incierta, foco y alcance por clase. Pasan 980 unitarias API, 18 HTTP de moderación, 193 integraciones de regresión, seis de privacidad, 884 unitarias web y 22 E2E afectados (4 nuevos + 18 de regresión); lint/build/tipos aprobados. Transporte web corregido tras el fallo inicial 0/4. No se amplía aceptación US4/FR/SC ni se ejecuta CI global. Siguiente **T071–T072**, carreras y moderación E2E ampliada. Pendientes externos y aceptación global conservados.
