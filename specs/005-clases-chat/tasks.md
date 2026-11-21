@@ -1,7 +1,7 @@
 # Tareas: clases en vivo y chat por grupo — 005
 
 **Fecha**: 2026-11-17, America/Lima. **Rama**: `feat/005-clases-chat`.
-**Estado**: 72/86 completadas: T001–T038 y T041–T074; chat automático, confirmación/recuperación e historial verificados con API/PG reales en escritorio/móvil. Matriz de sesión y respuestas tardías verificadas; US3 y US4 verificadas en automatización propia; verificaciones transversales pendientes. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
+**Estado**: 74/86 completadas: T001–T038 y T041–T076; chat automático, confirmación/recuperación e historial verificados con API/PG reales en escritorio/móvil. Matriz de sesión y respuestas tardías verificadas; US3 y US4 verificadas en automatización propia; regresión transversal local aprobada; recuperación y recursos ampliados pendientes. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
 Las 44 pruebas de dominio y 55 HTTP de T018–T019 ya pasan con T020–T023; su checkpoint previo se conserva.
 T027–T029 acredita US1.1–3/5/6, FR-001–FR-003 y SC-001. US1.4 y US1 global siguen parciales por reproducción real y aceptación transversal pendientes.
 T032–T033 incorpora el aula mínima del alumno y video deshabilitado: [evidencia](evidence/us2-access.md). Ese checkpoint conserva sus pendientes históricos; la aceptación actual de chat figura en T061–T062.
@@ -82,8 +82,8 @@ T067–T068: [restricciones y composición verificadas](evidence/t067-t068.md); 
 T069–T070: [rutas y controles de moderación verificados](evidence/t069-t070.md); 18 HTTP, 4 E2E nuevos y 18 de regresión afectados aprobados.
 T071–T072: [carreras y recorridos de moderación verificados](evidence/t071-t072.md); 27 carreras y 10 E2E nuevos, regresión API/web aprobada.
 T073–T074: [auditoría y checkpoint de US4](evidence/us4-checkpoint.md); US4.1–5, FR-016/017/020 y SC-005 probados en automatización propia.
-Siguiente bloque local: **T075–T076**, configuración CI y regresión transversal local. T051–T056 habilitan el transporte. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
-El aula permite consultas y chat automático autorizados; faltan verificaciones transversales, ensayo de video real y aceptación completa del spec.
+Siguiente bloque local: **T077–T078**, upgrade/reinicio y restore cifrado aislado. T051–T056 habilitan el transporte. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
+El aula permite consultas y chat automático autorizados; faltan recuperación y recursos ampliados, ensayo de video real y aceptación completa del spec.
 Actualizar el índice vigente con `node ops/specs/update-005-coverage.mjs --write`;
 el validador de adopción anterior conserva su checkpoint de cero tareas ejecutadas.
 
@@ -208,8 +208,8 @@ tras reconectar; otra clase no hereda silencio; FINISHED permite ocultar.
 Sin [USn], porque cubre varias historias. Regresión/restore/ensayo local pueden
 avanzar sin T039; cierre integral no. D10/D13 requieren decisiones/entorno reales.
 
-- [ ] T075 Incorporar scripts/tipos/lint y suites de clases al CI en `apps/api/package.json`, `apps/api/tsconfig.classes.json`, `apps/web/package.json`, `apps/web/tsconfig.classes.json` y `.github/workflows/v00-linux.yml`; preservar migraciones antes de inicio y todas las suites 001–004; tests locales con doble de player se distinguen del ensayo YouTube externo, sin quitar asserts para pasar. FR-022/023. Tras T074 y T033.
-- [ ] T076 Ejecutar regresión lint/tipos/build/unitarias/arquitectura/PG/HTTP/Socket.IO/E2E y Q01–Q16 aplicables, registrar versión/resultados en `specs/005-clases-chat/evidence/automated.md`; separar requisitos de video pendientes y fallos reales sin contarlos como aprobados. FR-001–FR-023; SC-001/002/004/005. Tras T075.
+- [x] T075 Incorporar scripts/tipos/lint y suites de clases al CI en `apps/api/package.json`, `apps/api/tsconfig.classes.json`, `apps/web/package.json`, `apps/web/tsconfig.classes.json` y `.github/workflows/v00-linux.yml`; preservar migraciones antes de inicio y todas las suites 001–004; tests locales con doble de player se distinguen del ensayo YouTube externo, sin quitar asserts para pasar. FR-022/023. Tras T074 y T033.
+- [x] T076 Ejecutar regresión lint/tipos/build/unitarias/arquitectura/PG/HTTP/Socket.IO/E2E y Q01–Q16 aplicables, registrar versión/resultados en `specs/005-clases-chat/evidence/automated.md`; separar requisitos de video pendientes y fallos reales sin contarlos como aprobados. FR-001–FR-023; SC-001/002/004/005. Tras T075.
 - [ ] T077 Ampliar ensayo de upgrade desde 0009 y reinicio en `ops/recovery/rehearse-classes.ps1`, con `specs/005-clases-chat/evidence/upgrade-restart.md`: constraints, estados/lastEventSeq/orden, mensajes/moderación/receipts conservados, sin clase/señal/reenvío automáticos; laboratorio separado. FR-022; SC-006. Tras T076.
 - [ ] T078 Ejecutar restore cifrado aislado con tablas/índices/contadores/mensajes/ocultación/silencio y referencia/versiones de video (sin señal audiovisual), accesos restaurados invalidados y decisiones post-backup perdidas revisadas en `ops/recovery/rehearse-classes.ps1`; registrar `specs/005-clases-chat/evidence/recovery.md`, sin restaurar sobre BD existente o dar D13 externo por cumplido. FR-022; SC-006. Tras T077.
 - [ ] T079 Medir recursos locales con corpus de chat y cliente lento/avisos perdidos en `apps/api/tests/support/classes-resources.mjs` y `specs/005-clases-chat/evidence/local-resources.md`: memoria, sockets/plazas, pool, consultas/fanout, confirmaciones/sync, reconexión, BD/WAL/backups; distinguir límite configurado de carga alcanzada. FR-011/014/023; SC-008 parcial. Tras T076.

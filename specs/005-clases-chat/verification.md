@@ -247,7 +247,7 @@ presencia de un ID en esta tabla no acredita su implementación.
 
 | Evidencia | Trabajo requerido | Pendiente |
 | --- | --- | --- |
-| Automatizada propia | Dominio, arquitectura, PG/HTTP, sockets Socket.IO reales, UI/E2E, Q01–Q16 y regresión 001–004; separar prueba fallida por comportamiento de import/config roto | Gestión, chat y moderación tienen checkpoints propios; quedan ensayo de video real, recuperación y regresión transversal final |
+| Automatizada propia | Dominio, arquitectura, PG/HTTP, sockets Socket.IO reales, UI/E2E, Q01–Q16 y regresión 001–004; separar prueba fallida por comportamiento de import/config roto | Gestión, chat y moderación tienen checkpoints propios; [regresión transversal local aprobada](evidence/automated.md). Quedan ensayo de video real, recuperación y recursos ampliados |
 | Reproducción real | T039/T040, G-V005, contenido/cuenta autorizados: navegador reproduce YouTube; medir duración/calidad/fallos, permiso propio antes/en/después del fin, retirada del player, referencia compartible y detención manual | D07/D08; mocks/iframe/onReady no completan SC-003 |
 | Humana | T080/T081: consentimiento específico, docente/alumno/responsable, éxito/ayuda/modalidad/dispositivo sin nombres; emisión real y moderación | SC-007; móvil/teclado no observados se declaran |
 | Recuperación | T077/T078 upgrade 0009→0010/reinicio/restore aislado, datos/orden/ocultación/receipts/referencias conservados, accesos restaurados invalidados y decisiones posteriores perdidas revisadas | Ensayo futuro; no restaura señal de video |
@@ -296,3 +296,6 @@ T071–T072 (2026-11-21): [carreras y recorridos de moderación](evidence/t071-t
 
 
 T073–T074 (2026-11-21): [auditoría y checkpoint de US4](evidence/us4-checkpoint.md), **72/86**. 35 casos HTTP/PG de auditoría, 166 integraciones de clases y 119 de auditorías compartidas aprobados; seis casos de privacidad repetidos tras ambas matrices. Pasan 983 unitarias API, 884 web y 14 E2E de moderación; lint/build/tipos verdes. Se corrige atribución privada de denegaciones por rol ya autenticado, sin conceder permisos ni serializar sesiones. Se acreditan US4.1–5, FR-016/017/020 y SC-005 en automatización propia; resto de filas conserva su estado. No CI global o aceptación humana/video/restore/capacidad. Siguiente **T075–T076**, configuración CI y regresión transversal local. Pendientes externos y aceptación global conservados.
+
+
+T075–T076 (2026-11-21): [configuración CI y regresión transversal local](evidence/automated.md), **74/86**. Pasan 987 unitarias/arquitectura API, 884 web, 3810 integraciones completas (incluyen 654 de clases y seis de privacidad), 2 de Argon2/SMTP y 649 E2E en 14 grupos. Lint/build y seis chequeos de tipos aprobados; chat E2E ya incluido en tipos. Video simulado, sin GitHub Actions o push; no eleva pendientes de video, humanos, restore o capacidad. Siguiente **T077–T078**.

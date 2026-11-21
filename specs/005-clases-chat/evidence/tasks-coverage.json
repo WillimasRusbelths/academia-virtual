@@ -4,7 +4,7 @@
   "baseline": "2486034d6be22fd60aad3cc740f7b4599a15aa9b",
   "status": "SEGUIMIENTO_DE_IMPLEMENTACION",
   "totalTasks": 86,
-  "completedTasks": 72,
+  "completedTasks": 74,
   "scope": {
     "stories": 4,
     "scenarios": 24,
@@ -1232,7 +1232,7 @@
   },
   "restoredAssociationCount": 197,
   "historicalIndexPreserved": "specs/005-clases-chat/evidence/tasks-generation-results.json",
-  "tasksSha256": "e46878020cc2852249d37a1efd4f13fa1acb3d2fbd7335827903fa7d07e37374",
+  "tasksSha256": "fad25610adf43d42e9a4bf8826cd24d7ca827f1e54b41e0c7ffc693d2b8d7b2b",
   "hashNormalization": "UTF-8 con LF; CRLF normalizado",
   "generator": "node ops/specs/update-005-coverage.mjs --write"
 }

@@ -29,9 +29,10 @@ T057–T058 verifica [sesión y respuestas tardías](evidence/t057-t058.md); pre
 T059–T060 verifica [recorridos de chat y carreras con barreras](evidence/t059-t060.md); seis E2E nuevos y 25 carreras, sin ampliar funciones de producto. En ese checkpoint seguía historial/reinicio y checkpoint US3 T061/T062.
 T061–T062 acredita [US3.1–6 y chat/historial con reinicio](evidence/us3-checkpoint.md), FR-010/011/012/015 y SC-004. Moderación, restore, reproducción real y capacidad conservan pendientes.
 T073–T074 acredita [US4.1–5, FR-016/017/020 y SC-005](evidence/us4-checkpoint.md) en automatización propia; el resto conserva sus pendientes.
-Índice: 72/86 (T001–T038 y T041–T074; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
-global siguen parciales. El aula, el reproductor y el chat automático están disponibles; aceptación completa, regresión transversal
-y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
+T075–T076 verifica [configuración CI y regresión transversal local](evidence/automated.md); sigue T077–T078 para upgrade/reinicio y restore cifrado aislado.
+Índice: 74/86 (T001–T038 y T041–T076; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+global siguen parciales. El aula, el reproductor y el chat automático están disponibles; la regresión transversal local está aprobada.
+Recuperación, recursos, aceptación completa y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 
 **Aprobación V05**: «entoces la apruebo», sobre la propuesta concreta de YouTube
