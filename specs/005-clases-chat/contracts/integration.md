@@ -124,3 +124,6 @@ T067/T068: [restricciones y composición verificadas](../evidence/t067-t068.md).
 
 
 T069/T070: [rutas y controles verificados](../evidence/t069-t070.md). POST hide/mute/unmute, confirmación explícita, consulta de intención incierta sin reenvío automático, proyecciones actuales y foco estable. La revisión de restricción queda capturada al abrir la confirmación. El transporte web permite solo las rutas previstas. T071/T072 conservan carreras y E2E ampliados; aceptación global pendiente.
+
+
+T073/T074: [auditoría y checkpoint de moderación](../evidence/us4-checkpoint.md). Aceptados y NO_CHANGE guardan auditoría/recibo atómicos; replay no añade filas. Rechazos usan el canal privado separado, sin cambiar una decisión aplicada. La denegación por rol conserva solo UUID verificado no serializable para atribución privada; no equivale a un actor autorizado ni renueva sesión. CSRF/identidad no resuelta siguen anónimos.

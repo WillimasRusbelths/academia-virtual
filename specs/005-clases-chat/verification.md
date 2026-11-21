@@ -138,11 +138,11 @@ Permisos, carreras, repetición y estado persistido son parte de cada verificaci
 | US3.4 | **Given** desconexión entre mensajes, **When** se reconecta con permiso vigente, **Then** se recuperan confirmados en orden, sin omisiones silenciosas ni duplicados; no se reenvían automáticamente borradores o mensajes de una sesión anterior. | T041–T062 | [PROBADO](evidence/us3-checkpoint.md) |
 | US3.5 | **Given** clase finalizada y matrícula todavía vigente, **When** el alumno abre su chat, **Then** lee historial confirmado y no puede enviar mensajes nuevos. | T041–T062 | [PROBADO](evidence/us3-checkpoint.md) |
 | US3.6 | **Given** texto vacío, excesivo, solo espacios o exceso de frecuencia, **When** se intenta enviar, **Then** se rechaza con mensaje comprensible, sin confirmar ni distribuirlo y permitiendo corregir o esperar según corresponda. | T041–T062 | [PROBADO](evidence/us3-checkpoint.md) |
-| US4.1 | **Given** mensaje confirmado, **When** un responsable autorizado lo oculta, **Then** los participantes reciben un indicador de mensaje ocultado sin su texto; el cambio también se refleja en posteriores consultas y reconexiones. | T063–T074 | PENDIENTE |
-| US4.2 | **Given** alumno participante, **When** se lo silencia, **Then** se rechazan sus mensajes nuevos desde cualquiera de sus conexiones a esa clase, pero conserva lectura y video si sigue autorizado; se le explica el motivo funcional. | T063–T074 | PENDIENTE |
-| US4.3 | **Given** alumno silenciado, **When** el responsable revierte el silenciamiento, **Then** puede volver a enviar si la clase está en curso y su permiso sigue vigente. | T063–T074 | PENDIENTE |
-| US4.4 | **Given** silenciamiento en una clase, **When** el alumno entra en otra clase autorizada, **Then** no se hereda la restricción ni se altera su matrícula. | T063–T074 | PENDIENTE |
-| US4.5 | **Given** alumno, docente ajeno o responsable anterior, **When** intenta moderar, **Then** se deniega; las acciones válidas conservan actor, fecha y resultado único. | T063–T074 | PENDIENTE |
+| US4.1 | **Given** mensaje confirmado, **When** un responsable autorizado lo oculta, **Then** los participantes reciben un indicador de mensaje ocultado sin su texto; el cambio también se refleja en posteriores consultas y reconexiones. | T063–T074 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
+| US4.2 | **Given** alumno participante, **When** se lo silencia, **Then** se rechazan sus mensajes nuevos desde cualquiera de sus conexiones a esa clase, pero conserva lectura y video si sigue autorizado; se le explica el motivo funcional. | T063–T074 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
+| US4.3 | **Given** alumno silenciado, **When** el responsable revierte el silenciamiento, **Then** puede volver a enviar si la clase está en curso y su permiso sigue vigente. | T063–T074 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
+| US4.4 | **Given** silenciamiento en una clase, **When** el alumno entra en otra clase autorizada, **Then** no se hereda la restricción ni se altera su matrícula. | T063–T074 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
+| US4.5 | **Given** alumno, docente ajeno o responsable anterior, **When** intenta moderar, **Then** se deniega; las acciones válidas conservan actor, fecha y resultado único. | T063–T074 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
 
 ## Casos técnicos Q01–Q16
 
@@ -226,11 +226,11 @@ presencia de un ID en esta tabla no acredita su implementación.
 | FR-013 | T005, T006, T007, T014, T015, T019, T021, T022, T023, T024, T027, T028, T037, T041, T042, T046, T048, T049, T050, T059, T060, T061, T066, T067, T071 | PENDIENTE |
 | FR-014 | T004, T042, T043, T044, T046, T047, T048, T049, T050, T051, T053, T054, T055, T056, T057, T058, T059, T060, T068, T079 | PENDIENTE |
 | FR-015 | T042, T043, T047, T048, T049, T050, T057, T059, T060, T061 | [PROBADO](evidence/us3-checkpoint.md) |
-| FR-016 | T006, T007, T043, T047, T049, T058, T063, T064, T065, T066, T068, T069, T070, T071, T072 | PENDIENTE |
-| FR-017 | T006, T007, T009, T012, T063, T064, T065, T067, T068, T069, T070, T071, T072 | PENDIENTE |
+| FR-016 | T006, T007, T043, T047, T049, T058, T063, T064, T065, T066, T068, T069, T070, T071, T072 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
+| FR-017 | T006, T007, T009, T012, T063, T064, T065, T067, T068, T069, T070, T071, T072 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
 | FR-018 | T005, T007, T009, T014, T015, T018, T019, T021, T022, T023, T024, T025, T027, T028, T046, T060, T063, T065, T067, T069, T071, T072 | PENDIENTE |
 | FR-019 | T005, T007, T009, T013, T015, T017, T019, T023, T024, T030, T031, T037, T043, T044, T047, T048, T051, T052, T053, T055, T063, T064, T066, T068, T069, T070, T072, T073 | PENDIENTE |
-| FR-020 | T007, T015, T021, T023, T028, T046, T063, T066, T069, T073 | PENDIENTE |
+| FR-020 | T007, T015, T021, T023, T028, T046, T063, T066, T069, T073 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
 | FR-021 | T017, T024, T025, T026, T027, T032, T034, T038, T044, T049, T050, T052, T053, T054, T055, T056, T057, T058, T059, T064, T070, T072, T080, T081 | PENDIENTE |
 | FR-022 | T002, T006, T007, T008, T061, T075, T077, T078, T082 | PENDIENTE |
 | FR-023 | T001, T002, T004, T016, T029, T033, T034, T036, T039, T040, T059, T062, T074, T075, T079, T080, T081, T082, T083, T084 | PENDIENTE |
@@ -238,7 +238,7 @@ presencia de un ID en esta tabla no acredita su implementación.
 | SC-002 | T027, T028, T029, T030, T034, T035, T036, T037, T038, T039, T040, T057, T072 | PENDIENTE |
 | SC-003 | T033, T034, T035, T036, T037, T038, T039, T040, T081 | PENDIENTE |
 | SC-004 | T042, T043, T057, T059, T062 | [PROBADO](evidence/us3-checkpoint.md) |
-| SC-005 | T042, T043, T059, T061, T062, T071, T072, T074 | PENDIENTE |
+| SC-005 | T042, T043, T059, T061, T062, T071, T072, T074 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
 | SC-006 | T061, T077, T078, T082 | PENDIENTE |
 | SC-007 | T027, T029, T034, T059, T072, T080, T081 | PENDIENTE |
 | SC-008 | T062, T079, T083 | PENDIENTE |
@@ -247,7 +247,7 @@ presencia de un ID en esta tabla no acredita su implementación.
 
 | Evidencia | Trabajo requerido | Pendiente |
 | --- | --- | --- |
-| Automatizada propia | Dominio, arquitectura, PG/HTTP, sockets Socket.IO reales, UI/E2E, Q01–Q16 y regresión 001–004; separar prueba fallida por comportamiento de import/config roto | Aula/video/chat, moderación, sockets, recuperación y regresión final; gestión probada en T027–T029 |
+| Automatizada propia | Dominio, arquitectura, PG/HTTP, sockets Socket.IO reales, UI/E2E, Q01–Q16 y regresión 001–004; separar prueba fallida por comportamiento de import/config roto | Gestión, chat y moderación tienen checkpoints propios; quedan ensayo de video real, recuperación y regresión transversal final |
 | Reproducción real | T039/T040, G-V005, contenido/cuenta autorizados: navegador reproduce YouTube; medir duración/calidad/fallos, permiso propio antes/en/después del fin, retirada del player, referencia compartible y detención manual | D07/D08; mocks/iframe/onReady no completan SC-003 |
 | Humana | T080/T081: consentimiento específico, docente/alumno/responsable, éxito/ayuda/modalidad/dispositivo sin nombres; emisión real y moderación | SC-007; móvil/teclado no observados se declaran |
 | Recuperación | T077/T078 upgrade 0009→0010/reinicio/restore aislado, datos/orden/ocultación/receipts/referencias conservados, accesos restaurados invalidados y decisiones posteriores perdidas revisadas | Ensayo futuro; no restaura señal de video |
@@ -293,3 +293,6 @@ T069–T070 (2026-11-21): [rutas y controles de moderación](evidence/t069-t070.
 
 
 T071–T072 (2026-11-21): [carreras y recorridos de moderación](evidence/t071-t072.md), **70/86**. Pasan 27 carreras nuevas con bloqueos PostgreSQL observados, 131 integraciones de regresión y seis de privacidad; 980 unitarias API, 884 web y 32 E2E afectados (10 nuevos + 22 previos). Lint/build/tipos aprobados. Móvil emulado y cuentas sintéticas; sin CI global o aceptación humana/video/capacidad. No se amplían todavía las filas US4/FR/SC: siguen T073–T074, auditoría y checkpoint de moderación. Pendientes externos y aceptación global conservados.
+
+
+T073–T074 (2026-11-21): [auditoría y checkpoint de US4](evidence/us4-checkpoint.md), **72/86**. 35 casos HTTP/PG de auditoría, 166 integraciones de clases y 119 de auditorías compartidas aprobados; seis casos de privacidad repetidos tras ambas matrices. Pasan 983 unitarias API, 884 web y 14 E2E de moderación; lint/build/tipos verdes. Se corrige atribución privada de denegaciones por rol ya autenticado, sin conceder permisos ni serializar sesiones. Se acreditan US4.1–5, FR-016/017/020 y SC-005 en automatización propia; resto de filas conserva su estado. No CI global o aceptación humana/video/restore/capacidad. Siguiente **T075–T076**, configuración CI y regresión transversal local. Pendientes externos y aceptación global conservados.
