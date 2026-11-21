@@ -208,12 +208,13 @@ export class SafeErrorFilter implements ExceptionFilter {
       ?request.requestId:randomUUID();
     if ([401,403,429,503].includes(status) || status===409 || classRoute?.command && request.actor && [400,404].includes(status)) {
       const authentication = status===401 && code==='INVALID_CREDENTIALS';
+      const logActorId = request.actor?.userId ?? (error instanceof AuthorizationFailure ? error.deniedActorId : undefined);
       try {
         this.logs.record({category:status===503?'OPERATION':'SECURITY',
           action:status===503?'RUNTIME_FAILURE':classFamily && classRoute && request.actor && [400,404,409].includes(status)?classRoute.command?'CLASS_COMMAND_REJECTED':'ACCESS_DENIED':status===409?materialFamily?'MATERIAL_COMMAND_REJECTED':financial?'ENROLLMENT_COMMAND_REJECTED':'ADMIN_COMMAND_REJECTED':authentication?'AUTHENTICATION_FAILED':'ACCESS_DENIED',
           result:status===503?'FAILED':'DENIED',reasonCode:code,
-          actorKind:request.actor && !authentication?'ACCOUNT':'ANONYMOUS',
-          ...(request.actor && !authentication?{actorUserId:request.actor.userId}:{}),
+          actorKind:logActorId && !authentication?'ACCOUNT':'ANONYMOUS',
+          ...(logActorId && !authentication?{actorUserId:logActorId}:{}),
           targetKind:classFamily?classRoute?.kind??'NONE':materialFamily?material?.kind??'NONE':financial?enrollment?.targetKind??'NONE':route?.kind ?? (!academic && request.params?.id!==undefined?'USER_REFERENCE':'NONE'),
           ...(classFamily?classRoute?.param && request.params?.[classRoute.param] !== undefined ? {requestedTargetId:request.params[classRoute.param]} : {} :
             materialFamily?material?.param && request.params?.[material.param] !== undefined ? {requestedTargetId:request.params[material.param]} : {} :

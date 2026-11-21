@@ -18,7 +18,7 @@ export class SessionLookup {
         && expected.every((required, index) => permission[index] === required));
     const allowed = typeof permission === 'string' ? permits(actor.role, permission)
       : policy?.some(required => permits(actor.role, required)) === true;
-    if (!allowed) throw new AuthorizationFailure('FORBIDDEN');
+    if (!allowed) throw new AuthorizationFailure('FORBIDDEN', actor.userId);
     return actor;
   }
 

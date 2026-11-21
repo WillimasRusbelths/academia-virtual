@@ -34,9 +34,15 @@ export interface SessionRepository {
 }
 
 export class AuthorizationFailure extends Error {
-  constructor(readonly code: 'AUTH_REQUIRED' | 'FORBIDDEN') {
+  readonly #deniedActorId?: string;
+  constructor(readonly code: 'AUTH_REQUIRED' | 'FORBIDDEN', deniedActorId?: string) {
     super(code === 'AUTH_REQUIRED' ? 'Debes iniciar sesión.' : 'Acceso no permitido.');
+    // Verified identity for private denial attribution, never an authorized
+    // request actor or a serializable session/credential on the error.
+    if (code === 'FORBIDDEN' && typeof deniedActorId === 'string'
+      && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(deniedActorId)) this.#deniedActorId = deniedActorId.toLowerCase();
   }
+  get deniedActorId(): string | undefined { return this.#deniedActorId; }
 }
 
 export class SessionStoreUnavailable extends Error {
