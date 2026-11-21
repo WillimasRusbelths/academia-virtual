@@ -28,8 +28,8 @@ T055–T056 verifica [admisión y chat automático integrados](evidence/t055-t05
 T057–T058 verifica [sesión y respuestas tardías](evidence/t057-t058.md); preservación de tombstones/cursor corregida. En ese checkpoint seguían E2E ampliados y carreras T059/T060.
 T059–T060 verifica [recorridos de chat y carreras con barreras](evidence/t059-t060.md); seis E2E nuevos y 25 carreras, sin ampliar funciones de producto. En ese checkpoint seguía historial/reinicio y checkpoint US3 T061/T062.
 T061–T062 acredita [US3.1–6 y chat/historial con reinicio](evidence/us3-checkpoint.md), FR-010/011/012/015 y SC-004. Moderación, restore, reproducción real y capacidad conservan pendientes.
-Índice: 68/86 (T001–T038 y T041–T070; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
-global siguen parciales. El aula, el reproductor y el chat automático están disponibles; aceptación completa, carreras y aceptación ampliada de moderación
+Índice: 70/86 (T001–T038 y T041–T072; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+global siguen parciales. El aula, el reproductor y el chat automático están disponibles; aceptación completa, auditoría ampliada y checkpoint de moderación
 y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 
@@ -484,3 +484,6 @@ T067–T068 (2026-11-20): [restricciones y composición](evidence/t067-t068.md),
 
 
 T069–T070 (2026-11-21): [rutas y controles de moderación](evidence/t069-t070.md), **68/86**. HIDE/MUTE/UNMUTE con confirmación, recuperación incierta, foco y alcance por clase. Pasan 980 unitarias API, 18 HTTP de moderación, 193 integraciones de regresión, seis de privacidad, 884 unitarias web y 22 E2E afectados (4 nuevos + 18 de regresión); lint/build/tipos aprobados. Transporte web corregido tras el fallo inicial 0/4. No se amplía aceptación US4/FR/SC ni se ejecuta CI global. Siguiente **T071–T072**, carreras y moderación E2E ampliada. Pendientes externos y aceptación global conservados.
+
+
+T071–T072 (2026-11-21): [carreras y recorridos de moderación](evidence/t071-t072.md), **70/86**. Pasan 27 carreras nuevas con bloqueos PostgreSQL observados, 131 integraciones de regresión y seis de privacidad; 980 unitarias API, 884 web y 32 E2E afectados (10 nuevos + 22 previos). Lint/build/tipos aprobados. Móvil emulado y cuentas sintéticas; sin CI global o aceptación humana/video/capacidad. No se amplían todavía las filas US4/FR/SC: siguen T073–T074, auditoría y checkpoint de moderación. Pendientes externos y aceptación global conservados.

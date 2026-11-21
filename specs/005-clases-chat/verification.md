@@ -290,3 +290,6 @@ T067–T068 (2026-11-20): [restricciones y composición](evidence/t067-t068.md),
 
 
 T069–T070 (2026-11-21): [rutas y controles de moderación](evidence/t069-t070.md), **68/86**. HIDE/MUTE/UNMUTE con confirmación, recuperación incierta, foco y alcance por clase. Pasan 980 unitarias API, 18 HTTP de moderación, 193 integraciones de regresión, seis de privacidad, 884 unitarias web y 22 E2E afectados (4 nuevos + 18 de regresión); lint/build/tipos aprobados. Transporte web corregido tras el fallo inicial 0/4. No se amplía aceptación US4/FR/SC ni se ejecuta CI global. Siguiente **T071–T072**, carreras y moderación E2E ampliada. Pendientes externos y aceptación global conservados.
+
+
+T071–T072 (2026-11-21): [carreras y recorridos de moderación](evidence/t071-t072.md), **70/86**. Pasan 27 carreras nuevas con bloqueos PostgreSQL observados, 131 integraciones de regresión y seis de privacidad; 980 unitarias API, 884 web y 32 E2E afectados (10 nuevos + 22 previos). Lint/build/tipos aprobados. Móvil emulado y cuentas sintéticas; sin CI global o aceptación humana/video/capacidad. No se amplían todavía las filas US4/FR/SC: siguen T073–T074, auditoría y checkpoint de moderación. Pendientes externos y aceptación global conservados.

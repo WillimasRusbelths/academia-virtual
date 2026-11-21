@@ -1,7 +1,7 @@
 # Tareas: clases en vivo y chat por grupo — 005
 
 **Fecha**: 2026-11-17, America/Lima. **Rama**: `feat/005-clases-chat`.
-**Estado**: 68/86 completadas: T001–T038 y T041–T070; chat automático, confirmación/recuperación e historial verificados con API/PG reales en escritorio/móvil. Matriz de sesión y respuestas tardías verificadas; US3 verificada en automatización propia; moderación y verificaciones transversales pendientes. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
+**Estado**: 70/86 completadas: T001–T038 y T041–T072; chat automático, confirmación/recuperación e historial verificados con API/PG reales en escritorio/móvil. Matriz de sesión y respuestas tardías verificadas; US3 verificada en automatización propia; moderación y verificaciones transversales pendientes. T039–T040 siguen pendientes del ensayo real. Trabajo local, sin push hasta terminar 005.
 Las 44 pruebas de dominio y 55 HTTP de T018–T019 ya pasan con T020–T023; su checkpoint previo se conserva.
 T027–T029 acredita US1.1–3/5/6, FR-001–FR-003 y SC-001. US1.4 y US1 global siguen parciales por reproducción real y aceptación transversal pendientes.
 T032–T033 incorpora el aula mínima del alumno y video deshabilitado: [evidencia](evidence/us2-access.md). Ese checkpoint conserva sus pendientes históricos; la aceptación actual de chat figura en T061–T062.
@@ -80,8 +80,9 @@ T063–T064: [pruebas previas de moderación](evidence/t063-t064.md), 23 reglas,
 T065–T066: [reglas y ocultación scoped verificadas](evidence/t065-t066.md); 32 reglas y 16 casos de persistencia. Aplicación/HTTP/UI siguen pendientes.
 T067–T068: [restricciones y composición verificadas](evidence/t067-t068.md); 25 casos nuevos con PG/GETs/Socket.IO reales; rutas POST y UI pendientes.
 T069–T070: [rutas y controles de moderación verificados](evidence/t069-t070.md); 18 HTTP, 4 E2E nuevos y 18 de regresión afectados aprobados.
-Siguiente bloque local: **T071–T072**, carreras y moderación E2E ampliada. T051–T056 habilitan el transporte. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
-El aula permite consultas y chat automático autorizados; faltan carreras y aceptación ampliada de moderación, verificaciones transversales, ensayo de video real y aceptación completa del spec.
+T071–T072: [carreras y recorridos de moderación verificados](evidence/t071-t072.md); 27 carreras y 10 E2E nuevos, regresión API/web aprobada.
+Siguiente bloque local: **T073–T074**, auditoría y checkpoint de moderación. T051–T056 habilitan el transporte. T039–T040 siguen pendientes: el 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó avanzar con el chat.
+El aula permite consultas y chat automático autorizados; faltan auditoría ampliada y checkpoint de moderación, verificaciones transversales, ensayo de video real y aceptación completa del spec.
 Actualizar el índice vigente con `node ops/specs/update-005-coverage.mjs --write`;
 el validador de adopción anterior conserva su checkpoint de cero tareas ejecutadas.
 
@@ -196,8 +197,8 @@ tras reconectar; otra clase no hereda silencio; FINISHED permite ocultar.
 - [x] T068 [US4] Integrar moderación y proyecciones en `apps/api/src/modules/classes/application/moderation.ts` y `apps/api/src/modules/classes/infrastructure/chat-queries.ts`; HIDE/MUTE/UNMUTE cambian log durable y aviso genérico, estado actual al leer evento viejo, alumno solo ve restricción propia. FR-014/016/017/019. Tras T067.
 - [x] T069 [US4] Exponer hide/mute/unmute en `apps/api/src/modules/classes/entrypoints/http/classes.controller.ts`, ampliar inventario `apps/api/tests/architecture/endpoint-policies.spec.ts` y ejecutar T063 con rechazos/CSRF/replay. FR-016–FR-020. Tras T068.
 - [x] T070 [US4] Implementar controles y estado en `apps/web/src/features/classes/moderation.tsx`, `apps/web/src/features/classes/chat.tsx` y cliente `apps/web/src/features/classes/chat-api.ts`; acciones confirmadas/ inciertas, tombstones dominantes, historial sin original, foco estable y alcance solo de esa clase. FR-016/017/019/021. Tras T069.
-- [ ] T071 [US4] Ejecutar carreras en `apps/api/tests/integration/classes-moderation-races.spec.ts`: ocultar contra lectura/replay/respuesta tardía, silenciar/rehabilitar contra send, finalizar y perder responsabilidad; fijar orden lógico, no prometer retirar bytes ya autorizados, nuevas consultas nunca recuperan original. FR-006/013/016–FR-018; SC-005. Tras T070.
-- [ ] T072 [US4] Ejecutar T064 y E2E `apps/web/tests/e2e/classes-moderation.spec.ts`: varias conexiones, reconexión, FINISHED y otra clase, docente anterior/ajeno/alumno denegados, móvil/teclado y sesión cambiada. FR-016–FR-019/021; SC-002/005/007 parcial. Tras T071.
+- [x] T071 [US4] Ejecutar carreras en `apps/api/tests/integration/classes-moderation-races.spec.ts`: ocultar contra lectura/replay/respuesta tardía, silenciar/rehabilitar contra send, finalizar y perder responsabilidad; fijar orden lógico, no prometer retirar bytes ya autorizados, nuevas consultas nunca recuperan original. FR-006/013/016–FR-018; SC-005. Tras T070.
+- [x] T072 [US4] Ejecutar T064 y E2E `apps/web/tests/e2e/classes-moderation.spec.ts`: varias conexiones, reconexión, FINISHED y otra clase, docente anterior/ajeno/alumno denegados, móvil/teclado y sesión cambiada. FR-016–FR-019/021; SC-002/005/007 parcial. Tras T071.
 - [ ] T073 [US4] Comprobar atribución y privacidad de auditoría/errores en `apps/api/tests/integration/classes-audit.spec.ts`; actor/fecha/acción/resultado en inicios/cierres/moderación/rechazos relevantes, sin texto/correo/secretos y sin cambiar resultado aplicado para guardar un rechazo. FR-019/020. Tras T072.
 - [ ] T074 [US4] Registrar checkpoint de moderación en `specs/005-clases-chat/evidence/us4-checkpoint.md` y `specs/005-clases-chat/verification.md`, con matriz, carreras y límites reales; sin cerrar video o aceptación humana por E2E. FR-023; SC-005. Tras T073.
 
