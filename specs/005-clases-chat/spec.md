@@ -29,10 +29,10 @@ T057–T058 verifica [sesión y respuestas tardías](evidence/t057-t058.md); pre
 T059–T060 verifica [recorridos de chat y carreras con barreras](evidence/t059-t060.md); seis E2E nuevos y 25 carreras, sin ampliar funciones de producto. En ese checkpoint seguía historial/reinicio y checkpoint US3 T061/T062.
 T061–T062 acredita [US3.1–6 y chat/historial con reinicio](evidence/us3-checkpoint.md), FR-010/011/012/015 y SC-004. Moderación, restore, reproducción real y capacidad conservan pendientes.
 T073–T074 acredita [US4.1–5, FR-016/017/020 y SC-005](evidence/us4-checkpoint.md) en automatización propia; el resto conserva sus pendientes.
-T075–T076 verifica [configuración CI y regresión transversal local](evidence/automated.md). T077–T078 verifica [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md); T079 verifica [recursos locales](evidence/local-resources.md); T080 está parcial.
-Índice: 77/86 (T001–T038 y T041–T079; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+T075–T076 verifica [configuración CI y regresión transversal local](evidence/automated.md). T077–T078 verifica [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md); T079 verifica [recursos locales](evidence/local-resources.md); T080 registra ensayo con guía y límites de observación.
+Índice: 78/86 (T001–T038 y T041–T080; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
 global siguen parciales. El aula, el reproductor y el chat automático están disponibles; la regresión transversal local está aprobada.
-Recuperación y recursos locales aprobados; T080 parcial, D13 externo, aceptación completa y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
+Recuperación y recursos locales aprobados; SC-007 parcial, D13 externo, aceptación completa y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 
 **Aprobación V05**: «entoces la apruebo», sobre la propuesta concreta de YouTube
@@ -507,3 +507,13 @@ constan inicio, mensajes, silencio y rehabilitación. Faltan ocultación/finaliz
 y resultados humanos por paso/modalidad. Acceso conservado y tarea
 sin marcar. Sigue completar ese recorrido; T084–T085 pueden avanzar de forma
 independiente, registrando T039/T040 y T081–T083/T086 pendientes de evidencia.
+
+Cierre T080 (2026-11-22): **78/86**. [Ensayo consentido de gestión/chat/moderación](evidence/human-acceptance.md)
+realizado con guía en laptop, Chrome/Windows 11. El responsable comunica resultado
+correcto; agregados finales corroboran cuatro mensajes, una ocultación y una clase
+finalizada, además de silencio/rehabilitación. Sin fallos nuevos comunicados.
+No se acredita ejecución autónoma, repetición solo con teclado, móvil físico o
+pasos sin reporte específico; permanecen explícitos para revisión T085/T086.
+SC-007 sigue parcial y T039/T040, T081–T083/T086 pendientes de evidencia externa
+o integral. Siguiente bloque independiente: **T084–T085**, sincronización y revisión
+preliminar de aceptación. Sin push ni cambios de aplicación o migraciones.

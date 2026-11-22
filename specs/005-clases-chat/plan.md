@@ -4,7 +4,7 @@
 **Entrada**: [spec.md](spec.md), V01–V05; constitución 2.0.0.
 **Base**: `c24dcdbe0cac72d85fc17585615240188c8dee96`, merge del PR #5.
 
-**Estado: T001–T038 y T041–T079 completadas (77/86); gestión y aula mínima probadas con API real.**
+**Estado: T001–T038 y T041–T080 completadas (78/86); gestión y aula mínima probadas con API real.**
 [T032–T033: consulta del alumno y video deshabilitado](evidence/us2-access.md).
 [T034–T035: adopción y contrato de video revisados](evidence/t034-t035.md). [T036: pruebas escritas y protocolo](evidence/t036.md), 68 API y 42 player en rojo esperado. El checkpoint rojo se conserva; [T037–T038](evidence/t037-t038.md) implementan y verifican referencia/player con proveedor simulado.
 [Checkpoint T027–T029](evidence/us1-checkpoint.md). Commits locales; sin push hasta terminar 005.
@@ -12,7 +12,7 @@
 [Lecturas T030–T031](evidence/t030-t031.md): grupos, listas, detalle y video deshabilitado, sin reproducción real.
 [Evidencia T020–T023](evidence/t020-t023.md): dominio, persistencia, casos de uso y seis rutas reales.
 Las 44 pruebas puras y 55 HTTP de T018–T019 ya pasan; su [checkpoint previo](evidence/t018-t019.md) se conserva.
-El aula del alumno dispone de chat automático integrado; US3 y US4 están verificadas en automatización; recuperación y recursos locales aprobados; T080 parcial, D13 externo y ensayo de reproducción real pendientes. US1.4 y la historia global siguen parciales; FR-001–FR-003 y SC-001 probados.
+El aula del alumno dispone de chat automático integrado; US3 y US4 están verificadas en automatización; recuperación y recursos locales aprobados; T080 realizado con guía y límites declarados; D13 externo y ensayo de reproducción real pendientes. US1.4 y la historia global siguen parciales; FR-001–FR-003 y SC-001 probados.
 Orden corregido sin ampliar alcance: T030–T031 tras T023 aporta las consultas
 compartidas que necesita T024–T026. Se conservan sus IDs y clasificación US2;
 T032 espera T029 y T031. [Dependencias](tasks.md).
@@ -130,8 +130,8 @@ specs/005-clases-chat/
   evidence/planning-review.{md,json}
 ```
 
-La lista [tasks.md](tasks.md) organiza T001–T086: 77 tareas
-completadas (T001–T038 y T041–T079), 9 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
+La lista [tasks.md](tasks.md) organiza T001–T086: 78 tareas
+completadas (T001–T038 y T041–T080), 8 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
 acredita aceptación funcional. G-V005 exige ensayo real del alcance aprobado.
 
 ### Source Code (repository root)
@@ -257,3 +257,13 @@ constan inicio, mensajes, silencio y rehabilitación. Faltan ocultación/finaliz
 y resultados humanos por paso/modalidad. Acceso conservado y tarea
 sin marcar. Sigue completar ese recorrido; T084–T085 pueden avanzar de forma
 independiente, registrando T039/T040 y T081–T083/T086 pendientes de evidencia.
+
+Cierre T080 (2026-11-22): **78/86**. [Ensayo consentido de gestión/chat/moderación](evidence/human-acceptance.md)
+realizado con guía en laptop, Chrome/Windows 11. El responsable comunica resultado
+correcto; agregados finales corroboran cuatro mensajes, una ocultación y una clase
+finalizada, además de silencio/rehabilitación. Sin fallos nuevos comunicados.
+No se acredita ejecución autónoma, repetición solo con teclado, móvil físico o
+pasos sin reporte específico; permanecen explícitos para revisión T085/T086.
+SC-007 sigue parcial y T039/T040, T081–T083/T086 pendientes de evidencia externa
+o integral. Siguiente bloque independiente: **T084–T085**, sincronización y revisión
+preliminar de aceptación. Sin push ni cambios de aplicación o migraciones.

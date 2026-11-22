@@ -240,7 +240,7 @@ presencia de un ID en esta tabla no acredita su implementación.
 | SC-004 | T042, T043, T057, T059, T062 | [PROBADO](evidence/us3-checkpoint.md) |
 | SC-005 | T042, T043, T059, T061, T062, T071, T072, T074 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
 | SC-006 | T061, T077, T078, T082 | [PARCIAL: ensayo aislado aprobado](evidence/recovery.md); T082/D13 operativo pendiente |
-| SC-007 | T027, T029, T034, T059, T072, T080, T081 | PENDIENTE |
+| SC-007 | T027, T029, T034, T059, T072, T080, T081 | [PARCIAL: ensayo T080 con guía](evidence/human-acceptance.md); modalidades/pasos sin evidencia y video T081 pendientes |
 | SC-008 | T062, T079, T083 | [PARCIAL: recursos locales T079](evidence/local-resources.md); capacidad/D10 T083 pendiente |
 
 ## Puertas que no se sustituyen entre sí
@@ -314,3 +314,13 @@ constan inicio, mensajes, silencio y rehabilitación. Faltan ocultación/finaliz
 y resultados humanos por paso/modalidad. Acceso conservado y tarea
 sin marcar. Sigue completar ese recorrido; T084–T085 pueden avanzar de forma
 independiente, registrando T039/T040 y T081–T083/T086 pendientes de evidencia.
+
+Cierre T080 (2026-11-22): **78/86**. [Ensayo consentido de gestión/chat/moderación](evidence/human-acceptance.md)
+realizado con guía en laptop, Chrome/Windows 11. El responsable comunica resultado
+correcto; agregados finales corroboran cuatro mensajes, una ocultación y una clase
+finalizada, además de silencio/rehabilitación. Sin fallos nuevos comunicados.
+No se acredita ejecución autónoma, repetición solo con teclado, móvil físico o
+pasos sin reporte específico; permanecen explícitos para revisión T085/T086.
+SC-007 sigue parcial y T039/T040, T081–T083/T086 pendientes de evidencia externa
+o integral. Siguiente bloque independiente: **T084–T085**, sincronización y revisión
+preliminar de aceptación. Sin push ni cambios de aplicación o migraciones.

@@ -109,3 +109,7 @@ presupuesto. Reproducción de video corresponde al proveedor externo; no hubo
 YouTube/OBS real ni aceptación humana en esta medición. [T080](human-acceptance.md)
 está preparado y parcialmente realizado; faltan ocultación/finalización y registro
 humano concreto por paso/modalidad.
+
+Actualización posterior: [T080](human-acceptance.md) quedó registrada como ensayo
+real con guía y límites de observación; SC-007 permanece parcial. La medición
+T079 y su JSON conservan el estado histórico de su propia ejecución.

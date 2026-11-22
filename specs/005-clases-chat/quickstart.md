@@ -229,3 +229,13 @@ constan inicio, mensajes, silencio y rehabilitación. Faltan ocultación/finaliz
 y resultados humanos por paso/modalidad. Acceso conservado y tarea
 sin marcar. Sigue completar ese recorrido; T084–T085 pueden avanzar de forma
 independiente, registrando T039/T040 y T081–T083/T086 pendientes de evidencia.
+
+Cierre T080 (2026-11-22): **78/86**. [Ensayo consentido de gestión/chat/moderación](evidence/human-acceptance.md)
+realizado con guía en laptop, Chrome/Windows 11. El responsable comunica resultado
+correcto; agregados finales corroboran cuatro mensajes, una ocultación y una clase
+finalizada, además de silencio/rehabilitación. Sin fallos nuevos comunicados.
+No se acredita ejecución autónoma, repetición solo con teclado, móvil físico o
+pasos sin reporte específico; permanecen explícitos para revisión T085/T086.
+SC-007 sigue parcial y T039/T040, T081–T083/T086 pendientes de evidencia externa
+o integral. Siguiente bloque independiente: **T084–T085**, sincronización y revisión
+preliminar de aceptación. Sin push ni cambios de aplicación o migraciones.
