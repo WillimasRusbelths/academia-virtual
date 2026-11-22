@@ -1,5 +1,23 @@
 # Especificación: clases en vivo y chat por grupo — 005
 
+## Estado vigente — revisión T084/T085, 2026-11-22
+
+**80/86 tareas registradas:** T001–T038, T041–T080 y T084–T085.
+**Aceptación integral pendiente**: T039, T040, T081, T082, T083 y T086.
+[Revisión preliminar de 23 FR, ocho SC y 24 escenarios](evidence/final-acceptance.md).
+Gestión, chat y moderación propios implementados y probados con API/PG/Socket.IO
+reales; reproductor probado con proveedor simulado. Regresión transversal T076,
+upgrade/restore locales T077/T078 y recursos T079 aprobados. T080 realizado con
+guía en Chrome/Windows 11; teclado, móvil y pasos sin desglose no acreditados.
+
+YouTube/OBS real y G-V005, operación externa D13 y capacidad/rúbrica D10 siguen
+pendientes. 15.000 cuentas y 2.500 usuarios concurrentes son metas no demostradas;
+no se acredita costo total S/300. V04/V05 y constitución 2.0.0 conservan el ensayo
+YouTube con enlace compartible y Cloudflare fuera de 005/006/007. Validación
+académica pendiente si cambia criterios. No se inicia 006/007 ni se publica.
+Los avances fechados que siguen son checkpoints históricos, no el estado actual.
+
+
 **Feature Branch**: `feat/005-clases-chat`, creada desde `origin/main` después del
 merge del PR #5. La especificación inicial se redactó en
 `feat/003-reservas-ordenes-matricula`; se conserva su evidencia histórica.
@@ -30,8 +48,8 @@ T059–T060 verifica [recorridos de chat y carreras con barreras](evidence/t059-
 T061–T062 acredita [US3.1–6 y chat/historial con reinicio](evidence/us3-checkpoint.md), FR-010/011/012/015 y SC-004. Moderación, restore, reproducción real y capacidad conservan pendientes.
 T073–T074 acredita [US4.1–5, FR-016/017/020 y SC-005](evidence/us4-checkpoint.md) en automatización propia; el resto conserva sus pendientes.
 T075–T076 verifica [configuración CI y regresión transversal local](evidence/automated.md). T077–T078 verifica [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md); T079 verifica [recursos locales](evidence/local-resources.md); T080 registra ensayo con guía y límites de observación.
-Índice: 78/86 (T001–T038 y T041–T080; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
-global siguen parciales. El aula, el reproductor y el chat automático están disponibles; la regresión transversal local está aprobada.
+Índice: 80/86 (T001–T038, T041–T080 y T084–T085; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 queda consolidada para controles propios; la historia
+US2 y aceptación integral siguen parciales. El aula, el reproductor y el chat automático están disponibles; la regresión transversal local está aprobada.
 Recuperación y recursos locales aprobados; SC-007 parcial, D13 externo, aceptación completa y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 

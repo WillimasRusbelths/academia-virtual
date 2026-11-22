@@ -1,10 +1,28 @@
 # Plan técnico: clases en vivo y chat por grupo — 005
 
+## Estado vigente — revisión T084/T085, 2026-11-22
+
+**80/86 tareas registradas:** T001–T038, T041–T080 y T084–T085.
+**Aceptación integral pendiente**: T039, T040, T081, T082, T083 y T086.
+[Revisión preliminar de 23 FR, ocho SC y 24 escenarios](evidence/final-acceptance.md).
+Gestión, chat y moderación propios implementados y probados con API/PG/Socket.IO
+reales; reproductor probado con proveedor simulado. Regresión transversal T076,
+upgrade/restore locales T077/T078 y recursos T079 aprobados. T080 realizado con
+guía en Chrome/Windows 11; teclado, móvil y pasos sin desglose no acreditados.
+
+YouTube/OBS real y G-V005, operación externa D13 y capacidad/rúbrica D10 siguen
+pendientes. 15.000 cuentas y 2.500 usuarios concurrentes son metas no demostradas;
+no se acredita costo total S/300. V04/V05 y constitución 2.0.0 conservan el ensayo
+YouTube con enlace compartible y Cloudflare fuera de 005/006/007. Validación
+académica pendiente si cambia criterios. No se inicia 006/007 ni se publica.
+Los avances fechados que siguen son checkpoints históricos, no el estado actual.
+
+
 **Rama Git**: `feat/005-clases-chat`. **Fecha**: 2026-11-17, America/Lima.
 **Entrada**: [spec.md](spec.md), V01–V05; constitución 2.0.0.
 **Base**: `c24dcdbe0cac72d85fc17585615240188c8dee96`, merge del PR #5.
 
-**Estado: T001–T038 y T041–T080 completadas (78/86); gestión y aula mínima probadas con API real.**
+**Estado: T001–T038, T041–T080 y T084–T085 completadas (80/86); gestión y aula mínima probadas con API real.**
 [T032–T033: consulta del alumno y video deshabilitado](evidence/us2-access.md).
 [T034–T035: adopción y contrato de video revisados](evidence/t034-t035.md). [T036: pruebas escritas y protocolo](evidence/t036.md), 68 API y 42 player en rojo esperado. El checkpoint rojo se conserva; [T037–T038](evidence/t037-t038.md) implementan y verifican referencia/player con proveedor simulado.
 [Checkpoint T027–T029](evidence/us1-checkpoint.md). Commits locales; sin push hasta terminar 005.
@@ -12,7 +30,7 @@
 [Lecturas T030–T031](evidence/t030-t031.md): grupos, listas, detalle y video deshabilitado, sin reproducción real.
 [Evidencia T020–T023](evidence/t020-t023.md): dominio, persistencia, casos de uso y seis rutas reales.
 Las 44 pruebas puras y 55 HTTP de T018–T019 ya pasan; su [checkpoint previo](evidence/t018-t019.md) se conserva.
-El aula del alumno dispone de chat automático integrado; US3 y US4 están verificadas en automatización; recuperación y recursos locales aprobados; T080 realizado con guía y límites declarados; D13 externo y ensayo de reproducción real pendientes. US1.4 y la historia global siguen parciales; FR-001–FR-003 y SC-001 probados.
+El aula del alumno dispone de chat automático integrado; US3 y US4 están verificadas en automatización; recuperación y recursos locales aprobados; T080 realizado con guía y límites declarados; D13 externo y ensayo de reproducción real pendientes. US1.4 consolidada para controles propios; aceptación integral pendiente; FR-001–FR-003 y SC-001 probados.
 Orden corregido sin ampliar alcance: T030–T031 tras T023 aporta las consultas
 compartidas que necesita T024–T026. Se conservan sus IDs y clasificación US2;
 T032 espera T029 y T031. [Dependencias](tasks.md).
@@ -63,10 +81,10 @@ necesita sincronizar, sin difundir cuerpos de mensajes. PostgreSQL conserva
 mensajes y una secuencia de cambios por clase; recuperar no depende de que una
 conexión sobreviva. Reautorizar operaciones y avisos; una sala no acredita permiso.
 
-Video usa un puerto separado, inicializado como no configurado; el adaptador futuro
+Video usa un puerto separado, inicializado como no configurado; el adaptador implementado
 solo devuelve el ID de ensayo a participantes autorizados de clase LIVE. El
 backend no sirve segmentos, integra cuenta YouTube o almacena streamKeys. Gestión
-y player se construyen bajo el contrato aprobado, con pruebas reales separadas de
+y player están implementados bajo el contrato aprobado, con pruebas reales separadas de
 los dobles locales. [Investigación actualizada](research.md).
 
 ## Technical Context
@@ -77,7 +95,7 @@ React 19 y Vite 8. Socket.IO y socket.io-client **4.8.4** fijados en T004,
 instalación con npm ci, tipos y protocolo básico comprobados en Linux;
 [dependencias](evidence/dependencies.md). Transporte integrado en T055/T056; matriz ampliada de sesión verificada en T057/T058.
 Integración en servidor HTTP existente, sin requerir adaptador Nest adicional.
-**Storage**: PostgreSQL 16, mismo pool; migración aditiva propuesta
+**Storage**: PostgreSQL 16, mismo pool; migración aditiva aplicada y verificada
 `0010_classes_chat`, después de 0009, sin modificar migraciones aplicadas.
 **Testing**: Vitest dominio/arquitectura/PG real/HTTP; cliente Socket.IO real para
 su protocolo; Playwright escritorio/móvil. Observación humana y video real separados.
@@ -89,7 +107,7 @@ siguen sin demostrar; mezcla/umbrales prospectivos de 007 sujetos a D10.
 **Constraints**: S/300 total; JSON 16 KiB; sin Redis o cola ilimitada. Límites
 iniciales revisables: 4 sockets por actor, 3.000 por proceso, una clase por socket,
 un aviso pendiente por socket, una sincronización concurrente por cliente.
-Son protecciones propuestas, no capacidad o disponibilidad acreditadas.
+Son límites implementados y verificados funcionalmente; no capacidad o disponibilidad acreditadas.
 **Scale/Scope**: 4 historias, 24 escenarios, 23 FR, 8 SC. Sin nuevas reglas de
 matrícula, asistencia, calificaciones, grabaciones, chat externo o paneles generales.
 
@@ -99,13 +117,13 @@ Revisión del diseño frente a la constitución 2.0.0 adoptada en V05:
 
 | Principio | Diseño y evidencia requerida | Resultado |
 | --- | --- | --- |
-| I. Incrementos | V01–V05; tareas/análisis antes del código | Fundamentos T001–T017 probados; gestión/chat pendientes |
-| II. Backend | Cuenta/sesión/rol y grupo/matrícula actuales en cada operación | Coordinador probado en 40 casos; operaciones/HTTP/chat por verificar |
+| I. Incrementos | V01–V05; tareas/análisis antes del código | Fundamentos, gestión/chat/moderación y regresión local probados; cierre integral pendiente |
+| II. Backend | Cuenta/sesión/rol y grupo/matrícula actuales en cada operación | Coordinador, operaciones HTTP y Socket.IO con revalidación verificados en regresión T076 |
 | III–VII. Finanzas | Solo leer derecho original de 003 por contrato público | Sin cambios financieros ni aceptación de Izipay |
 | VIII. Video | Ensayo YouTube, permisos propios y límite externo explícito | Alcance aprobado; reproducción real y evidencia pendientes |
-| IX. Entornos | Harness aislado y datos ficticios, sin tocar `.env`/BD manual | API/PG de prueba verificados; entorno manual sin iniciar |
+| IX. Entornos | Harness aislado y datos ficticios, sin tocar `.env`/BD manual | API/PG aislados y ensayo humano T080 ejecutados; laboratorio humano detenido |
 | X. Recuperación | Dump conjunto, restore aislado, accesos invalidados | [T077/T078 aprobados en laboratorio](evidence/recovery.md); D13 operativo pendiente |
-| XI. Capacidad | Separar cuentas/activos/conexiones/mensajes/video | No medida ni aprobada; D10 pendiente |
+| XI. Capacidad | Separar cuentas/activos/conexiones/mensajes/video | Recursos locales T079 medidos; capacidad combinada no aprobada, D10 pendiente |
 | Arquitectura/costo | Un proceso/pool, fronteras públicas | Compatible para el alcance independiente |
 
 C1 se resuelve como discrepancia de alcance por V05/enmienda 2.0.0; no como
@@ -130,9 +148,9 @@ specs/005-clases-chat/
   evidence/planning-review.{md,json}
 ```
 
-La lista [tasks.md](tasks.md) organiza T001–T086: 78 tareas
-completadas (T001–T038 y T041–T080), 8 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
-acredita aceptación funcional. G-V005 exige ensayo real del alcance aprobado.
+La lista [tasks.md](tasks.md) organiza T001–T086: 80 tareas
+completadas (T001–T038, T041–T080 y T084–T085), 6 pendientes. Gestión probada con API real, E2E y carreras; aceptación completa pendiente. [Matriz](verification.md) creada en T003; todavía no
+acredita aceptación integral. Las filas probadas conservan su evidencia; G-V005 exige ensayo real.
 
 ### Source Code (repository root)
 
@@ -140,14 +158,14 @@ Contratos/persistencia, fixtures, permisos y participantes de oferta/matrícula/
 ya implementados en T005–T013. T014–T017 añade coordinador, ledger, video no
 configurado y composición. T020–T023 añade dominio/store/casos de uso y seis
 entrypoints de gestión. T030–T031 añade class-queries y cinco lecturas HTTP;
-T024–T026 añade gestión web y sus rutas por rol. Interfaz de aula, chat y sus handlers aún pendientes:
+T024–T026 añade gestión web y sus rutas por rol. Aula, chat automático, handlers y moderación ya implementados; estructura principal actual:
 
 ```text
 apps/api/src/modules/classes/
   domain/{class-session,message,moderation}.ts
-  application/{ports,commands,queries}.ts
+  application/{ports,commands,queries,chat,moderation,tickets,video}.ts
   public/{classes,errors}.ts
-  infrastructure/{class-store,class-queries,chat-store,change-store,tickets,video-disabled,video-access}.ts
+  infrastructure/{class-store,class-queries,chat-store,chat-queries,change-store,moderation-store,restriction-store,command-store,socket-tickets,socket-lifecycle,video-disabled,video-access}.ts
   entrypoints/http/classes.controller.ts
   entrypoints/http/video.controller.ts
   entrypoints/realtime/class-socket.ts

@@ -1,6 +1,24 @@
-# Preparación y validación prevista — 005
+# Preparación, ejecución y evidencias — 005
 
-2026-11-17. **Guía de pruebas futuras, no evidencia de ejecución.** Alcance V05 y diseño
+## Estado vigente — revisión T084/T085, 2026-11-22
+
+**80/86 tareas registradas:** T001–T038, T041–T080 y T084–T085.
+**Aceptación integral pendiente**: T039, T040, T081, T082, T083 y T086.
+[Revisión preliminar de 23 FR, ocho SC y 24 escenarios](evidence/final-acceptance.md).
+Gestión, chat y moderación propios implementados y probados con API/PG/Socket.IO
+reales; reproductor probado con proveedor simulado. Regresión transversal T076,
+upgrade/restore locales T077/T078 y recursos T079 aprobados. T080 realizado con
+guía en Chrome/Windows 11; teclado, móvil y pasos sin desglose no acreditados.
+
+YouTube/OBS real y G-V005, operación externa D13 y capacidad/rúbrica D10 siguen
+pendientes. 15.000 cuentas y 2.500 usuarios concurrentes son metas no demostradas;
+no se acredita costo total S/300. V04/V05 y constitución 2.0.0 conservan el ensayo
+YouTube con enlace compartible y Cloudflare fuera de 005/006/007. Validación
+académica pendiente si cambia criterios. No se inicia 006/007 ni se publica.
+Los avances fechados que siguen son checkpoints históricos, no el estado actual.
+
+
+2026-11-17. **Guía inicial de pruebas; la evidencia ejecutada se enlaza en el estado vigente.** Alcance V05 y diseño
 del ensayo sincronizados; [G-V005](video-gate.md) exige evidencia real, no protección
 multimedia externa. [Adopción](evidence/video-scope-adoption.md).
 T008–T009 añaden fixtures y pruebas de autoridad previas al coordinador;
@@ -16,7 +34,7 @@ T010–T013 implementan permisos y participantes de oferta, matrícula y autores
 y video deshabilitado: [consulta del alumno](evidence/us2-access.md). T034–T035 revisa alcance/contrato:
 [contrato](evidence/t034-t035.md). T036 escribe [pruebas y protocolo](evidence/t036.md):
 68 casos nuevos de API y 42 de player en rojo esperado; scripts normales los incluyen.
-Ese checkpoint rojo se conserva. [T037–T038](evidence/t037-t038.md) implementan referencia y player y pasan las pruebas locales con proveedor simulado; no se ejecutó CI ni emisión real. Faltan chat y ensayo real.
+Ese checkpoint rojo se conserva. [T037–T038](evidence/t037-t038.md) implementan referencia y player y pasan las pruebas locales con proveedor simulado; no se ejecutó CI ni emisión real. En ese checkpoint faltaban chat y ensayo real; el chat se completó después, el ensayo real sigue pendiente.
 
 Gestor: abrir una clase → «Video de prueba» → escribir solo el ID de 11 caracteres y guardar. Vaciar el ID retira la referencia. La clase debe estar preparada o en curso. Los conflictos requieren comparar/adoptar revisión; una respuesta incierta exige consultar el comando antes de reintentar.
 Alumno con matrícula vigente: abrir el aula en curso y pulsar «Reproducir video». El player revalida cada cinco segundos visibles y se retira ante pérdida de acceso o incertidumbre. Para una señal real, seguir el [protocolo autorizado](evidence/youtube-rehearsal.md); el agente no inicia emisiones.
@@ -29,17 +47,17 @@ ningún 404 por falta de handler cuenta como denegación de permisos probada.
 T001–T004 prepararon entorno/dependencias y [matriz](verification.md).
 T005–T007 implementan contratos/puertos, pruebas SQL y migración 0010:
 [evidencia](evidence/t005-t007.md). Las fixtures compartidas y la gestión de API
-están verificadas, junto con las lecturas de grupos/sesiones; chat y su transporte aún pendientes. La persistencia no acredita reproducción real.
+están verificadas, junto con las lecturas de grupos/sesiones; chat y transporte pendientes en ese checkpoint, completados después en T055/T056. La persistencia no acredita reproducción real.
 
 T041–T042 escribe [contratos previos de chat](evidence/t041-t042.md): `message.test.ts` y `classes-chat.spec.ts`. Las suites normales los ejecutan; en ese checkpoint fallaban explícitamente por funciones de T045 y rutas de T048 aún ausentes. Las 36 pruebas puras ahora pasan con T045; los 45 HTTP ya pasan con T048. No omitirlos ni interpretar el 404 de una ruta sin handler como permiso denegado probado. T043/T044 prepara las pruebas de sincronización/transporte antes de implementar.
 
-T043–T044 añade [pruebas previas de snapshot/delta y Socket.IO](evidence/t043-t044.md). `classes-sync.spec.ts` exige lecturas reales positivas antes de comprobar cursores o negativas; `classes-socket.spec.ts` usa socket.io-client y exige ticket HTTP más admisión real antes de probar el protocolo. En aquel checkpoint se detenían por endpoints ausentes. T047/T048 ya verifica consultas y rutas; socket sigue detenido en POST socket-tickets, sin acreditar conexiones o seguridad del gateway.
+T043–T044 añade [pruebas previas de snapshot/delta y Socket.IO](evidence/t043-t044.md). `classes-sync.spec.ts` exige lecturas reales positivas antes de comprobar cursores o negativas; `classes-socket.spec.ts` usa socket.io-client y exige ticket HTTP más admisión real antes de probar el protocolo. En aquel checkpoint se detenían por endpoints ausentes. T047/T048 ya verifica consultas y rutas; en ese checkpoint socket seguía detenido en POST socket-tickets; T055/T056 completó la admisión real.
 
-T045–T046 verifica [dominio y SEND scoped](evidence/t045-t046.md): 931 unitarias y 16 casos finales PostgreSQL pasan. La capacidad interna `foundation.run(..., WRITE, c => c.chat.send(...))` está compuesta; el agente no abre endpoints provisionales. `classes-chat-store.spec.ts` prueba efectos/replay/cuota/autoridad/rollback/commit incierto sin sustituir el store. En ese checkpoint los 114 contratos posteriores permanecían en rojo esperado. T047/T048 ya vuelve verdes los de envío/sync; quedan 27 de sockets en rojo esperado, sin omitirlos.
+T045–T046 verifica [dominio y SEND scoped](evidence/t045-t046.md): 931 unitarias y 16 casos finales PostgreSQL pasan. La capacidad interna `foundation.run(..., WRITE, c => c.chat.send(...))` está compuesta; el agente no abre endpoints provisionales. `classes-chat-store.spec.ts` prueba efectos/replay/cuota/autoridad/rollback/commit incierto sin sustituir el store. En ese checkpoint los 114 contratos posteriores permanecían en rojo esperado. T047/T048 ya vuelve verdes los de envío/sync; los 27 de sockets conservaron rojo esperado hasta T055/T056, donde pasaron sin omitirlos.
 
 T047–T048 verifica [chat HTTP e historial/sincronización](evidence/t047-t048.md). Endpoints reales: POST y GET `/api/v1/classes/sessions/:classId/messages`, y GET `/api/v1/classes/sessions/:classId/changes?after=0`. Requieren sesión y acceso vigente; POST exige procedencia/CSRF. Historial admite `beforeSeq` positivo opcional y `limit` 1–100 (50); delta exige `after` decimal ≥0. El envío nuevo confirma 201, replay 200; recuperar commandId ante incertidumbre. GET changes es pasivo. En ese checkpoint aún no había composer/UI; T049/T050 ya lo incorporan con actualización manual.
 
-T049–T050 añade [cliente e interfaz](evidence/t049-t050.md). Alumno: abrir una clase LIVE/FINISHED desde Mis clases. Gestor: abrir el detalle de la clase. El chat aparece con historial autorizado; escribir y pulsar Enviar mensaje solo en LIVE y sin silencio propio. El borrador no cuenta como entrega. Usar Actualizar chat y Cargar mensajes anteriores: todavía no hay transporte automático. Ante resultado incierto, Consultar envío recupera el mismo commandId; NOT_CONFIRMED solo habilita un reintento manual con idéntica intención. FINISHED conserva lectura; pérdida de acceso retira datos y borrador.
+T049–T050 añade [cliente e interfaz](evidence/t049-t050.md). Alumno: abrir una clase LIVE/FINISHED desde Mis clases. Gestor: abrir el detalle de la clase. El chat aparece con historial autorizado; escribir y pulsar Enviar mensaje solo en LIVE y sin silencio propio. El borrador no cuenta como entrega. Usar Actualizar chat y Cargar mensajes anteriores: así funcionaba el checkpoint manual; hoy la conexión automática notifica y sincroniza desde T055/T056. Ante resultado incierto, Consultar envío recupera el mismo commandId; NOT_CONFIRMED solo habilita un reintento manual con idéntica intención. FINISHED conserva lectura; pérdida de acceso retira datos y borrador.
 
 ## Preparación segura
 
@@ -49,7 +67,7 @@ de ensayo con APP_ENV=test y credenciales efímeras, sin publicar puertos por de
 no reutilizar `.env`, BD/cuentas manuales o bootstrap real. Owner migra; runtime
 solo permisos mínimos. No reset, borrado de volúmenes o cambios en migraciones previas.
 
-Fixtures futuras: admin, dos docentes (habilitado/asignado y ajeno), alumnos de
+Fixtures existentes de ensayo: admin, dos docentes (habilitado/asignado y ajeno), alumnos de
 grupos propios/ajenos, sin matrícula, vencida y de límite exacto. Dos grupos con
 sesiones preparadas, clases LIVE separadas y mensajes ficticios. Matrícula activa
 desde fixtures autorizadas de 003 con pagos **simulados**; no confirma Izipay.

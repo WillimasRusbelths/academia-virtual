@@ -1,21 +1,39 @@
 # Hoja de ruta: 005 clases/chat → 006 pulido → 007 despliegue y validación
 
+## Estado vigente — revisión T084/T085, 2026-11-22
+
+**80/86 tareas registradas:** T001–T038, T041–T080 y T084–T085.
+**Aceptación integral pendiente**: T039, T040, T081, T082, T083 y T086.
+[Revisión preliminar de 23 FR, ocho SC y 24 escenarios](../../specs/005-clases-chat/evidence/final-acceptance.md).
+Gestión, chat y moderación propios implementados y probados con API/PG/Socket.IO
+reales; reproductor probado con proveedor simulado. Regresión transversal T076,
+upgrade/restore locales T077/T078 y recursos T079 aprobados. T080 realizado con
+guía en Chrome/Windows 11; teclado, móvil y pasos sin desglose no acreditados.
+
+YouTube/OBS real y G-V005, operación externa D13 y capacidad/rúbrica D10 siguen
+pendientes. 15.000 cuentas y 2.500 usuarios concurrentes son metas no demostradas;
+no se acredita costo total S/300. V04/V05 y constitución 2.0.0 conservan el ensayo
+YouTube con enlace compartible y Cloudflare fuera de 005/006/007. Validación
+académica pendiente si cambia criterios. No se inicia 006/007 ni se publica.
+Los avances fechados que siguen son checkpoints históricos, no el estado actual.
+
+
 2026-11-17, America/Lima. Dirección solicitada por el responsable durante specify
-de 005. **En esta pasada se termina la especificación de 005 y se documentan los
-dos incrementos siguientes.** No se crean ramas ni implementaciones de 006/007,
+de 005. **En la pasada inicial se terminó la especificación de 005 y se documentaron los
+dos incrementos siguientes.** El estado de implementación actual figura arriba. No se crean ramas ni implementaciones de 006/007,
 se contrata infraestructura o se publica en producción. El puntero de Spec Kit
 permanece en 005; esta hoja no sustituye specify/plan/tasks de los futuros specs.
 
 Actualización de implementación (2026-11-21): T001–T017 de 005 completadas
 (base, contratos/persistencia, fixtures, permisos/participantes y fundamentos).
 T018–T019 conserva el checkpoint de escritura; sus suites ya pasan con T020–T023.
-El índice alcanza 78/86 (T001–T038 y T041–T080; T039/T040 pendientes): gestión y aula mínima del alumno probadas con API real;
+El índice alcanza 80/86 (T001–T038, T041–T080 y T084–T085; T039/T040 pendientes): gestión y aula mínima del alumno probadas con API real;
 El checkpoint T033 conserva sus 32 E2E de gestión/alumno; no se repiten en T036.
-FR-001–FR-003 y SC-001 acreditados; US1 global sigue parcial por chat/video.
+FR-001–FR-003 y SC-001 acreditados; Controles propios de US1 consolidados; video real y aceptación integral pendientes.
 T032–T033 verifica consulta y video deshabilitado; T034–T035 verifica adopción/contrato.
 T036 escribe 68 casos API y 42 player en rojo esperado y prepara el ensayo.
 T037/T038 implementa referencia/player y verifica los controles propios con API/PG reales y proveedor simulado. T039/T040 conserva el ensayo y aceptación real pendientes. Sin ejecución remota de CI ni emisión real. Trabajo local,
-sin push hasta terminar 005. [Último bloque](../../specs/005-clases-chat/evidence/automated.md). [Resultados iniciales](../../specs/005-clases-chat/evidence/t005-t007.md).
+sin push hasta terminar 005. [Revisión actual](../../specs/005-clases-chat/evidence/final-acceptance.md). [Resultados iniciales](../../specs/005-clases-chat/evidence/t005-t007.md).
 T041/T042 prepara 36 pruebas puras y 45 HTTP de chat con rojo esperado en su checkpoint histórico. El 2026-11-20 el responsable confirmó que aún no dispone de los medios del ensayo de video y autorizó continuar el chat; T043/T044 ya preparan 42 contratos de sincronización y 27 de Socket.IO con rojo esperado, sin admisión real observada; T045/T046 ya implementan y verifican reglas de texto/cuota y SEND scoped con PostgreSQL real (931 unitarias y 16 casos finales de persistencia). T047/T048 ya implementan y verifican consultas/rutas (92 contratos HTTP/sync verdes); quedan 27 de sockets en rojo esperado. T049/T050 ya verifican cliente e interfaz de chat con actualización manual (808 unitarias web y 50 E2E). T051/T052 verifican tickets/proxy (941 unitarias API, 808 web, 52 HTTP/sync, 50 E2E reales más dos sondas de transporte y seis de privacidad); T053/T054 prueban adaptador/cliente por separado (941 unitarias API, 829 web, 65 de integración, 14 E2E afectados y seis de privacidad); T055/T056 integran admisión y chat automático (948 unitarias API, 835 web, 183 integraciones, 56 E2E completos y repetición final de 12 afectados, dos regresiones de identidad y seis de privacidad); T057/T058 verifican sesión/respuestas tardías y corrigen preservación de tombstones/cursor (170 integraciones y repetición final de ocho casos de sesión con seis de privacidad tras aislar logs; 948 unitarias API, 846 web, 12 E2E afectados y dos de identidad); T059/T060 verifican seis E2E nuevos (18 casos de chat en repetición conjunta) y 25 carreras con barreras, 142 integraciones y seis de privacidad; sin ampliar producto. T061/T062 verifican historial/replay y reinicio con 174 integraciones y seis de privacidad; acreditan US3.1–6, FR-010/011/012/015 y SC-004, con recursos puntuales de dos sockets sin capacidad demostrada. T063/T064 preparan 23 reglas, 18 casos HTTP y 17 UI en rojo esperado; regresión previa verde. T065/T066 implementan reglas y ocultación scoped, con 980 unitarias API, 16 casos de persistencia, 116 de regresión y seis de privacidad aprobados. T067/T068 integran restricciones y aplicación, proyecciones actuales y avisos vacíos tras COMMIT, con 25 casos nuevos verificados. T069/T070 verifican rutas HTTP y controles web con 18 HTTP, 22 E2E afectados y regresión API/web verde. T071/T072 verifican 27 carreras PostgreSQL y 10 E2E nuevos, con 22 E2E previos repetidos y regresión API/web verde. T073/T074 verifican auditoría (35 casos de clases y 119 compartidos) y acreditan US4.1–5, FR-016/017/020 y SC-005 en automatización propia. T075/T076 verifican configuración CI y regresión transversal local; [evidencia](../../specs/005-clases-chat/evidence/automated.md). T077/T078 verifican [upgrade/reinicio y restore cifrado aislado](../../specs/005-clases-chat/evidence/recovery.md), con accesos invalidados y cinco decisiones perdidas revisadas en laboratorio. T079 aprueba recursos locales; T080 registra ensayo consentido con guía, sin acreditar pasos/modalidades no observados o SC-007 completo. D13 externo sigue pendiente. Aceptación global pendiente. La aceptación global del spec sigue pendiente; no se inició 006/007.
 
 ## Secuencia y dependencias
@@ -31,7 +49,7 @@ pendientes de evidencia real. Validación académica pendiente si afecta evaluac
 
 | Incremento | Alcance y salida exigida | Qué puede avanzar sin esperar otras brechas |
 | --- | --- | --- |
-| 005 — Clases en vivo y chat por grupo | [Spec, plan y tareas preparados](../../specs/005-clases-chat/spec.md); T001–T038 y T041–T068 completadas; gestión/aula/referencia/player verificadas con proveedor simulado; API de chat/sync probada con PostgreSQL real; chat automático integrado y verificado; US3 verificada en automatización; moderación, verificación transversal y ensayo de reproducción real pendientes | Gestión/chat pueden avanzar sin cuenta/señal de ensayo YouTube; el enlace externo compartible no se presenta como video protegido |
+| 005 — Clases en vivo y chat por grupo | Gestión, aula, referencia/player, chat y moderación propios implementados/probados; regresión y recuperación/recursos locales aprobados; T080 con guía y límites declarados. [Revisión preliminar](../../specs/005-clases-chat/evidence/final-acceptance.md), 80/86; aceptación integral pendiente de video real, operación externa y capacidad | Sus brechas externas se registran; no convertir mocks en reproducción real ni bloquear el pulido independiente |
 | 006 — Pulido de la aplicación | Revisión de paneles por rol, clasificación de consultas y brechas; alcance final acotado, diseño coherente y regresión de pantallas anteriores/005 operativas | Pulir pantallas existentes y componentes comunes aunque una tarjeta de clases o función nueva siga pendiente |
 | 007 — Despliegue y validación del MVP | Spec separado para entorno de pruebas, seguridad/configuración, migración/recuperación, costo, recorridos e integraciones y volumen/carga | Preparar documentación y pruebas aisladas; no contratar/publicar ni acreditar el MVP completo con funciones o puertas sin validar |
 
