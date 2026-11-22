@@ -14,7 +14,8 @@ import {SecurityEvents} from '../../dist/src/infrastructure/logging/security-eve
 // Same class composition and real HTTP/socket lifecycle in a separate process.
 // Unrelated workers are paused as in us1Http; no permissive handler/authority.
 const environment=loadEnvironment();
-if(environment.appEnv!=='test'||!/^t_classes_fixture_[a-f0-9]+$/.test(environment.databaseSchema))process.exit(1);
+const recovery=process.env.RECOVERY_ISOLATED==='1'&&/^t_classes_recovery_[a-f0-9]+$/.test(environment.databaseSchema);
+if(environment.appEnv!=='test'||!(/^t_classes_fixture_[a-f0-9]+$/.test(environment.databaseSchema)||recovery))process.exit(1);
 const directory=mkdtempSync(path.join(tmpdir(),'classes-process-')),logs=new SecurityEvents(directory);
 const database=createDatabase(environment);
 database.pool.options.options=`-c search_path=${environment.databaseSchema},pg_catalog -c timezone=UTC`;
@@ -26,6 +27,10 @@ function close(){
   }}})();return stopping;
 }
 try{
+  if(recovery){
+    const marker=await database.pool.query("SELECT shobj_description(oid,'pg_database') AS marker FROM pg_database WHERE datname=current_database()");
+    if(marker.rows[0]?.marker!=='classes-recovery-isolated')throw new Error('Recovery database marker required.');
+  }
   const builder=Test.createTestingModule({imports:[AppModule.forRoot(environment,database)]});
   for(const token of [RESERVATION_DISPATCH_LIFECYCLE,RESERVATION_EXPIRATION_LIFECYCLE,'MAIL_DELIVERY_SCHEDULER'])builder.overrideProvider(token).useValue({});
   const module=await builder.compile();app=module.createNestApplication({logger:false,bodyParser:false});
