@@ -1,0 +1,258 @@
+{
+  "date": "2026-11-22",
+  "timezone": "America/Lima",
+  "status": "ENSAYO_LOCAL_APROBADO",
+  "baselineCommit": "816ee4c",
+  "sourceCommit": "421e869f6a086871447dd08d9c9af9f98db720c1",
+  "tasks": [
+    "T077",
+    "T078"
+  ],
+  "completedTasks": 76,
+  "totalTasks": 86,
+  "applicationCodeChanged": false,
+  "migrationsChanged": false,
+  "push": false,
+  "production": false,
+  "ciExecuted": false,
+  "d13Completed": false,
+  "trafficOpened": false,
+  "environment": {
+    "apiImageId": "sha256:2ae3236b3bf4b4fb7e8b7af1d66823eec4f57e27c33dd061cbe15c1a945101c3",
+    "node": "22.23.1",
+    "vitest": "5.0.2",
+    "typescript": "6.0.3",
+    "postgres": "16.14-bookworm",
+    "mailpit": "1.31.3",
+    "os": "Linux",
+    "architecture": "x64",
+    "lockfileSha256": "011c7c4d6f9114240c3fe1b24dcdcae96a8a63b6fc4722870d549883ac899aae",
+    "networkInternal": true,
+    "publishedPorts": 0,
+    "volumeRetained": true
+  },
+  "reports": {
+    "legacy": {
+      "file": "legacy-tests.json",
+      "sha256": "77a19dbb87da868274e29c35fa14b76fb3348eef1ff62436c30d1742cbd7b4a0",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "upgrade": {
+      "file": "upgrade-tests.json",
+      "sha256": "6a03f29f25f5fa28398009ffccf057798f9e7affe792aefe5b2c168c5f294aae",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "restart": {
+      "file": "restart-tests.json",
+      "sha256": "95823412cc802e7935cfd7e50679e140cd0e18f91980d8db7163bd37067b686b",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "postbackup": {
+      "file": "postbackup-tests.json",
+      "sha256": "d3b7a900142f7d3d491c5bc5048144bf22e21e55683ed06f745e091d93134b82",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "restore": {
+      "file": "restore-tests.json",
+      "sha256": "e980b61faa70e356533c5bb731e25331b843ee3871cf26f02cfbe0b6d748fcbe",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "regression": {
+      "file": "regression-tests.json",
+      "sha256": "384c186428f00b84f671594166409236a2dc3c825405ef78169ca4113275c378",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "guards": {
+    "passed": 5,
+    "failed": 0,
+    "existingDatabasePreserved": true,
+    "invalidInputCreatedDatabase": false,
+    "partialPlaintextRemoved": true
+  },
+  "cipherTests": {
+    "passed": 7,
+    "failed": 0,
+    "command": "node --test --test-reporter=spec ops/recovery/archive.test.mjs",
+    "executedInRehearsalAndOnHost": true
+  },
+  "sourceManifestSha256": "a8ce1ef39e13235e441d28be42f325d6c3a012858c14e83335f87eeba9faa9fc",
+  "sourceHashes": {
+    "ops/recovery/rehearse-classes.ps1": "914a218ad3e924da13704eb1a499ef7a8325034c1ba6ed7b205a21f39ab87331",
+    "apps/api/tests/recovery/classes-rehearsal.spec.ts": "5c0139870bb5d7c068cd0df2fa85d2c55ed4991110d20a48621cc5405f00a503",
+    "apps/api/tests/support/classes-process.mjs": "6528e7c2066c8bb2930fd96a697bab1349cb09fd3642537941f9e8a63293d3b8",
+    "apps/api/tests/recovery/academic-snapshot.ts": "a3cbf794c14dd0721deb803ecb959fe1bf4998db073be10a70f175348472cdbb",
+    "ops/recovery/archive.mjs": "fcb3c721405d3913688ff8a098db4ac19d8a679b53190d05284994edca6dc63c",
+    "ops/recovery/archive.test.mjs": "3f2d109dceede06a7601987aeabca27b49d6e6d4c9c6d789c4b8c4825c33cab6",
+    "package-lock.json": "011c7c4d6f9114240c3fe1b24dcdcae96a8a63b6fc4722870d549883ac899aae"
+  },
+  "migrationHashes": {
+    "0001_identity_users": "2aae97237b026bfad595e65cdbd40cfe97be23a2c279e2b0ad8d951f5db5142a",
+    "0002_identity_access": "bcbdc080a15bf98a21faf8acb0c17c43e7626d3d80d46121f7c39ba0921d9bfd",
+    "0003_identity_mail_limits": "856249e8f919c9880600a0d056f3d23a6d5a76ed1954c8c76166a8f771ee95cc",
+    "0004_identity_argon2_format": "6124e9c21d9c639fbf32edf330b745ea9d0227e1b3697107599ceaa03cebd73e",
+    "0005_academic_offering": "deef3e283d56e40a1fa30343b05b70137df35471763275fdf31126a4c5e36e21",
+    "0006_enrollment": "edbfd6e606fc132443a5ee687623d1c99a2a94393de7d6fadb05efe3a2477a3f",
+    "0007_payment_reconciliation": "a6efbde08682eea6a30906eca41092c1b7f555b1037ca489a257cc3ee34b220a",
+    "0008_materials": "b32db328c3974d9adfa4f530afb3cc084f750d07701d0250faea0ec5bac49e92",
+    "0009_material_upload_admission": "30d23230d4308a14aa4c68498becbbff7f7bb93ec69d2f1945c363198345ea1b",
+    "0010_classes_chat": "9955e2a70a49ae8e1a2074a643eda38d256211424a7043c754961d53874fb0fc"
+  },
+  "migrationCanonicalLfHashes": {
+    "0001_identity_users": "92235c8facc1168f43d5e8ccc7446a0e7fa6736fb49c59891ab375917d96e6d1",
+    "0002_identity_access": "383b5cf5fc4e8fc6ab08aa5a2eb341f055ea29eccd6f30d9d1adcd61af876435",
+    "0003_identity_mail_limits": "04da3cac99ad94bbbaa65bef0ae1f91f1cdf53822e1e2683cfb82efd90a1bf16",
+    "0004_identity_argon2_format": "dbb41aa3383af1091d821c3e216e662d5b2605905ea99e589fd2cdf95dc9b7e7",
+    "0005_academic_offering": "deef3e283d56e40a1fa30343b05b70137df35471763275fdf31126a4c5e36e21",
+    "0006_enrollment": "edbfd6e606fc132443a5ee687623d1c99a2a94393de7d6fadb05efe3a2477a3f",
+    "0007_payment_reconciliation": "a6efbde08682eea6a30906eca41092c1b7f555b1037ca489a257cc3ee34b220a",
+    "0008_materials": "b32db328c3974d9adfa4f530afb3cc084f750d07701d0250faea0ec5bac49e92",
+    "0009_material_upload_admission": "30d23230d4308a14aa4c68498becbbff7f7bb93ec69d2f1945c363198345ea1b",
+    "0010_classes_chat": "9955e2a70a49ae8e1a2074a643eda38d256211424a7043c754961d53874fb0fc"
+  },
+  "hashConvention": "Mounted working-tree bytes; historical Git migrations compared with CRLF normalized to LF",
+  "phases": {
+    "legacy": {
+      "migrations": 9,
+      "classTablesAbsent": true,
+      "identityAcademicFinancialAndPdfRecorded": true
+    },
+    "upgrade": {
+      "migrations": 10,
+      "legacyAllTablesPreserved": true,
+      "financialAndPdfPreserved": true,
+      "states": 4,
+      "classTables": 7,
+      "constraintsChecked": 6,
+      "realHttpCommands": true
+    },
+    "restart": {
+      "distinctProcesses": true,
+      "connectedSocketClosed": true,
+      "oldTicketDenied": true,
+      "newTicketAdmitted": true,
+      "statesMessagesModerationOrderReceiptsAndVideoUnchanged": true,
+      "replayedSendNotDuplicated": true,
+      "noPlayerOrExternalVideo": true
+    },
+    "postbackup": {
+      "knownLostChanges": 5,
+      "hideUnmuteVideoWithdrawalFinishAndCancel": true,
+      "reviewPlan": "Four explicit reapplies; discard unmute and retain silence; laboratory decisions only"
+    },
+    "restore": {
+      "snapshotAndCatalogAndAclEqualBeforeInvalidation": true,
+      "constraintsChecked": 6,
+      "allSevenClassTablesPreserved": true,
+      "oldSessionsDenied": true,
+      "tokensAndPendingMailInvalidated": true,
+      "freshLoginPermissionsChecked": true,
+      "expiredAndForeignDenied": true,
+      "oldSocketTicketDenied": true,
+      "freshSocketAdmitted": true,
+      "receiptsReplayedWithoutEffects": 4,
+      "knownLostChanges": 5,
+      "reviewed": 5,
+      "reappliedExplicitly": 4,
+      "discardedUnmute": 1,
+      "noDuplicateMessages": true,
+      "noAutomaticStartSendOrVideo": true,
+      "financialAndPdfPreserved": true,
+      "trafficOpened": false,
+      "counts": {
+        "AcademicAuditEvent": "0",
+        "AcademicCommand": "0",
+        "AcademicCourse": "1",
+        "AcademicGroup": "1",
+        "AcademicSlot": "0",
+        "ActionToken": "0",
+        "AdmissionSequence": "1",
+        "AuditEvent": "0",
+        "ClassAuditEvent": "14",
+        "ClassChange": "14",
+        "ClassCommand": "14",
+        "ClassMessage": "3",
+        "ClassSession": "4",
+        "ClassStudentRestriction": "1",
+        "ClassVideoReference": "1",
+        "CoursePrice": "1",
+        "DispatchState": "1",
+        "Enrollment": "3",
+        "EnrollmentAuditEvent": "1",
+        "EnrollmentCommand": "1",
+        "EnrollmentOrder": "3",
+        "EnrollmentOrderItem": "3",
+        "IncidentFollowUp": "1",
+        "MailDelivery": "0",
+        "Material": "1",
+        "MaterialAuditEvent": "2",
+        "MaterialCommand": "1",
+        "MaterialContent": "1",
+        "MaterialUpload": "1",
+        "PaymentAttempt": "1",
+        "PaymentIncident": "1",
+        "ProviderReceipt": "1",
+        "RateBucket": "0",
+        "RateEvent": "0",
+        "ReservationRequest": "3",
+        "SeatReservation": "3",
+        "Session": "9",
+        "SystemState": "1",
+        "User": "15",
+        "VerifiedPayment": "4",
+        "_prisma_migrations": "10"
+      }
+    }
+  },
+  "backup": {
+    "format": "ACADBKP1",
+    "postgresMajor": 16,
+    "revision": "816ee4c457b6baa582232c606131f24934a7a5f8",
+    "startedAt": "2026-11-22T12:17:55.1886868Z",
+    "completedAt": "2026-11-22T12:17:56.0268608Z",
+    "plainSha256": "54614e7c85f78e63142509868c0601e17175e5303a03296a0c92a5163a8c7c57",
+    "cipherSha256": "02437de1c97732a74bfa812f56e15fcdfd41f0e8dc46dfa1c270466a6642cec8",
+    "cipherBytes": 244924
+  },
+  "restore": {
+    "startedAt": "2026-11-22T12:18:36.5076736Z",
+    "completedAt": "2026-11-22T12:18:38.6844697Z",
+    "archiveSha256": "02437de1c97732a74bfa812f56e15fcdfd41f0e8dc46dfa1c270466a6642cec8",
+    "restored": true,
+    "trafficReady": false
+  },
+  "localIntervals": {
+    "backupStartToDetectedFailureSeconds": 40.1412902,
+    "detectedFailureToRehearsalChecksFinishedSeconds": 43.4234027,
+    "operationalRpoRtoApproved": false
+  },
+  "diagnostics": {
+    "firstAttempt": "Docker automatic network pools exhausted before tests; no prior networks removed",
+    "resolution": "Verified free explicit private /28, internal network",
+    "hostCipherFirstAttempt": "Sandbox denied child process (EPERM); same command passed with process permission"
+  },
+  "pending": [
+    "T039",
+    "T040",
+    "T079",
+    "T080",
+    "T081",
+    "T082",
+    "T083",
+    "T084",
+    "T085",
+    "T086"
+  ]
+}

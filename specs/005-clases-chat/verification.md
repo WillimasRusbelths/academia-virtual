@@ -232,14 +232,14 @@ presencia de un ID en esta tabla no acredita su implementación.
 | FR-019 | T005, T007, T009, T013, T015, T017, T019, T023, T024, T030, T031, T037, T043, T044, T047, T048, T051, T052, T053, T055, T063, T064, T066, T068, T069, T070, T072, T073 | PENDIENTE |
 | FR-020 | T007, T015, T021, T023, T028, T046, T063, T066, T069, T073 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
 | FR-021 | T017, T024, T025, T026, T027, T032, T034, T038, T044, T049, T050, T052, T053, T054, T055, T056, T057, T058, T059, T064, T070, T072, T080, T081 | PENDIENTE |
-| FR-022 | T002, T006, T007, T008, T061, T075, T077, T078, T082 | PENDIENTE |
+| FR-022 | T002, T006, T007, T008, T061, T075, T077, T078, T082 | [PARCIAL: recuperación local aprobada](evidence/recovery.md); operación externa T082/D13 pendiente |
 | FR-023 | T001, T002, T004, T016, T029, T033, T034, T036, T039, T040, T059, T062, T074, T075, T079, T080, T081, T082, T083, T084 | PENDIENTE |
 | SC-001 | T027, T028, T029 | [PROBADO](evidence/us1-checkpoint.md) |
 | SC-002 | T027, T028, T029, T030, T034, T035, T036, T037, T038, T039, T040, T057, T072 | PENDIENTE |
 | SC-003 | T033, T034, T035, T036, T037, T038, T039, T040, T081 | PENDIENTE |
 | SC-004 | T042, T043, T057, T059, T062 | [PROBADO](evidence/us3-checkpoint.md) |
 | SC-005 | T042, T043, T059, T061, T062, T071, T072, T074 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
-| SC-006 | T061, T077, T078, T082 | PENDIENTE |
+| SC-006 | T061, T077, T078, T082 | [PARCIAL: ensayo aislado aprobado](evidence/recovery.md); T082/D13 operativo pendiente |
 | SC-007 | T027, T029, T034, T059, T072, T080, T081 | PENDIENTE |
 | SC-008 | T062, T079, T083 | PENDIENTE |
 
@@ -247,10 +247,10 @@ presencia de un ID en esta tabla no acredita su implementación.
 
 | Evidencia | Trabajo requerido | Pendiente |
 | --- | --- | --- |
-| Automatizada propia | Dominio, arquitectura, PG/HTTP, sockets Socket.IO reales, UI/E2E, Q01–Q16 y regresión 001–004; separar prueba fallida por comportamiento de import/config roto | Gestión, chat y moderación tienen checkpoints propios; [regresión transversal local aprobada](evidence/automated.md). Quedan ensayo de video real, recuperación y recursos ampliados |
+| Automatizada propia | Dominio, arquitectura, PG/HTTP, sockets Socket.IO reales, UI/E2E, Q01–Q16 y regresión 001–004; separar prueba fallida por comportamiento de import/config roto | Gestión, chat y moderación tienen checkpoints propios; [regresión transversal local aprobada](evidence/automated.md) y [recuperación local aprobada](evidence/recovery.md). Quedan video real, D13 externo y recursos ampliados |
 | Reproducción real | T039/T040, G-V005, contenido/cuenta autorizados: navegador reproduce YouTube; medir duración/calidad/fallos, permiso propio antes/en/después del fin, retirada del player, referencia compartible y detención manual | D07/D08; mocks/iframe/onReady no completan SC-003 |
 | Humana | T080/T081: consentimiento específico, docente/alumno/responsable, éxito/ayuda/modalidad/dispositivo sin nombres; emisión real y moderación | SC-007; móvil/teclado no observados se declaran |
-| Recuperación | T077/T078 upgrade 0009→0010/reinicio/restore aislado, datos/orden/ocultación/receipts/referencias conservados, accesos restaurados invalidados y decisiones posteriores perdidas revisadas | Ensayo futuro; no restaura señal de video |
+| Recuperación | T077/T078 upgrade 0009→0010/reinicio/restore aislado, datos/orden/ocultación/receipts/referencias conservados, accesos restaurados invalidados y decisiones posteriores perdidas revisadas | [APROBADO localmente](evidence/recovery.md); cinco decisiones revisadas, sin señal de video ni cierre de D13 |
 | Operativa | T082: destino externo, custodio de copia/clave, retención y RPO/RTO acordados y verificados, sin claves en documentos | D13 antes de demo persistente/publicación; no resuelto por laboratorio |
 | Capacidad | T079/T083: 15.000 cuentas, meta 2.500 activos con mezcla/ventana/rúbrica D10, latencia/errores/recursos/costo S/300; generador externo autorizado, video separado de la academia y pagos simulados | SC-008; escenario combinado se acepta en 007, no afirmar capacidad local |
 | Académica | Validación del profesor si V05 cambia criterios de evaluación | No comunicada; aprobación del responsable no la sustituye |
@@ -299,3 +299,6 @@ T073–T074 (2026-11-21): [auditoría y checkpoint de US4](evidence/us4-checkpoi
 
 
 T075–T076 (2026-11-21): [configuración CI y regresión transversal local](evidence/automated.md), **74/86**. Pasan 987 unitarias/arquitectura API, 884 web, 3810 integraciones completas (incluyen 654 de clases y seis de privacidad), 2 de Argon2/SMTP y 649 E2E en 14 grupos. Lint/build y seis chequeos de tipos aprobados; chat E2E ya incluido en tipos. Video simulado, sin GitHub Actions o push; no eleva pendientes de video, humanos, restore o capacidad. Siguiente **T077–T078**.
+
+
+T077–T078 (2026-11-22): [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md) aprobados; **76/86**. Cinco fases integrales, once regresiones de historial/privacidad, siete pruebas de cifrado y cinco guardas; tipos/lint/build aprobados. Datos/catálogo/ACL y recibos conservados; accesos restaurados invalidados y cinco decisiones perdidas revisadas en el laboratorio. Sin cambios de aplicación/migraciones, sin push o tráfico público. D13 externo y aceptación integral pendientes. Siguiente **T079**, recursos locales; T080 requiere participantes/consentimiento propios de 005.

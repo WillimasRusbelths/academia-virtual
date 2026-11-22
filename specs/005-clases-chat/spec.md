@@ -29,10 +29,10 @@ T057–T058 verifica [sesión y respuestas tardías](evidence/t057-t058.md); pre
 T059–T060 verifica [recorridos de chat y carreras con barreras](evidence/t059-t060.md); seis E2E nuevos y 25 carreras, sin ampliar funciones de producto. En ese checkpoint seguía historial/reinicio y checkpoint US3 T061/T062.
 T061–T062 acredita [US3.1–6 y chat/historial con reinicio](evidence/us3-checkpoint.md), FR-010/011/012/015 y SC-004. Moderación, restore, reproducción real y capacidad conservan pendientes.
 T073–T074 acredita [US4.1–5, FR-016/017/020 y SC-005](evidence/us4-checkpoint.md) en automatización propia; el resto conserva sus pendientes.
-T075–T076 verifica [configuración CI y regresión transversal local](evidence/automated.md); sigue T077–T078 para upgrade/reinicio y restore cifrado aislado.
-Índice: 74/86 (T001–T038 y T041–T076; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+T075–T076 verifica [configuración CI y regresión transversal local](evidence/automated.md). T077–T078 verifica [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md); sigue T079 para recursos y cliente lento.
+Índice: 76/86 (T001–T038 y T041–T078; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
 global siguen parciales. El aula, el reproductor y el chat automático están disponibles; la regresión transversal local está aprobada.
-Recuperación, recursos, aceptación completa y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
+Recuperación local aprobada; recursos, D13 externo, aceptación completa y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 
 **Aprobación V05**: «entoces la apruebo», sobre la propuesta concreta de YouTube
@@ -492,3 +492,6 @@ T071–T072 (2026-11-21): [carreras y recorridos de moderación](evidence/t071-t
 
 
 T073–T074 (2026-11-21): [auditoría y checkpoint de US4](evidence/us4-checkpoint.md), **72/86**. 35 casos HTTP/PG de auditoría, 166 integraciones de clases y 119 de auditorías compartidas aprobados; seis casos de privacidad repetidos tras ambas matrices. Pasan 983 unitarias API, 884 web y 14 E2E de moderación; lint/build/tipos verdes. Se corrige atribución privada de denegaciones por rol ya autenticado, sin conceder permisos ni serializar sesiones. Se acreditan US4.1–5, FR-016/017/020 y SC-005 en automatización propia; resto de filas conserva su estado. No CI global o aceptación humana/video/restore/capacidad. Siguiente **T075–T076**, configuración CI y regresión transversal local. Pendientes externos y aceptación global conservados.
+
+
+T077–T078 (2026-11-22): [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md) aprobados; **76/86**. Cinco fases integrales, once regresiones de historial/privacidad, siete pruebas de cifrado y cinco guardas; tipos/lint/build aprobados. Datos/catálogo/ACL y recibos conservados; accesos restaurados invalidados y cinco decisiones perdidas revisadas en el laboratorio. Sin cambios de aplicación/migraciones, sin push o tráfico público. D13 externo y aceptación integral pendientes. Siguiente **T079**, recursos locales; T080 requiere participantes/consentimiento propios de 005.
