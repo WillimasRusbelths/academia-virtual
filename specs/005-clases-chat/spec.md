@@ -29,10 +29,10 @@ T057–T058 verifica [sesión y respuestas tardías](evidence/t057-t058.md); pre
 T059–T060 verifica [recorridos de chat y carreras con barreras](evidence/t059-t060.md); seis E2E nuevos y 25 carreras, sin ampliar funciones de producto. En ese checkpoint seguía historial/reinicio y checkpoint US3 T061/T062.
 T061–T062 acredita [US3.1–6 y chat/historial con reinicio](evidence/us3-checkpoint.md), FR-010/011/012/015 y SC-004. Moderación, restore, reproducción real y capacidad conservan pendientes.
 T073–T074 acredita [US4.1–5, FR-016/017/020 y SC-005](evidence/us4-checkpoint.md) en automatización propia; el resto conserva sus pendientes.
-T075–T076 verifica [configuración CI y regresión transversal local](evidence/automated.md). T077–T078 verifica [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md); sigue T079 para recursos y cliente lento.
-Índice: 76/86 (T001–T038 y T041–T078; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
+T075–T076 verifica [configuración CI y regresión transversal local](evidence/automated.md). T077–T078 verifica [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md); T079 verifica [recursos locales](evidence/local-resources.md); T080 está parcial.
+Índice: 77/86 (T001–T038 y T041–T079; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 y la historia
 global siguen parciales. El aula, el reproductor y el chat automático están disponibles; la regresión transversal local está aprobada.
-Recuperación local aprobada; recursos, D13 externo, aceptación completa y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
+Recuperación y recursos locales aprobados; T080 parcial, D13 externo, aceptación completa y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
 Validación académica pendiente si afecta evaluación.
 
 **Aprobación V05**: «entoces la apruebo», sobre la propuesta concreta de YouTube
@@ -495,3 +495,15 @@ T073–T074 (2026-11-21): [auditoría y checkpoint de US4](evidence/us4-checkpoi
 
 
 T077–T078 (2026-11-22): [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md) aprobados; **76/86**. Cinco fases integrales, once regresiones de historial/privacidad, siete pruebas de cifrado y cinco guardas; tipos/lint/build aprobados. Datos/catálogo/ACL y recibos conservados; accesos restaurados invalidados y cinco decisiones perdidas revisadas en el laboratorio. Sin cambios de aplicación/migraciones, sin push o tráfico público. D13 externo y aceptación integral pendientes. Siguiente **T079**, recursos locales; T080 requiere participantes/consentimiento propios de 005.
+
+T079–T080 (2026-11-22): [recursos locales](evidence/local-resources.md) aprobados,
+**77/86**. Corpus de 400 mensajes sintéticos, cinco sockets reales, nueve SEND,
+31 ocultaciones; 38 cambios recuperados en tres páginas, plaza liberada y
+reutilizada, replay sin duplicado y respaldo cifrado local. Lint/tipos/build y
+regresión focalizada registrados; sin cambios de producto o migraciones, sin push.
+No acredita 2.500 usuarios, video real ni D13 externo. [T080](evidence/human-acceptance.md)
+tiene consentimiento específico, Chrome/Windows 11 y laptop con ratón/teclado;
+constan inicio, mensajes, silencio y rehabilitación. Faltan ocultación/finalización
+y resultados humanos por paso/modalidad. Acceso conservado y tarea
+sin marcar. Sigue completar ese recorrido; T084–T085 pueden avanzar de forma
+independiente, registrando T039/T040 y T081–T083/T086 pendientes de evidencia.

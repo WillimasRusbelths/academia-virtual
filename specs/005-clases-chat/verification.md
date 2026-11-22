@@ -241,7 +241,7 @@ presencia de un ID en esta tabla no acredita su implementación.
 | SC-005 | T042, T043, T059, T061, T062, T071, T072, T074 | [PROBADO — automatización propia](evidence/us4-checkpoint.md) |
 | SC-006 | T061, T077, T078, T082 | [PARCIAL: ensayo aislado aprobado](evidence/recovery.md); T082/D13 operativo pendiente |
 | SC-007 | T027, T029, T034, T059, T072, T080, T081 | PENDIENTE |
-| SC-008 | T062, T079, T083 | PENDIENTE |
+| SC-008 | T062, T079, T083 | [PARCIAL: recursos locales T079](evidence/local-resources.md); capacidad/D10 T083 pendiente |
 
 ## Puertas que no se sustituyen entre sí
 
@@ -302,3 +302,15 @@ T075–T076 (2026-11-21): [configuración CI y regresión transversal local](evi
 
 
 T077–T078 (2026-11-22): [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md) aprobados; **76/86**. Cinco fases integrales, once regresiones de historial/privacidad, siete pruebas de cifrado y cinco guardas; tipos/lint/build aprobados. Datos/catálogo/ACL y recibos conservados; accesos restaurados invalidados y cinco decisiones perdidas revisadas en el laboratorio. Sin cambios de aplicación/migraciones, sin push o tráfico público. D13 externo y aceptación integral pendientes. Siguiente **T079**, recursos locales; T080 requiere participantes/consentimiento propios de 005.
+
+T079–T080 (2026-11-22): [recursos locales](evidence/local-resources.md) aprobados,
+**77/86**. Corpus de 400 mensajes sintéticos, cinco sockets reales, nueve SEND,
+31 ocultaciones; 38 cambios recuperados en tres páginas, plaza liberada y
+reutilizada, replay sin duplicado y respaldo cifrado local. Lint/tipos/build y
+regresión focalizada registrados; sin cambios de producto o migraciones, sin push.
+No acredita 2.500 usuarios, video real ni D13 externo. [T080](evidence/human-acceptance.md)
+tiene consentimiento específico, Chrome/Windows 11 y laptop con ratón/teclado;
+constan inicio, mensajes, silencio y rehabilitación. Faltan ocultación/finalización
+y resultados humanos por paso/modalidad. Acceso conservado y tarea
+sin marcar. Sigue completar ese recorrido; T084–T085 pueden avanzar de forma
+independiente, registrando T039/T040 y T081–T083/T086 pendientes de evidencia.
