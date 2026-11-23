@@ -1,10 +1,17 @@
 # Tareas: pulido de la aplicación — 006
 
 **Fecha**: 2026-11-23, America/Lima. **Rama**: `feat/006-pulido-aplicacion`.
-**Estado**: 0/55 completadas. Lista generada desde [spec](spec.md), [plan](plan.md),
+**Estado**: 8/55 completadas. Lista generada desde [spec](spec.md), [plan](plan.md),
 [modelo](data-model.md), [UI](contracts/ui.md), [integración](contracts/integration.md)
 y [guía](quickstart.md). El análisis previo a implementar se informa por separado.
 Los IDs son locales a 006; ningún checkbox de 001–005 cambia por esta lista.
+
+**Incremento visual solicitado (2026-11-23)**: dirección A — Índigo editorial,
+registrada en el contrato UI. Panel de alumno y componentes compartidos con
+implementación inicial navegable y capturas; [evidencia y límites](evidence/visual-reference.md).
+T005/T010–T019 conservan pendientes sus comprobaciones completas y dependencias,
+aunque ya existe parte del código y pruebas de esas tareas. El checkpoint visual
+no sustituye la base completa ni acepta US1/006 o las otras pantallas.
 
 **Formato**: `[P]` permite paralelismo únicamente con dependencias cumplidas y
 archivos disjuntos. `Tras Tnnn` establece dependencias obligatorias; cada rango
@@ -18,21 +25,21 @@ import roto, fixture inválida o 404 por handler ausente no prueba una denegaci�
 Objetivo: base y entorno reproducibles, sin implementar aún paneles o consultar
 datos reales. Conservar las 32 rutas del inventario y los pendientes del 005.
 
-- [ ] T001 Registrar versión, hashes y límites iniciales en `specs/006-pulido-aplicacion/evidence/baseline.md`: rutas/clientes/permisos/lockfile y comandos previstos, diferenciando pruebas históricas de nuevas; no dependencias/endpoints/consultas/migraciones nuevas ni cierre de 005. FR-017/018/020; SC-008.
-- [ ] T002 Preparar un proyecto aislado mediante `ops/docker/prepare-classes-harness.mjs` y registrar su configuración saneada en `specs/006-pulido-aplicacion/evidence/test-environment.md`: red interna, sin puertos publicados, volumen propio, secretos privados y APP_ENV=test; verificar salud y migraciones antes de pruebas, sin reutilizar entornos manuales. FR-015/019/020; SC-008. Tras T001.
-- [ ] T003 Crear `specs/006-pulido-aplicacion/verification.md` con las 32 rutas/variantes y sus roles, carga/vacío/error/conflicto/incertidumbre aplicables, 360/768/1280 px, texto 200%, teclado y lector; enlazar 20 FR, ocho SC, 20 escenarios y V006-01–12 sin marcarlos aprobados por asociación. FR-007/019/020; SC-003/004/005/008. Tras T001.
+- [X] T001 Registrar versión, hashes y límites iniciales en `specs/006-pulido-aplicacion/evidence/baseline.md`: rutas/clientes/permisos/lockfile y comandos previstos, diferenciando pruebas históricas de nuevas; no dependencias/endpoints/consultas/migraciones nuevas ni cierre de 005. FR-017/018/020; SC-008.
+- [X] T002 Preparar un proyecto aislado mediante `ops/docker/prepare-classes-harness.mjs` y registrar su configuración saneada en `specs/006-pulido-aplicacion/evidence/test-environment.md`: red interna, sin puertos publicados, volumen propio, secretos privados y APP_ENV=test; verificar salud y migraciones antes de pruebas, sin reutilizar entornos manuales. FR-015/019/020; SC-008. Tras T001.
+- [X] T003 Crear `specs/006-pulido-aplicacion/verification.md` con las 32 rutas/variantes y sus roles, carga/vacío/error/conflicto/incertidumbre aplicables, 360/768/1280 px, texto 200%, teclado y lector; enlazar 20 FR, ocho SC, 20 escenarios y V006-01–12 sin marcarlos aprobados por asociación. FR-007/019/020; SC-003/004/005/008. Tras T001.
 
 ## Fase 2 — Base compartida (T004–T012)
 
 Objetivo: composición, estilos y alcance de sesión reutilizables sin importar
 features entre sí. Esta fase bloquea los paneles, no necesita lógica nueva de API.
 
-- [ ] T004 [P] Escribir pruebas de `NavigationItem` y marco/página en `apps/web/src/app/navigation.test.ts` y `apps/web/src/shared/ui/app-layout.test.tsx`: coincidencia exacta/por segmento, rol, salto a contenido, main único, disclosure oculto fuera de Tab, Escape local y foco al disparador sin interferir con diálogos. FR-001/008/009/011/012/015; SC-001/005. Tras T003.
+- [X] T004 [P] Escribir pruebas de `NavigationItem` y marco/página en `apps/web/src/app/navigation.test.ts` y `apps/web/src/shared/ui/app-layout.test.tsx`: coincidencia exacta/por segmento, rol, salto a contenido, main único, disclosure oculto fuera de Tab, Escape local y foco al disparador sin interferir con diálogos. FR-001/008/009/011/012/015; SC-001/005. Tras T003.
 - [ ] T005 [P] Crear `apps/web/src/app/protected-route.test.tsx` y `apps/web/src/app/session.test.tsx`: suspensión con user aún presente durante loading/error, refresh/logout fallido, respuesta vieja y recuperación explícita; no nuevos GET de dominio mientras la sesión no se confirme. FR-013/015/016; SC-006/008. Tras T003.
-- [ ] T006 Definir proyecciones y puertos en `apps/web/src/features/dashboard/types.ts` sin negocio persistido: `ViewScope` con accountId/role/sessionGeneration/requestGeneration/signal y `PagePreview<T>` con «items (0–5), page=1, pageSize=5», total autorizado y destino; sin matrícula/fecha/cantidad calculadas de nuevo. FR-005/015/016/017; SC-002/008. Tras T003.
-- [ ] T007 Escribir `apps/web/src/features/dashboard/dashboard-state.test.ts` para IDLE/SUSPENDED/LOADING/READY/EMPTY/ERROR/DENIED/DISPOSED, retiro de datos al cargar, sección independiente, total mayor que página y generaciones canceladas; ninguna respuesta tardía ni reintento de escritura. FR-005/013/014/016; SC-002/006. Tras T006.
-- [ ] T008 Implementar `apps/web/src/shared/ui/tokens.css`, `app-layout.tsx`, `page.tsx` y `apps/web/src/app/navigation.ts`: tokens coherentes, marco sin main exterior, destino estable del main de página, menú por rol y disclosure no modal. Consumir tokens desde `apps/web/src/shared/ui/layout.css`; sin nueva librería o foco global competitivo. FR-007/008/010/011/012/015; SC-003/004/005. Tras T004.
-- [ ] T009 Implementar `apps/web/src/features/dashboard/dashboard-state.ts` con las transiciones de T007, cancelación por señal y comprobación de ambas generaciones, sin persistencia/caché entre cuentas y recuperación manual solo de la lectura afectada. FR-005/013/014/016/017; SC-002/006. Tras T007.
+- [X] T006 Definir proyecciones y puertos en `apps/web/src/features/dashboard/types.ts` sin negocio persistido: `ViewScope` con accountId/role/sessionGeneration/requestGeneration/signal y `PagePreview<T>` con «items (0–5), page=1, pageSize=5», total autorizado y destino; sin matrícula/fecha/cantidad calculadas de nuevo. FR-005/015/016/017; SC-002/008. Tras T003.
+- [X] T007 Escribir `apps/web/src/features/dashboard/dashboard-state.test.ts` para IDLE/SUSPENDED/LOADING/READY/EMPTY/ERROR/DENIED/DISPOSED, retiro de datos al cargar, sección independiente, total mayor que página y generaciones canceladas; ninguna respuesta tardía ni reintento de escritura. FR-005/013/014/016; SC-002/006. Tras T006.
+- [X] T008 Implementar `apps/web/src/shared/ui/tokens.css`, `app-layout.tsx`, `page.tsx` y `apps/web/src/app/navigation.ts`: tokens coherentes, marco sin main exterior, destino estable del main de página, menú por rol y disclosure no modal. Consumir tokens desde `apps/web/src/shared/ui/layout.css`; sin nueva librería o foco global competitivo. FR-007/008/010/011/012/015; SC-003/004/005. Tras T004.
+- [X] T009 Implementar `apps/web/src/features/dashboard/dashboard-state.ts` con las transiciones de T007, cancelación por señal y comprobación de ambas generaciones, sin persistencia/caché entre cuentas y recuperación manual solo de la lectura afectada. FR-005/013/014/016/017; SC-002/006. Tras T007.
 - [ ] T010 Componer `apps/web/src/app/app-frame.tsx` y adaptar `App.tsx`/`protected-route.tsx` a suspensión/identidad/generación: no mostrar contenido protegido durante loading/error de sesión aunque user exista; conservar rutas públicas y tokens de identidad, logout/reintento y límites de importación. Preparar `dashboard.tsx` como contenedor de vistas por rol recibidas por composición, con fallback al inicio actual para roles aún no implementados. FR-001/008/009/013/015/016; SC-001/006. Tras T005/T008/T009.
 - [ ] T011 Crear `apps/web/tests/support/polish-fixture.ts`, `apps/web/tests/e2e/polish-harness.spec.ts`, `apps/web/playwright.polish.config.ts` y `apps/web/tsconfig.polish.json`: reutilizar fixtures de 001–005, API/PG reales, datos sintéticos separados y casos de más de cinco registros; comprobar login/me/lecturas reales positivas y fingerprint financiero. Configurar 360/768/1280 px, sin retries/traces/video/capturas privadas automáticos e incluir todos los soportes/configuración en tipos desde esta base. FR-005/015/019/020; SC-002/004/008. Tras T002/T006.
 - [ ] T012 Verificar T004–T011 con lint/fronteras, tipos, unitarias afectadas y control real del harness; registrar `specs/006-pulido-aplicacion/evidence/foundations.md`. Corregir fallos sin desactivar fronteras ni confundir configuración rota con rojo funcional; ninguna historia queda aceptada por completar esta base. FR-001/008/015/016/019; SC-001/006/008. Tras T010/T011.

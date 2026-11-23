@@ -4,9 +4,11 @@
 **Spec**: [spec.md](spec.md). Base documental `e2b5840`; producto heredado de `172acc1`.
 
 **Estado**: fases 0/1 de planificación completas y [55 tareas generadas](tasks.md),
-0 completadas; sin implementación o pruebas de producto ejecutadas para 006.
+8 completadas. Dirección A — Índigo editorial adoptada en el contrato UI.
+Primera referencia de alumno y componentes compartidos implementada y probada:
+[evidencia del incremento visual](evidence/visual-reference.md).
 Checklist de especificación 16/16. El análisis previo se informa en su revisión.
-No se declara ninguna pantalla pulida ni criterios de éxito cumplidos.
+El checkpoint visual no acredita pulido de las otras pantallas o aceptación de 006.
 
 ## Summary
 

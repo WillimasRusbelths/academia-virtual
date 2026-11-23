@@ -1,7 +1,34 @@
 # 006 — Contrato de interfaz y accesibilidad
 
-2026-11-23. Diseño propuesto; no constituye evidencia de pantallas ya adaptadas.
+2026-11-23. Dirección visual A aprobada por el responsable; implementación gradual.
 Aplicar a los 32 patrones y variantes del [inventario](../evidence/panel-review.md).
+
+## Dirección aprobada: A — Índigo editorial
+
+La referencia aportada por el responsable define una barra lateral azul casi
+negra, superficie clara fría, tipografía editorial de títulos contundentes,
+acción índigo, listas con separadores y esquinas suaves. Se aplica primero al
+alumno y a los componentes compartidos; ese panel será la referencia para los
+otros roles y pantallas, cuya adaptación continúa pendiente.
+
+Tokens en `shared/ui/tokens.css`: texto #161627, secundario #626278, fondo
+#f5f5fa, superficie #ffffff, línea #dddde9, índigo #4643bd, lateral #121321,
+lavanda #eeedff. La navegación activa usa #5250ce; estados semánticos llevan
+texto además de color. Fuente local Segoe UI/system-ui, sin descargas externas.
+Radios 8–14 px, espaciado en múltiplos de 8 px y títulos con interlínea compacta.
+
+La ilustración de escalones de vidrio es SVG decorativo, sin información ni
+peticiones externas. El destacado usa la primera matrícula ENROLLED de la página
+consultada, enlaza a su detalle y no afirma ser la próxima clase. Los nombres
+largos se muestran completos. No se ocultan estados ni acciones para parecerse
+a la imagen. Órdenes conservan los estados y plazos del servidor; sus nombres
+de cursos se proyectan desde los ítems existentes, sin importes nuevos.
+
+Escritorio desde 960 px: lateral 232 px y contenido fluido con máximo 1120 px.
+Por debajo: barra superior y disclosure no modal; a 360 px el destacado y sus
+acciones se apilan. Las capturas de revisión usarán exclusivamente datos
+sintéticos a 360, 768 y 1280 px, con carga/vacío/error controlados identificados
+como tales. No equivalen a validación humana ni acreditan las otras 31 rutas.
 
 ## Marco, navegación y contenido
 

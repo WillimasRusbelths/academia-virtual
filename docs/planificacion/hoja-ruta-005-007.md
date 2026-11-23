@@ -8,8 +8,11 @@ Se creó la rama local `feat/006-pulido-aplicacion` desde `172acc1`; el puntero 
 Spec Kit pasa a 006. La [planificación de 006](../../specs/006-pulido-aplicacion/plan.md)
 también está preparada, con modelo de vistas, contratos UI/integración y guía de
 validación. Las [55 tareas de 006](../../specs/006-pulido-aplicacion/tasks.md) están
-generadas (0 completadas), con análisis previo a la implementación por separado.
-Sin implementación, push, contratación o publicación.
+generadas (8 completadas). Dirección A — Índigo editorial adoptada: primera
+referencia navegable del alumno y componentes compartidos, con
+[capturas y comprobaciones acotadas](../../specs/006-pulido-aplicacion/evidence/visual-reference.md).
+Otras tareas tienen código inicial y conservan pendientes sus puertas completas.
+Sin aceptación integral de 006, push, contratación o publicación.
 007 conserva su alcance futuro separado.
 
 005 sigue en 80/86: T039/T040/T081/T082/T083/T086 pendientes. El responsable

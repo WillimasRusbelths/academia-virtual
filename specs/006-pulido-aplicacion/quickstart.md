@@ -1,8 +1,10 @@
 # 006 — Guía de ejecución y validación futura
 
-2026-11-23. **PREPARADA, NO EJECUTADA PARA 006**. Diseño en [plan](plan.md),
+2026-11-23. **EJECUCIÓN PARCIAL: primer panel visual de alumno**; el protocolo
+completo de 006 continúa pendiente. [Resultado y límites](evidence/visual-reference.md).
+Diseño en [plan](plan.md),
 [UI](contracts/ui.md) e [integración](contracts/integration.md). Las [tareas](tasks.md)
-ya están generadas; realizar análisis de consistencia antes de implementar. No ejecutar esta guía
+ya están generadas; análisis documental previo realizado. No ejecutar esta guía
 contra cuentas, `.env`, servicios o volúmenes manuales existentes.
 
 ## Entorno de pruebas
@@ -54,12 +56,12 @@ docker @composeArgs --profile tests build browser-tests
 Ejecutar los 14 grupos E2E y sus configuraciones de
 [v00-linux](../../.github/workflows/v00-linux.yml); no reemplazarlos por una
 invocación genérica que mezcle fixtures o excluya historias. Añadir el grupo
-de pulido sin quitar ninguno de esos grupos. La configuración propuesta
-`apps/web/playwright.polish.config.ts` todavía no existe; una tarea deberá crearla,
-integrarla con las fixtures y chequeos de tipos antes de invocarla:
+de pulido sin quitar ninguno de esos grupos. La configuración
+`apps/web/playwright.polish.config.ts` ya existe y está incluida en tipos mediante
+`tsconfig.polish.json`; su integración completa con CI sigue pendiente:
 
 ```powershell
-# Solo cuando esa configuración y sus pruebas estén implementadas:
+# Panel actual: pruebas acotadas del alumno, no la aceptación completa:
 docker @composeArgs run --rm --no-deps browser-tests npm run test:e2e --workspace @academia/web -- --config playwright.polish.config.ts --workers=1 --retries=0
 ```
 

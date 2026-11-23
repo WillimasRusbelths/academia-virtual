@@ -8,6 +8,10 @@ import { academicOfferingApi } from '../features/academic-offering/api';
 import type { CourseCatalog } from '../features/enrollment/prices-page';
 import { SessionProvider, useSession } from './session';
 import { ProtectedRoute } from './protected-route';
+import { AppFrame } from './app-frame';
+import { studentSources } from './dashboard-sources';
+import { StudentDashboard } from '../features/dashboard/dashboard';
+import type { ViewScope } from '../features/dashboard/types';
 import { LoginPage } from '../features/auth/login-page';
 import { HomePage } from '../features/profile/home-page';
 import { ProfilePage } from '../features/profile/profile-page';
@@ -32,6 +36,8 @@ export function App() {
 function SessionRoutes() {
   const session=useSession();
   const enrollment=useMemo(()=>enrollmentApi(session.api),[session.api]);
+  const dashboardSources=useMemo(()=>studentSources(enrollment),[enrollment]);
+  const dashboardScope=useMemo<ViewScope>(()=>({accountId:session.user?.id??'',role:session.user?.role??'STUDENT',sessionGeneration:session.generation,requestGeneration:0,signal:session.signal}),[session.user?.id,session.user?.role,session.generation,session.signal]);
   const enrollmentAdmin=useMemo(()=>enrollmentAdminApi(session.api),[session.api]);
   const materials=useMemo(()=>materialsApi(session.api),[session.api]);
   const classes=useMemo(()=>classesApi(session.api),[session.api]);
@@ -41,7 +47,7 @@ function SessionRoutes() {
   const courseCatalog=useMemo<CourseCatalog>(()=>({async courses(input,signal){const page=await academicOfferingApi(session.api).courses(input,signal);return {page:page.page,pageSize:page.pageSize,total:page.total,items:page.items.map(course=>({id:course.id,name:course.name}))};}}),[session.api]);
   const reservationHref=session.user?.role==='STUDENT'?'/reservar':undefined;
   const [publicApi]=useState(()=>createApiClient(()=>navigate('/login',true)));
-  return <AppRouter protect={(element,access)=><ProtectedRoute access={access}>{element}</ProtectedRoute>} routes={[
+  return <AppRouter protect={(element,access)=><ProtectedRoute access={access}><AppFrame>{element}</AppFrame></ProtectedRoute>} routes={[
     {path:'/',element:<main><h1>Academia virtual</h1><p><a href="/login">Iniciar sesión</a></p></main>},
     {path:'/login',element:<LoginPage onLogin={session.login} notice={session.notice}/>},
     {path:'/registro',element:<RegisterPage api={publicApi}/>},
@@ -49,7 +55,7 @@ function SessionRoutes() {
     {path:'/establecer-contrasena',element:<InitialPasswordPage api={publicApi}/>},
     {path:'/recuperar',element:<ForgotPasswordPage api={publicApi}/>},
     {path:'/restablecer',element:<ResetPasswordPage api={publicApi}/>},
-    {path:'/inicio',access:'authenticated',element:<HomePage user={session.user} loading={session.loading} error={session.error}
+    {path:'/inicio',access:'authenticated',element:session.user?.role==='STUDENT'?<StudentDashboard key={`${session.user.id}:${session.generation}`} name={session.user.name} scope={dashboardScope} sources={dashboardSources}/>:<HomePage user={session.user} loading={session.loading} error={session.error}
       onLogout={session.logout} onRefresh={session.refresh}/>},
     {path:'/perfil',access:'authenticated',element:<ProfilePage user={session.user} loading={session.loading} error={session.error}
       onLogout={session.logout} onRefresh={session.refresh}/>},

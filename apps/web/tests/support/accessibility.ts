@@ -31,6 +31,12 @@ export async function activate(page:Page,target:Locator){
     catch{throw new Error('Navegación por teclado no completada. Valores omitidos.');}
   }else await page.keyboard.press('Enter');
 }
+/** Inicio móvil 006: abrir la navegación explícitamente, también con teclado. */
+export async function openPrimaryNavigation(page:Page){
+  await expect(page.getByRole('heading',{level:1})).toHaveText(/^(?:Inicio|Mis estudios)$/);
+  const menu=page.getByRole('button',{name:'Menú',exact:true});
+  if(await menu.isVisible())await activate(page,menu);
+}
 export async function typeField(page:Page,target:Locator,value:string){
   await keyboardTo(page,target);
   try{await page.keyboard.press('ControlOrMeta+A');await page.keyboard.insertText(value);}

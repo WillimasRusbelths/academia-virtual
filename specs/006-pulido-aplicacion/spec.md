@@ -5,8 +5,9 @@
 **Created**: 2026-11-23, America/Lima.
 
 **Status**: Especificación, [planificación](plan.md) y [tareas](tasks.md) documentadas,
-0/55 implementadas; sin aceptación funcional. El análisis previo se informa en
-su revisión. Ninguna pantalla queda pulida por crear estos documentos.
+8/55 completadas. Primera referencia visual de alumno implementada y comprobada
+con datos ficticios; [resultado y límites](evidence/visual-reference.md).
+Sin aceptación integral de US1/006; otras pantallas/roles aún por adaptar.
 
 **Input**: «entonces creesmo ese sigueinte spec», sobre 006: revisar paneles por
 rol contra datos/permisos/operaciones existentes y pulir también las pantallas

@@ -1,6 +1,7 @@
 # 006 — Modelo de vistas y estados
 
-2026-11-23. Diseño propuesto, no implementación. No hay tablas, entidades de
+2026-11-23. Modelo de diseño; vistas de alumno y estado con implementación inicial
+según [evidencia visual](evidence/visual-reference.md). No hay tablas, entidades de
 negocio, migraciones o permisos nuevos; estas vistas existen solo en memoria.
 
 ## Alcance de presentación
@@ -20,7 +21,7 @@ de una escritura de dominio. Nunca se persiste identidad/datos en navegación.
 | --- | --- | --- |
 | Identidad del marco | displayName, roleLabel | Sesión validada actual; sin correo/UUID visible innecesario |
 | Alumno: matrícula | id, courseName, groupName, groupId, state, periodStart/End, confirmedAt, validUntil | Proyección propia de 003; estado del servidor, nunca reclasificado por reloj cliente |
-| Alumno: orden | id, state, expiresAt, paymentState | Orden propia; sin datos del proveedor ni botón nuevo de pago. Enlazar al detalle para consultar/pagar según reglas existentes |
+| Alumno: orden | id, courseNames (de sus ítems), state, expiresAt, paymentState | Orden propia; nombres conservados en el snapshot, sin datos del proveedor ni botón nuevo de pago. Enlazar al detalle para consultar/pagar según reglas existentes |
 | Docente: grupo | id, courseName, name, state, periodStart/End, schedule, capacity | Grupo asignado de 002; capacity es máximo, nunca matrícula/ocupación/disponibilidad |
 | Admin: acceso | label, href, description | Destino existente según rol; sin inferir cantidades o cargar todos los listados |
 | Enlace a recurso | label, href, scope | Ruta interna generada por composición con ID validado; no URL suministrada por contenido libre |

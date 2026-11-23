@@ -1,10 +1,11 @@
 import { test,expect } from '../support/classes-fixture';
+import { openPrimaryNavigation } from '../support/accessibility';
 
 test.beforeEach(async({context,classes:f})=>{
   await context.addCookies([{name:f.cookieName,value:f.student.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
 });
 test('CS01 Inicio, grupos y aula con teclado, sin controles de gestión ni reproductor',async({page,classes:f})=>{
-  await page.goto('/inicio');await page.getByRole('link',{name:'Mis clases',exact:true}).focus();await page.keyboard.press('Enter');
+  await page.goto('/inicio');await openPrimaryNavigation(page);await page.getByRole('link',{name:'Mis clases',exact:true}).focus();await page.keyboard.press('Enter');
   await expect(page.getByRole('heading',{name:'Mis clases'})).toBeVisible();
   await page.locator(`a[href="/clases/grupos/${f.groupId}"]`).focus();await page.keyboard.press('Enter');
   await expect(page.locator(`a[href="/clases/sesiones/${f.cancelled.id}"]`)).toHaveCount(0);
@@ -46,7 +47,7 @@ test('CS05 reasignar docente conserva el acceso del alumno con matrícula vigent
 test('CS06 oferta retirada conserva aula autorizada y logout retira el aula',async({page,context,classes:f})=>{
   await context.clearCookies();await context.addCookies([{name:f.cookieName,value:f.withdrawnStudent.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
   await page.goto(`/clases/sesiones/${f.withdrawnLive.id}`);await expect(page.getByText('Estado: En curso.',{exact:true})).toBeVisible();
-  await page.getByRole('link',{name:'Inicio',exact:true}).click();await page.getByRole('button',{name:'Cerrar sesión'}).click();
+  await page.getByRole('link',{name:'Inicio',exact:true}).click();await openPrimaryNavigation(page);await page.getByRole('button',{name:'Cerrar sesión'}).click();
   await page.goto(`/clases/sesiones/${f.withdrawnLive.id}`);await expect(page.getByRole('heading',{name:'Iniciar sesión'})).toBeVisible();await expect(page.getByLabel('Clase del alumno')).toHaveCount(0);
 });
 test('CS07 sesión revocada retira datos al volver a consultar',async({page,classes:f})=>{

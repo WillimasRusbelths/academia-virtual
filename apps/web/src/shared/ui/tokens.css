@@ -1,0 +1,23 @@
+:root {
+  --av-ink: #161627;
+  --av-muted: #626278;
+  --av-canvas: #f5f5fa;
+  --av-surface: #ffffff;
+  --av-line: #dddde9;
+  --av-indigo: #4643bd;
+  --av-indigo-hover: #343199;
+  --av-lavender: #eeedff;
+  --av-sidebar: #121321;
+  --av-success: #18563d;
+  --av-success-bg: #e5f4ea;
+  --av-warning: #78430c;
+  --av-warning-bg: #fff0d6;
+  --av-error: #902b3b;
+  --av-error-bg: #fff3f4;
+  --av-radius: 14px;
+  --av-space-1: .5rem;
+  --av-space-2: 1rem;
+  --av-space-3: 1.5rem;
+  --av-space-4: 2rem;
+  --av-font: 'Segoe UI', system-ui, sans-serif;
+}

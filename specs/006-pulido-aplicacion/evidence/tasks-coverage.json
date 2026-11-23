@@ -1,9 +1,9 @@
 {
   "date": "2026-11-23",
   "timezone": "America/Lima",
-  "status": "ASOCIACION_DOCUMENTAL_NO_EJECUCION",
+  "status": "SEGUIMIENTO_DE_IMPLEMENTACION",
   "totalTasks": 55,
-  "completedTasks": 0,
+  "completedTasks": 8,
   "requirements": 28,
   "byStory": {
     "US1": 7,
@@ -1265,7 +1265,8 @@
       "T054"
     ]
   },
-  "tasksSha256": "407959cb2fedfcaada8c4edf9106e0257d0700740bdad26526cf24bf99bf7194",
-  "productTestsExecuted": false,
-  "analysis": "Separado, solo lectura; este indice no demuestra cobertura semantica o implementacion"
+  "tasksSha256": "a0c78f37eab30e7a54b0f080129c0fff38cf067359623d05111660c6aab3eede",
+  "productTestsExecuted": true,
+  "analysis": "Asociación y avance declarado; no acredita aceptación integral",
+  "generator": "node ops/specs/update-006-coverage.mjs --write"
 }
