@@ -4,8 +4,8 @@
 
 **Created**: 2026-11-23, America/Lima.
 
-**Status**: Especificación revisada, pendiente de planificación, tareas,
-implementación y aceptación. Ninguna pantalla queda pulida por crear este documento.
+**Status**: Especificación y [planificación](plan.md) revisadas; pendientes tareas,
+análisis, implementación y aceptación. Ninguna pantalla queda pulida por crear estos documentos.
 
 **Input**: «entonces creesmo ese sigueinte spec», sobre 006: revisar paneles por
 rol contra datos/permisos/operaciones existentes y pulir también las pantallas

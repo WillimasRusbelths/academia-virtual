@@ -5,8 +5,10 @@
 El responsable autorizó crear el [spec 006 de pulido](../../specs/006-pulido-aplicacion/spec.md),
 con [revisión actual de paneles y pantallas](../../specs/006-pulido-aplicacion/evidence/panel-review.md).
 Se creó la rama local `feat/006-pulido-aplicacion` desde `172acc1`; el puntero de
-Spec Kit pasa a 006. Solo especificación/revisión: sin implementación, plan/tareas
-de 006, push, contratación o publicación. 007 conserva su alcance futuro separado.
+Spec Kit pasa a 006. La [planificación de 006](../../specs/006-pulido-aplicacion/plan.md)
+también está preparada, con modelo de vistas, contratos UI/integración y guía de
+validación. Sin implementación, tareas ejecutables, push, contratación o publicación.
+007 conserva su alcance futuro separado.
 
 005 sigue en 80/86: T039/T040/T081/T082/T083/T086 pendientes. El responsable
 aplazó el ensayo real YouTube a la validación final del sistema; no lo aprobó ni
