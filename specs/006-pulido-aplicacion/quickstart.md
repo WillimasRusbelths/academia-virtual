@@ -1,8 +1,8 @@
 # 006 — Guía de ejecución y validación futura
 
 2026-11-23. **PREPARADA, NO EJECUTADA PARA 006**. Diseño en [plan](plan.md),
-[UI](contracts/ui.md) e [integración](contracts/integration.md). Crear tareas y
-realizar análisis de consistencia antes de implementar. No ejecutar esta guía
+[UI](contracts/ui.md) e [integración](contracts/integration.md). Las [tareas](tasks.md)
+ya están generadas; realizar análisis de consistencia antes de implementar. No ejecutar esta guía
 contra cuentas, `.env`, servicios o volúmenes manuales existentes.
 
 ## Entorno de pruebas

@@ -3,8 +3,9 @@
 **Branch**: `feat/006-pulido-aplicacion` | **Date**: 2026-11-23, America/Lima.
 **Spec**: [spec.md](spec.md). Base documental `e2b5840`; producto heredado de `172acc1`.
 
-**Estado**: fases 0/1 de planificación completas; sin tareas, implementación o
-pruebas de producto ejecutadas para 006. Checklist de especificación 16/16.
+**Estado**: fases 0/1 de planificación completas y [55 tareas generadas](tasks.md),
+0 completadas; sin implementación o pruebas de producto ejecutadas para 006.
+Checklist de especificación 16/16. El análisis previo se informa en su revisión.
 No se declara ninguna pantalla pulida ni criterios de éxito cumplidos.
 
 ## Summary
@@ -24,8 +25,8 @@ Mantener las páginas de listado/detalle como destinos completos y autorizados.
 [Investigación y decisiones](research.md), [modelo de vistas](data-model.md),
 [contrato UI](contracts/ui.md), [composición y lecturas](contracts/integration.md)
 y [validación](quickstart.md). La revisión previa está en
-[panel-review](evidence/panel-review.md). El flujo siguiente es generar tareas
-y analizar consistencia antes de implementar.
+[panel-review](evidence/panel-review.md). El flujo siguiente es analizar
+consistencia de las tareas antes de implementar.
 
 ## Technical Context
 
@@ -87,7 +88,7 @@ specs/006-pulido-aplicacion/
   evidence/{panel-review.md,specification-review.json,planning-review.md}
 ```
 
-`tasks.md` se genera después; no forma parte de esta entrega.
+`tasks.md` ya organiza el trabajo; su generación no acredita implementación.
 
 ### Source Code (repository root)
 
@@ -102,6 +103,9 @@ apps/web/src/features/dashboard/
   dashboard.tsx                # panel por rol, sin importar otras features
   dashboard-state.ts           # estados/alcance/generación
   types.ts                     # proyecciones y puertos de solo lectura
+  student-panel.tsx
+  teacher-panel.tsx
+  admin-panel.tsx
 apps/web/src/shared/ui/
   app-layout.tsx               # presentación del marco, sin sesión ni negocio
   page.tsx                     # main/título/región de contenido reutilizable
@@ -110,7 +114,14 @@ apps/web/tests/e2e/
   polish-panels.spec.ts
   polish-navigation.spec.ts
   polish-accessibility.spec.ts
+  polish-harness.spec.ts
+  polish-recovery.spec.ts
+apps/web/tests/support/
+  polish-fixture.ts
+  polish-pages.ts
+  polish-accessibility.ts
 apps/web/playwright.polish.config.ts
+apps/web/tsconfig.polish.json
 ```
 
 Archivos existentes a adaptar: `App.tsx`, `router.tsx`, `home-page.tsx`, layouts
@@ -156,7 +167,7 @@ clientes, CSS, controles y harness; no hay incógnitas bloqueantes.
    no observadas y pendientes externos. No cerrar 005/007 por esta entrega.
 
 Estos pasos son diseño de secuencia, no tareas completadas o IDs ejecutables.
-Las dependencias por archivo y las pruebas concretas se fijarán en `tasks.md`.
+Las dependencias por archivo y las pruebas concretas figuran en [tasks.md](tasks.md).
 
 ## Estrategia de verificación
 
