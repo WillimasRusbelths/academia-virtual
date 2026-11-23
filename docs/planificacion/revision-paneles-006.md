@@ -1,5 +1,12 @@
 # Revisión previa de paneles por rol — candidato 006
 
+**Referencia histórica**. El 2026-11-23 se realizó la
+[revalidación de código, permisos y pruebas para 006](../../specs/006-pulido-aplicacion/evidence/panel-review.md).
+El [spec 006](../../specs/006-pulido-aplicacion/spec.md) ya define su alcance documental.
+Las tablas de 2026-11-17 de abajo conservan lo observado entonces; clases/chat
+ya están implementados y probados en controles propios. Las consultas candidatas
+se evaluaron y excluyeron del primer alcance, sin dar por aceptado el 005.
+
 2026-11-17, America/Lima. Revisión del código y evidencia versionados hasta
 `1592736` y de la especificación actual de 005. **No es alcance final aprobado
 de 006, implementación o ejecución nueva de pruebas.** Revalidar al terminar 005.

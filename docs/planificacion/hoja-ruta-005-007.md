@@ -1,5 +1,27 @@
 # Hoja de ruta: 005 clases/chat → 006 pulido → 007 despliegue y validación
 
+## Actualización vigente — 2026-11-23
+
+El responsable autorizó crear el [spec 006 de pulido](../../specs/006-pulido-aplicacion/spec.md),
+con [revisión actual de paneles y pantallas](../../specs/006-pulido-aplicacion/evidence/panel-review.md).
+Se creó la rama local `feat/006-pulido-aplicacion` desde `172acc1`; el puntero de
+Spec Kit pasa a 006. Solo especificación/revisión: sin implementación, plan/tareas
+de 006, push, contratación o publicación. 007 conserva su alcance futuro separado.
+
+005 sigue en 80/86: T039/T040/T081/T082/T083/T086 pendientes. El responsable
+aplazó el ensayo real YouTube a la validación final del sistema; no lo aprobó ni
+eliminó. Operación externa D13, capacidad D10 y aceptación integral conservan
+sus condiciones antes de la apertura que corresponda.
+
+006 organiza datos/permisos/acciones existentes y pule también pantallas anteriores.
+Q006-01/Q006-02 se excluyeron tras evaluación; agenda futura, padrón/ocupación,
+asistencia/notas y finanzas nuevas se derivan a ampliaciones funcionales separadas.
+Ninguna brecha aislada bloquea el pulido independiente. No se inicia 007 ni se
+presenta YouTube como protección multimedia o 2.500 concurrentes como alcanzados.
+
+Los apartados fechados anteriores conservan su contexto y sus instrucciones
+de aquella pasada; no describen el nuevo estado de 006.
+
 ## Estado vigente — revisión T084/T085, 2026-11-22
 
 **80/86 tareas registradas:** T001–T038, T041–T080 y T084–T085.
