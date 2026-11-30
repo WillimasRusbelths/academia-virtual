@@ -20,6 +20,14 @@ test('permite ejemplo vacío y mantiene la configuración privada fuera de publi
   writeFileSync(path.join(root,'.env.example'),'MP_SANDBOX_ACCESS_TOKEN=\n');
   const result=check();assert.equal(result.status,0);assert.deepEqual(JSON.parse(result.stdout).findings,[]);
 });
+test('permite las herramientas de cobertura pero rechaza sus resultados generados',()=>{
+  const {root,check}=fixture();
+  mkdirSync(path.join(root,'ops/coverage'),{recursive:true});
+  writeFileSync(path.join(root,'ops/coverage/summarize.mjs'),'export const tool = true;');
+  assert.equal(check().status,0);
+  writeFileSync(path.join(root,'ops/coverage/coverage-summary.json'),'{}');
+  assert.equal(check().status,1);
+});
 test('rechaza una clave local copiada a documentación sin escribirla en el diagnóstico',()=>{
   const {root,check}=fixture(),secret='local-private-canary-0123456789';
   writeFileSync(path.join(root,'.env'),'MP_SANDBOX_ACCESS_TOKEN='+secret+'\n');

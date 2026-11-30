@@ -13,6 +13,7 @@ const selected=['ls-files','-z','--cached',...(!args.includes('--tracked-only')?
 const files=[...new Set(git(...selected).toString('utf8').split('\0').filter(Boolean))];
 const privatePath=/(?:^|\/)(?:\.git|\.cache|\.azure|\.aws|\.codex|node_modules|coverage|dist|test-results|playwright-report|artifacts|load-test-results|backups|credentials|secrets|\.secrets)(?:\/|$)|(?:^|\/)\.env(?:\.|$)|\.(?:pem|key|p12|pfx|jks|dump|backup|sqlite3?)$|(?:^|\/)(?:access\.json|accesos\.txt|acceso-revision[^/]*\.txt)$/i;
 const example=p=>/(?:^|\/)(?:\.env(?:\.[^/]+)?|[^/]+\.env)(?:\.example)$/.test(p);
+const coverageTool=p=>/^ops\/coverage\/(?:index\.html|serve\.mjs|summarize\.mjs)$/.test(p);
 const detectors=[
   ['private-key',/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/],
   ['github-token',/\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b/],
@@ -43,7 +44,7 @@ function inspect(data,location){
 for(const filename of files){
   const absolute=path.resolve(root,filename);
   if(!absolute.startsWith(root)||!existsSync(absolute))continue;
-  if(privatePath.test(filename)&&!example(filename))findings.push({location:filename,kind:'private-or-generated-path'});
+  if(privatePath.test(filename)&&!example(filename)&&!coverageTool(filename))findings.push({location:filename,kind:'private-or-generated-path'});
   const stat=lstatSync(absolute);
   if(stat.isSymbolicLink()){findings.push({location:filename,kind:'symlink-requires-review'});continue;}
   if(stat.size>2*1024*1024)largeFiles.push({path:filename,bytes:stat.size});
@@ -63,7 +64,7 @@ if(args.includes('--history')){
     if(type!=='blob')continue;
     historyBlobs++;
     const filename=entry.slice(id.length+1);
-    if(privatePath.test(filename)&&!example(filename))findings.push({location:'history:'+id,kind:'private-or-generated-path'});
+    if(privatePath.test(filename)&&!example(filename)&&!coverageTool(filename))findings.push({location:'history:'+id,kind:'private-or-generated-path'});
     inspect(data,'history:'+id);
   }
 }
