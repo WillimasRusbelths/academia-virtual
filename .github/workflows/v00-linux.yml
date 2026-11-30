@@ -150,12 +150,15 @@ jobs:
           - {group: matricula, config: playwright.enrollment.config.ts}
           - {group: materiales, config: playwright.materials.config.ts}
           - {group: clases, config: playwright.classes.config.ts}
-          - {group: pulido, config: playwright.polish.config.ts}
+          - {group: pulido-360, config: playwright.polish.config.ts, project: '360'}
+          - {group: pulido-768, config: playwright.polish.config.ts, project: '768'}
+          - {group: pulido-1280, config: playwright.polish.config.ts, project: '1280'}
     env:
       COMPOSE_PROJECT_NAME: academia-e2e-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.group }}
       COMPOSE_FILE: compose.yml:ops/docker/compose.regression.yml:ops/docker/compose.identity-tests.yml
       E2E_GROUP: ${{ matrix.group }}
       E2E_CONFIG: ${{ matrix.config }}
+      E2E_PROJECT: ${{ matrix.project || '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -182,12 +185,14 @@ jobs:
           # Solo infraestructura filtra archivos. Los otros 14 grupos mantienen
           # todos los recorridos y proyectos desktop/mobile de sus configs.
           filters=()
+          projects=()
+          if [[ -n "$E2E_PROJECT" ]]; then projects=(--project "$E2E_PROJECT"); fi
           if [[ "$E2E_GROUP" == infraestructura ]]; then
             filters=('(^|/)harness\.spec\.ts$' '(^|/)foundations\.spec\.ts$')
           fi
           docker compose --profile tests run --rm --no-deps browser-tests \
             npm run test:e2e --workspace @academia/web -- \
-            --config "$E2E_CONFIG" --workers=1 --retries=0 "${filters[@]}"
+            --config "$E2E_CONFIG" --workers=1 --retries=0 "${projects[@]}" "${filters[@]}"
       - name: Diagnostico si falla
         if: failure()
         run: |
