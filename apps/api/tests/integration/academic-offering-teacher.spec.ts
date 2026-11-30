@@ -79,8 +79,9 @@ for(const kind of ['role','status','verification'] as const)test(`G ${kind}: pé
 });
 test('P reset real revoca credenciales sin incrementar generación ni ocultar publicación',async()=>{
  const before=await state(),old=await snapshot(),issued=accessSecrets.issue();
+ // El CHECK exige exactamente 30 minutos: ambas columnas usan el mismo instante.
  await db().query(`INSERT INTO "ActionToken" ("userId",purpose,"tokenHash","emailCanonicalSnapshot","createdAt","expiresAt")
-  SELECT id,'RESET_PASSWORD',$2,"emailCanonical",clock_timestamp(),clock_timestamp()+interval '30 minutes' FROM "User" WHERE id=$1`,[seed.teacherId,Buffer.from(issued.digest)]);
+  SELECT id,'RESET_PASSWORD',$2,"emailCanonical",statement_timestamp(),statement_timestamp()+interval '30 minutes' FROM "User" WHERE id=$1`,[seed.teacherId,Buffer.from(issued.digest)]);
  const hash=(await db().query<{passwordHash:string}>('SELECT "passwordHash" FROM "User" WHERE id=$1',[seed.teacherId])).rows[0].passwordHash;
  expect(await new PostgresPasswordResetStore(db()).consume(issued.digest,hash,(account,action,now)=>canConsumeAction(account,action,'RESET_PASSWORD',now))).toBe(true);
  expect((await state()).generation).toBe(before.generation);expect((await state()).authVersion).toBe(String(BigInt(before.authVersion)+1n));expect(await snapshot()).toEqual(old);
