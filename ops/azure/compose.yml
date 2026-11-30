@@ -1,0 +1,92 @@
+name: academiamedix-demo
+services:
+  db:
+    image: postgres:16.14-bookworm
+    restart: unless-stopped
+    env_file:
+      - path: ${MEDIX_CONFIG_DIR:?Falta directorio privado}/database.env
+        format: raw
+    command: [postgres, -c, ssl=on, -c, ssl_cert_file=/tls/server.crt, -c, ssl_key_file=/tls/server.key, -c, hba_file=/etc/postgresql/medix-hba.conf]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ${MEDIX_CONFIG_DIR}/tls:/tls:ro
+      - ./pg_hba.conf:/etc/postgresql/medix-hba.conf:ro
+      - ./init.sql:/docker-entrypoint-initdb.d/01-medix.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d postgres']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [database]
+    logging: &logging
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+  api: &api
+    image: academiamedix-api:${MEDIX_RELEASE:?Falta version}
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: ${MEDIX_CONFIG_DIR}/api.env
+        format: raw
+    environment:
+      API_HOST: 0.0.0.0
+      APP_ENV: demo
+      APP_ORIGIN: https://${MEDIX_HOST:?Falta hostname}
+      TRUSTED_PROXY: 10.251.151.2
+      NODE_EXTRA_CA_CERTS: /tls/ca.crt
+      SSL_CERT_FILE: /tls/ca.crt
+    volumes:
+      - ${MEDIX_CONFIG_DIR}/tls/ca.crt:/tls/ca.crt:ro
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks:
+      database: {}
+      edge: {ipv4_address: 10.251.151.3}
+    logging: *logging
+  migrate:
+    <<: *api
+    restart: 'no'
+    profiles: [tools]
+    networks: [database]
+    healthcheck: {disable: true}
+    command: [npm, run, 'db:migrate:deploy', --workspace, '@academia/api']
+  web:
+    image: academiamedix-web:${MEDIX_RELEASE}
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+      target: azure
+    restart: unless-stopped
+    environment:
+      MEDIX_HOST: ${MEDIX_HOST}
+      ACME_EMAIL: ${ACME_EMAIL:?Falta correo ACME}
+    ports: ['80:80', '443:443']
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api: {condition: service_healthy}
+    networks:
+      edge: {ipv4_address: 10.251.151.2}
+    logging: *logging
+networks:
+  database:
+    internal: true
+    ipam:
+      config: [{subnet: 10.251.151.16/28}]
+  edge:
+    ipam:
+      config: [{subnet: 10.251.151.0/28}]
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

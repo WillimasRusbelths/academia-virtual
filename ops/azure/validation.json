@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-30",
+  "environment": "Docker Linux aislado en la laptop; no Azure",
+  "checks": {
+    "configurationLinuxTests": {"passed": 4, "failed": 0},
+    "deployBashSyntax": "passed",
+    "composeValidation": "passed",
+    "staticWebImageBuild": "passed",
+    "caddyConfiguration": "passed",
+    "newDatabaseMigrationsWithVerifiedTls": "passed",
+    "repeatMigrationsWhileApiRuns": "passed",
+    "apiReadinessJsonThroughProxy": "passed",
+    "loginStaticPageAndBrand": "passed",
+    "classesPollingRejected": 400,
+    "websocketOutsideAllowedRouteRejected": 404,
+    "databasePlaintextTcpRejected": "passed",
+    "newDatabaseRows": {"User": 0, "AcademicCourse": 0, "PaymentAttempt": 0}
+  },
+  "limits": [
+    "La prueba local uso HTTP en localhost; falta verificar certificado HTTPS publico con DNS real en Azure.",
+    "La API de la prueba aislada uso la imagen local existente de Mercado Pago; falta construir la imagen exacta del commit a desplegar.",
+    "Falta configurar y verificar SMTP real y crear el primer administrador por SSH.",
+    "Falta verificar pago sandbox y webhook en el servidor publico.",
+    "No acredita 2500 usuarios de matricula ni 500 de clases."
+  ]
+}

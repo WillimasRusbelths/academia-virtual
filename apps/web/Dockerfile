@@ -30,3 +30,9 @@ RUN --mount=type=secret,id=npm_ca,required=false \
     && chown -R node:node /workspace/apps && chown node:node /workspace
 USER node
 CMD ["npm", "run", "test:e2e"]
+
+# Sitio compilado para Azure: sin servidor de desarrollo ni credenciales.
+FROM caddy:2.11.9-alpine AS azure
+COPY --from=local /workspace/apps/web/dist /srv
+COPY ops/azure/Caddyfile /etc/caddy/Caddyfile
+EXPOSE 80 443

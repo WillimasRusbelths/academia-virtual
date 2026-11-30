@@ -1,0 +1,30 @@
+name: Preparacion de Azure
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ops/azure/**
+      - apps/web/**
+      - package*.json
+      - .dockerignore
+      - .github/workflows/azure-package.yml
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verificar configuracion privada y permisos Linux
+        run: sudo python3 -m unittest discover -s ops/azure -p test_prepare.py -v
+      - name: Verificar sintaxis del despliegue
+        run: bash -n ops/azure/deploy.sh
+      - name: Construir web compilada para Azure
+        run: docker build --target azure -f apps/web/Dockerfile -t academiamedix-web:check .
+      - name: Validar HTTPS y proxy
+        run: |
+          docker run --rm -e MEDIX_HOST=medix.example.org -e ACME_EMAIL=admin@example.org \
+            academiamedix-web:check caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      # No inicia sesion en Azure, no crea recursos y no despliega por push.
