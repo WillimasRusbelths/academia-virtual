@@ -1,9 +1,10 @@
 # Ensayos US1: mismo origen localhost y datos aislados; no cambia servicios de desarrollo.
 services:
   browser-tests:
-    # Runtime proxy configuration, shared by class journeys and Upgrade probes.
-    volumes:
-      - ../../apps/web/vite.config.ts:/workspace/apps/web/vite.config.ts:ro
+    # La imagen browser-tests ya incluye apps/web/vite.config.ts.
+    # Compose resuelve binds desde el primer archivo (compose.yml en la raiz),
+    # por lo que ../../apps apuntaba fuera del checkout en GitHub Actions.
+    # Ejecutar la misma configuracion versionada dentro de la imagen, sin binds.
     environment:
       APP_ENV: test
       APP_ORIGIN: http://localhost:5173
