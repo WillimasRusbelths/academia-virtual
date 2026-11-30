@@ -98,70 +98,6 @@ jobs:
         run: docker compose exec -T api npm run test:crypto-mail
       - name: Tipos - pulido, rutas, soportes y configuración
         run: docker compose exec -T api npm run typecheck:polish --workspace @academia/web
-      - name: Construir runner E2E
-        run: docker compose --profile tests build browser-tests
-      - name: E2E - infraestructura
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web --
-          --config playwright.config.ts '(^|/)harness\.spec\.ts$' '(^|/)foundations\.spec\.ts$'
-      - name: E2E - acceso y sesiones
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.identity.config.ts
-      - name: E2E - registro y verificación
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.registration.config.ts
-      - name: E2E - primer administrador
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.first-admin.config.ts
-      - name: E2E - administración de cuentas
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.admin-users.config.ts
-      - name: E2E - recuperación de contraseña
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.password-reset.config.ts
-      - name: E2E - seguridad y privacidad
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.security.config.ts
-      - name: E2E - perfil
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.profile.config.ts
-      - name: E2E - accesibilidad
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.accessibility.config.ts
-      - name: E2E - tiempos de acceso secuenciales
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.login-timing.config.ts
-      - name: E2E - oferta académica
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.academic-offering.config.ts
-      - name: E2E - reservas, órdenes y matrícula
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e --workspace @academia/web -- --config playwright.enrollment.config.ts
-      - name: E2E - materiales de estudio
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e:materials --workspace @academia/web
-      # API/PG y Socket.IO reales; player doble local, sin emisión YouTube externa.
-      - name: E2E - clases, chat y moderación (video simulado)
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e:classes --workspace @academia/web
-      - name: E2E - pulido por rol, navegación y recuperación
-        run: >-
-          docker compose --profile tests run --rm --no-deps browser-tests
-          npm run test:e2e:polish --workspace @academia/web
       - name: Auditar dependencias - informativo
         continue-on-error: true
         run: docker compose exec -T api npm audit --json
@@ -186,5 +122,77 @@ jobs:
               --format "service=$service id={{.Id}} digests={{json .RepoDigests}}" >> "$GITHUB_STEP_SUMMARY"
           done
       - name: Detener solo el proyecto efímero
+        if: always()
+        run: docker compose down
+
+  e2e:
+    name: E2E - ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      # Cada grupo dispone de su propio runner, claves y base. No compartir
+      # fixtures entre grupos ni omitir el resto cuando uno falle.
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {group: infraestructura, config: playwright.config.ts}
+          - {group: acceso, config: playwright.identity.config.ts}
+          - {group: registro, config: playwright.registration.config.ts}
+          - {group: primer-admin, config: playwright.first-admin.config.ts}
+          - {group: administracion, config: playwright.admin-users.config.ts}
+          - {group: recuperacion, config: playwright.password-reset.config.ts}
+          - {group: seguridad, config: playwright.security.config.ts}
+          - {group: perfil, config: playwright.profile.config.ts}
+          - {group: accesibilidad, config: playwright.accessibility.config.ts}
+          - {group: tiempos-acceso, config: playwright.login-timing.config.ts}
+          - {group: oferta, config: playwright.academic-offering.config.ts}
+          - {group: matricula, config: playwright.enrollment.config.ts}
+          - {group: materiales, config: playwright.materials.config.ts}
+          - {group: clases, config: playwright.classes.config.ts}
+          - {group: pulido, config: playwright.polish.config.ts}
+    env:
+      COMPOSE_PROJECT_NAME: academia-e2e-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.group }}
+      COMPOSE_FILE: compose.yml:ops/docker/compose.regression.yml:ops/docker/compose.identity-tests.yml
+      E2E_GROUP: ${{ matrix.group }}
+      E2E_CONFIG: ${{ matrix.config }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.23.1
+      - name: Generar configuracion efimera y validar Compose
+        run: |
+          node ops/docker/configure.mjs
+          docker compose --profile tests config --quiet
+      - name: Construir servicios y runner E2E
+        run: docker compose --profile tests build api web browser-tests
+      - name: Iniciar PostgreSQL y correo de prueba
+        run: docker compose up -d --wait db mailpit
+      - name: Migraciones y permisos
+        run: |
+          docker compose run --rm --no-deps api npm run probe:migrate
+          docker compose run --rm --no-deps api npm run probe:check
+          docker compose run --rm --no-deps api npm run db:migrate:deploy
+      - name: Iniciar API y web
+        run: docker compose up -d --wait api web
+      - name: Ejecutar grupo completo
+        shell: bash
+        run: |
+          # Solo infraestructura filtra archivos. Los otros 14 grupos mantienen
+          # todos los recorridos y proyectos desktop/mobile de sus configs.
+          filters=()
+          if [[ "$E2E_GROUP" == infraestructura ]]; then
+            filters=('(^|/)harness\.spec\.ts$' '(^|/)foundations\.spec\.ts$')
+          fi
+          docker compose --profile tests run --rm --no-deps browser-tests \
+            npm run test:e2e --workspace @academia/web -- \
+            --config "$E2E_CONFIG" --workers=1 --retries=0 "${filters[@]}"
+      - name: Diagnostico si falla
+        if: failure()
+        run: |
+          docker compose ps
+          docker compose logs --tail=100 db mailpit api web
+      - name: Detener solo el proyecto efimero
         if: always()
         run: docker compose down
