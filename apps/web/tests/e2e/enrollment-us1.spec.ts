@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import type { EnrollmentDataset } from '../../../api/tests/support/enrollment.js';
 import { test, expect } from '../support/enrollment-reservation-fixture';
 import { seedCommitment } from '../../../api/tests/support/enrollment-maintenance.js';
+import { openPrimaryNavigation } from '../support/accessibility';
 
 const headers={origin:'http://localhost:5173','x-csrf-protection':'1'};
 test.beforeEach(async({context,enrollment})=>{
@@ -89,7 +90,7 @@ test('EU03 US1.05/10 último cupo respeta secuencia aunque la segunda respuesta 
     const priority=(await pool.query(`SELECT "admissionSequence"::text AS sequence,(extract(epoch FROM "admittedAt")*1000000)::bigint::text AS at FROM "ReservationRequest" ORDER BY "admissionSequence"`)).rows;
     expect(priority.map(r=>r.sequence)).toEqual(['1','2']);expect(priority[0].at).toBe(priority[1].at);
     await holder.query('COMMIT');expect((await decided(enrollment,original.intentionId)).state).toBe('CONFIRMED');expect(await decided(enrollment,second.intentionId)).toMatchObject({state:'REJECTED',decisionCode:'CAPACITY_UNAVAILABLE'});
-    await tab.reload();await tab.getByRole('link',{name:'Mis órdenes',exact:true}).click();await tab.getByRole('button',{name:'Consultar resultado de la solicitud',exact:true}).click();await expect(tab.getByRole('alert').filter({hasText:'disponibilidad'})).toBeVisible();
+    await tab.reload();await tab.getByRole('navigation',{name:'Reservas y órdenes',exact:true}).getByRole('link',{name:'Mis órdenes',exact:true}).click();await tab.getByRole('button',{name:'Consultar resultado de la solicitud',exact:true}).click();await expect(tab.getByRole('alert').filter({hasText:'disponibilidad'})).toBeVisible();
     expect(await finalCounts(enrollment)).toEqual({orders:1,items:1,seats:1});
   }finally{release();await holder.query('ROLLBACK');holder.release();await other.close();}
 });
@@ -157,8 +158,9 @@ test('EU14 US1.17 historia vencida no bloquea otra reserva',async({page,enrollme
   expect((await enrollment.context.database.pool.query('SELECT state FROM "SeatReservation" ORDER BY state')).rows.map(r=>r.state).sort()).toEqual(['CONFIRMED','EXPIRED']);
 });
 test('EU15 navegación Inicio → oferta → reserva conserva 002 y roles sin acceso financiero',async({page,context,enrollment,reservation})=>{
-  await reservation.seed('PRICED');await page.goto('/inicio');await page.getByRole('link',{name:'Consultar oferta',exact:true}).click();
-  await expect(page.getByText('Ocupación y disponibilidad no calculadas',{exact:true})).toBeVisible();await page.getByRole('link',{name:'Reservar cursos',exact:true}).click();
+  await reservation.seed('PRICED');await page.goto('/inicio');await openPrimaryNavigation(page);
+  await page.getByRole('navigation',{name:'Navegación principal',exact:true}).getByRole('link',{name:'Explorar oferta',exact:true}).click();
+  await expect(page.getByText('Ocupación y disponibilidad no calculadas',{exact:true})).toBeVisible();await page.getByRole('main').getByRole('link',{name:'Reservar cursos',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Reservar cursos',exact:true})).toBeVisible();
   for(const actor of [enrollment.actors.teacher,enrollment.actors.admin]){
     await context.clearCookies();await context.addCookies([{name:'av_session_dev',value:actor.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);

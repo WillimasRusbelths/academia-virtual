@@ -1,5 +1,12 @@
 # 06. Drivers arquitectónicos
 
+<!-- capacity-targets-20261127 -->
+> **Aclaración vigente del responsable, 2026-11-27:** objetivo de **2500 usuarios
+> concurrentes en matrícula y 500 en clases**, ambos sin acreditar. Prevalece sobre
+> la interpretación anterior de 2500 activos agregados. La coincidencia de ambas
+> cargas requiere un ensayo conjunto; no se presume aprobada. Los históricos no
+> cambian. [Protocolo inicial de matrícula](../../load-tests/enrollment/README.md).
+
 > Requisitos vigentes al 2026-10-23: ≥15 000 cuentas; objetivo 2500 activos sin demostrar;
 > reserva confirmada de 24 h. Véase [planificación vigente](../planificacion/reservas-capacidad.md).
 > Estados/figuras de implementaciones anteriores y el protocolo T103 de 1000 se conservan
@@ -27,7 +34,7 @@ pasarela elegida y YouTube Live con OBS la solución de video seleccionada.
 | DA02 | Integridad de pagos, órdenes, cupos y matrículas ante concurrencia y reintentos. | RF11, RF12, RF13; AC05; RT06 | Exige totales calculados en servidor, verificación con Izipay, idempotencia y transacciones con restricciones en PostgreSQL para evitar duplicados y sobreventa. |
 | DA03 | Viabilidad y acceso autorizado a clases por video. | RF16; AC03, AC04; RT02, RT08 | V05/constitución 2.0.0: ensayo YouTube con permisos propios y límite externo explícito. Validar emisión/reproducción/calidad/costo; controlar la página no protege el video externo. |
 | DA04 | Viabilidad del desarrollo dentro del plazo, equipo y presupuesto disponibles. | RT01, RT02, RT03, RT05 | Una persona, cuatro meses y S/300 totales requieren una estructura comprensible, pocos componentes operativos y reutilización de capacidades, sin complejidad distribuida injustificada. |
-| DA05 | Rendimiento y escalabilidad con un objetivo de 2500 usuarios concurrentes activos. | AC01, AC03; RT11 | Condiciona consultas, índices, pool de conexiones y recursos. Deben medirse latencias, errores, concurrencia real y consumo antes de dimensionar o adoptar tácticas de escalamiento. |
+| DA05 | Rendimiento y escalabilidad con un objetivos de 2500 concurrentes en matrícula y 500 en clases. | AC01, AC03; RT11 | Condiciona consultas, índices, pool de conexiones y recursos. Deben medirse latencias, errores, concurrencia real y consumo antes de dimensionar o adoptar tácticas de escalamiento. |
 | DA06 | Integraciones sustituibles y continuidad ante fallos de correo. | RF02, RF04, RF12; AC06, AC07; RT06, RT07 | La dependencia de Izipay y SMTP debe quedar en adaptadores. El correo requiere entregas persistidas, reintentos y vencimientos, sin bloquear la respuesta HTTP ni prometer una entrega exitosa. |
 | DA07 | Mantenibilidad y evolución modular. | AC06; RT01, RT03 | Modificar una funcionalidad debe afectar solo los módulos necesarios. La modularidad, separación por capas y Clean Architecture aíslan reglas de negocio del transporte, la persistencia y los proveedores, con contratos públicos y pruebas de regresión. |
 | DA08 | Disponibilidad, recuperación segura y protección de datos y secretos. | RF09, RF19; AC02; RT09 | Exige migraciones controladas, respaldos, restauración comprobada, revocación del estado restaurado y registros sin secretos. Los responsables y objetivos de recuperación deben definirse antes de operar con datos persistentes. |

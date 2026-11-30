@@ -1,5 +1,35 @@
 # Componentes arquitectónicos
 
+<!-- sprint2-current -->
+## Catálogo vigente · 2026-11-27
+
+Se conservan los IDs conceptuales. Un componente no exige proceso, servicio o
+módulo Nest separado. Los estados se limitan al entorno local documentado.
+
+| ID | Responsabilidad y ubicación actual |
+| --- | --- |
+| C01–C02 | Entrada/transporte REST y salud, `api/src/http` y entrypoints |
+| C03–C05 | Identidad, usuarios y autorización, módulos homónimos |
+| C06–C08 | Correo persistido/ejecutor, auditoría y límites persistidos; implementados |
+| C09–C11 | Acceso compartido a datos, configuración/composición y CLI operativas |
+| C12 | Oferta académica, módulo `academic-offering` |
+| C13–C15 | Órdenes, núcleo de pagos y matrícula/cupos, módulo `enrollment`; Izipay real pendiente |
+| C16 | Materiales, módulo `materials`; bytes y metadatos en PostgreSQL |
+| C17–C18 | Clases y chat/moderación, módulo `classes`; proveedor de video real sin acreditar |
+| C19 | Paneles por rol en React, consumiendo lecturas existentes |
+
+APP01 es la web; APP02, el backend. AL01 es PostgreSQL; AL02 representa la
+responsabilidad lógica de almacenar materiales, hoy realizada en la misma BD.
+E01 Izipay, E02 SMTP externo y E04-YT/OBS conservan validaciones externas pendientes;
+E03 Mailpit es captura local. No hay almacenamiento de objetos externo implementado.
+
+La [arquitectura implementada](implementacion-sprint2.md) enlaza fuentes y evidencia;
+la [matriz de calidad](../sprint-2/matriz-validacion.md) delimita aceptación y pendientes.
+El catálogo histórico e imágenes siguientes conservan estados anteriores.
+
+<details>
+<summary>Referencia histórica de diseño y estados anteriores</summary>
+
 > Requisitos vigentes al 2026-10-23: ≥15 000 cuentas; objetivo 2500 activos sin demostrar;
 > reserva confirmada de 24 h. Véase [planificación vigente](../planificacion/reservas-capacidad.md).
 > Estados/figuras de implementaciones anteriores y el protocolo T103 de 1000 se conservan
@@ -135,3 +165,5 @@ Para las dependencias del código se conserva presentación → aplicación → 
 Estado contrastado hasta **T058**: fundamentos de correo, auditoría y bootstrap implementados; checkpoints US1, US2 y US6 comprobados. C03/C04/C06/C07/C11 permanecen parciales por administración, recuperación, purga o aceptación transversal pendientes. No se ejecutan nuevas pruebas de comportamiento para esta sincronización documental.
 
 Los módulos C12–C19 pertenecen al MVP respaldado por HU08–HU17 y RF10–RF18, pero aún requieren especificación funcional. D01–D06 delimitan órdenes/cupos/pagos; D07/D08, video y acceso; D12, materiales/paneles; D13, recuperación. Izipay, SMTP de producción y YouTube Live no tienen integración funcional acreditada. Los escenarios EQ y [verification.md](../../specs/001-identidad-acceso-roles/verification.md) definen verificaciones pendientes; los resultados locales no demuestran disponibilidad pública ni 2500 activos concurrentes.
+
+</details>

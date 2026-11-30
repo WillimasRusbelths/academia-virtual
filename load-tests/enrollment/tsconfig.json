@@ -1,0 +1,5 @@
+{
+  "extends": "../identity/tsconfig.strip.json",
+  "include": ["diagnostics.ts"],
+  "exclude": ["*.spec.ts"]
+}

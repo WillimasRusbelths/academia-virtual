@@ -51,6 +51,7 @@ test('perfil: nombre de 100 caracteres, lectura semántica y cierre por teclado'
   await profile(page,account);expect((await page.locator('main dd').allTextContents())[0]===name).toBe(true);
   expect(await page.locator('main dt').allTextContents()).toEqual(['Nombre','Correo','Rol','Estado']);
   await controlsAccessible(page);
+  await openPrimaryNavigation(page);
   const response=page.waitForResponse(value=>value.url().endsWith('/api/v1/auth/logout'));
   await activate(page,page.getByRole('button',{name:'Cerrar sesión',exact:true}));expect((await response).status()).toBe(204);
   await expect.poll(()=>page.evaluate(()=>location.pathname)).toBe('/login');

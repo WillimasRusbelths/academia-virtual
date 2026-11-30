@@ -19,7 +19,7 @@ export class OrdersController {
   async pay(@Req() request:EnrollmentRequest,@Param('orderId') orderId:string,@Body() body:unknown,@Query() query:unknown){
     strictDto(query,{});const input=strictDto(body,{initiationId:uuid});
     const result=await this.payments.initiate(request.actor,{orderId:id(orderId),initiationId:id(input.initiationId as string)},request.requestId!);
-    return {data:{id:result.id,state:result.state}};
+    return {data:{id:result.id,state:result.state,...(result.checkoutUrl?{checkoutUrl:result.checkoutUrl}:{})}};
   }
   @Get()
   async orders(@Req() request:EnrollmentRequest,@Query() query:unknown){read(request);return {data:await this.queries.orders(request.actor,page(query))};}

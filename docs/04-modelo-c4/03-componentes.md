@@ -1,5 +1,19 @@
 # Componentes C3 del backend
 
+<!-- sprint2-current -->
+## Vista vigente · 2026-11-27
+
+APP02 contiene los nueve módulos implementados; órdenes/pagos/matrícula pertenecen a enrollment y chat a classes. Los IDs C01–C19 se mantienen como responsabilidades conceptuales. C06 correo y C07 auditoría ya funcionan localmente; Izipay y video externos conservan pendientes.
+
+Consultar el [diagrama de ejecución y dependencias vigente](../02-arquitectura-software/implementacion-sprint2.md)
+y el [catálogo actual de componentes](../02-arquitectura-software/componentes-arquitectonicos.md).
+La [matriz de validación](../sprint-2/matriz-validacion.md) distingue implementación,
+prueba local y validación externa. PNG/Draw.io y texto siguientes son referencias
+históricas; no representan automáticamente los estados actuales.
+
+<details>
+<summary>Referencia histórica de diseño y estados anteriores</summary>
+
 > Requisitos vigentes al 2026-10-23: ≥15 000 cuentas; objetivo 2500 activos sin demostrar;
 > reserva confirmada de 24 h. Véase [planificación vigente](../planificacion/reservas-capacidad.md).
 > Estados/figuras de implementaciones anteriores y el protocolo T103 de 1000 se conservan
@@ -37,3 +51,5 @@ C01 invoca casos de uso de C03; la consulta propia pasa por C05 y C04. Las rutas
 - [Editar las vistas en Draw.io](../diagramas/c4-componentes.drawio): mapa general, identidad y detalles complementarios.
 - [Catálogo de componentes](../02-arquitectura-software/componentes-arquitectonicos.md): responsabilidades, relaciones, trazabilidad y fuentes del estado.
 - Checkpoints funcionales: [US1](../../specs/001-identidad-acceso-roles/evidence/us1.md), [US2](../../specs/001-identidad-acceso-roles/evidence/us2.md) y [US6](../../specs/001-identidad-acceso-roles/evidence/us6.md); límites finales en [verificación](../../specs/001-identidad-acceso-roles/verification.md).
+
+</details>

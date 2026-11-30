@@ -59,10 +59,11 @@ demostrar que una confirmación repetida no duplica matrículas ni consume cupos
 
 Las pruebas de carga DEBEN utilizar pagos simulados y cuentas de prueba. La integración
 real DEBE validarse por separado en el sandbox de la pasarela seleccionada. NO se DEBEN
-realizar cobros reales ni someter la pasarela a la carga del sistema. Izipay es la pasarela
-elegida para el MVP desde el 2026-09-23; sustituye a Culqi, candidata inicial no integrada.
-Su integración NO está implementada. Siguen pendientes tarifas finales, límites, acceso
-al entorno de pruebas y habilitación de Yape para la modalidad contratada. NO se DEBE
+realizar cobros reales ni someter la pasarela a la carga del sistema. El 2026-11-30 el
+responsable autoriza Mercado Pago Checkout Pro (Orders API) para las presentaciones
+con pagos simulados. Sustituye la elección de Izipay del 2026-09-23 para esta integración;
+Culqi fue la candidata inicial. La validación externa debe distinguirse de las pruebas
+con dobles locales. Siguen pendientes condiciones y habilitación para cobros reales. NO se DEBE
 presentar el servicio como ilimitado. Una simulación exitosa NO valida la integración real.
 
 ### VIII. Ensayo audiovisual del MVP y protección del video
@@ -133,7 +134,7 @@ no se rebautiza como validación de 2500 ni se elimina por el nuevo objetivo.
   al grupo elegido, son reglas **confirmadas por el responsable el 2026-10-30** en
   RP003 del spec 003. Sustituyen su estado anterior de propuesta pendiente; esta
   confirmación no aprueba otras decisiones, cuyo estado se registra en el spec aplicable.
-- La integración de Izipay DEBE permanecer separada de las reglas de órdenes y matrículas,
+- La integración de la pasarela DEBE permanecer separada de las reglas de órdenes y matrículas,
   para permitir cambiar de pasarela sin redefinir esas reglas. La elección del proveedor
   NO resuelve las decisiones de reservas, vigencia, reembolsos ni confirmación de pagos.
 - La base técnica propuesta es React, TypeScript y Vite; NestJS y TypeScript como monolito

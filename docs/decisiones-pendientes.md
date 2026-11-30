@@ -1,5 +1,12 @@
 # Decisiones pendientes
 
+<!-- capacity-targets-20261127 -->
+> **Aclaración vigente del responsable, 2026-11-27:** objetivo de **2500 usuarios
+> concurrentes en matrícula y 500 en clases**, ambos sin acreditar. Prevalece sobre
+> la interpretación anterior de 2500 activos agregados. La coincidencia de ambas
+> cargas requiere un ensayo conjunto; no se presume aprobada. Los históricos no
+> cambian. [Protocolo inicial de matrícula](../load-tests/enrollment/README.md).
+
 **Vigente al 2026-10-30**: al menos 15 000 cuentas, objetivo no demostrado de 2500
 activos concurrentes y reserva previa al pago de 24 h exactas desde confirmación
 servidor. Pago verificado confirma matrícula; vencimiento sin pago libera cupo por
@@ -8,7 +15,8 @@ La dirección VPS/acceso controlado es propuesta, AWS diferido. El seguimiento d
 2026-10-18 se conserva como historia, no impide preparar el VPS ni autoriza contratar.
 
 Decisiones abiertas o parcialmente resueltas según cada fila.
-La elección de Izipay está resuelta; sus condiciones e integración siguen pendientes.
+Mercado Pago Checkout Pro / Orders API es la elección para el sandbox desde el
+2026-11-30. La validación externa y las condiciones para cobros reales siguen pendientes.
 Una propuesta no equivale a una regla aprobada, una contratación ni una capacidad demostrada.
 
 Respuestas parciales del responsable el 2026-10-30, registradas en
@@ -67,7 +75,7 @@ evidencia y especificaciones afectadas. Las reglas obligatorias de la
 | ID | Tema | Propuesta o pregunta por resolver | Evidencia o condición de cierre |
 | --- | --- | --- | --- |
 | D01 | Núcleo funcional confirmado/delimitado; verificación pendiente | Orden desglosada/pago total/matrícula por curso y grupo; precio por curso/PEN conservado 24 h, unicidad vigente alumno/curso y vigencia hasta fin de fecha final del grupo America/Lima. Elegibilidad y cambios PD-02/RA-05 confirmados; solo pago verificado antes de vencer, con oferta visible y sin conflictos efectivos, permite matrícula. Tardío, oculto o sin plaza válida: conciliación sin matrícula. | RP004 diseña el protocolo según 003; resolución económica fuera del incremento y obligatoria antes de cobros reales. No acredita implementación, integración ni capacidad. |
-| D02 | Pasarela: parcialmente resuelta | Izipay elegida para el MVP el 2026-09-23 por el responsable del proyecto; reemplaza la candidatura inicial de Culqi. Pendientes: tarifas finales, límites, acceso al entorno de pruebas y habilitación de Yape para la modalidad contratada. Integración no implementada. | Confirmar las condiciones para la modalidad contratada, definir verificación del proveedor y validar en su entorno de pruebas. Mantener pagos simulados para carga y separar al proveedor de órdenes/matrículas; no asumir capacidad ilimitada. |
+| D02 | Pasarela: sandbox elegido; validación externa pendiente | Mercado Pago Checkout Pro / Orders API autorizado el 2026-11-30 para dos presentaciones. Cuenta de prueba Perú verificada; adaptador sandbox implementado. Sustituye Izipay para esta integración. | Registrar pago aprobado/rechazado, matrícula, idempotencia y notificaciones en staging. Mantener pagos simulados para carga y proveedor separado de órdenes/matrículas. Cobros reales y condiciones comerciales no aprobados. Ver [guía](api/mercadopago-sandbox.md). |
 | D03 | Vigencia e historial confirmados; accesos futuros separados | Desde confirmación por pago hasta terminar fecha final original del grupo America/Lima, antes de las 00:00 del día siguiente. Retiro/pérdida de habilitación no revoca matrículas previas. Con compromisos bloqueantes no cambia período; historial finalizado conserva condiciones/fechas y no se reactiva por editar/republicar. | Verificar límites y conservación en 003. No hay cancelación/modificación voluntaria de compromisos; acceso a materiales/chat/video requiere sus propios specs. |
 | D04 | Reglas funcionales confirmadas/delimitadas; sin implementación | Reserva previa de 24 h exactas, selección conjunta, orden desglosada/pago total, prioridad servidor, unicidad vigente por curso y una orden con reservas vigentes por alumno. PD-02 fija elegibilidad/corte anterior a fecha inicial y pausa de pago/confirmación por ocultamiento sin liberar ni extender reservas. RA-05 protege compromisos/historial; RA-06 excluye cancelación voluntaria y permite nueva intención tras vencer sin sanción/espera adicional. | RP003 registrada; RP004–RP006 deben diseñar y probar protocolo/conciliación. RA-04 y D02 bloquean cobros reales hasta política/procedimiento e integración comprobados; controles adicionales varias cuentas/excepciones diferidos. Capacidad configurada no demuestra disponibilidad. |
 | D05 | Reembolsos: fuera del incremento 003 actual | RA-04 aprobada: registrar incidencia/seguimiento, sin ejecutar devoluciones, traslados ni asignaciones manuales; el seguimiento no resuelve económicamente. ¿Qué política, responsables y procedimiento final se aprobarán? | Deben aprobarse antes de habilitar cobros reales y verificarse con proveedor. No se promete devolución ni se cierra incidencia por anotar seguimiento; cancelación de grupo sigue bloqueada por incidencias sin resolver. |
@@ -75,7 +83,7 @@ evidencia y especificaciones afectadas. Las reglas obligatorias de la
 | D07 | Ensayo audiovisual y ancho de banda | V05/constitución 2.0.0: YouTube Live + OBS para prueba del MVP. Faltan emisión/reproducción reales, calidad, latencia, simultaneidad, tráfico y costo observados. | Ejecutar ensayo autorizado y registrar límites reales; aprobar alcance no acredita integración o capacidad. |
 | D08 | Controles propios y límite externo del ensayo | V05 aprueba acceso propio al aula/referencia/chat; YouTube no se anuncia como autorizado por matrícula. Cloudflare/protección multimedia completa fuera del MVP. | Comprobar negativas propias, referencia compartida, player ante pérdida y operación manual del emisor; evidencia pendiente y validación académica si aplica. No cerrar por editar el criterio. |
 | D09 | Alojamiento y presupuesto | Propuesta 2026-10-23: preparar VPS y apertura controlada conservando monolito NestJS/PostgreSQL. Faltan proveedor/región/recursos/tiempo/transferencia/HTTPS y costo. AWS solo se evaluará después según mediciones. | VP001–VP008: costo total ≤S/300, control de gasto, D13 y k6 desde otro equipo. No contratación, despliegue ni infraestructura AWS en este bloque. |
-| D10 | Criterios de evaluación | Objetivo vigente: 2500 usuarios concurrentes activos; población ≥15 000 cuentas. Falta acordar ventana/mezcla/duración, RPS/peticiones en vuelo, capacidad de reservas y umbrales/rúbrica. | VP002/VP007: evidencia del VPS y generador separado; distinguir reservas/matrícula, chat y video. T103 conserva perfiles/umbrales históricos de 1000 y capacidad sin aprobar. |
+| D10 | Criterios de evaluación | Objetivos vigentes: 2500 concurrentes en matrícula y 500 en clases; población ≥15 000 cuentas. Falta acordar ventana/mezcla/duración, RPS/peticiones en vuelo, capacidad de reservas y umbrales/rúbrica. | VP002/VP007: evidencia del VPS y generador separado; distinguir reservas/matrícula, chat y video. T103 conserva perfiles/umbrales históricos de 1000 y capacidad sin aprobar. |
 | D11 | Identidad y permisos | Correo verificado, recuperación, un rol, gestión administrativa y revocación implementados según [identidad](../specs/001-identidad-acceso-roles/spec.md). Permisos académicos de PA-01 en 002, sin permisos de matrícula implícitos. | Checkpoints verificados; T104/T108 y bootstrap histórico abiertos, SMTP real/costo pendiente. No confundir aceptación técnica local con aceptación integral. |
 | D12 | Materiales y paneles | Faltan formatos, tamaños, almacenamiento y operaciones mínimas por rol. | Alcance acotado por funcionalidad compatible con el plazo y el presupuesto. |
 | D13 | Actualización y recuperación: operación pendiente | Procedimiento local y restore aislado de identidad/oferta comprobados en T069; faltan custodia/ubicación externa, responsable, retención operada y objetivos RPO/RTO aprobados. | [T069](../specs/002-oferta-academica/evidence/recovery.md) no cierra D13: tiempos observados no son SLA. Antes de demo persistente/publicación, revisar esas condiciones y el destino real, sin prometer downgrade ni cambios posteriores al backup. |
@@ -128,6 +136,11 @@ Este aplazamiento no elimina las verificaciones ni impide preparar T104/T105, in
 de la carga; no autoriza contratar servicios.
 
 ## Historial de la decisión de pasarela (D02)
+
+- **2026-11-30:** el responsable autoriza Mercado Pago para el sandbox y dos
+  presentaciones. Se implementa Checkout Pro / Orders API, con cuenta test_user
+  de Perú verificada. La validación de pagos externos y notificaciones permanece
+  pendiente; no se habilitan cobros reales. Izipay se conserva como antecedente.
 
 - **2026-09-22:** Culqi se documentó como candidata, sin selección definitiva ni integración.
 - **2026-09-23:** el responsable del proyecto elige Izipay para el MVP mediante la instrucción

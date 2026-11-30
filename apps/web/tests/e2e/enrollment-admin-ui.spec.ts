@@ -1,4 +1,6 @@
 import { test,expect } from '../support/enrollment-admin-fixture';
+import {contrastCheckpoint} from '../support/polish-contrast';
+import {checkSemantics} from '../support/polish-semantics';
 import type { BrowserContext,Page } from '@playwright/test';
 async function identity(context:BrowserContext,secret:string){await context.clearCookies();await context.addCookies([{name:'av_session_dev',value:secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);}
 async function course(page:Page,id:string){await page.goto('/admin/precios');await page.getByLabel('Curso',{exact:true}).selectOption(id);await expect(page.getByLabel('Precio en PEN',{exact:true})).toHaveValue('125.00');}
@@ -6,12 +8,16 @@ test('AU01 US4.06 conflicto permite comparar y adoptar revisión solo por decisi
   await identity(context,payment.prepared.actors.admin.secret);await course(page,payment.prepared.offer.courseId);await page.getByLabel('Precio en PEN',{exact:true}).fill('140.00');
   const changed=await page.request.put('/api/v1/admin/enrollment/courses/'+payment.prepared.offer.courseId+'/price',{headers:{origin:'http://localhost:5173','x-csrf-protection':'1'},data:{commandId:crypto.randomUUID(),expectedRevision:'1',amountMinor:'15000',currency:'PEN'}});expect(changed.status()).toBe(200);
   await page.getByRole('button',{name:'Guardar precio',exact:true}).click();await expect(page.getByRole('alert')).toContainText(/conflicto/i);await page.getByRole('button',{name:'Consultar precio guardado para comparar',exact:true}).click();await expect(page.getByRole('region',{name:'Comparación de precio'})).toContainText('PEN 150.00');await expect(page.getByLabel('Precio en PEN',{exact:true})).toHaveValue('140.00');await expect(page.getByRole('button',{name:'Guardar precio',exact:true})).toBeDisabled();
+  await contrastCheckpoint(page,'ADMIN:price:conflict');
+  await checkSemantics(page,'ADMIN:price:conflict');
   await page.getByRole('button',{name:'Usar revisión consultada y conservar importe',exact:true}).click();await page.getByRole('button',{name:'Guardar precio',exact:true}).click();await expect(page.getByRole('status').filter({hasText:/precio guardado/i})).toBeVisible();expect((await payment.pool.query('SELECT "amountMinor"::text AS amount,revision::text FROM "CoursePrice" WHERE "courseId"=$1',[payment.prepared.offer.courseId])).rows[0]).toEqual({amount:'14000',revision:'3'});expect(payment.calls).toHaveLength(0);
 });
 test('AU02 US4.06 precio con respuesta perdida consulta y repite la misma identidad sin otra revisión',async({page,context,payment})=>{
   await identity(context,payment.prepared.actors.admin.secret);await course(page,payment.prepared.offer.courseId);const sent:unknown[]=[];
   await context.route('**/api/v1/admin/enrollment/courses/*/price',async route=>{if(route.request().method()!=='PUT'){await route.continue();return;}sent.push(route.request().postDataJSON());if(sent.length===1){await route.fetch();await route.abort('failed');}else await route.continue();});
   await page.getByLabel('Precio en PEN',{exact:true}).fill('140.00');await page.getByRole('button',{name:'Guardar precio',exact:true}).click();await expect(page.getByRole('alert')).toContainText(/incierto/i);await page.getByRole('button',{name:'Consultar precio guardado para comparar',exact:true}).click();await expect(page.getByRole('region',{name:'Comparación de precio'})).toContainText('PEN 140.00');expect(sent).toHaveLength(1);await expect(page.getByRole('alert')).toContainText(/incierto/i);await expect(page.getByRole('button',{name:'Guardar precio',exact:true})).toBeDisabled();
+  await contrastCheckpoint(page,'ADMIN:price:uncertain');
+  await checkSemantics(page,'ADMIN:price:uncertain');
   await page.getByRole('button',{name:'Repetir el mismo comando',exact:true}).click();await expect(page.getByRole('status').filter({hasText:/precio guardado/i})).toBeVisible();expect(sent).toHaveLength(2);expect(sent[1]).toEqual(sent[0]);expect((await payment.pool.query('SELECT revision::text FROM "CoursePrice" WHERE "courseId"=$1',[payment.prepared.offer.courseId])).rows[0].revision).toBe('2');expect((await payment.pool.query('SELECT count(*)::int AS n FROM "EnrollmentCommand" WHERE operation=\'COURSE_PRICE_SET\'')).rows[0].n).toBe(1);expect(payment.calls).toHaveLength(0);
 });
 test('AU03 US4.08 seguimiento perdido consulta y recupera una nota con actor/hora sin resolver economía',async({page,context,payment,adminScenario})=>{

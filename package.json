@@ -17,6 +17,9 @@
     "test": "npm run lint && npm run build && npm run test:unit && npm run test:integration && npm run test:e2e",
     "test:docker": "npm run lint && npm run build && npm run test:unit && npm run probe:migrate && npm run probe:check && npm run test:integration && npm run test:crypto-mail",
     "test:unit": "npm run test:unit --workspaces",
+    "test:coverage": "npm run test:coverage --workspaces && node ops/coverage/summarize.mjs",
+    "coverage:summary": "node ops/coverage/summarize.mjs",
+    "coverage:serve": "node ops/coverage/serve.mjs",
     "test:integration": "npm run probe:generate && npm run db:generate && npm run test:integration --workspace @academia/api",
     "test:e2e": "npm run test:e2e --workspace @academia/web",
     "test:smoke": "npm run test:smoke --workspaces",
@@ -33,6 +36,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "5.0.2",
     "eslint": "10.11.0",
     "prisma": "7.10.0",
     "typescript": "6.0.3",

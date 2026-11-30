@@ -17,7 +17,7 @@ test('SC-008: veinte accesos secuenciales, desde submit hasta inicio visible', a
         await page.getByLabel('Contraseña', { exact: true }).fill(account.password);
       } catch { throw new Error('No se pudo preparar el acceso; valores omitidos.'); }
       // Mismo reloj del navegador para ambos extremos; ninguna medición HTTP sustituye a la UI.
-      await page.evaluate(({ name, label }) => {
+      await page.evaluate(({ name, label, title }) => {
         const root = document.documentElement;
         document.querySelector('form')!.addEventListener('submit', () => {
           const start = performance.now();
@@ -29,9 +29,9 @@ test('SC-008: veinte accesos secuenciales, desde submit hasta inicio visible', a
           };
           const check = () => {
             const heading = document.querySelector('main h1');
-            const paragraphs = [...document.querySelectorAll('main p')];
-            if (location.pathname === '/inicio' && heading?.textContent === 'Inicio' && visible(heading)
-              && [name, label].every(text => paragraphs.some(p => p.textContent === text && visible(p)))) {
+            const identity = [...document.querySelectorAll('aside strong,aside span')];
+            if (location.pathname === '/inicio' && heading?.textContent === title && visible(heading)
+              && [name, label].every(text => identity.some(element => element.textContent === text && visible(element)))) {
               // Esperar otro frame permite pintar el inicio detectado; estimación conservadora.
               requestAnimationFrame(() => { root.dataset.loginTimingEnd = String(performance.now()); });
             } else if (performance.now() - start < 10_000) requestAnimationFrame(check);
@@ -39,7 +39,8 @@ test('SC-008: veinte accesos secuenciales, desde submit hasta inicio visible', a
           };
           requestAnimationFrame(check);
         }, { once: true, capture: true });
-      }, { name: account.name, label: { STUDENT: 'Alumno', TEACHER: 'Docente', ADMIN: 'Administrador' }[role] });
+      }, { name: account.name, label: { STUDENT: 'Alumno', TEACHER: 'Docente', ADMIN: 'Administrador' }[role],
+        title: { STUDENT: 'Mis estudios', TEACHER: 'Mi enseñanza', ADMIN: 'Administración' }[role] });
       await page.getByRole('button', { name: 'Iniciar sesión', exact: true }).click();
       await page.waitForFunction(() => document.documentElement.dataset.loginTimingEnd !== undefined, { }, { timeout: 15_000 });
       milliseconds = await page.evaluate(() => {

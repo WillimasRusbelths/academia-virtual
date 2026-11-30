@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+
+// Check the local workflow against the inherited gate without contacting GitHub.
+const read=file=>readFileSync(file,'utf8').replaceAll('\r\n','\n');
+const workflow=read('.github/workflows/v00-linux.yml');
+const baseline=execFileSync('git',['show','52ed047:.github/workflows/v00-linux.yml'],{encoding:'utf8'});
+const groups=text=>[...text.matchAll(/      - name: (E2E[^\n]+)\n([\s\S]*?)(?=      - |$)/g)].map(([,name,body])=>({name:name.trim(),command:body.replace(/\s+/g,' ').trim()}));
+const inherited=groups(baseline),current=groups(workflow);
+assert.equal(inherited.length,14);
+assert.equal(current.length,15);
+for(const group of inherited)assert.deepEqual(current.find(item=>item.name===group.name),group,`Changed inherited E2E group: ${group.name}`);
+assert.match(current.at(-1).command,/npm run test:e2e:polish --workspace @academia\/web/);
+assert.match(workflow,/npm run typecheck:polish --workspace @academia\/web/);
+assert.match(workflow,/npm run test:unit/);
+assert.match(workflow,/npm run test:unit --workspaces -- --maxWorkers=1 --testTimeout=120000/);
+assert.match(workflow,/npm run test:integration --workspace @academia\/api -- --maxWorkers=1 --testTimeout=120000/);
+assert.match(workflow,/timeout-minutes: 360/);
+assert.match(read('apps/web/playwright.identity.config.ts'),/timeout:180000/);
+assert.match(read('apps/web/playwright.login-timing.config.ts'),/timeout: 300_000/);
+const timing=read('apps/web/tests/e2e/login-timing.spec.ts');
+assert.match(timing,/milliseconds < 3000/);
+assert.match(timing,/toBeGreaterThanOrEqual\(19\)/);
+const scripts=JSON.parse(read('apps/web/package.json')).scripts;
+assert.equal(scripts['typecheck:polish'],'tsc -p tsconfig.polish.json');
+assert.match(scripts['test:e2e:polish'],/--config playwright.polish.config.ts --workers=1 --retries=0/);
+assert.match(scripts.lint,/eslint src tests playwright\*\.config\.ts/);
+const types=JSON.parse(read('apps/web/tsconfig.polish.json'));
+for(const entry of ['playwright.polish.config.ts','tests/support/polish*.ts','tests/e2e/polish*.spec.ts'])assert.ok(types.include.includes(entry));
+assert.match(read('apps/web/eslint.config.js'),/architecture\/web-layers.*error/);
+assert.match(read('apps/api/package.json'),/vitest run tests\/architecture tests\/contracts src\/modules/);
+console.log(JSON.stringify({baseline:'52ed047',inheritedGroups:14,currentGroups:15,inheritedCommandsUnchanged:true,polishTypesAndLintIncluded:true,remoteActionsRun:false}));

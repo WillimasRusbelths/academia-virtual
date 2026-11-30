@@ -25,7 +25,7 @@ export interface Order {
   readonly paymentAllowed:boolean;readonly paymentMessage:string|null;readonly paymentState:'NOT_PAID'|'PENDING'|'APPLIED'|'INCIDENT';readonly incidentSummary:string|null;
 }
 export type PaymentAttemptState='SUBMITTING'|'PENDING'|'INITIATION_UNKNOWN'|'FAILED_NO_CHARGE'|'APPLIED'|'INCIDENT';
-export interface PaymentAttempt {readonly id:string;readonly state:PaymentAttemptState}
+export interface PaymentAttempt {readonly id:string;readonly state:PaymentAttemptState;readonly checkoutUrl?:string}
 export interface Enrollment {
   readonly id:string;readonly orderId:string;readonly courseId:string;readonly groupId:string;readonly courseName:string;readonly groupName:string;
   readonly state:'ENROLLED'|'HISTORICAL';readonly periodStart:string;readonly periodEnd:string;readonly timeZone:'America/Lima';
@@ -119,9 +119,18 @@ export function orderView(value:unknown):Order {
   return Object.freeze({...r,items:Object.freeze(items)}) as unknown as Order;
 }
 export function paymentAttempt(value:unknown):PaymentAttempt {
-  const r=object(value,['id','state']);
+  const r=object(value,['id','state'],['checkoutUrl']);
   if(!uuid(r.id)||typeof r.state!=='string'||!['SUBMITTING','PENDING','INITIATION_UNKNOWN','FAILED_NO_CHARGE','APPLIED','INCIDENT'].includes(r.state))return unavailable();
-  return Object.freeze({id:r.id,state:r.state as PaymentAttemptState});
+  if(r.checkoutUrl!==undefined){
+    if(typeof r.checkoutUrl!=='string'||r.state!=='PENDING')return unavailable();
+    let u:URL;try{u=new URL(r.checkoutUrl);}catch{return unavailable();}
+    const pref=u.searchParams.get('pref_id');
+    if(u.origin!=='https://www.mercadopago.com.pe'||u.pathname!=='/checkout/v1/redirect'||u.username||u.password||u.hash
+      ||!/^ORDTST[A-Z0-9]{15,60}$/.test(u.searchParams.get('order_id')??'')||u.searchParams.getAll('order_id').length!==1
+      ||u.searchParams.getAll('pref_id').length>1||(pref!==null&&!/^[A-Za-z0-9_-]{1,160}$/.test(pref))
+      ||[...u.searchParams.keys()].some(k=>!['order_id','pref_id'].includes(k)))return unavailable();
+  }
+  return Object.freeze({id:r.id,state:r.state as PaymentAttemptState,...(typeof r.checkoutUrl==='string'?{checkoutUrl:r.checkoutUrl}:{})});
 }
 function enrollmentView(value:unknown):Enrollment {
   const r=object(value,['id','orderId','courseId','groupId','courseName','groupName','state','periodStart','periodEnd','timeZone','schedule','confirmedAt','validUntil']);

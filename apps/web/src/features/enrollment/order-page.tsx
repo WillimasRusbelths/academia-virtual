@@ -98,7 +98,7 @@ export function createPaymentController(api:PaymentApi,options:{initiationId:()=
     update({...state,orderId,initiationId,status:'SUBMITTING',busy:true});
     const operation=api.initiatePayment(orderId,initiationId,writeAbort.signal).then(value=>{
       if(epoch!==generation)return;const attempt=paymentAttempt(value);
-      if(!terminalPayment(state.status))update({...state,status:attempt.state,busy:false});
+      if(!terminalPayment(state.status))update({...state,status:attempt.state,checkoutUrl:attempt.checkoutUrl,busy:false});
     }).catch(error=>{if(epoch===generation)failed(error);}).finally(()=>{if(write===operation){write=undefined;if(epoch===generation)update({...state,busy:false});}});
     write=operation;return operation;
   }
@@ -111,11 +111,14 @@ export function createPaymentController(api:PaymentApi,options:{initiationId:()=
       return send(orderId,options.initiationId());
     },
     replay(){return state.status==='UNCERTAIN'&&state.orderId&&state.initiationId?send(state.orderId,state.initiationId):Promise.resolve();},
+    resume(){return state.status==='PENDING'&&state.order?.state==='RESERVED'&&state.orderId
+      ?send(state.orderId,state.initiationId??options.initiationId()):Promise.resolve();},
     async refresh(){
       if(!state.orderId)return;const id=state.orderId,epoch=generation,read=++readGeneration;readAbort?.abort();readAbort=new AbortController();
       try{const value=orderView(await api.order(id,readAbort.signal));if(epoch!==generation||read!==readGeneration)return;
         if(value.id.toLowerCase()!==id.toLowerCase())throw new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','Consulta el estado de nuevo.');
         let status=orderPaymentStatus(value);
+        if(status==='READY'&&state.status==='PENDING'&&value.paymentAllowed)status='FAILED_NO_CHARGE';
         if(status==='READY'&&state.status==='FAILED_NO_CHARGE')status='FAILED_NO_CHARGE';
         if(status==='READY'&&state.status==='UNCERTAIN'&&state.initiationId)status='UNCERTAIN';
         if(terminalPayment(state.status)&&!terminalPayment(status))return;
@@ -125,7 +128,7 @@ export function createPaymentController(api:PaymentApi,options:{initiationId:()=
     logout(){generation++;readGeneration++;writeAbort?.abort();readAbort?.abort();write=undefined;update({status:'EMPTY'});},
   };
 }
-export function PaymentPanel({state,actions}:{state:Readonly<Record<string,unknown>>;actions?:{start:()=>void;refresh:()=>void;replay?:()=>void}}){
+export function PaymentPanel({state,actions}:{state:Readonly<Record<string,unknown>>;actions?:{start:()=>void;refresh:()=>void;replay?:()=>void;resume?:()=>void}}){
   const status=String(state.status),order=state.order as Order|undefined,queryUncertain=Boolean(state.queryUncertain);
   const notice=useRef<HTMLParagraphElement>(null);useEffect(()=>{if(status!=='READY')notice.current?.focus();},[status]);
   const disabled=!actions||!order?.paymentAllowed||Boolean(state.busy)||!['READY','FAILED_NO_CHARGE'].includes(status);
@@ -138,6 +141,8 @@ export function PaymentPanel({state,actions}:{state:Readonly<Record<string,unkno
     {order&&<><p>Vencimiento original: {order.expiresAt}</p>{order.paymentMessage&&<p>Oferta no disponible para pagar el conjunto.</p>}
       <div className="enrollment-actions"><button type="button" disabled={disabled} onClick={actions?.start}>Iniciar pago</button><button type="button" disabled={!actions} onClick={actions?.refresh}>Consultar estado del pago</button>
         {status==='UNCERTAIN'&&Boolean(state.initiationId)&&<button type="button" disabled={!actions?.replay||Boolean(state.busy)} onClick={actions?.replay}>Repetir iniciación original</button>}</div></>}
+    {status==='PENDING'&&typeof state.checkoutUrl==='string'&&<p><a href={state.checkoutUrl} target="_blank" rel="noopener noreferrer">Abrir Mercado Pago (prueba)</a></p>}
+    {status==='PENDING'&&!state.checkoutUrl&&order?.state==='RESERVED'&&actions?.resume&&<button type="button" disabled={Boolean(state.busy)} onClick={actions.resume}>Recuperar enlace de pago</button>}
     {status==='APPLIED'&&<>{order?.incidentSummary&&<p role="status">Hay un pago adicional en conciliación. Las matrículas confirmadas se conservan.</p>}<a href="/mis-matriculas">Consultar mis matrículas</a></>}
   </section>;
 }
@@ -147,5 +152,5 @@ function PayableOrderScreen({api,state,actions}:{api:EnrollmentApi;state:OrdersS
   useEffect(()=>()=>flow.logout(),[flow]);
   const privateCleared=['AUTH_REQUIRED','FORBIDDEN','EMPTY'].includes(payment.status);
   return <OrderPage state={privateCleared?{status:payment.status}:{...state,order:payment.order??state.order,uncertain:payment.queryUncertain||payment.status==='UNCERTAIN'}} actions={{...actions,refresh:()=>{void flow.refresh();}}}
-    payment={<PaymentPanel state={payment} actions={{start:()=>{void flow.start(state.order!.id);},refresh:()=>{void flow.refresh();},replay:()=>{void flow.replay();}}}/>}/>;
+    payment={<PaymentPanel state={payment} actions={{start:()=>{void flow.start(state.order!.id);},refresh:()=>{void flow.refresh();},replay:()=>{void flow.replay();},resume:()=>{void flow.resume();}}}/>}/>;
 }

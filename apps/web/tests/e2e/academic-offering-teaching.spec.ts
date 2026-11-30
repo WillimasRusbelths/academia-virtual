@@ -1,3 +1,4 @@
+import { openPrimaryNavigation } from '../support/accessibility';
 import { test, expect } from '../support/academic-offering-fixture';
 import { activate, choose, controlsAccessible, pageFits, typeField } from '../support/accessibility';
 import { enterOffering, teachingSeed, teachingPage, noPrivateTeaching, accessUi, reviewSeed } from '../support/academic-us4-browser';
@@ -55,7 +56,7 @@ for(const target of ['list','detail'])test(`D07 visitante ${target}: acceso exig
 for(const role of ['ADMIN','STUDENT'] as const)test(`D08 ${role}: denegación segura de ruta docente y retorno a inicio`,async({page,offering})=>{
   await teachingSeed(offering);await enterOffering(page,offering,role);await page.goto('/mis-grupos');await expect(page.getByRole('heading',{level:1})).toBeVisible();
   expect(await page.getByRole('heading',{name:'Página no disponible',exact:true}).count(),'T064 pendiente: falta ruta docente para comprobar denegación por rol').toBe(0);
-  await expect(page.locator('main')).toContainText(/No tienes permiso/i);await activate(page,page.getByRole('link',{name:/inicio/i}));
+  await expect(page.locator('main')).toContainText(/No tienes permiso/i);await activate(page,page.locator('main').getByRole('link',{name:/inicio/i}));
   await expect(page).toHaveURL(/\/inicio$/);expect(await page.getByRole('link',{name:'Mis grupos',exact:true}).count()).toBe(0);
 });
 for(const loss of ['revoked','role'] as const)test(`D09 ${loss}: vista abierta limpia datos al rechazo y nuevo login no reenvía`,async({page,offering})=>{
@@ -74,11 +75,11 @@ for(const loss of ['revoked','role'] as const)test(`D09 ${loss}: vista abierta l
 test('D10 respuesta real retrasada tras logout se descarta y no restaura datos privados',async({page,offering})=>{
   const seed=await teachingSeed(offering);await enterOffering(page,offering);await teachingPage(page,`/mis-grupos/${seed.groupId}`);
   let release!:()=>void,arrived!:()=>void;const barrier=new Promise<void>(r=>{release=r;}),received=new Promise<void>(r=>{arrived=r;});let handled:Promise<void>|undefined;
-  await page.route(/\/api\/v1\/teaching\/groups(?:\?.*)?$/,route=>{handled=(async()=>{const response=await route.fetch();expect(response.status()).toBe(200);arrived();await barrier;
+  await page.route(/\/api\/v1\/teaching\/groups(?:\?.*)?$/,route=>{if(new URL(route.request().url()).searchParams.get('pageSize')==='5')return route.continue();handled=(async()=>{const response=await route.fetch();expect(response.status()).toBe(200);arrived();await barrier;
     try{await route.fulfill({response});}catch(error){expect(String(error),'Solo admitir cancelación del transporte al salir').toMatch(/closed|disposed|intercept|cancel/i);}})();return handled;});
   try{
-    await activate(page,page.getByRole('link',{name:/inicio/i}));await activate(page,page.getByRole('link',{name:'Mis grupos',exact:true}));await received;
-    await activate(page,page.getByRole('link',{name:/inicio/i}));await activate(page,page.getByRole('button',{name:'Cerrar sesión',exact:true}));await expect(page).toHaveURL(/\/login$/);
+    await activate(page,page.locator('main').getByRole('link',{name:/inicio/i}));await openPrimaryNavigation(page);await activate(page,page.getByRole('link',{name:'Mis grupos',exact:true}));await received;
+    await activate(page,page.locator('main').getByRole('link',{name:/inicio/i}));await openPrimaryNavigation(page);await activate(page,page.getByRole('button',{name:'Cerrar sesión',exact:true}));await expect(page).toHaveURL(/\/login$/);
     release();await handled;await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
     await expect(page).toHaveURL(/\/login$/);expect(await page.getByText('Turno A',{exact:true}).count()).toBe(0);
     expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
@@ -101,7 +102,7 @@ test('D12 diagnóstico de revisión solo admin; docente propio conserva consulta
   const seed=await reviewSeed(offering);await enterOffering(page,offering,'ADMIN');await accessUi(page,offering,'status','DISABLED');await accessUi(page,offering,'status','ACTIVE');
   await page.goto(`/admin/oferta/grupos/${seed.groupId}`);await expect(page.getByText(/Revisión docente requerida/)).toBeVisible();
   // La sesión anterior fue revocada: el docente inicia otra por el flujo existente.
-  await activate(page,page.getByRole('link',{name:'Inicio',exact:true}));await activate(page,page.getByRole('button',{name:'Cerrar sesión',exact:true}));
+  await activate(page,page.locator('main').getByRole('link',{name:'Inicio',exact:true}));await openPrimaryNavigation(page);await activate(page,page.getByRole('button',{name:'Cerrar sesión',exact:true}));
   await typeField(page,page.getByLabel('Correo',{exact:true}),offering.account('TEACHER').email);await typeField(page,page.getByLabel('Contraseña',{exact:true}),offering.account('TEACHER').password);
   await activate(page,page.getByRole('button',{name:'Iniciar sesión',exact:true}));await expect(page).toHaveURL(/\/inicio$/);
   await teachingPage(page,`/mis-grupos/${seed.groupId}`);await expect(page.getByText('Turno A',{exact:true})).toBeVisible();await noPrivateTeaching(page,offering);await controlsAccessible(page);

@@ -1,0 +1,5674 @@
+{
+  "date": "2026-11-23",
+  "timezone": "America/Lima",
+  "baseline": "52ed047",
+  "task": "T040",
+  "environment": {
+    "mode": "Docker local aislado; API/PG/Mailpit reales y esquemas nuevos",
+    "node": "22.23.1",
+    "playwright": "1.63.0",
+    "browser": "Chromium"
+  },
+  "viewports": [
+    360,
+    768,
+    1280
+  ],
+  "normalDestinationsByAudience": {
+    "public": 7,
+    "STUDENT": 15,
+    "TEACHER": 9,
+    "ADMIN": 18
+  },
+  "finalRuns": [
+    {
+      "name": "normal/reservation 360",
+      "log": "t040-normal7-360.log",
+      "sha256": "22a8b8c21db3ceb39eb59d867e8ccb5207d7812b77a16b0e2aa1e50d9ce01e4b",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "11.0m",
+      "byProject": {
+        "360": 6
+      }
+    },
+    {
+      "name": "states 360",
+      "log": "t040-states7-360.log",
+      "sha256": "b7a1ab7dbdab9bccb38144b97497b27086b6a25cb1c5c2e8e42b6d9df62379d1",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "7.9m",
+      "byProject": {
+        "360": 3
+      }
+    },
+    {
+      "name": "normal/reservation 768",
+      "log": "t040-normal7-768.log",
+      "sha256": "2a3f556f55acb56801ab5e64487f698715ad735693fb9c0cc977bd1a9df45843",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "11.2m",
+      "byProject": {
+        "768": 6
+      }
+    },
+    {
+      "name": "states 768",
+      "log": "t040-states7-768.log",
+      "sha256": "1f93bac35e81d5710b87c3f4089491e2273c9f42e0895809f8386d14cfcd6bef",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "6.8m",
+      "byProject": {
+        "768": 3
+      }
+    },
+    {
+      "name": "normal/reservation 1280",
+      "log": "t040-normal7-1280.log",
+      "sha256": "525fe07b0c3120a2a2b19b8cc997a5cab31d191a2b370bfaa29e56016acb8d90",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "12.1m",
+      "byProject": {
+        "1280": 6
+      }
+    },
+    {
+      "name": "states 1280",
+      "log": "t040-states7-1280.log",
+      "sha256": "e9fb6b6ff99850a78c04bc5eaf000f58e5b46d0527d16c4b17901d55926fed50",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "7.4m",
+      "byProject": {
+        "1280": 3
+      }
+    },
+    {
+      "name": "materials",
+      "log": "t040-materials-final2.log",
+      "sha256": "841991172b8344a07f4a5d45acc0ecb8022d123ba9987a8baf5051a0bc3c0dc8",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "2.8m",
+      "byProject": {
+        "desktop": 2,
+        "mobile": 2
+      }
+    },
+    {
+      "name": "classes",
+      "log": "t040-classes-final2.log",
+      "sha256": "860616eb0c6b2fd3f90d97477b73873ebc0c66d2ecaee111902f18050cf20ec9",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "2.4m",
+      "byProject": {
+        "desktop": 2,
+        "mobile": 2
+      }
+    },
+    {
+      "name": "offering",
+      "log": "t040-offering-final2.log",
+      "sha256": "5f349c8a0a29ca9b38c68f832b7b6781cdee067251445011a3f45de4796a55b2",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "1.8m",
+      "byProject": {
+        "desktop": 2,
+        "mobile": 2
+      }
+    },
+    {
+      "name": "enrollment",
+      "log": "t040-enrollment-final2.log",
+      "sha256": "87787e8f2cb31a06bceaa5bceea4bc8a49eef72f53e688a0f09ba1133032d3d1",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "1.3m",
+      "byProject": {
+        "desktop": 2,
+        "mobile": 2
+      }
+    },
+    {
+      "name": "panels",
+      "log": "t040-panels-final2.log",
+      "sha256": "b7cbe7e6d1fb03e1156fa37b0695380ad5446b254ccfec622b07e7af6f0c8366",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "3.8m",
+      "byProject": {
+        "360": 4,
+        "768": 4,
+        "1280": 4
+      }
+    },
+    {
+      "name": "layout/keyboard/reflow",
+      "log": "t040-layout-final.log",
+      "sha256": "7df362f0edbbd3dbdcc512625f161bccb619e24ac31072ce0c8c1a7324a9dba0",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "3.2m",
+      "byProject": {
+        "360": 3,
+        "1280": 3
+      }
+    }
+  ],
+  "totalPassed": 61,
+  "newTestCases": 33,
+  "existingRegressionCases": 28,
+  "pilotsExcluded": true,
+  "measurement": {
+    "scenes": [
+      {
+        "scene": "STUDENT:reservation:available",
+        "viewportWidth": 360,
+        "measured": 106,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:selected",
+        "viewportWidth": 360,
+        "measured": 110,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:preview",
+        "viewportWidth": 360,
+        "measured": 130,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:confirmation-ready",
+        "viewportWidth": 360,
+        "measured": 138,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:empty",
+        "viewportWidth": 360,
+        "measured": 67,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "public:/:normal",
+        "viewportWidth": 360,
+        "measured": 26,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "public:/login:normal",
+        "viewportWidth": 360,
+        "measured": 45,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/registro:normal",
+        "viewportWidth": 360,
+        "measured": 52,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/verificar-correo:normal",
+        "viewportWidth": 360,
+        "measured": 28,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/establecer-contrasena:normal",
+        "viewportWidth": 360,
+        "measured": 54,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/recuperar:normal",
+        "viewportWidth": 360,
+        "measured": 37,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/restablecer:normal",
+        "viewportWidth": 360,
+        "measured": 23,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "public:login:hover",
+        "viewportWidth": 360,
+        "measured": 21,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:validation",
+        "viewportWidth": 360,
+        "measured": 47,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "public:login:503",
+        "viewportWidth": 360,
+        "measured": 48,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:429",
+        "viewportWidth": 360,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:401",
+        "viewportWidth": 360,
+        "measured": 43,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:register:validation",
+        "viewportWidth": 360,
+        "measured": 57,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "public:forgot:503",
+        "viewportWidth": 360,
+        "measured": 35,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:forgot:429",
+        "viewportWidth": 360,
+        "measured": 42,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:forgot:accepted",
+        "viewportWidth": 360,
+        "measured": 37,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:text-200",
+        "viewportWidth": 360,
+        "measured": 59,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.93619396655249,
+          "indicators": 3.8085359435647406,
+          "ordinaryText": 5.46239639205234
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:normal",
+        "viewportWidth": 360,
+        "measured": 149,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 14.23946513460965,
+          "indicators": 6.098324221536623
+        }
+      },
+      {
+        "scene": "STUDENT:hero:hover",
+        "viewportWidth": 360,
+        "measured": 117,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 14.23946513460965
+        }
+      },
+      {
+        "scene": "STUDENT:record:hover",
+        "viewportWidth": 360,
+        "measured": 117,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 14.23946513460965
+        }
+      },
+      {
+        "scene": "STUDENT:/perfil:normal",
+        "viewportWidth": 360,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:normal",
+        "viewportWidth": 360,
+        "measured": 67,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 28,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:normal",
+        "viewportWidth": 360,
+        "measured": 72,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 57,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/sesiones/:id:normal",
+        "viewportWidth": 360,
+        "measured": 76,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:normal",
+        "viewportWidth": 360,
+        "measured": 59,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta/cursos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 62,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta/cursos/:id/grupos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 47,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/reservar:normal",
+        "viewportWidth": 360,
+        "measured": 106,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:normal",
+        "viewportWidth": 360,
+        "measured": 154,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes/:id:normal",
+        "viewportWidth": 360,
+        "measured": 101,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:normal",
+        "viewportWidth": 360,
+        "measured": 254,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas/:id:normal",
+        "viewportWidth": 360,
+        "measured": 70,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:shell:menu-open",
+        "viewportWidth": 360,
+        "measured": 177,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.23946513460965
+        }
+      },
+      {
+        "scene": "STUDENT:shell:active-hover",
+        "viewportWidth": 360,
+        "measured": 133,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.23946513460965
+        }
+      },
+      {
+        "scene": "STUDENT:shell:link-hover",
+        "viewportWidth": 360,
+        "measured": 133,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.23946513460965
+        }
+      },
+      {
+        "scene": "STUDENT:shell:logout-hover",
+        "viewportWidth": 360,
+        "measured": 133,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.23946513460965
+        }
+      },
+      {
+        "scene": "STUDENT:shell:skip-focus",
+        "viewportWidth": 360,
+        "measured": 136,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.23946513460965
+        }
+      },
+      {
+        "scene": "STUDENT:shell:main-focus",
+        "viewportWidth": 360,
+        "measured": 135,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.23946513460965
+        }
+      },
+      {
+        "scene": "STUDENT:shell:text-200",
+        "viewportWidth": 360,
+        "measured": 306,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "ordinaryText": 5.46239639205234
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:normal",
+        "viewportWidth": 360,
+        "measured": 126,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/perfil:normal",
+        "viewportWidth": 360,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales:normal",
+        "viewportWidth": 360,
+        "measured": 84,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 78,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "TEACHER:/clases:normal",
+        "viewportWidth": 360,
+        "measured": 85,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 90,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/sesiones/:id:normal",
+        "viewportWidth": 360,
+        "measured": 146,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:normal",
+        "viewportWidth": 360,
+        "measured": 214,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 47,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:shell:menu-open",
+        "viewportWidth": 360,
+        "measured": 153,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:active-hover",
+        "viewportWidth": 360,
+        "measured": 119,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:link-hover",
+        "viewportWidth": 360,
+        "measured": 119,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:logout-hover",
+        "viewportWidth": 360,
+        "measured": 119,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:skip-focus",
+        "viewportWidth": 360,
+        "measured": 122,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:main-focus",
+        "viewportWidth": 360,
+        "measured": 121,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:text-200",
+        "viewportWidth": 360,
+        "measured": 194,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "ordinaryText": 5.46239639205234
+        }
+      },
+      {
+        "scene": "ADMIN:/inicio:normal",
+        "viewportWidth": 360,
+        "measured": 45,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/perfil:normal",
+        "viewportWidth": 360,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales:normal",
+        "viewportWidth": 360,
+        "measured": 104,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales/grupos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 78,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/clases:normal",
+        "viewportWidth": 360,
+        "measured": 105,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/grupos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 90,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/sesiones/:id:normal",
+        "viewportWidth": 360,
+        "measured": 146,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/oferta:normal",
+        "viewportWidth": 360,
+        "measured": 57,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/oferta/cursos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 60,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/oferta/cursos/:id/grupos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 45,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:normal",
+        "viewportWidth": 360,
+        "measured": 178,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas/:id:normal",
+        "viewportWidth": 360,
+        "measured": 74,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta:normal",
+        "viewportWidth": 360,
+        "measured": 102,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta/cursos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 118,
+        "exempt": 7,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta/grupos/:id:normal",
+        "viewportWidth": 360,
+        "measured": 111,
+        "exempt": 20,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/precios:normal",
+        "viewportWidth": 360,
+        "measured": 42,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:normal",
+        "viewportWidth": 360,
+        "measured": 261,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/incidencias/:id:normal",
+        "viewportWidth": 360,
+        "measured": 76,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:group:new-form",
+        "viewportWidth": 360,
+        "measured": 109,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 4.607518093747377,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:group:validation",
+        "viewportWidth": 360,
+        "measured": 112,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 4.607518093747377,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:shell:menu-open",
+        "viewportWidth": 360,
+        "measured": 74,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:active-hover",
+        "viewportWidth": 360,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:link-hover",
+        "viewportWidth": 360,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:logout-hover",
+        "viewportWidth": 360,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:skip-focus",
+        "viewportWidth": 360,
+        "measured": 49,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:main-focus",
+        "viewportWidth": 360,
+        "measured": 48,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:text-200",
+        "viewportWidth": 360,
+        "measured": 113,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "ordinaryText": 5.46239639205234
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:loading",
+        "viewportWidth": 360,
+        "measured": 51,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:503",
+        "viewportWidth": 360,
+        "measured": 81,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:loading",
+        "viewportWidth": 360,
+        "measured": 20,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:503",
+        "viewportWidth": 360,
+        "measured": 50,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:429",
+        "viewportWidth": 360,
+        "measured": 48,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:404",
+        "viewportWidth": 360,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/reservar:loading",
+        "viewportWidth": 360,
+        "measured": 35,
+        "exempt": 7,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/reservar:503",
+        "viewportWidth": 360,
+        "measured": 67,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:loading",
+        "viewportWidth": 360,
+        "measured": 17,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:503",
+        "viewportWidth": 360,
+        "measured": 39,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:403",
+        "viewportWidth": 360,
+        "measured": 37,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:404",
+        "viewportWidth": 360,
+        "measured": 37,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:loading",
+        "viewportWidth": 360,
+        "measured": 15,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:503",
+        "viewportWidth": 360,
+        "measured": 37,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:loading",
+        "viewportWidth": 360,
+        "measured": 12,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:503",
+        "viewportWidth": 360,
+        "measured": 34,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:loading",
+        "viewportWidth": 360,
+        "measured": 13,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:503",
+        "viewportWidth": 360,
+        "measured": 34,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:403",
+        "viewportWidth": 360,
+        "measured": 29,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:loading",
+        "viewportWidth": 360,
+        "measured": 11,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:503",
+        "viewportWidth": 360,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:loading",
+        "viewportWidth": 360,
+        "measured": 13,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:503",
+        "viewportWidth": 360,
+        "measured": 34,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:404",
+        "viewportWidth": 360,
+        "measured": 30,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:session:503",
+        "viewportWidth": 360,
+        "measured": 12,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 16.401539005327226,
+          "ordinaryText": 7.44783894007638,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:session:401",
+        "viewportWidth": 360,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:empty",
+        "viewportWidth": 360,
+        "measured": 48,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:empty",
+        "viewportWidth": 360,
+        "measured": 55,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:empty",
+        "viewportWidth": 360,
+        "measured": 38,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:empty",
+        "viewportWidth": 360,
+        "measured": 36,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:empty",
+        "viewportWidth": 360,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:loading",
+        "viewportWidth": 360,
+        "measured": 12,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:503",
+        "viewportWidth": 360,
+        "measured": 33,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:403",
+        "viewportWidth": 360,
+        "measured": 29,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:loading",
+        "viewportWidth": 360,
+        "measured": 11,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:503",
+        "viewportWidth": 360,
+        "measured": 33,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:loading",
+        "viewportWidth": 360,
+        "measured": 10,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:503",
+        "viewportWidth": 360,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:403",
+        "viewportWidth": 360,
+        "measured": 26,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:loading",
+        "viewportWidth": 360,
+        "measured": 10,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:503",
+        "viewportWidth": 360,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:404",
+        "viewportWidth": 360,
+        "measured": 26,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:session:503",
+        "viewportWidth": 360,
+        "measured": 12,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 16.401539005327226,
+          "ordinaryText": 7.44783894007638,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:session:401",
+        "viewportWidth": 360,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:empty",
+        "viewportWidth": 360,
+        "measured": 35,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:empty",
+        "viewportWidth": 360,
+        "measured": 34,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales:empty",
+        "viewportWidth": 360,
+        "measured": 35,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/clases:empty",
+        "viewportWidth": 360,
+        "measured": 35,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:loading",
+        "viewportWidth": 360,
+        "measured": 20,
+        "exempt": 6,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:503",
+        "viewportWidth": 360,
+        "measured": 68,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:429",
+        "viewportWidth": 360,
+        "measured": 64,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:403",
+        "viewportWidth": 360,
+        "measured": 26,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta:loading",
+        "viewportWidth": 360,
+        "measured": 13,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta:503",
+        "viewportWidth": 360,
+        "measured": 35,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:loading",
+        "viewportWidth": 360,
+        "measured": 15,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:503",
+        "viewportWidth": 360,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:403",
+        "viewportWidth": 360,
+        "measured": 27,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales/grupos/:id:loading",
+        "viewportWidth": 360,
+        "measured": 10,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales/grupos/:id:503",
+        "viewportWidth": 360,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/grupos/:id:loading",
+        "viewportWidth": 360,
+        "measured": 10,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/grupos/:id:503",
+        "viewportWidth": 360,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:session:503",
+        "viewportWidth": 360,
+        "measured": 12,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 16.401539005327226,
+          "ordinaryText": 7.44783894007638,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:session:401",
+        "viewportWidth": 360,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "ADMIN:accounts:empty",
+        "viewportWidth": 360,
+        "measured": 63,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:available",
+        "viewportWidth": 768,
+        "measured": 95,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:selected",
+        "viewportWidth": 768,
+        "measured": 99,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:preview",
+        "viewportWidth": 768,
+        "measured": 114,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:confirmation-ready",
+        "viewportWidth": 768,
+        "measured": 122,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:empty",
+        "viewportWidth": 768,
+        "measured": 62,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "public:/:normal",
+        "viewportWidth": 768,
+        "measured": 24,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "public:/login:normal",
+        "viewportWidth": 768,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/registro:normal",
+        "viewportWidth": 768,
+        "measured": 49,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/verificar-correo:normal",
+        "viewportWidth": 768,
+        "measured": 27,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/establecer-contrasena:normal",
+        "viewportWidth": 768,
+        "measured": 51,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/recuperar:normal",
+        "viewportWidth": 768,
+        "measured": 35,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/restablecer:normal",
+        "viewportWidth": 768,
+        "measured": 21,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "public:login:hover",
+        "viewportWidth": 768,
+        "measured": 20,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:validation",
+        "viewportWidth": 768,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "public:login:503",
+        "viewportWidth": 768,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:429",
+        "viewportWidth": 768,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:401",
+        "viewportWidth": 768,
+        "measured": 41,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:register:validation",
+        "viewportWidth": 768,
+        "measured": 53,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "public:forgot:503",
+        "viewportWidth": 768,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:forgot:429",
+        "viewportWidth": 768,
+        "measured": 36,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:forgot:accepted",
+        "viewportWidth": 768,
+        "measured": 32,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:text-200",
+        "viewportWidth": 768,
+        "measured": 47,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.93619396655249,
+          "indicators": 3.8085359435647406,
+          "ordinaryText": 5.46239639205234
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:normal",
+        "viewportWidth": 768,
+        "measured": 128,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 14.483204379229653,
+          "indicators": 6.254490072675726
+        }
+      },
+      {
+        "scene": "STUDENT:hero:hover",
+        "viewportWidth": 768,
+        "measured": 96,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:record:hover",
+        "viewportWidth": 768,
+        "measured": 96,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:/perfil:normal",
+        "viewportWidth": 768,
+        "measured": 31,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:normal",
+        "viewportWidth": 768,
+        "measured": 62,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 28,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:normal",
+        "viewportWidth": 768,
+        "measured": 63,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 55,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/sesiones/:id:normal",
+        "viewportWidth": 768,
+        "measured": 71,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:normal",
+        "viewportWidth": 768,
+        "measured": 56,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta/cursos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 59,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta/cursos/:id/grupos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/reservar:normal",
+        "viewportWidth": 768,
+        "measured": 96,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:normal",
+        "viewportWidth": 768,
+        "measured": 152,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes/:id:normal",
+        "viewportWidth": 768,
+        "measured": 84,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:normal",
+        "viewportWidth": 768,
+        "measured": 253,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas/:id:normal",
+        "viewportWidth": 768,
+        "measured": 66,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:shell:menu-open",
+        "viewportWidth": 768,
+        "measured": 158,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:active-hover",
+        "viewportWidth": 768,
+        "measured": 112,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:link-hover",
+        "viewportWidth": 768,
+        "measured": 112,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:logout-hover",
+        "viewportWidth": 768,
+        "measured": 112,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:skip-focus",
+        "viewportWidth": 768,
+        "measured": 115,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:main-focus",
+        "viewportWidth": 768,
+        "measured": 114,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:text-200",
+        "viewportWidth": 768,
+        "measured": 182,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "ordinaryText": 5.46239639205234
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:normal",
+        "viewportWidth": 768,
+        "measured": 108,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/perfil:normal",
+        "viewportWidth": 768,
+        "measured": 31,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales:normal",
+        "viewportWidth": 768,
+        "measured": 72,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 75,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "TEACHER:/clases:normal",
+        "viewportWidth": 768,
+        "measured": 73,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 92,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/sesiones/:id:normal",
+        "viewportWidth": 768,
+        "measured": 140,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:normal",
+        "viewportWidth": 768,
+        "measured": 181,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:shell:menu-open",
+        "viewportWidth": 768,
+        "measured": 133,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:active-hover",
+        "viewportWidth": 768,
+        "measured": 101,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:link-hover",
+        "viewportWidth": 768,
+        "measured": 101,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:logout-hover",
+        "viewportWidth": 768,
+        "measured": 101,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:skip-focus",
+        "viewportWidth": 768,
+        "measured": 104,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:main-focus",
+        "viewportWidth": 768,
+        "measured": 103,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:text-200",
+        "viewportWidth": 768,
+        "measured": 149,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "ordinaryText": 5.46239639205234
+        }
+      },
+      {
+        "scene": "ADMIN:/inicio:normal",
+        "viewportWidth": 768,
+        "measured": 43,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/perfil:normal",
+        "viewportWidth": 768,
+        "measured": 31,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales:normal",
+        "viewportWidth": 768,
+        "measured": 85,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales/grupos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 75,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/clases:normal",
+        "viewportWidth": 768,
+        "measured": 86,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/grupos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 92,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/sesiones/:id:normal",
+        "viewportWidth": 768,
+        "measured": 140,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/oferta:normal",
+        "viewportWidth": 768,
+        "measured": 54,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/oferta/cursos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 57,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 7.5050799431522615,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/oferta/cursos/:id/grupos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:normal",
+        "viewportWidth": 768,
+        "measured": 160,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas/:id:normal",
+        "viewportWidth": 768,
+        "measured": 69,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta:normal",
+        "viewportWidth": 768,
+        "measured": 88,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta/cursos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 112,
+        "exempt": 7,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta/grupos/:id:normal",
+        "viewportWidth": 768,
+        "measured": 98,
+        "exempt": 20,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/precios:normal",
+        "viewportWidth": 768,
+        "measured": 41,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:normal",
+        "viewportWidth": 768,
+        "measured": 237,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/incidencias/:id:normal",
+        "viewportWidth": 768,
+        "measured": 69,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:group:new-form",
+        "viewportWidth": 768,
+        "measured": 104,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 4.607518093747377,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:group:validation",
+        "viewportWidth": 768,
+        "measured": 109,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 4.607518093747377,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:shell:menu-open",
+        "viewportWidth": 768,
+        "measured": 72,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:active-hover",
+        "viewportWidth": 768,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:link-hover",
+        "viewportWidth": 768,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:logout-hover",
+        "viewportWidth": 768,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:skip-focus",
+        "viewportWidth": 768,
+        "measured": 47,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:main-focus",
+        "viewportWidth": 768,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:text-200",
+        "viewportWidth": 768,
+        "measured": 73,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "ordinaryText": 5.46239639205234
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:loading",
+        "viewportWidth": 768,
+        "measured": 40,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:503",
+        "viewportWidth": 768,
+        "measured": 69,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:loading",
+        "viewportWidth": 768,
+        "measured": 19,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:503",
+        "viewportWidth": 768,
+        "measured": 48,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:429",
+        "viewportWidth": 768,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:404",
+        "viewportWidth": 768,
+        "measured": 43,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/reservar:loading",
+        "viewportWidth": 768,
+        "measured": 32,
+        "exempt": 7,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/reservar:503",
+        "viewportWidth": 768,
+        "measured": 63,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:loading",
+        "viewportWidth": 768,
+        "measured": 16,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:503",
+        "viewportWidth": 768,
+        "measured": 37,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:403",
+        "viewportWidth": 768,
+        "measured": 36,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:404",
+        "viewportWidth": 768,
+        "measured": 36,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:loading",
+        "viewportWidth": 768,
+        "measured": 15,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:503",
+        "viewportWidth": 768,
+        "measured": 36,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:loading",
+        "viewportWidth": 768,
+        "measured": 12,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:503",
+        "viewportWidth": 768,
+        "measured": 33,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:loading",
+        "viewportWidth": 768,
+        "measured": 13,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:503",
+        "viewportWidth": 768,
+        "measured": 33,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:403",
+        "viewportWidth": 768,
+        "measured": 28,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:loading",
+        "viewportWidth": 768,
+        "measured": 11,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:503",
+        "viewportWidth": 768,
+        "measured": 31,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:loading",
+        "viewportWidth": 768,
+        "measured": 13,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:503",
+        "viewportWidth": 768,
+        "measured": 33,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:404",
+        "viewportWidth": 768,
+        "measured": 29,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:session:503",
+        "viewportWidth": 768,
+        "measured": 11,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 16.401539005327226,
+          "ordinaryText": 7.44783894007638,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:session:401",
+        "viewportWidth": 768,
+        "measured": 45,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:empty",
+        "viewportWidth": 768,
+        "measured": 45,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:empty",
+        "viewportWidth": 768,
+        "measured": 54,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:empty",
+        "viewportWidth": 768,
+        "measured": 38,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:empty",
+        "viewportWidth": 768,
+        "measured": 35,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:empty",
+        "viewportWidth": 768,
+        "measured": 31,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:loading",
+        "viewportWidth": 768,
+        "measured": 11,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:503",
+        "viewportWidth": 768,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:403",
+        "viewportWidth": 768,
+        "measured": 27,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:loading",
+        "viewportWidth": 768,
+        "measured": 11,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:503",
+        "viewportWidth": 768,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:loading",
+        "viewportWidth": 768,
+        "measured": 10,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:503",
+        "viewportWidth": 768,
+        "measured": 31,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:403",
+        "viewportWidth": 768,
+        "measured": 26,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:loading",
+        "viewportWidth": 768,
+        "measured": 10,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:503",
+        "viewportWidth": 768,
+        "measured": 31,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:404",
+        "viewportWidth": 768,
+        "measured": 26,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:session:503",
+        "viewportWidth": 768,
+        "measured": 11,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 16.401539005327226,
+          "ordinaryText": 7.44783894007638,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:session:401",
+        "viewportWidth": 768,
+        "measured": 45,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:empty",
+        "viewportWidth": 768,
+        "measured": 33,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:empty",
+        "viewportWidth": 768,
+        "measured": 34,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales:empty",
+        "viewportWidth": 768,
+        "measured": 34,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:/clases:empty",
+        "viewportWidth": 768,
+        "measured": 35,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:loading",
+        "viewportWidth": 768,
+        "measured": 20,
+        "exempt": 6,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:503",
+        "viewportWidth": 768,
+        "measured": 65,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:429",
+        "viewportWidth": 768,
+        "measured": 63,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:403",
+        "viewportWidth": 768,
+        "measured": 26,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta:loading",
+        "viewportWidth": 768,
+        "measured": 12,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta:503",
+        "viewportWidth": 768,
+        "measured": 33,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:loading",
+        "viewportWidth": 768,
+        "measured": 14,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:503",
+        "viewportWidth": 768,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:403",
+        "viewportWidth": 768,
+        "measured": 26,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales/grupos/:id:loading",
+        "viewportWidth": 768,
+        "measured": 10,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales/grupos/:id:503",
+        "viewportWidth": 768,
+        "measured": 31,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/grupos/:id:loading",
+        "viewportWidth": 768,
+        "measured": 10,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/grupos/:id:503",
+        "viewportWidth": 768,
+        "measured": 31,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:session:503",
+        "viewportWidth": 768,
+        "measured": 11,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 16.401539005327226,
+          "ordinaryText": 7.44783894007638,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:session:401",
+        "viewportWidth": 768,
+        "measured": 45,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "ADMIN:accounts:empty",
+        "viewportWidth": 768,
+        "measured": 63,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:available",
+        "viewportWidth": 1280,
+        "measured": 121,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:selected",
+        "viewportWidth": 1280,
+        "measured": 125,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:preview",
+        "viewportWidth": 1280,
+        "measured": 140,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:confirmation-ready",
+        "viewportWidth": 1280,
+        "measured": 148,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:reservation:empty",
+        "viewportWidth": 1280,
+        "measured": 88,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "public:/:normal",
+        "viewportWidth": 1280,
+        "measured": 24,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "public:/login:normal",
+        "viewportWidth": 1280,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/registro:normal",
+        "viewportWidth": 1280,
+        "measured": 49,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/verificar-correo:normal",
+        "viewportWidth": 1280,
+        "measured": 27,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/establecer-contrasena:normal",
+        "viewportWidth": 1280,
+        "measured": 52,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/recuperar:normal",
+        "viewportWidth": 1280,
+        "measured": 35,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:/restablecer:normal",
+        "viewportWidth": 1280,
+        "measured": 21,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "public:login:hover",
+        "viewportWidth": 1280,
+        "measured": 20,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:validation",
+        "viewportWidth": 1280,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "public:login:503",
+        "viewportWidth": 1280,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:429",
+        "viewportWidth": 1280,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:401",
+        "viewportWidth": 1280,
+        "measured": 41,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:register:validation",
+        "viewportWidth": 1280,
+        "measured": 53,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "public:forgot:503",
+        "viewportWidth": 1280,
+        "measured": 32,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:forgot:429",
+        "viewportWidth": 1280,
+        "measured": 36,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:forgot:accepted",
+        "viewportWidth": 1280,
+        "measured": 32,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "public:login:text-200",
+        "viewportWidth": 1280,
+        "measured": 44,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.93619396655249,
+          "indicators": 3.8085359435647406,
+          "ordinaryText": 5.46239639205234
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:normal",
+        "viewportWidth": 1280,
+        "measured": 149,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:hero:hover",
+        "viewportWidth": 1280,
+        "measured": 109,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:record:hover",
+        "viewportWidth": 1280,
+        "measured": 109,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:/perfil:normal",
+        "viewportWidth": 1280,
+        "measured": 55,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:normal",
+        "viewportWidth": 1280,
+        "measured": 80,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 52,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:normal",
+        "viewportWidth": 1280,
+        "measured": 83,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 78,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/sesiones/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 95,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:normal",
+        "viewportWidth": 1280,
+        "measured": 80,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta/cursos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 82,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta/cursos/:id/grupos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 70,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/reservar:normal",
+        "viewportWidth": 1280,
+        "measured": 118,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:normal",
+        "viewportWidth": 1280,
+        "measured": 185,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 108,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:normal",
+        "viewportWidth": 1280,
+        "measured": 279,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 90,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:shell:menu-open",
+        "viewportWidth": 1280,
+        "measured": 149,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:active-hover",
+        "viewportWidth": 1280,
+        "measured": 109,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:link-hover",
+        "viewportWidth": 1280,
+        "measured": 109,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:logout-hover",
+        "viewportWidth": 1280,
+        "measured": 109,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:skip-focus",
+        "viewportWidth": 1280,
+        "measured": 113,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:main-focus",
+        "viewportWidth": 1280,
+        "measured": 111,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 14.483204379229653
+        }
+      },
+      {
+        "scene": "STUDENT:shell:text-200",
+        "viewportWidth": 1280,
+        "measured": 148,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.46239639205234,
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.524275299271609
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:normal",
+        "viewportWidth": 1280,
+        "measured": 127,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:/perfil:normal",
+        "viewportWidth": 1280,
+        "measured": 52,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales:normal",
+        "viewportWidth": 1280,
+        "measured": 85,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 95,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/clases:normal",
+        "viewportWidth": 1280,
+        "measured": 86,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 113,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/sesiones/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 161,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:normal",
+        "viewportWidth": 1280,
+        "measured": 202,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 67,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:shell:menu-open",
+        "viewportWidth": 1280,
+        "measured": 127,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:active-hover",
+        "viewportWidth": 1280,
+        "measured": 99,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:link-hover",
+        "viewportWidth": 1280,
+        "measured": 99,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:logout-hover",
+        "viewportWidth": 1280,
+        "measured": 99,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:skip-focus",
+        "viewportWidth": 1280,
+        "measured": 103,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:main-focus",
+        "viewportWidth": 1280,
+        "measured": 101,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "TEACHER:shell:text-200",
+        "viewportWidth": 1280,
+        "measured": 124,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.46239639205234,
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.524275299271609
+        }
+      },
+      {
+        "scene": "ADMIN:/inicio:normal",
+        "viewportWidth": 1280,
+        "measured": 70,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:/perfil:normal",
+        "viewportWidth": 1280,
+        "measured": 57,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales:normal",
+        "viewportWidth": 1280,
+        "measured": 101,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales/grupos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 100,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/clases:normal",
+        "viewportWidth": 1280,
+        "measured": 102,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/grupos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 118,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/sesiones/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 166,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/oferta:normal",
+        "viewportWidth": 1280,
+        "measured": 80,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:/oferta/cursos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 82,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:/oferta/cursos/:id/grupos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 70,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:normal",
+        "viewportWidth": 1280,
+        "measured": 186,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 95,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta:normal",
+        "viewportWidth": 1280,
+        "measured": 114,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta/cursos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 138,
+        "exempt": 7,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta/grupos/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 121,
+        "exempt": 20,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/precios:normal",
+        "viewportWidth": 1280,
+        "measured": 67,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:normal",
+        "viewportWidth": 1280,
+        "measured": 281,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/incidencias/:id:normal",
+        "viewportWidth": 1280,
+        "measured": 91,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:group:new-form",
+        "viewportWidth": 1280,
+        "measured": 131,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 4.607518093747377,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:group:validation",
+        "viewportWidth": 1280,
+        "measured": 134,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 4.607518093747377,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:shell:menu-open",
+        "viewportWidth": 1280,
+        "measured": 70,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:active-hover",
+        "viewportWidth": 1280,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:link-hover",
+        "viewportWidth": 1280,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:logout-hover",
+        "viewportWidth": 1280,
+        "measured": 46,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:skip-focus",
+        "viewportWidth": 1280,
+        "measured": 50,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:main-focus",
+        "viewportWidth": 1280,
+        "measured": 47,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:shell:text-200",
+        "viewportWidth": 1280,
+        "measured": 53,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 5.46239639205234,
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.524275299271609
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:loading",
+        "viewportWidth": 1280,
+        "measured": 55,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:503",
+        "viewportWidth": 1280,
+        "measured": 92,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:loading",
+        "viewportWidth": 1280,
+        "measured": 35,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:503",
+        "viewportWidth": 1280,
+        "measured": 72,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:429",
+        "viewportWidth": 1280,
+        "measured": 70,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/oferta:404",
+        "viewportWidth": 1280,
+        "measured": 67,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/reservar:loading",
+        "viewportWidth": 1280,
+        "measured": 47,
+        "exempt": 7,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/reservar:503",
+        "viewportWidth": 1280,
+        "measured": 85,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:loading",
+        "viewportWidth": 1280,
+        "measured": 32,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:503",
+        "viewportWidth": 1280,
+        "measured": 60,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:403",
+        "viewportWidth": 1280,
+        "measured": 60,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:404",
+        "viewportWidth": 1280,
+        "measured": 60,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:loading",
+        "viewportWidth": 1280,
+        "measured": 31,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:503",
+        "viewportWidth": 1280,
+        "measured": 59,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:loading",
+        "viewportWidth": 1280,
+        "measured": 28,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:503",
+        "viewportWidth": 1280,
+        "measured": 57,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:loading",
+        "viewportWidth": 1280,
+        "measured": 29,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:503",
+        "viewportWidth": 1280,
+        "measured": 57,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales/grupos/:id:403",
+        "viewportWidth": 1280,
+        "measured": 52,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:loading",
+        "viewportWidth": 1280,
+        "measured": 27,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:503",
+        "viewportWidth": 1280,
+        "measured": 55,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:loading",
+        "viewportWidth": 1280,
+        "measured": 29,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:503",
+        "viewportWidth": 1280,
+        "measured": 57,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases/grupos/:id:404",
+        "viewportWidth": 1280,
+        "measured": 53,
+        "exempt": 1,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:session:503",
+        "viewportWidth": 1280,
+        "measured": 11,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 16.401539005327226,
+          "ordinaryText": 7.44783894007638,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "STUDENT:session:401",
+        "viewportWidth": 1280,
+        "measured": 45,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "STUDENT:/inicio:empty",
+        "viewportWidth": 1280,
+        "measured": 69,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-ordenes:empty",
+        "viewportWidth": 1280,
+        "measured": 78,
+        "exempt": 4,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/mis-matriculas:empty",
+        "viewportWidth": 1280,
+        "measured": 62,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/materiales:empty",
+        "viewportWidth": 1280,
+        "measured": 59,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "STUDENT:/clases:empty",
+        "viewportWidth": 1280,
+        "measured": 55,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:loading",
+        "viewportWidth": 1280,
+        "measured": 24,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:503",
+        "viewportWidth": 1280,
+        "measured": 53,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:403",
+        "viewportWidth": 1280,
+        "measured": 48,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:loading",
+        "viewportWidth": 1280,
+        "measured": 24,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:503",
+        "viewportWidth": 1280,
+        "measured": 53,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:loading",
+        "viewportWidth": 1280,
+        "measured": 23,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:503",
+        "viewportWidth": 1280,
+        "measured": 52,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales/grupos/:id:403",
+        "viewportWidth": 1280,
+        "measured": 47,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:loading",
+        "viewportWidth": 1280,
+        "measured": 23,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:503",
+        "viewportWidth": 1280,
+        "measured": 52,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/clases/grupos/:id:404",
+        "viewportWidth": 1280,
+        "measured": 47,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:session:503",
+        "viewportWidth": 1280,
+        "measured": 11,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 16.401539005327226,
+          "ordinaryText": 7.44783894007638,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "TEACHER:session:401",
+        "viewportWidth": 1280,
+        "measured": 45,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "TEACHER:/inicio:empty",
+        "viewportWidth": 1280,
+        "measured": 54,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/mis-grupos:empty",
+        "viewportWidth": 1280,
+        "measured": 55,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/materiales:empty",
+        "viewportWidth": 1280,
+        "measured": 55,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "TEACHER:/clases:empty",
+        "viewportWidth": 1280,
+        "measured": 56,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:loading",
+        "viewportWidth": 1280,
+        "measured": 38,
+        "exempt": 6,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:503",
+        "viewportWidth": 1280,
+        "measured": 91,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:429",
+        "viewportWidth": 1280,
+        "measured": 89,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/cuentas:403",
+        "viewportWidth": 1280,
+        "measured": 52,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta:loading",
+        "viewportWidth": 1280,
+        "measured": 30,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/oferta:503",
+        "viewportWidth": 1280,
+        "measured": 59,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:loading",
+        "viewportWidth": 1280,
+        "measured": 32,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:503",
+        "viewportWidth": 1280,
+        "measured": 70,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/admin/compromisos:403",
+        "viewportWidth": 1280,
+        "measured": 52,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales/grupos/:id:loading",
+        "viewportWidth": 1280,
+        "measured": 28,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/materiales/grupos/:id:503",
+        "viewportWidth": 1280,
+        "measured": 57,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/grupos/:id:loading",
+        "viewportWidth": 1280,
+        "measured": 28,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:/clases/grupos/:id:503",
+        "viewportWidth": 1280,
+        "measured": 57,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:session:503",
+        "viewportWidth": 1280,
+        "measured": 11,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 16.401539005327226,
+          "ordinaryText": 7.44783894007638,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "ADMIN:session:401",
+        "viewportWidth": 1280,
+        "measured": 45,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 17.824176404930867,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "ADMIN:accounts:empty",
+        "viewportWidth": 1280,
+        "measured": 89,
+        "exempt": 2,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "materials:conflict",
+        "viewportWidth": 1280,
+        "measured": 143,
+        "exempt": 24,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "materials:uncertain",
+        "viewportWidth": 1280,
+        "measured": 137,
+        "exempt": 24,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "materials:recovered",
+        "viewportWidth": 1280,
+        "measured": 79,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.003392470615739,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "materials:conflict",
+        "viewportWidth": 412,
+        "measured": 130,
+        "exempt": 24,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "materials:uncertain",
+        "viewportWidth": 412,
+        "measured": 124,
+        "exempt": 24,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 5.7793502376418795
+        }
+      },
+      {
+        "scene": "materials:recovered",
+        "viewportWidth": 412,
+        "measured": 62,
+        "exempt": 0,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "classes:conflict",
+        "viewportWidth": 1280,
+        "measured": 116,
+        "exempt": 6,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "classes:uncertain",
+        "viewportWidth": 1280,
+        "measured": 71,
+        "exempt": 7,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "classes:conflict",
+        "viewportWidth": 360,
+        "measured": 108,
+        "exempt": 6,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.8085359435647406
+        }
+      },
+      {
+        "scene": "classes:uncertain",
+        "viewportWidth": 360,
+        "measured": 55,
+        "exempt": 7,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 6.90606166754824
+        }
+      },
+      {
+        "scene": "offering:dialog-confirm",
+        "viewportWidth": 1280,
+        "measured": 15,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 17.824176404930867,
+          "ordinaryText": 7.5050799431522615,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "offering:dialog-uncertain",
+        "viewportWidth": 1280,
+        "measured": 19,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 17.824176404930867,
+          "ordinaryText": 7.5050799431522615,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "offering:dialog-confirm",
+        "viewportWidth": 412,
+        "measured": 15,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 17.824176404930867,
+          "ordinaryText": 7.5050799431522615,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "offering:dialog-uncertain",
+        "viewportWidth": 412,
+        "measured": 21,
+        "exempt": 0,
+        "minimumRatio": {
+          "largeText": 17.824176404930867,
+          "ordinaryText": 7.5050799431522615,
+          "indicators": 7.5050799431522615
+        }
+      },
+      {
+        "scene": "ADMIN:price:conflict",
+        "viewportWidth": 1280,
+        "measured": 90,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:price:uncertain",
+        "viewportWidth": 1280,
+        "measured": 85,
+        "exempt": 5,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "indicators": 3.020328175414044,
+          "largeText": 16.401539005327226
+        }
+      },
+      {
+        "scene": "ADMIN:price:conflict",
+        "viewportWidth": 412,
+        "measured": 71,
+        "exempt": 3,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      },
+      {
+        "scene": "ADMIN:price:uncertain",
+        "viewportWidth": 412,
+        "measured": 67,
+        "exempt": 5,
+        "minimumRatio": {
+          "ordinaryText": 5.46239639205234,
+          "largeText": 16.401539005327226,
+          "indicators": 3.5045574848713525
+        }
+      }
+    ],
+    "samples": 32426,
+    "exemptSamples": 588,
+    "applicableSamples": 31838,
+    "belowThreshold": 0,
+    "byKind": {
+      "text": {
+        "count": 20383,
+        "minimumRatio": 5.46239639205234
+      },
+      "value": {
+        "count": 339,
+        "minimumRatio": 15.501214531467646
+      },
+      "boundary": {
+        "count": 678,
+        "minimumRatio": 3.5045574848713525
+      },
+      "check": {
+        "count": 18,
+        "minimumRatio": 4.542224959605253
+      },
+      "focus": {
+        "count": 9710,
+        "minimumRatio": 3.524275299271609
+      },
+      "selection": {
+        "count": 704,
+        "minimumRatio": 3.003392470615739
+      },
+      "placeholder": {
+        "count": 6,
+        "minimumRatio": 4.607518093747377
+      }
+    },
+    "minimum": {
+      "ordinaryText": {
+        "ratio": 4.607518093747377,
+        "threshold": 4.5,
+        "scene": "ADMIN:group:new-form",
+        "viewportWidth": 360,
+        "kind": "placeholder",
+        "element": "input#group-capacity",
+        "foreground": [
+          117,
+          117,
+          117
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ]
+      },
+      "largeText": {
+        "ratio": 5.46239639205234,
+        "threshold": 3,
+        "scene": "STUDENT:shell:text-200",
+        "viewportWidth": 360,
+        "kind": "text",
+        "element": "p.av-eyebrow",
+        "foreground": [
+          98,
+          98,
+          120
+        ],
+        "background": [
+          245,
+          245,
+          250
+        ]
+      },
+      "indicators": {
+        "ratio": 3.003392470615739,
+        "threshold": 3,
+        "scene": "STUDENT:shell:text-200",
+        "viewportWidth": 360,
+        "kind": "selection",
+        "element": "a",
+        "foreground": [
+          82,
+          80,
+          206
+        ],
+        "background": [
+          17,
+          18,
+          32
+        ]
+      }
+    },
+    "byAudienceAndWidth": {
+      "STUDENT:360": 60,
+      "public:360": 17,
+      "TEACHER:360": 33,
+      "ADMIN:360": 43,
+      "STUDENT:768": 60,
+      "public:768": 17,
+      "TEACHER:768": 33,
+      "ADMIN:768": 43,
+      "STUDENT:1280": 60,
+      "public:1280": 17,
+      "TEACHER:1280": 33,
+      "ADMIN:1280": 45,
+      "materials:1280": 3,
+      "materials:412": 3,
+      "classes:1280": 2,
+      "classes:360": 2,
+      "offering:1280": 2,
+      "offering:412": 2,
+      "ADMIN:412": 2
+    },
+    "artifacts": [
+      {
+        "name": "normal 360",
+        "path": "artifacts/spec006-indigo/t040-final-normal7-360/measurements.jsonl",
+        "sha256": "4e9b4963a0ab94250c73df16de8bdb1729b31558d9cc56551781b60c071b4627",
+        "scenes": 89
+      },
+      {
+        "name": "states 360",
+        "path": "artifacts/spec006-indigo/t040-final-states7-360/measurements.jsonl",
+        "sha256": "2c48de5653a0c2378a720c4fa79491d42c921ec88b362b3b7e0e5eacad3a76ba",
+        "scenes": 64
+      },
+      {
+        "name": "normal 768",
+        "path": "artifacts/spec006-indigo/t040-final-normal7-768/measurements.jsonl",
+        "sha256": "b141dbab14a42b93c4e943cd17350d3963c597810ad2ad59e902b0d5617f6d53",
+        "scenes": 89
+      },
+      {
+        "name": "states 768",
+        "path": "artifacts/spec006-indigo/t040-final-states7-768/measurements.jsonl",
+        "sha256": "d22fcca901381e7226e57797fbf6c7675945c94664db123be41e4c3103a16f95",
+        "scenes": 64
+      },
+      {
+        "name": "normal 1280",
+        "path": "artifacts/spec006-indigo/t040-final-normal7-1280/measurements.jsonl",
+        "sha256": "efc79de2f1c8a724506cdc831f1529404377397d01c83faedc3f2d58c83e6d62",
+        "scenes": 89
+      },
+      {
+        "name": "states 1280",
+        "path": "artifacts/spec006-indigo/t040-final-states7-1280/measurements.jsonl",
+        "sha256": "2abfba6fe1ec713b591ae17c175de20731744e37b095726b73d298374ce8d392",
+        "scenes": 64
+      },
+      {
+        "name": "commands",
+        "path": "artifacts/spec006-indigo/t040-final-commands2/measurements.jsonl",
+        "sha256": "523a12e4187ee0df72ae982363526925ee0c203a374e2a7216e636f805e8b5c3",
+        "scenes": 18
+      }
+    ],
+    "sceneCount": 477
+  },
+  "lint": "PASS",
+  "types": {
+    "enrollment": "PASS",
+    "materials": "PASS",
+    "classes": "PASS",
+    "polish": "PASS"
+  },
+  "build": {
+    "api": "PASS",
+    "web": "PASS",
+    "warning": "Bundle web >500 kB; advertencia conservada"
+  },
+  "qualityLogs": [
+    {
+      "log": "t040-lint-final.log",
+      "sha256": "6d411a3dba10accd4f864d39a33242ee948adcef04ab09ff94d5b095d594d064"
+    },
+    {
+      "log": "t040-types-final.log",
+      "sha256": "0541222520be55e56897a4c630f9bbac14fcbf3ee5e3d63453fac5ce5f0e0cf6"
+    },
+    {
+      "log": "t040-build-final.log",
+      "sha256": "d77b34d074e1c38a518af144c8c4efdc34a84a0908187174fbcd2047afc902f1"
+    }
+  ],
+  "reviewedSourceHashes": [
+    {
+      "file": "apps/web/src/shared/ui/tokens.css",
+      "sha256": "24f8b1f1620a856e5e0ca93bff18821305df7ade68f1551e9b35d9435e19ec44"
+    },
+    {
+      "file": "apps/web/src/shared/ui/layout.css",
+      "sha256": "fe401a8276e7c905f36e4ab152cd090692f43146657e77ae3294a5049ac42178"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/enrollment.css",
+      "sha256": "95a9f209668df660a5e2341b3aae9b4d9987c56c1d5475668891c42555c8968f"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/reservation-page.tsx",
+      "sha256": "c9abe5cb2bc9c89f329b537b65d84007c3625907f60cd225f472455b345dd76a"
+    },
+    {
+      "file": "apps/web/src/features/classes/management-page.tsx",
+      "sha256": "cdd1c6cb7952d482c1d6b08b811a79fb952684aad49762d57a99985c389dea5b"
+    },
+    {
+      "file": "apps/web/src/features/admin-users/admin-users.css",
+      "sha256": "50b7cde7cf4801fbeca56f4ed2b086ed0d5e39d17049918388ca574efea13ac8"
+    },
+    {
+      "file": "apps/web/src/features/admin-users/account-detail-page.tsx",
+      "sha256": "bb523efebc029390ce94d1273995db6529ebb4b8af3e39444b9e32e64cd44c9c"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/offering.css",
+      "sha256": "d8c6ef8d2034d0569699fa0f451b2de3db505ad063e6a193d32afe285af670c4"
+    },
+    {
+      "file": "apps/web/tests/support/polish-contrast.ts",
+      "sha256": "7389a3b737adab8ca583476d53dd3d04236a2b6521591970726b809ef99dcd3b"
+    },
+    {
+      "file": "apps/web/tests/support/polish-accessibility.ts",
+      "sha256": "483b2f544b5c771d1a78b7ef43c86631a90a105883a5831f5d1dab15fbee062d"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-contrast.spec.ts",
+      "sha256": "b989470a415ac9e252437f4e593c5357d303040270997123e1f2fb91085ae54a"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-contrast-states.spec.ts",
+      "sha256": "6a32be79f3e0149cc75eed2a8ec0a0b2d01bb6ff20f64d33db62cd787c42f719"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-contrast-reservation.spec.ts",
+      "sha256": "0124ef205e34c0494adc19741910d85296f5ef0ee24295ad9ceb870e0abfcdec"
+    },
+    {
+      "file": "apps/web/tests/e2e/materials-actions.spec.ts",
+      "sha256": "9163303beae6c61e1ecccc6347df1c4a46828e400572fb89e50508729a34fb01"
+    },
+    {
+      "file": "apps/web/tests/e2e/classes-management.spec.ts",
+      "sha256": "c0ffa20b522434ad30a1a6ebb4a0d06687e7dd3047ec2cd601c3d0c3d8d23a58"
+    },
+    {
+      "file": "apps/web/tests/e2e/academic-offering-publication-ui.spec.ts",
+      "sha256": "881232930dc2c354d4ac967384810d708c74e6c162a89162511301a6f4365500"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment-admin-ui.spec.ts",
+      "sha256": "4c9056bc600691d1bf3fc8dcd13c1e8c625cd3dc4f52ce6790687ded5dcdd3bb"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-navigation.spec.ts",
+      "sha256": "4f396672d28d24eb55f059e8cb76ec4a8329222e4367b7fd543e5ae6b82eafb9"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-panels.spec.ts",
+      "sha256": "dcea29e1dfca4821e06d0ecb1bc55d096fb4d90b891e8a8949137268e6e75e55"
+    },
+    {
+      "file": "apps/web/playwright.polish.config.ts",
+      "sha256": "655e1a69221b3f17a9fd0139e1ac34fb195df06b83b2dc5c666a6d38c5c98692"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-contrast-layout.spec.ts",
+      "sha256": "aab18f76c432bc7fc616a96b52f43ac69663699fef25069fd9dd5f3b38fd0862"
+    }
+  ],
+  "limits": "Muestras cromáticas de las escenas enumeradas; no certificación WCAG, área/oclusión completa del foco, lector real, proveedor externo, CI remota o gate integral T047. No sumar pilotos, pases fallidos sustituidos ni los históricos T038/session."
+}

@@ -1,3 +1,4 @@
+import { openPrimaryNavigation } from '../support/accessibility';
 import {randomUUID} from 'node:crypto';
 import type {Browser,Page,WebSocketRoute} from '@playwright/test';
 import {test,expect} from '../support/classes-fixture';
@@ -102,7 +103,7 @@ test('MR72D respuesta moderadora tardía tras logout y cambio de cuenta no resta
   try{
     await page.goto('/clases/sesiones/'+f.live.id);await editor(page).fill('Borrador del responsable anterior');
     await item(page,f.message.id).getByRole('button',{name:/Ocultar mensaje de/}).click();await page.getByRole('dialog').getByRole('button',{name:'Confirmar moderación',exact:true}).click();await committed.wait;
-    await page.getByRole('link',{name:'Inicio',exact:true}).click();const logout=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/v1/auth/logout');await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();expect((await logout).status()).toBe(204);
+    await page.locator('main').getByRole('link',{name:'Inicio',exact:true}).click();await openPrimaryNavigation(page);const logout=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/v1/auth/logout');await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();expect((await logout).status()).toBe(204);
     await context.addCookies([{name:f.cookieName,value:f.student.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);await page.goto('/clases/sesiones/'+f.live.id);await expect(editor(page)).toHaveValue('');
     release.open();await done.wait;await expect(item(page,f.message.id).getByText('Mensaje ocultado.',{exact:true})).toBeVisible();
     await expect(page.getByRole('button',{name:/Ocultar mensaje de|Silenciar a|Rehabilitar a|Consultar moderación pendiente/})).toHaveCount(0);await expect(page.getByText('Moderación confirmada.',{exact:true})).toHaveCount(0);expect(writes).toBe(1);

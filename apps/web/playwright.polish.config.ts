@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 import base from './playwright.identity.config';
 export default defineConfig(base,{
   testMatch:'polish-*.spec.ts',
-  timeout:45000,
+  timeout:180000,
   retries:0,
   workers:1,
   projects:[

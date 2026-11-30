@@ -1,12 +1,12 @@
-.class-chat { border-top: 1px solid #8b97a6; margin-top: 1.5rem; padding-top: 1rem; min-width: 0; }
+.class-chat { border-top: 1px solid var(--av-line); margin-top: 1.5rem; padding-top: 1rem; min-width: 0; }
 .class-chat textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
-.chat-messages { max-height: 24rem; overflow-y: auto; overflow-wrap: anywhere; padding: .75rem .75rem .75rem 2rem; border: 1px solid #8b97a6; }
-.chat-messages li { padding-bottom: .5rem; border-bottom: 1px solid #dce1e7; }
+.chat-messages { max-height: 24rem; overflow-y: auto; overflow-wrap: anywhere; padding: .75rem .75rem .75rem 2rem; border: 1px solid var(--av-line); }
+.chat-messages li { padding-bottom: .5rem; border-bottom: 1px solid var(--av-line); }
 .chat-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .class-chat button { margin: .25rem .5rem .25rem 0; min-height: 2.75rem; }
-.class-chat :focus-visible { outline: 3px solid #2457a6; outline-offset: 3px; }
+.class-chat :focus-visible { outline: 3px solid var(--av-indigo); outline-offset: 3px; }
 .chat-moderation-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.5rem; }
 .chat-moderation-dialog { box-sizing:border-box; max-width:min(32rem,calc(100vw - 2rem)); max-height:80vh; overflow:auto; border-radius:.5rem; padding:1rem; }
 .chat-moderation-dialog button { min-height:2.75rem; margin:.25rem; }
-.chat-moderation-dialog :focus-visible { outline:3px solid #2457a6; outline-offset:3px; }
+.chat-moderation-dialog :focus-visible { outline:3px solid var(--av-indigo); outline-offset:3px; }
 dialog::backdrop { background:rgb(0 0 0 / .45); }

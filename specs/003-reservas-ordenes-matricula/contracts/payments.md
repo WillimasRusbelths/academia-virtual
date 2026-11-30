@@ -1,5 +1,40 @@
 # Pago, conciliación y recuperación — RP006
 
+## Actualización de integración sandbox, 2026-11-30
+
+El responsable autoriza Mercado Pago Checkout Pro / Orders API en lugar de Izipay
+para las presentaciones. El diseño RP006 siguiente conserva su fecha original.
+Se implementa un adaptador sustituible sin cambiar las reglas de confirmación local.
+
+Criterios de aceptación del incremento:
+
+1. La cuenta debe ser un vendedor `test_user` de Perú antes de crear una orden.
+   El backend deriva el importe PEN de la orden persistida y utiliza su clave de
+   idempotencia externa estable. Producción y pruebas automatizadas no admiten
+   la configuración del adaptador sandbox.
+2. La iniciación puede devolver `checkoutUrl` solo en estado PENDING. La URL debe
+   pertenecer al checkout HTTPS de Mercado Pago Perú y contener una orden ORDTST;
+   se admite `pref_id` opcional sin duplicados. Reabrir consulta la misma operación.
+3. Timeout o ausencia de recurso mantienen incertidumbre. Ningún replay, barrido
+   ni reinicio vuelve a crear el pago. La búsqueda limitada a 29 días no prueba
+   ausencia de cobro de una operación más antigua.
+4. Solo la consulta autenticada de una transacción acreditada produce evidencia
+   normalizada. El finalizador existente verifica importe, moneda, elegibilidad,
+   cupos y plazo; el retorno del navegador no confirma matrícula.
+5. Las notificaciones requieren firma HMAC, timestamp reciente, vendedor y modo
+   prueba. Solo se persiste referencia mínima antes del acuse; los duplicados se
+   concilian mediante el protocolo existente. Su entrega externa exige staging HTTPS.
+6. La presentación se completa con pago aprobado/rechazado, matrícula e idempotencia
+   observados en sandbox. Crear una orden o pasar pruebas con dobles no satisface
+   por sí solo este criterio.
+
+Tareas técnicas implementadas: configuración privada y verificación de cuenta,
+adaptador create/get/search Orders, firma de webhooks, composición del worker de
+recuperación, contrato REST/OpenAPI, enlace/recuperación en frontend y demo aislada
+con dos alumnos. Estado y evidencia actual: [guía](../../../docs/api/mercadopago-sandbox.md).
+
+## Diseño original RP006
+
 **2026-10-30, America/Lima. Diseño sin implementar.** Fuentes: [spec](../spec.md),
 [tiempo RP005](time.md), [integración](integration.md) y [modelo](../data-model.md).
 Conserva las quince aclaraciones, las 24 horas y los límites RA-04. No acredita

@@ -36,6 +36,7 @@ import { PreparationCommands, PublicationCommands, LifecycleCommands } from './m
 import { PostgresTeachingDirectory } from './modules/users/infrastructure/teaching-directory.js';
 import { createGroupCommitmentPolicy } from './modules/enrollment/infrastructure/commitments.js';
 import { EnrollmentModule,RESERVATION_EXPIRATION_LIFECYCLE } from './modules/enrollment/enrollment.module.js';
+import { createMercadoPagoIntegration } from './modules/enrollment/infrastructure/mercadopago-integration.js';
 import { createReservationExpiration } from './modules/enrollment/infrastructure/expiration-scheduler.js';
 import type { ExpirationWorker } from './modules/enrollment/infrastructure/expiration-scheduler.js';
 import { EnrollmentPrices } from './modules/enrollment/application/prices.js';
@@ -180,6 +181,8 @@ export class AppModule {
       new PostgresDeliveryEligibility(database.pool), cipher, createSmtpTransport(environment));
     const materials = createMaterialsFoundation(environment, database.pool);
     const classes = createClassesFoundation(environment, database.pool);
+    const mercadoPago=environment.mercadoPagoSandbox?createMercadoPagoIntegration(database.pool,academicAuthorization,
+      createReservationOfferingParticipant,environment.mercadoPagoSandbox):undefined;
     return { module: AppModule,
       imports: [AuthorizationModule.forRoot(sessions,cookie),
         ClassesModule.forRoot(classes.management, classes.queries, classes.video, classes.chat, classes.tickets, classes.moderation, classes.socketRuntime),
@@ -188,7 +191,7 @@ export class AppModule {
           createEnrollmentQueries(database.pool,academicAuthorization,createReservationOfferingParticipant),createReservationAdmission(database.pool,academicAuthorization),
           new EnrollmentFollowUps(createIncidentFollowUpStore(database.pool,academicAuthorization,createReservationOfferingParticipant)),
           (gateway,configuration)=>createPaymentAttempts(database.pool,academicAuthorization,createReservationOfferingParticipant,gateway,configuration),
-          createReservationExpiration(database.pool,createReservationOfferingParticipant)),
+          createReservationExpiration(database.pool,createReservationOfferingParticipant),mercadoPago),
         IdentityModule.forRoot(new PostgresLoginStore(database.pool),rates,sessions,cookie,
           new PostgresRegistrationStore(database.pool),links,new PostgresVerificationStore(database.pool),new PostgresInitialPasswordStore(database.pool),
           new PostgresAccountCreationStore(database.pool,mutations),new PostgresAccessChangeStore(database.pool,mutations),

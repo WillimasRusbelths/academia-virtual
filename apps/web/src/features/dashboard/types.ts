@@ -5,3 +5,6 @@ export interface StudentOrder {readonly id:string;readonly courseNames:readonly 
 export type ReadStatus='IDLE'|'SUSPENDED'|'LOADING'|'READY'|'EMPTY'|'ERROR'|'DENIED'|'DISPOSED';
 export interface ReadState<T> {readonly status:ReadStatus;readonly preview?:PagePreview<T>}
 export interface StudentSources {studies(scope:ViewScope):Promise<PagePreview<Study>>;orders(scope:ViewScope):Promise<PagePreview<StudentOrder>>}
+export interface TeachingPreview {readonly id:string;readonly courseName:string;readonly name:string;readonly state:string;readonly periodStart:string|null;readonly periodEnd:string|null;readonly capacity:number|null;readonly schedule:readonly {dayOfWeek:number;startTime:string;endTime:string}[];readonly href:string;readonly materialsHref:string;readonly classesHref:string}
+export interface TeacherSources {groups(scope:ViewScope):Promise<PagePreview<TeachingPreview>>}
+export interface AdminDestination {readonly label:string;readonly href:string;readonly description:string}

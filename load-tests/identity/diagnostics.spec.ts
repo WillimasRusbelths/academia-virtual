@@ -26,3 +26,24 @@ test('telemetría conserva promesas/callbacks, correlación concurrente y omite 
     expect(JSON.stringify(result)).not.toContain(canary);expect(JSON.stringify(result)).not.toContain('SELECT');
   }finally{await context.cleanup();}
 },120000);
+
+test('diagnóstico de fallos conserva el error original y exporta solo SQLSTATE sin mensaje ni parámetros',async()=>{
+  const context=await identityDatabase('diagnostic_failures'),failures:unknown[]=[];
+  const diagnostic=new Diagnostics('failure-controls',event=>{failures.push(event);});
+  diagnostic.install(context.database.pool);
+  const canary='private-failure-canary';
+  try{
+    await diagnostic.operation('other',async()=>{
+      await expect(context.database.pool.query('SELECT $1::integer',[canary])).rejects.toMatchObject({code:'22P02'});
+      const client=await context.database.pool.connect();
+      try{
+        await new Promise<void>((resolve,reject)=>client.query('SELECT $1::integer',[canary],error=>{
+          try{expect(error).toMatchObject({code:'22P02'});resolve();}catch(failure){reject(failure);}
+        }));
+      }finally{client.release();}
+    });
+    expect(failures).toEqual([{route:'other',queryClass:'OTHER',code:'22P02'},{route:'other',queryClass:'OTHER',code:'22P02'}]);
+    expect(JSON.stringify(failures)).not.toContain(canary);expect(JSON.stringify(failures)).not.toContain('SELECT');
+    diagnostic.write();
+  }finally{await context.cleanup();}
+},120000);

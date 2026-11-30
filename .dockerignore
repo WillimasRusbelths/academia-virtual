@@ -11,6 +11,8 @@
 **/.vite/
 **/dist/
 **/coverage/
+!ops/coverage/
+!ops/coverage/**
 **/playwright-report/
 **/test-results/
 **/load-test-results/

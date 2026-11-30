@@ -1,0 +1,21 @@
+services:
+  api:
+    image: academia-mercadopago-api:local
+    env_file: ./.env.mercadopago.local
+    environment:
+      MP_SANDBOX_DEMO: "1"
+    volumes:
+      - ./ops/payments:/workspace/ops/payments:ro
+      - mp_private:/mp-private
+  web:
+    image: academia-mercadopago-api:local
+    command: [npm, run, dev, --workspace, "@academia/web", --, --host, "0.0.0.0"]
+volumes:
+  mp_private:
+networks:
+  local:
+    ipam:
+      config: [{subnet: 10.251.150.0/28}]
+  access:
+    ipam:
+      config: [{subnet: 10.251.150.16/28}]

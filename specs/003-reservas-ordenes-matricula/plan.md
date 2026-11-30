@@ -1,5 +1,11 @@
 # Plan técnico: reservas, órdenes y matrícula
 
+Actualización de proveedor, 2026-11-30: el responsable autoriza Mercado Pago
+Checkout Pro / Orders API para el sandbox de dos presentaciones. Ver
+[guía e integración](../../docs/api/mercadopago-sandbox.md). Las referencias a Izipay
+en el diseño original se conservan como antecedentes; la selección actual no
+aprueba cobros reales ni cierra la validación externa de D02.
+
 **Branch**: `feat/003-reservas-ordenes-matricula` | **Date**: 2026-10-30, America/Lima |
 **Spec**: [spec.md](spec.md), quince aclaraciones conservadas.
 
@@ -171,6 +177,22 @@ de admisiones usa contador transaccional protegido, no nextval/locks FIFO. Despa
 global no salta cabeza; no mantiene conexión por alumno. El precio y decisiones de
 oferta se leen bajo los mismos locks y conexión que crean la orden. Topología cambiante
 aborta y redescubre con el único presupuesto existente.
+
+Seguimiento Sprint 2 (2026-11-28): el [ajuste de pool del confirmador](../../docs/sprint-2/evidence/pool-despacho.md)
+mantiene esa prioridad y una transacción por decisión. Reutiliza una conexión
+del mismo pool durante hasta ocho decisiones o 250 ms entre transacciones,
+sin conexión por alumno en espera. Rollback rompe afinidad y devuelve el cliente
+antes del reintento; fin de lote/vacío/error/cierre libera el recurso. La prueba
+de 100 VU conserva resultado parcial, sin aprobar los objetivos de capacidad.
+
+Experimento del 2026-11-29: se ensayaron raíces READ adquiridas una sola vez y
+referencias agrupadas en CTE. Las pruebas de corrección pasaron, pero empeoró
+la carga. Se retiraron ambos cambios del código activo; la versión y resultados
+permanecen en el paquete `sprint2-lecturas-bloqueos.zip`. El código recupera
+la estabilización READ anterior y las consultas separadas de órdenes/items;
+conserva inventario por lote y afinidad acotada del confirmador. El
+[diagnóstico por préstamos](../../docs/sprint-2/evidence/aislamiento-pool.md)
+mide identidad y matrícula sin modificar el protocolo de negocio.
 
 Disponibilidad real separada del catálogo 002; vigencia se calcula por instantes,
 aunque el worker vaya retrasado. Incidencia no es ocupación ni libera reservas antes

@@ -1,8 +1,8 @@
 @import './tokens.css';
 :root {
-  font-family: system-ui, sans-serif;
-  color: #1b1b1b;
-  background: #fff;
+  font-family: var(--av-font);
+  color: var(--av-ink);
+  background: var(--av-canvas);
   line-height: 1.5;
 }
 
@@ -79,3 +79,35 @@ a { color: #174c96; }
   .profile-facts { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .profile-facts dd { margin-bottom: .75rem; }
 }
+
+.av-page { max-width: 1120px; padding: 2.75rem 3rem 1rem; margin: 0 auto; }
+.av-page-heading { margin-bottom: 2rem; }
+.av-page-heading h1 { margin: .35rem 0 .5rem; font-size: clamp(2.2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.1; font-weight: 750; }
+.av-page-heading > p:last-child { color: var(--av-muted); margin: .75rem 0 0; }
+.av-eyebrow { margin: 0; font-size: .7rem; letter-spacing: .14em; font-weight: 700; color: var(--av-muted); }
+.av-page h1:focus:not(:focus-visible) { outline: none; }
+
+.av-public { min-height: 100vh; background: var(--av-canvas); color: var(--av-ink); }
+.av-public-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem max(1.1rem, calc((100% - 1024px)/2)); background: var(--av-sidebar); }
+.av-public-header > a:last-child { color: white; text-underline-offset: 4px; }
+.av-auth-page { max-width: 36rem; margin: 3rem auto; padding: 2rem; background: var(--av-surface); border: 1px solid var(--av-line); border-radius: var(--av-radius); }
+.av-page { color: var(--av-ink); font-family: var(--av-font); }
+.av-page a { color: var(--av-indigo); text-underline-offset: 3px; }
+.av-page .av-button { color: white; }
+.av-page :where(button) { min-height: 44px; padding: .65rem 1rem; background: var(--av-indigo); border: 1px solid var(--av-indigo); color: white; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.av-page :where(button):hover:enabled { background: var(--av-indigo-hover); }
+.av-page :where(button):disabled { background: #ededf3; border-color: #9393a8; color: #55556b; cursor: default; opacity: 1; }
+.av-page :where(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea) { border: 1px solid #818196; background: var(--av-surface); color: var(--av-ink); border-radius: 8px; padding: .65rem .8rem; min-height: 44px; }
+.av-page :where(input[type=checkbox],input[type=radio]) { accent-color: var(--av-indigo); min-width: 20px; min-height: 20px; }
+.av-page :where(fieldset) { border: 1px solid var(--av-line); border-radius: var(--av-radius); }
+.av-page :where(nav) { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: 1.25rem; }
+.av-page :where(nav) a { font-weight: 600; }
+.av-page :where(dialog) { max-width: min(36rem, calc(100vw - 2rem)); max-height: 85vh; overflow: auto; border: 1px solid var(--av-line); border-radius: var(--av-radius); background: var(--av-surface); color: var(--av-ink); }
+.av-page .feedback[role=alert], .av-page .field-error { color: var(--av-error); }
+.av-page :focus-visible, .av-public :focus-visible { outline: 3px solid var(--av-indigo); outline-offset: 4px; }
+.av-public-header :focus-visible, .av-sidebar :focus-visible, .av-mobile-bar :focus-visible { outline-color: var(--av-focus-on-dark); }
+.av-app .av-skip:focus-visible { outline-color: var(--av-indigo); outline-offset: -5px; }
+.av-page [aria-invalid=true] { border: 2px solid var(--av-error); }
+.av-page [aria-busy=true] { cursor: progress; }
+@media(max-width:959px) { .av-page { padding: 2rem; } }
+@media(max-width:599px) { .av-page { padding: 1.5rem 1.1rem; } .av-auth-page { margin: 1rem; padding: 1.5rem; } .av-page-heading h1 { font-size: 2.2rem; } }

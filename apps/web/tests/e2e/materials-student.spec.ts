@@ -1,3 +1,4 @@
+import { openPrimaryNavigation } from '../support/accessibility';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
@@ -96,11 +97,11 @@ test('MS06 logout/cambio de cuenta descartan binario tardío y liberan URLs en l
   });
   try {
     await page.getByRole('button',{name:'Descargar Material ficticio',exact:true}).click();await entered;
-    await navigateInApp(page,'/inicio');await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();
+    await navigateInApp(page,'/inicio');await openPrimaryNavigation(page);await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();
     await expect(page.getByRole('heading',{name:'Iniciar sesión',exact:true})).toBeVisible();
     expect((await f.pool.query('SELECT "revokedAt" IS NOT NULL AS revoked FROM "Session" WHERE id=$1',[f.student.sessionId])).rows[0].revoked).toBe(true);
     await page.getByLabel('Correo',{exact:true}).fill(f.otherLogin.email);await page.getByLabel('Contraseña',{exact:true}).fill(f.otherLogin.password);
-    await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click();await expect(page.getByRole('heading',{name:'Inicio',exact:true})).toBeVisible();
+    await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click();await expect(page.getByRole('heading',{name:'Mis estudios',exact:true})).toBeVisible();
     release();await done;expect(await audit(page)).toEqual({created:1,revoked:1});
     await navigateInApp(page,href(f.groupId));await expect(page.getByRole('alert')).toContainText('No tienes acceso');await expect(page.locator('article')).toHaveCount(0);
     await navigateInApp(page,href(f.otherGroupId));await expect(page.getByRole('heading',{name:'Grupo B ficticio'})).toBeVisible();await expect(page.locator('article')).toHaveCount(1);

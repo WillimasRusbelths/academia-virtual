@@ -1,5 +1,8 @@
 import {test,expect} from '../support/classes-fixture';
+import type {WebSocket} from '@playwright/test';
+import {navigateWithin} from '../support/polish-races';
 import {randomUUID} from 'node:crypto';
+import { openPrimaryNavigation } from '../support/accessibility';
 
 test.beforeEach(async({context,classes:f})=>{
   await context.addCookies([{name:f.cookieName,value:f.student.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
@@ -37,15 +40,24 @@ test('CHUI01 alumno y docente reciben cambios automáticamente con avisos Socket
   }finally{await teacher.close();}
 });
 test('CHUI05 logout fallido conserva la sesión pero no restaura el borrador o conexión de la generación anterior',async({page,classes:f})=>{
+  const sockets=new Set<WebSocket>();let tickets=0,messages=0;
+  page.on('websocket',socket=>{if(new URL(socket.url()).pathname==='/api/v1/classes/socket.io/'){sockets.add(socket);socket.on('close',()=>sockets.delete(socket));}});
+  page.on('request',request=>{const path=new URL(request.url()).pathname;if(path.endsWith('/socket-tickets'))tickets++;if(request.method()==='POST'&&path.endsWith('/messages'))messages++;});
   await page.goto('/clases/sesiones/'+f.live.id);const chat=page.getByRole('region',{name:'Chat de la clase'});
+  await expect(page.getByText('Chat conectado. Las actualizaciones se consultan automáticamente.',{exact:true})).toBeVisible();
+  expect(sockets.size).toBe(1);
   await chat.getByLabel('Mensaje',{exact:true}).fill('Borrador anterior al cierre');
-  await page.getByRole('link',{name:'Inicio',exact:true}).click();
+  await navigateWithin(page,'/inicio');await expect(page.getByRole('heading',{name:'Mis estudios',exact:true})).toBeVisible();await openPrimaryNavigation(page);
   await page.route('**/api/v1/auth/logout',route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:{code:'TEMPORARILY_UNAVAILABLE',message:'Fallo controlado de transporte'}})}));
-  await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible();await expect(page.getByRole('button',{name:'Cerrar sesión',exact:true})).toBeEnabled();
+  await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible();await expect(page.getByRole('region',{name:'Chat de la clase'})).toHaveCount(0);
+  await expect.poll(()=>sockets.size).toBe(0);const previousTickets=tickets;
+  await page.getByRole('button',{name:'Volver a comprobar sesión',exact:true}).click();await openPrimaryNavigation(page);
+  expect(sockets.size).toBe(0);expect(tickets).toBe(previousTickets);
   await page.getByRole('link',{name:'Mis clases',exact:true}).click();
   await page.locator('a[href="/clases/grupos/'+f.groupId+'"]').click();await page.locator('a[href="/clases/sesiones/'+f.live.id+'"]').click();
   await expect(page.getByRole('region',{name:'Chat de la clase'}).getByLabel('Mensaje',{exact:true})).toHaveValue('');
   await expect(page.getByText('Chat conectado. Las actualizaciones se consultan automáticamente.',{exact:true})).toBeVisible();
+  expect(sockets.size).toBe(1);expect(tickets).toBe(previousTickets+1);expect(messages).toBe(0);
 });
 test('CHUI06 Upgrade bloqueado conserva sondeo HTTP y borrador sin reenviar mensajes',async({page,classes:f})=>{
   await page.routeWebSocket('**/api/v1/classes/socket.io/**',socket=>socket.close({code:1013,reason:'Ensayo de degradación'}));

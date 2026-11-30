@@ -32,7 +32,8 @@ export function createPaymentAttemptStore(pool:Pool,authorization:EnrollmentTran
     if(!context.locked.attemptIds.includes(attempt.id)&&!dispatch)throw new EnrollmentTransactionUnavailable();
     const order=await participants.financial(context).order(attempt.orderId);if(!order)throw new EnrollmentTransactionUnavailable();
     return Object.freeze({view:view(attempt),dispatch,external:Object.freeze({attemptId:attempt.id,merchantReference:attempt.merchantReference,
-      externalIdempotencyKey:attempt.externalIdempotencyKey,providerScope:attempt.providerScope,amountMinor:order.totalMinor,currency:'PEN'})});
+      externalIdempotencyKey:attempt.externalIdempotencyKey,providerScope:attempt.providerScope,amountMinor:order.totalMinor,currency:'PEN',
+      ...(attempt.providerReference?{providerReference:attempt.providerReference}:{})})});
   }
   async function validateNew(context:EnrollmentTransactionContext,orderId:string):Promise<void>{
     const order=await participants.financial(context).order(orderId);if(!order)throw new EnrollmentError({code:'NOT_FOUND'});

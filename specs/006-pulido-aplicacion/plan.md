@@ -3,12 +3,31 @@
 **Branch**: `feat/006-pulido-aplicacion` | **Date**: 2026-11-23, America/Lima.
 **Spec**: [spec.md](spec.md). Base documental `e2b5840`; producto heredado de `172acc1`.
 
-**Estado**: fases 0/1 de planificación completas y [55 tareas generadas](tasks.md),
-8 completadas. Dirección A — Índigo editorial adoptada en el contrato UI.
+**Estado**: fases 0/1 de planificación completas y [57 tareas generadas](tasks.md),
+57 completadas. Dirección A — Índigo editorial adoptada en el contrato UI.
 Primera referencia de alumno y componentes compartidos implementada y probada:
 [evidencia del incremento visual](evidence/visual-reference.md).
 Checklist de especificación 16/16. El análisis previo se informa en su revisión.
-El checkpoint visual no acredita pulido de las otras pantallas o aceptación de 006.
+El checkpoint visual heredado no acredita por sí solo las otras pantallas.
+La [continuación de `52ed047`](evidence/session-coverage.md) extiende el marco y
+las familias a todos los roles; su aceptación depende de la matriz y las pruebas.
+T038 acredita [82/82 casos de estados/recuperación](evidence/recovery-checkpoint.md);
+T040 acredita [contraste renderizado y 61/61 casos](evidence/contrast.md).
+T042 acredita [estructura programática y 43/43 casos](evidence/accessibility.md)
+el 2026-11-24. T043–T045 acreditan [carreras y checkpoint US4](evidence/us4-checkpoint.md),
+203/203 casos el 2026-11-25. T046 acredita la integración local de CI;
+T047/T048 acreditan [regresión y paridad](evidence/automated.md): 808 E2E,
+1.892 unitarias y 138 comparaciones sin discrepancias. La integración inicial
+salió con código 1; los dos archivos afectados pasaron su verificación completa
+tras las correcciones documentadas. El código de salida inicial no se reescribe.
+T049 prepara el [protocolo y registro por rol](evidence/human-acceptance.md);
+T050/T051 completas por [validación comunicada](evidence/t050-t051-results.json)
+de P06-01 con consentimiento para tres roles, guía previa, NVDA y confirmación
+final con teclado; detalle individual de anuncios no recogido. Móvil físico,
+zoom humano y variantes sin relato conservan sus límites. T052 reconcilia la
+matriz y T053 sincroniza documentos; T054/T055 completan la [aceptación local de 006](evidence/final-acceptance.md).
+005 permanece sin aceptación integral, YouTube real aplazado, 007 separado y
+Cloudflare fuera; sin capacidad/costo/SLA demostrados.
 
 ## Summary
 

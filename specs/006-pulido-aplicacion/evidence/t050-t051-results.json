@@ -1,0 +1,97 @@
+{
+  "tasks": [
+    "T050",
+    "T051"
+  ],
+  "status": "CERRADAS_POR_VALIDACION_DECLARADA_DEL_RESPONSABLE",
+  "date": "2026-11-26",
+  "timezone": "America/Lima",
+  "participant": "P06-01",
+  "participantCount": 1,
+  "consent": "Específico de 006, tres roles, notas anónimas sin grabaciones; recibido por chat",
+  "finalStatement": "cierra t 051 y t050 ya valide todo con teclado",
+  "priorStatements": [
+    "Recorridos principales sin fallos comunicados en alumno, docente y administrador",
+    "Reconocimiento general por NVDA también como visitante",
+    "NVDA identifica correo, contraseña y botón de acceso; rol Alumno y grupo/cupos encontrados"
+  ],
+  "interpretation": "Confirmación final del alcance pendiente de guiones/familias, aceptada por responsable después de comunicarle sus brechas; las filas trazan esa confirmación sin inventar relatos individuales",
+  "method": {
+    "source": "Relato del participante y responsable por chat",
+    "directAgentObservation": false,
+    "directAgentAudio": false,
+    "recordings": false,
+    "priorGuidance": "Guion, teclas, cuentas y destinos explicados; se conserva Con ayuda",
+    "failuresReported": 0,
+    "individualDifficulty": "No desglosada; no se inventa ausencia de dificultad"
+  },
+  "environment": {
+    "device": "Portátil declarado",
+    "os": "Windows 11",
+    "browserDetected": "Chrome 158.0.8127.37",
+    "screenReaderDetected": "NVDA 2026.3.1",
+    "input": "Inicialmente teclado/ratón; validación final declarada con teclado"
+  },
+  "coverage": {
+    "scriptStepsLinkedToFinalConfirmation": 16,
+    "screenReaderFamiliesLinkedToFinalConfirmation": 14,
+    "roles": [
+      "STUDENT",
+      "TEACHER",
+      "ADMIN"
+    ],
+    "visitor": "Audiencia pública; no cuarto rol",
+    "localLinksChecked": 302
+  },
+  "limitations": [
+    "Detalle individual de pronunciación/anuncios/orden/foco no recogido",
+    "Sin observación directa adicional por fila",
+    "Móvil físico y zoom humano 200% no acreditados",
+    "Carga/vacío/error/revocación no descritos individualmente no se dan por observados",
+    "Variantes sin relato específico conservan No observado",
+    "Sin aceptación de señal YouTube, pagos reales, 005/007, despliegue o capacidad/costo/SLA"
+  ],
+  "checks": [
+    {
+      "command": "node ops/specs/update-006-coverage.mjs",
+      "exitCode": 0,
+      "output": "{\"totalTasks\":57,\"completedTasks\":54,\"requirements\":28,\"acceptance\":\"No inferida desde el índice\"}"
+    },
+    {
+      "command": "node ops/specs/check-006-routes.mjs",
+      "exitCode": 0,
+      "output": "{\"patterns\":32,\"documentedVariants\":39,\"roles\":[\"STUDENT\",\"TEACHER\",\"ADMIN\"],\"missingRoutes\":0,\"missingTaskReferences\":0,\"acceptance\":\"El inventario no acredita ejecución de recorridos\"}"
+    },
+    {
+      "command": "node ops/specs/check-006-evidence.mjs",
+      "exitCode": 0,
+      "output": "{\"e2ePassed\":808,\"groups\":15,\"quality\":18,\"integrationOriginalExit\":1,\"integrationInitialFailures\":2,\"verifiedFileCases\":50,\"reviewedSources\":807,\"financialSnapshots\":138,\"unchangedCapacityAndPeriods\":true}"
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "productChecksRerun": false,
+  "progress": {
+    "completed": 54,
+    "total": 57,
+    "open": [
+      "T053",
+      "T054",
+      "T055"
+    ]
+  },
+  "historicalReconciliation": "t052-results.json conserva su estado y hashes anteriores al cierre humano; no se reescribe",
+  "hashes": {
+    "algorithm": "SHA-256 UTF-8 normalized LF",
+    "files": {
+      "tasks.md": "fda4e1211a4a3da81135bf72ccb77cba9b53e2dee3834b8f9690e15b96e52528",
+      "verification.md": "827825aa540230011cb5ab7c1ac4b3277b0aee9673d501c5f5306c35c1cfc336",
+      "evidence/human-acceptance.md": "01b35c23ea2fa4685c76fbd2f2728d05fcc3d0a3c7b83b52d4d12ecce9285b59",
+      "evidence/accessibility.md": "f2cced1703edc77e8b3516c0730ae230f062dbf9296736663aba8723c9a0a9aa",
+      "evidence/session-coverage.md": "307021b46f302ffaa7a0997dce689d42a8ec45a20dc57846684e2a5c76f947b7"
+    }
+  }
+}

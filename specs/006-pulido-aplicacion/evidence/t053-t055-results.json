@@ -1,0 +1,113 @@
+{
+  "tasks": [
+    "T053",
+    "T054",
+    "T055"
+  ],
+  "status": "ACEPTADO_ALCANCE_LOCAL_DE_PULIDO_006",
+  "date": "2026-11-26",
+  "timezone": "America/Lima",
+  "baseline": "52ed047",
+  "scope": "Todas las pantallas y recorridos existentes, acceso/recuperación y tres roles; visitante como audiencia pública",
+  "counts": {
+    "functionalRequirements": 20,
+    "successCriteria": 8,
+    "scenarios": 20,
+    "routePatterns": 32,
+    "documentedVariants": 39,
+    "screenReaderFamilies": 14,
+    "validations": 12,
+    "localLinksChecked": 502
+  },
+  "prerequisites": [
+    "T047 regresión ejecutada con dos incidencias iniciales resueltas y verificadas",
+    "T048 paridad sin diferencias",
+    "T050/T051 cerradas por validación declarada del responsable con teclado/NVDA, guía y límites del relato",
+    "T052 reconciliación formal con métodos separados",
+    "Checklist 16/16"
+  ],
+  "checks": [
+    {
+      "command": "node ops/specs/update-006-coverage.mjs",
+      "exitCode": 0,
+      "output": "{\"totalTasks\":57,\"completedTasks\":57,\"requirements\":28,\"acceptance\":\"No inferida desde el índice\"}"
+    },
+    {
+      "command": "node ops/specs/check-006-routes.mjs",
+      "exitCode": 0,
+      "output": "{\"patterns\":32,\"documentedVariants\":39,\"roles\":[\"STUDENT\",\"TEACHER\",\"ADMIN\"],\"missingRoutes\":0,\"missingTaskReferences\":0,\"acceptance\":\"El inventario no acredita ejecución de recorridos\"}"
+    },
+    {
+      "command": "node ops/specs/check-006-evidence.mjs",
+      "exitCode": 0,
+      "output": "{\"e2ePassed\":808,\"groups\":15,\"quality\":18,\"integrationOriginalExit\":1,\"integrationInitialFailures\":2,\"verifiedFileCases\":50,\"reviewedSources\":807,\"financialSnapshots\":138,\"unchangedCapacityAndPeriods\":true}"
+    },
+    {
+      "command": "node ops/specs/check-006-parity.mjs",
+      "exitCode": 0,
+      "output": "warning: in the working copy of 'apps/api/tests/support/classes.ts', LF will be replaced by CRLF the next time Git touches it\n{\"baseline\":\"52ed047\",\"routePoliciesUnchanged\":true,\"backendProductionChanges\":0,\"backendTestChanges\":3,\"migrationChanges\":0,\"unchangedContracts\":9}"
+    },
+    {
+      "command": "node ops/specs/check-006-ci.mjs",
+      "exitCode": 0,
+      "output": "{\"baseline\":\"52ed047\",\"inheritedGroups\":14,\"currentGroups\":15,\"inheritedCommandsUnchanged\":true,\"polishTypesAndLintIncluded\":true,\"remoteActionsRun\":false}"
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "progress": {
+    "completed": 57,
+    "total": 57,
+    "open": []
+  },
+  "productSuitesRerun": false,
+  "productResults": {
+    "lint": "PASS en T047",
+    "types": "PASS en T047, siete proyectos más prueba de correo",
+    "build": "PASS en T047, advertencia de chunk conservada",
+    "unitTests": 1892,
+    "e2eUniquePassed": 808,
+    "integrationInitial": {
+      "total": 3811,
+      "passed": 3809,
+      "failed": 2,
+      "exitCode": 1
+    },
+    "correctedFilesVerified": [
+      25,
+      25
+    ],
+    "financialCapacityComparisons": 138
+  },
+  "humanMethod": "Relato del participante/responsable con consentimiento específico, una persona/tres roles y guía previa; confirmación de alcance con teclado/NVDA; no escucha/observación directa ni relatos individuales inventados",
+  "limitations": [
+    "Móvil físico/zoom humano no acreditados",
+    "Variantes humanas sin relato específico No observado",
+    "Anuncios/orden/dificultad individual no recogidos",
+    "005 80/86, seis tareas pendientes sin modificar",
+    "YouTube real aplazado, pagos reales no acreditados",
+    "007 sin iniciar; D10/D13 conservados",
+    "Cloudflare fuera; sin capacidad/costo/SLA demostrados",
+    "Sin commit/push/Actions remoto/contratación/publicación"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256 UTF-8 normalized LF",
+    "files": {
+      "spec.md": "12e4f1ce57de0505741ff62f9786e205eac8d208bdd4bc0e3982a9c00e4754de",
+      "plan.md": "a49421f61f37022f73ed10b7573d8150dc42809bc63ff8c832e8e27bc4315340",
+      "quickstart.md": "5f000f662cc666307b1e733d73c6afed25b6919b98932bdfd7d4d934e534f63b",
+      "tasks.md": "92071686569c2b8783c3132b8c7202e142bad7b3daf76cb1085dfdd195e8899d",
+      "verification.md": "c960123ec9bffb607254e166df4b680eefe2d44285af1a2c19eb26fac5d72d51",
+      "route-coverage.md": "07b841e8be65e2f76ff204fb5932b63df3a993fe10f44cbb347912d08e2a5e1e",
+      "evidence/final-acceptance.md": "011a8d4e9979604d4503816e9f7104298f910fada3268c240874aeefa55135c5",
+      "evidence/session-coverage.md": "3e5c4004469ffddccc12fd76f372cb14bbe3907abba8309cf7d6d1ff5f224db6",
+      "evidence/human-acceptance.md": "466357db44a90fc397567cd83bc64261a3be63dae93aa040ed88aa709f9b2003",
+      "evidence/accessibility.md": "06ae9fbec81b5928bbce6b988f4b95e261a18ee31de975ba3a7f35cbabf870ef",
+      "../../docs/planificacion/hoja-ruta-005-007.md": "bd387aec74025a7586de6c89242023de08e4af88712e013bc7c6a53a57f95f7b",
+      "evidence/tasks-coverage.json": "2eac2d14e3b6a21a5c71a71a7b62c47812084e37c38cd89062c16a1ebff7a451"
+    }
+  }
+}

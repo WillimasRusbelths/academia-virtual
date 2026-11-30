@@ -52,18 +52,20 @@ export async function classesFixture() {
       providerScope: 'fixture/provider/merchant/sandbox', providerReference: 'fictional-pending' });
 
     // Direct SQL creates facts, never an alternative implementation of authority.
-    async function seedClass(state: ClassState = 'PREPARED', group = groupId, author = previousTeacher.userId) {
+    async function seedClass(state: ClassState = 'PREPARED', group = groupId, author = previousTeacher.userId, initialAt?: string) {
       const id = randomUUID(), client = await pool.connect();
       try {
         await client.query('BEGIN');
-        await client.query(`WITH instant AS MATERIALIZED (SELECT clock_timestamp() AS at)
+        await client.query(`WITH instant AS MATERIALIZED (SELECT COALESCE($4::timestamptz,clock_timestamp()) AS at)
           INSERT INTO "ClassSession" (id,"groupId",title,"createdBy","updatedBy","createdAt","updatedAt")
-          SELECT $1,$2,'Clase ficticia',$3,$3,instant.at,instant.at FROM instant`, [id, group, author]);
-        if (state === 'LIVE' || state === 'FINISHED') await client.query(`WITH instant AS MATERIALIZED (SELECT clock_timestamp() AS at)
+          SELECT $1,$2,'Clase ficticia',$3,$3,instant.at,instant.at FROM instant`, [id, group, author, initialAt ?? null]);
+        // Synthetic transitions must remain monotonic even if the host wall clock
+        // moves backwards. Keep the real database immutability guard enabled.
+        if (state === 'LIVE' || state === 'FINISHED') await client.query(`WITH instant AS MATERIALIZED (SELECT GREATEST(clock_timestamp(),(SELECT "updatedAt" FROM "ClassSession" WHERE id=$1)) AS at)
           UPDATE "ClassSession" SET state='LIVE',"startedAt"=instant.at,"updatedAt"=instant.at,revision=2 FROM instant WHERE id=$1`, [id]);
-        if (state === 'FINISHED') await client.query(`WITH instant AS MATERIALIZED (SELECT clock_timestamp() AS at)
+        if (state === 'FINISHED') await client.query(`WITH instant AS MATERIALIZED (SELECT GREATEST(clock_timestamp(),(SELECT "updatedAt" FROM "ClassSession" WHERE id=$1)) AS at)
           UPDATE "ClassSession" SET state='FINISHED',"finishedAt"=instant.at,"updatedAt"=instant.at,revision=3 FROM instant WHERE id=$1`, [id]);
-        if (state === 'CANCELLED') await client.query(`WITH instant AS MATERIALIZED (SELECT clock_timestamp() AS at)
+        if (state === 'CANCELLED') await client.query(`WITH instant AS MATERIALIZED (SELECT GREATEST(clock_timestamp(),(SELECT "updatedAt" FROM "ClassSession" WHERE id=$1)) AS at)
           UPDATE "ClassSession" SET state='CANCELLED',"cancelledAt"=instant.at,"updatedAt"=instant.at,revision=2 FROM instant WHERE id=$1`, [id]);
         await client.query('COMMIT'); return { id, groupId: group, authorId: author, state };
       } catch (error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }

@@ -1,3 +1,4 @@
+import { openPrimaryNavigation } from '../support/accessibility';
 import { randomUUID } from 'node:crypto';
 import type { BrowserContext,Page } from '@playwright/test';
 import { test,expect } from '../support/enrollment-admin-fixture';
@@ -27,7 +28,7 @@ test('NM02 matrículas ocultas e históricas conservan detalle y enlazan orden o
 test('NM03 referencias ajenas y desconocidas dan mismo404 y logout no conserva detalles',async({page,context,payment})=>{
   await identity(context,payment.prepared.actors.other.secret);const before=await economicFingerprint(payment.pool);
   for(const id of [payment.orderId,randomUUID()]){const response=await page.request.get('/api/v1/enrollment/orders/'+id);expect(response.status()).toBe(404);expect((await response.json()).error.code).toBe('NOT_FOUND');await page.goto('/mis-ordenes/'+id);await expect(page.getByRole('alert')).toHaveText('Orden o solicitud no encontrada.');await expect(page.getByText('Curso ficticio de reservas',{exact:true})).toHaveCount(0);}
-  await identity(context,payment.prepared.actors.owner.secret);await page.goto('/mis-ordenes/'+payment.orderId);await expect(page.getByText('Curso ficticio de reservas',{exact:true})).toBeVisible();await page.getByRole('link',{name:'Inicio',exact:true}).click();await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();await page.goto('/mis-ordenes/'+payment.orderId);await expect(page).toHaveURL('http://localhost:5173/login');await expect(page.getByText('Curso ficticio de reservas',{exact:true})).toHaveCount(0);
+  await identity(context,payment.prepared.actors.owner.secret);await page.goto('/mis-ordenes/'+payment.orderId);await expect(page.getByText('Curso ficticio de reservas',{exact:true})).toBeVisible();await page.locator('main').getByRole('link',{name:'Inicio',exact:true}).click();await openPrimaryNavigation(page);await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();await page.goto('/mis-ordenes/'+payment.orderId);await expect(page).toHaveURL('http://localhost:5173/login');await expect(page.getByText('Curso ficticio de reservas',{exact:true})).toHaveCount(0);
   expect(await economicFingerprint(payment.pool)).toBe(before);expect(payment.calls).toHaveLength(0);
 });
 test('NM04 reserva bloquea capacidad; descripción y nombre se guardan sin republicar ni reprecificar',async({page,context,payment})=>{

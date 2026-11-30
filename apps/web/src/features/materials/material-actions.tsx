@@ -87,8 +87,8 @@ export function createMaterialActionsController(api:Client,options:Options) {
   };
 }
 export type MaterialActionsController=ReturnType<typeof createMaterialActionsController>;
-export function MaterialActions({controller,onPrepareNew,canEdit=true,canPublish=true,canWithdraw=true,canPrepare=true}:{readonly controller:MaterialActionsController;
-  readonly onPrepareNew:()=>void;readonly canEdit?:boolean;readonly canPublish?:boolean;readonly canWithdraw?:boolean;readonly canPrepare?:boolean}) {
+export function MaterialActions({controller,onPrepareNew,canEdit=true,canPublish=true,canWithdraw=true,canPrepare=true,prepareReady=true}:{readonly controller:MaterialActionsController;
+  readonly onPrepareNew:()=>void;readonly canEdit?:boolean;readonly canPublish?:boolean;readonly canWithdraw?:boolean;readonly canPrepare?:boolean;readonly prepareReady?:boolean}) {
   const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot),[confirmation,setConfirmation]=useState<'withdraw'|'publish'|null>(null);
   const notice=useRef<HTMLDivElement>(null),dialog=useRef<HTMLFieldSetElement>(null),trigger=useRef<HTMLButtonElement|null>(null);
   useEffect(()=>{if(!state.busy)notice.current?.focus();},[state.state,state.busy]);
@@ -126,7 +126,7 @@ export function MaterialActions({controller,onPrepareNew,canEdit=true,canPublish
         <button type="button" onClick={()=>{const action=confirmation;setConfirmation(null);void (action==='withdraw'?controller.confirmWithdraw(true):controller.confirmPublish(true));}}>{confirmation==='withdraw'?'Confirmar retiro':'Confirmar republicación'}</button>{' '}
         <button type="button" onClick={()=>{setConfirmation(null);queueMicrotask(()=>trigger.current?.focus());}}>Cancelar</button>
       </fieldset>}
-      <p>Para cambiar el archivo, prepara un nuevo material y retira el anterior por separado.</p>{canPrepare&&<button type="button" disabled={blocked} onClick={onPrepareNew}>Preparar nuevo material</button>}
+      <p>Para cambiar el archivo, prepara un nuevo material y retira el anterior por separado.</p>{canPrepare&&<button type="button" disabled={blocked||!prepareReady} onClick={onPrepareNew}>Preparar nuevo material</button>}
     </>}
   </section>;
 }

@@ -7,6 +7,8 @@ import { financialFingerprint, seedCommitment } from '../support/enrollment-main
 import { instrumentPool, latch } from '../support/academic-foundation-contract.js';
 import { waitForBlockedBy } from '../support/locks.js';
 import { sessionFixture } from '../support/session-fixture.js';
+import { createReservationDispatcher } from '../../src/modules/enrollment/infrastructure/dispatch.js';
+import { createReservationOfferingParticipant } from '../../src/modules/academic-offering/infrastructure/reservation-participant.js';
 
 function query(name:string,body:(f:ReservationAdmissionFixture)=>Promise<void>,http=false){
   test(name,async()=>{const f=await processingFixture(http);try{await body(f);}finally{await f.close();}},120000);
@@ -50,6 +52,70 @@ query('RQ01 oferta sin compromisos calcula capacidad real y evaluatedAt sin escr
   expect(result.items).toHaveLength(2);expect(result.evaluatedAt).toMatch(exactTime);
   for(const item of result.items)expect(item).toMatchObject({capacity:1,reserved:0,occupied:0,available:1,priceMinor:'12500'});
   expect(await financialFingerprint(f.pool)).toBe(before);
+});
+query('RQ01b ampliar la página no añade un viaje SQL por cada grupo del catálogo',async f=>{
+  const single=instrumentPool(f.pool),multiple=instrumentPool(f.pool);
+  const one=await queriesTarget(f,single.pool).offerings(f.actor,{page:1,pageSize:1});
+  const two=await queriesTarget(f,multiple.pool).offerings(f.actor,{page:1,pageSize:2});
+  expect(one.items).toHaveLength(1);expect(two.items).toHaveLength(2);
+  expect(multiple.statements.length).toBeLessThanOrEqual(single.statements.length);
+  for(const item of two.items)expect(item).toMatchObject({reserved:0,occupied:0,available:1,priceMinor:'12500'});
+});
+query('RQ01c reserva confirmada al esperar curso se observa sin rollback si las raíces no cambian',async f=>{
+  const other=await sessionFixture(f,'STUDENT');await queueRequest(f,[f.groupId],other);
+  const entered=latch(),release=latch(),readerEntered=latch();let writerPid=0;
+  const writerTrace=instrumentPool(f.pool,{before:async(sql,pid)=>{
+    if(sql==='COMMIT'){writerPid=pid;entered.release();await release.promise;}
+  }});
+  const readerTrace=instrumentPool(f.pool,{before:sql=>{
+    if(/AcademicCourse/.test(sql)&&/FOR SHARE/.test(sql))readerEntered.release();
+  }});
+  const dispatcher=createReservationDispatcher(writerTrace.pool,f.authorization,createReservationOfferingParticipant);
+  const writer=observe(dispatcher.dispatchNext(randomUUID()));let reader:ReturnType<typeof observe<Awaited<ReturnType<ReturnType<typeof queriesTarget>['offerings']>>>>|undefined;
+  try{
+    await milestone(entered.promise,writer);
+    reader=observe(queriesTarget(f,readerTrace.pool).offerings(f.actor,page));
+    await milestone(readerEntered.promise,reader);await waitForBlockedBy(f.pool,writerPid);
+    release.release();expect(await unwrap(writer)).toMatchObject({state:'CONFIRMED'});
+    const result=await unwrap(reader);
+    expect(result.items.find(item=>item.groupId===f.groupId)).toMatchObject({reserved:1,occupied:0,available:0});
+    expect(readerTrace.statements.filter(statement=>statement.sql==='ROLLBACK')).toHaveLength(0);
+  }finally{release.release();await writer;await reader;await dispatcher.stop();}
+});
+query('RQ01d lector conserva las raíces hasta publicar inventario coherente',async f=>{
+  const other=await sessionFixture(f,'STUDENT');await queueRequest(f,[f.groupId],other);
+  const entered=latch(),release=latch();let readerPid=0;
+  const trace=instrumentPool(f.pool,{before:async(sql,pid)=>{
+    if(sql.includes('FROM unnest($1::uuid[],$2::uuid[])')){readerPid=pid;entered.release();await release.promise;}
+  }});
+  const dispatcher=createReservationDispatcher(f.pool,f.authorization,createReservationOfferingParticipant);
+  const reader=observe(queriesTarget(f,trace.pool).offerings(f.actor,page));let writer:ReturnType<typeof observe<Awaited<ReturnType<typeof dispatcher.dispatchNext>>>>|undefined;
+  try{
+    await milestone(entered.promise,reader);
+    writer=observe(dispatcher.dispatchNext(randomUUID()));await waitForBlockedBy(f.pool,readerPid);
+    release.release();
+    const before=await unwrap(reader);expect(before.items.find(i=>i.groupId===f.groupId)).toMatchObject({available:1,reserved:0});
+    expect(await unwrap(writer)).toMatchObject({state:'CONFIRMED'});
+    const after=await queriesTarget(f).offerings(f.actor,page);expect(after.items.find(i=>i.groupId===f.groupId)).toMatchObject({available:0,reserved:1});
+  }finally{release.release();await reader;await writer;await dispatcher.stop();}
+});
+query('RQ01e página de un grupo conserva cobertura de una orden con dos cursos',async f=>{
+  await queueRequest(f,[f.groupId,f.otherGroupId]);
+  const dispatcher=createReservationDispatcher(f.pool,f.authorization,createReservationOfferingParticipant);
+  try{expect(await dispatcher.dispatchNext(randomUUID())).toMatchObject({state:'CONFIRMED'});}finally{await dispatcher.stop();}
+  const first=await queriesTarget(f).offerings(f.actor,{page:1,pageSize:1});
+  const outside=first.items[0].groupId===f.groupId?f.otherGroupId:f.groupId;
+  const holder=await f.pool.connect(),entered=latch();
+  const trace=instrumentPool(f.pool,{before:sql=>{if(sql.includes('FROM "AcademicGroup"')&&sql.includes('FOR SHARE'))entered.release();}});
+  let reader:ReturnType<typeof observe<Awaited<ReturnType<ReturnType<typeof queriesTarget>['offerings']>>>>|undefined;
+  try{
+    await holder.query('BEGIN');await holder.query('SELECT id FROM "AcademicGroup" WHERE id=$1 FOR UPDATE',[outside]);
+    const holderPid=(await holder.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;
+    reader=observe(queriesTarget(f,trace.pool).offerings(f.actor,{page:1,pageSize:1}));
+    await milestone(entered.promise,reader);await waitForBlockedBy(f.pool,holderPid);await holder.query('COMMIT');
+    const result=await unwrap(reader);expect(result.items).toHaveLength(1);expect(result.items[0]).toMatchObject({available:0,reserved:1});
+    expect(trace.statements.some(s=>s.sql==='ROLLBACK')).toBe(false);
+  }finally{await holder.query('ROLLBACK');await reader;holder.release();}
 });
 for(const [kind,reserved,occupied]of [['RESERVED',1,0],['ENROLLED',0,1],['EXPIRED',0,0],['DEADLINE_PASSED',0,0],['FINISHED',0,0]] as const){
   query(`RQ02 inventario efectivo ${kind}: no cuenta dos veces ni exige worker`,async f=>{

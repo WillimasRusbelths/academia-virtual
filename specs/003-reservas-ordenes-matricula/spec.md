@@ -1,5 +1,12 @@
 # Feature Specification: reservas, órdenes y matrícula
 
+<!-- capacity-targets-20261127 -->
+> **Aclaración vigente del responsable, 2026-11-27:** objetivo de **2500 usuarios
+> concurrentes en matrícula y 500 en clases**, ambos sin acreditar. Prevalece sobre
+> la interpretación anterior de 2500 activos agregados. La coincidencia de ambas
+> cargas requiere un ensayo conjunto; no se presume aprobada. Los históricos no
+> cambian. [Protocolo inicial de matrícula](../../load-tests/enrollment/README.md).
+
 **Feature Branch**: `feat/003-reservas-ordenes-matricula`
 
 **Created**: 2026-10-30, America/Lima.

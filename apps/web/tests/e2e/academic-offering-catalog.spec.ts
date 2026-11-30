@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from '../support/academic-offering-fixture';
-import { activate, accessibleErrors, controlsAccessible, pageFits } from '../support/accessibility';
+import { activate, accessibleErrors, controlsAccessible, openPrimaryNavigation, pageFits } from '../support/accessibility';
 import type { AcademicOfferingDataset } from '../../../api/tests/support/academic-offering.js';
 import { academicCatalogSeed } from '../../../api/tests/support/academic-catalog.js';
 import { academicFingerprint, preparationSeed } from '../../../api/tests/support/academic-preparation.js';
@@ -10,10 +10,13 @@ async function login(page: Page, data: AcademicOfferingDataset, role: 'ADMIN'|'S
   await page.context().addCookies([{ name: 'av_session_dev', value: data.account(role).sessions[0].secret,
     url: 'http://localhost:5173', httpOnly: true, sameSite: 'Lax' }]);
   expect((await page.request.get('/api/v1/me')).status()).toBe(200);
-  await page.goto('/inicio'); await expect(page.getByText(data.account(role).name, { exact: true })).toBeVisible();
+  await page.goto('/inicio'); await openPrimaryNavigation(page);
+  await expect(page.locator('.av-identity').getByText(data.account(role).name, { exact: true })).toBeVisible();
 }
 async function catalog(page: Page) {
-  const link = page.getByRole('link', { name: /^(consultar )?oferta$/i });
+  await openPrimaryNavigation(page);
+  const link = page.getByRole('navigation', { name: 'Navegación principal', exact: true })
+    .getByRole('link', { name: 'Explorar oferta', exact: true });
   expect(await link.count(), 'T041 pendiente: enlace a catálogo ausente tras identidad válida').toBe(1);
   await activate(page, link); await expect(page).toHaveURL(/\/oferta$/);
   await expect(page.getByText('Ocupación y disponibilidad no calculadas', { exact: true })).toBeVisible();
@@ -82,7 +85,7 @@ test('B03 US2.3/4 compara dos grupos, datos completos, capacidad máxima y priva
   await expect(page.locator('main')).not.toContainText(/45 cupos disponibles|0 inscritos|agotado|Motivo ficticio privado/i);
   await expect(page.getByRole('button', { name: /comprar|reservar|matricular|pagar/i })).toHaveCount(0);
   // 003 incorpora navegación a reservas; consultar oferta sigue sin reservar o cobrar.
-  const reservationLinks = page.getByRole('link', { name: /comprar|reservar|matricular|pagar/i });
+  const reservationLinks = page.getByRole('main').getByRole('link', { name: /comprar|reservar|matricular|pagar/i });
   await expect(reservationLinks).toHaveCount(1);
   await expect(reservationLinks).toHaveAccessibleName('Reservar cursos');
   await expect(reservationLinks).toHaveAttribute('href', '/reservar');

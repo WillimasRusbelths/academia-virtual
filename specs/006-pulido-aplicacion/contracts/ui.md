@@ -7,14 +7,23 @@ Aplicar a los 32 patrones y variantes del [inventario](../evidence/panel-review.
 
 La referencia aportada por el responsable define una barra lateral azul casi
 negra, superficie clara fría, tipografía editorial de títulos contundentes,
-acción índigo, listas con separadores y esquinas suaves. Se aplica primero al
-alumno y a los componentes compartidos; ese panel será la referencia para los
-otros roles y pantallas, cuya adaptación continúa pendiente.
+acción índigo, listas con separadores y esquinas suaves. Índigo editorial cubre
+**todas las pantallas y recorridos existentes**, incluidos inicio de sesión,
+registro, verificación de correo, establecimiento de contraseña, recuperación y
+restablecimiento de acceso, perfil y las vistas de alumno, docente y administrador.
+Estos son todos los roles existentes. El panel de alumno y los componentes
+compartidos de `52ed047` son avance y referencia reutilizable, no un límite del
+alcance. El [inventario de rutas y tareas](../route-coverage.md) precisa los destinos.
 
 Tokens en `shared/ui/tokens.css`: texto #161627, secundario #626278, fondo
 #f5f5fa, superficie #ffffff, línea #dddde9, índigo #4643bd, lateral #121321,
 lavanda #eeedff. La navegación activa usa #5250ce; estados semánticos llevan
 texto además de color. Fuente local Segoe UI/system-ui, sin descargas externas.
+El foco sobre encabezado público, lateral y barra móvil usa
+`--av-focus-on-dark: #c5c3ff`; los controles del contenido conservan su foco
+índigo. El salto al contenido conserva un contorno de tres píxeles dentro de su
+superficie blanca (`outline-offset: -5px`); el offset de los demás controles se
+mantiene. [Medición renderizada](../evidence/contrast.md).
 Radios 8–14 px, espaciado en múltiplos de 8 px y títulos con interlínea compacta.
 
 La ilustración de escalones de vidrio es SVG decorativo, sin información ni
@@ -94,6 +103,10 @@ no lanza otro efecto que robe foco. Consulta de sección conserva el control út
 o mueve a su aviso solo cuando sea necesario. Chat entrante no desplaza el foco;
 no anunciar repetidamente todo el historial. Errores de formulario mantienen
 labels, relación de campo/instrucción/error y la entrada corregible permitida.
+
+[T042](../evidence/accessibility.md) verifica estructura, labels, avisos y orden
+programáticos en DOM/árbol calculado de Chromium: 43/43 casos y 432 inspecciones,
+2026-11-24. Esta evidencia no equivale al recorrido con lector real de T051.
 
 ## Regresión funcional obligatoria
 

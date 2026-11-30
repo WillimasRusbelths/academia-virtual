@@ -1,3 +1,4 @@
+import { Page as ContentPage } from '../../shared/ui/page';
 import { useEffect,useMemo,useSyncExternalStore } from 'react';
 import type { StudentClassesApi,StudentClassGroup,StudentClass,Page } from './api';
 import { Classroom,createStudentReadController,StudentReadNotice,studentClassLabels } from './classroom';
@@ -13,7 +14,7 @@ function StudentClassList({api,groupId}:{readonly api:StudentClassesApi;readonly
   const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot);
   useEffect(()=>{void controller.load(1);return()=>controller.dispose();},[controller]);
   const value=state.value,page=value?.groups??value?.sessions;
-  return <main className="classes-page"><h1>Mis clases</h1><nav aria-label="Navegación de clases"><a href="/inicio">Inicio</a> · <a href="/mis-matriculas">Mis matrículas</a>{groupId&&<> · <a href="/clases">Todos mis grupos</a></>}</nav>
+  return <ContentPage className="classes-page" title="Mis clases"><nav aria-label="Navegación de clases"><a href="/inicio">Inicio</a> · <a href="/mis-matriculas">Mis matrículas</a>{groupId&&<> · <a href="/clases">Todos mis grupos</a></>}</nav>
     <StudentReadNotice phase={state.phase}/>
     <button type="button" disabled={state.phase==='LOADING'||state.phase==='DENIED'} onClick={()=>void controller.load()}>Consultar clases</button>
     {value?.group&&<><h2>{value.group.courseName}</h2><p>{value.group.name}</p></>}
@@ -24,5 +25,5 @@ function StudentClassList({api,groupId}:{readonly api:StudentClassesApi;readonly
       <button type="button" disabled={page.page<=1} onClick={()=>void controller.load(page.page-1)}>Anterior</button>{' '}
       <button type="button" disabled={page.page*page.pageSize>=page.total} onClick={()=>void controller.load(page.page+1)}>Siguiente</button>
     </nav>}
-  </main>;
+  </ContentPage>;
 }

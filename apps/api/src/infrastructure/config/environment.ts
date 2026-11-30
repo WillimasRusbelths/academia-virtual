@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { isIP } from 'node:net';
 import path from 'node:path';
 import { parseEnv } from 'node:util';
+import { loadMercadoPagoSandbox } from './mercadopago.js';
+import type { MercadoPagoSandboxConfiguration } from './mercadopago.js';
 
 export type AppEnvironment = 'development' | 'test' | 'demo' | 'production';
 
@@ -13,6 +15,7 @@ export class ConfigurationError extends Error {
 }
 
 export interface Environment {
+  readonly mercadoPagoSandbox?:MercadoPagoSandboxConfiguration;
   readonly appEnv: AppEnvironment;
   readonly appOrigin: string;
   readonly databaseUrl: string;
@@ -152,12 +155,14 @@ export function loadEnvironment(input: NodeJS.ProcessEnv = process.env, root = r
   if (!local && !proxy) throw new ConfigurationError('TRUSTED_PROXY');
   const mailKeyId = required(values, 'MAIL_KEY_ID');
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(mailKeyId)) throw new ConfigurationError('MAIL_KEY_ID');
+  const mercadoPagoSandbox=loadMercadoPagoSandbox(mode,values,root);
   return Object.freeze({ appEnv: mode, appOrigin, databaseUrl: database.toString(), migrationUrl: migration.toString(),
     databaseSchema: database.searchParams.get('schema') ?? 'public', databaseTls: !local,
     poolMax: integer(values.DB_POOL_MAX ?? '10', 'DB_POOL_MAX', 1, 100), mailMode: mailMode as 'capture' | 'smtp',
     smtp: Object.freeze({ host, port, secure, requireTls, user: values.SMTP_USER || undefined,
       password: values.SMTP_PASSWORD || undefined, from }), mailPayloadKey, rateHmacKey, mailKeyId,
     trustedProxy: proxy || false,
+    ...(mercadoPagoSandbox?{mercadoPagoSandbox}:{}),
     classes:Object.freeze({
       socketLimit:integer(values.CLASSES_SOCKET_LIMIT??'3000','CLASSES_SOCKET_LIMIT',1,3000),
       actorSocketLimit:integer(values.CLASSES_ACTOR_SOCKET_LIMIT??'4','CLASSES_ACTOR_SOCKET_LIMIT',1,4),

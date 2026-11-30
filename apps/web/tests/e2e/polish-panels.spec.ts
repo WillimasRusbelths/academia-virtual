@@ -39,7 +39,7 @@ test('carga/error local y recuperación manual; vacío real de otro titular',asy
   await page.route('**/api/v1/enrollment/orders?*',async route=>{await held;await route.continue();});
   await page.reload();await expect(page.getByText('Cargando mis matrículas…',{exact:true})).toBeVisible();await expect(page.getByText('Cargando mis órdenes…',{exact:true})).toBeVisible();await fits(page);await capture(page,'carga');
   release();await page.unrouteAll({behavior:'wait'});await expect(page.locator('.av-study-row')).toHaveCount(5);
-  let calls=0;await page.route('**/api/v1/enrollment/orders?*',async route=>{calls++;await route.fulfill({status:503,json:{code:'TEMPORARILY_UNAVAILABLE',message:'Servicio temporalmente no disponible.'}});});
+  let calls=0;await page.route('**/api/v1/enrollment/orders?*',async route=>{calls++;await route.fulfill({status:503,json:{error:{code:'TEMPORARILY_UNAVAILABLE',message:'Servicio temporalmente no disponible.'}}});});
   await page.reload();await expect(page.getByRole('button',{name:'Reintentar mis órdenes'})).toBeVisible();await expect(page.locator('.av-study-row')).toHaveCount(5);expect(calls).toBe(1);await fits(page);await capture(page,'error');
   await page.unrouteAll();await page.getByRole('button',{name:'Reintentar mis órdenes'}).click();await expect(page.locator('.av-order-row')).toHaveCount(5);
   await context.clearCookies();await context.addCookies([{name:f.cookieName,value:f.unEnrolledStudent.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
@@ -49,7 +49,7 @@ test('login real, logout fallido retira ambas secciones; recuperación confirmad
   await page.goto('/login');await page.getByLabel('Correo',{exact:true}).fill(f.login.studentEmail);await page.getByLabel('Contraseña',{exact:true}).fill(f.login.password);
   await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click();await expect(page.locator('.av-study-row')).toHaveCount(5);
   let calls=0;page.on('request',request=>{if(request.url().includes('/api/v1/enrollment/'))calls++;});
-  await page.route('**/api/v1/auth/logout',route=>route.fulfill({status:503,json:{code:'TEMPORARILY_UNAVAILABLE',message:'Servicio temporalmente no disponible.'}}));
+  await page.route('**/api/v1/auth/logout',route=>route.fulfill({status:503,json:{error:{code:'TEMPORARILY_UNAVAILABLE',message:'Servicio temporalmente no disponible.'}}}));
   if(page.viewportSize()!.width<960)await page.getByRole('button',{name:'Menú',exact:true}).click();
   await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();await expect(page.getByRole('heading',{name:'Acceso',exact:true})).toBeVisible();
   await expect(page.locator('.av-study-row')).toHaveCount(0);await expect(page.locator('.av-order-row')).toHaveCount(0);expect(calls).toBe(0);

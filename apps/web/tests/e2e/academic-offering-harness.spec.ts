@@ -10,7 +10,7 @@ test('harness inicia API real, web loopback y sesión ficticia con teclado', asy
   const body = await response.json();
   expect(body.data.id === account.id).toBe(true);
   await page.goto('/perfil');
-  await expect(page.getByText(account.name, { exact: true })).toBeVisible();
+  await expect(page.getByRole('main').getByText(account.name, { exact: true })).toBeVisible();
   await page.keyboard.press('Tab');
   expect(await page.evaluate(() => document.activeElement?.tagName !== 'BODY')).toBe(true);
   // Limitar este smoke al harness: todavía no hay rutas ni datos de oferta académica.

@@ -28,7 +28,7 @@ for (const size of [{width:360,height:800},{width:1366,height:768}]) {
     await page.getByLabel('Contraseña').fill('dato-sintetico-solo-en-memoria');
     expect(await page.evaluate(() => document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
     expect(await page.evaluate(() => localStorage.length+sessionStorage.length)).toBe(0);
-    await page.reload();await expect(page.getByRole('heading',{name:'Academia virtual'})).toBeVisible();
+    await page.reload();await expect(page.getByRole('heading',{name:'Tu siguiente paso empieza aquí',exact:true})).toBeVisible();
     expect(await page.evaluate(() => document.querySelector('input[type="password"]')===null)).toBe(true);
   });
 }
@@ -60,5 +60,5 @@ test('router conectado responde a navegación y al botón atrás sin guardar for
   });
   await expect(page.getByRole('heading',{name:'Página no disponible'})).toBeVisible();
   expect(await page.evaluate(() => history.state)).toBeNull();
-  await page.goBack();await expect(page.getByRole('heading',{name:'Academia virtual'})).toBeVisible();
+  await page.goBack();await expect(page.getByRole('heading',{name:'Tu siguiente paso empieza aquí',exact:true})).toBeVisible();
 });

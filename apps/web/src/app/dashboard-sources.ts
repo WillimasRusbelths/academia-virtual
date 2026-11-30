@@ -3,9 +3,17 @@ import { ApiFailure } from '../shared/api-client';
 import type { PagePreview,StudentOrder,StudentSources,Study } from '../features/dashboard/types';
 import { materialsGroupHref } from './materials-routes';
 import { classesGroupHref } from './classes-routes';
+import type { academicOfferingApi } from '../features/academic-offering/api';
+import type { TeacherSources } from '../features/dashboard/types';
 function firstPreview<T>(page:Page<T>):Page<T>{
   if(page.page!==1||page.pageSize!==5||page.items.length>5)throw new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','No se pudo consultar esta vista. Puedes reintentar manualmente.');
   return page;
+}
+export function teacherSources(api:Pick<ReturnType<typeof academicOfferingApi>,'teachingGroups'>):TeacherSources{
+  return {async groups(scope){
+    const page=firstPreview(await api.teachingGroups({page:1,pageSize:5},scope.signal));
+    return {page:1,pageSize:5,total:page.total,destination:'/mis-grupos',items:page.items.map(group=>({id:group.id,courseName:group.course.name,name:group.name,state:group.state,periodStart:group.periodStart,periodEnd:group.periodEnd,capacity:group.capacity,schedule:group.schedule,href:'/mis-grupos/'+group.id,materialsHref:materialsGroupHref(group.id),classesHref:classesGroupHref(group.id)}))};
+  }};
 }
 export function studentSources(api:Pick<EnrollmentApi,'enrollments'|'orders'>):StudentSources{
   return {

@@ -1,5 +1,26 @@
 # Diseño interno de módulos
 
+<!-- sprint2-current -->
+## Implementación vigente · 2026-11-27
+
+Los nueve módulos actuales son identity, users, authorization, academic-offering,
+enrollment, materials, classes, mail y audit. Entradas, aplicación, dominio,
+infraestructura y contratos públicos se separan según responsabilidad.
+`enrollment` reúne reservas/órdenes/pagos/matrícula; `classes` incluye chat.
+
+Los protocolos transaccionales compartidos coordinan autorización, bloqueos y
+reglas entre capacidades sin convertir el dominio en un cliente HTTP o Prisma.
+La raíz de composición conecta adaptadores; React consume transportes, no almacenes.
+La [arquitectura vigente](../../02-arquitectura-software/implementacion-sprint2.md)
+incluye el árbol y un recorrido real de login con enlaces a fuentes.
+
+Las especificaciones 001–006 contienen criterios de aceptación, tareas y resultados
+por alcance; la [matriz](../../sprint-2/matriz-validacion.md) evita confundir
+implementación con validación integral. El detalle siguiente es histórico.
+
+<details>
+<summary>Referencia histórica de diseño y estados anteriores</summary>
+
 > Requisitos vigentes al 2026-10-23: ≥15 000 cuentas; objetivo 2500 activos sin demostrar;
 > reserva confirmada de 24 h. Véase [planificación vigente](../../planificacion/reservas-capacidad.md).
 > Estados/figuras de implementaciones anteriores y el protocolo T103 de 1000 se conservan
@@ -218,3 +239,5 @@ No se atribuyen clases, métodos, tablas académicas ni integración implementad
 | Correo, auditoría, bootstrap y flujos | [T024](../../../specs/001-identidad-acceso-roles/evidence/adaptadores-correo.md), [T025–T026](../../../specs/001-identidad-acceso-roles/evidence/entregas-persistidas.md), [T027](../../../specs/001-identidad-acceso-roles/evidence/auditoria-privacidad.md), [US2](../../../specs/001-identidad-acceso-roles/evidence/us2.md) y [US6](../../../specs/001-identidad-acceso-roles/evidence/us6.md) | Checkpoints comprobados; administración, recuperación y verificaciones finales pendientes |
 
 Los informes conservan los resultados de sus ejecuciones. Esta documentación no registra una nueva ejecución de pruebas ni cierra criterios funcionales adicionales. La [estrategia de verificación](../../../specs/001-identidad-acceso-roles/verification.md) mantiene los V, carga y aceptación por completar conforme se integren las historias.
+
+</details>

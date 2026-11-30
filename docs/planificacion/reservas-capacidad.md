@@ -1,5 +1,12 @@
 # Planificación vigente: reservas, matrícula y capacidad
 
+<!-- capacity-targets-20261127 -->
+> **Aclaración vigente del responsable, 2026-11-27:** objetivo de **2500 usuarios
+> concurrentes en matrícula y 500 en clases**, ambos sin acreditar. Prevalece sobre
+> la interpretación anterior de 2500 activos agregados. La coincidencia de ambas
+> cargas requiere un ensayo conjunto; no se presume aprobada. Los históricos no
+> cambian. [Protocolo inicial de matrícula](../../load-tests/enrollment/README.md).
+
 Actualización confirmada por el responsable: **2026-10-23**, America/Lima.
 Rama documental: `docs/planificacion-reservas-capacidad`, desde `eafae88` de
 `feat/002-oferta-academica`, sin cambios pendientes iniciales. No es un nuevo spec
@@ -11,7 +18,7 @@ de implementación. [Tareas futuras](tasks.md), [alcance](../alcance-mvp.md),
 | ID | Requisito | Comprobación futura; estado actual |
 | --- | --- | --- |
 | RC-01 | Al menos **15 000 cuentas registradas** | Población persistida, tamaño/índices y operaciones verificadas con datos ficticios; no significa sesiones abiertas. No se generan esas cuentas en este bloque. |
-| RC-02 | Objetivo de **2500 usuarios concurrentes activos** | Definir ventana de actividad y mezcla de recorridos con D10; medir usuarios distintos realmente activos. Sin evidencia de cumplimiento. |
+| RC-02 | Objetivos de **2500 usuarios concurrentes en matrícula y 500 en clases** | Definir ventana de actividad y mezcla de recorridos con D10; medir usuarios distintos realmente activos. Sin evidencia de cumplimiento. |
 | RC-03 | El alumno reserva un cupo antes de pagar | Confirmación atómica de reserva por servidor; un intento, una selección en UI o una petición en cola no constituye reserva confirmada. Aún sin implementar. |
 | RC-04 | Reserva de **24 horas exactas** desde su confirmación por servidor | Persistir confirmedAt y expiresAt=confirmedAt+86 400 segundos, instantes UTC; no desde apertura de pantalla, clic, creación previa de orden o llegada a una cola. No se reinicia al reintentar, reconectar o reiniciar el servicio. |
 | RC-05 | El pago verificado confirma matrícula | Validar proveedor, orden, importe/moneda e identidad del pago; transición idempotente. Pantalla de éxito no basta. RA-03 fija verificación terminada antes de vencer; al vencer/después, incidencia RA-04 sin matrícula. |

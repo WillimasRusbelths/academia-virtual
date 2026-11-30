@@ -30,6 +30,7 @@ export class TransportFailure extends Error {
 }
 
 export interface HttpRequest {
+  path?: string;
   url?: string;
   originalUrl?: string;
   headers: Record<string, string | string[] | undefined>;

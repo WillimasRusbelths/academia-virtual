@@ -10,13 +10,17 @@ export async function keyboardTo(page:Page,target:Locator){
         const style=getComputedStyle(element);const box=element.getBoundingClientRect();
         const outline=style.outlineStyle!=='none'&&parseFloat(style.outlineWidth)>0&&style.outlineColor!=='transparent'&&style.outlineColor!=='rgba(0, 0, 0, 0)';
         return {focusVisible:element.matches(':focus-visible'),painted:outline||style.boxShadow!=='none',
-          left:box.left,right:box.right,top:box.top,bottom:box.bottom,width:innerWidth,height:innerHeight,tag:element.tagName};
+          left:box.left,right:box.right,top:box.top,bottom:box.bottom,controlHeight:box.height,width:innerWidth,height:innerHeight,tag:element.tagName};
       });
       // Chromium desplaza en píxeles enteros; DOMRect conserva fracciones subpíxel.
       // Comparar en esa misma unidad evita declarar inaccesible un foco visible por 0,34 px.
+      // At 200% a wrapped link can exceed the viewport height. Vertical scrolling
+      // remains available: require a visible operable portion, not an impossible
+      // whole-element fit. Horizontal clipping remains a failure.
+      const visibleHeight=Math.min(focus.bottom,focus.height)-Math.max(focus.top,0);
       const visible=focus.focusVisible&&focus.painted&&Math.ceil(focus.left)>=0&&Math.floor(focus.right)<=focus.width&&
-        Math.ceil(focus.top)>=0&&Math.floor(focus.bottom)<=focus.height;
-      expect(visible,'US3_PENDING_FOCUS: foco de teclado visible y dentro de la pantalla '+JSON.stringify(focus)).toBe(true);return;
+        Math.ceil(visibleHeight)>=Math.min(44,Math.floor(focus.controlHeight));
+      expect(visible,'US3_PENDING_FOCUS: foco de teclado visible y área operable en pantalla '+JSON.stringify(focus)).toBe(true);return;
     }
     await page.keyboard.press('Tab');
   }
@@ -33,9 +37,14 @@ export async function activate(page:Page,target:Locator){
 }
 /** Inicio móvil 006: abrir la navegación explícitamente, también con teclado. */
 export async function openPrimaryNavigation(page:Page){
-  await expect(page.getByRole('heading',{level:1})).toHaveText(/^(?:Inicio|Mis estudios)$/);
-  const menu=page.getByRole('button',{name:'Menú',exact:true});
-  if(await menu.isVisible())await activate(page,menu);
+  await expect(page.locator('.av-app')).toBeVisible();
+  if(new URL(page.url()).pathname==='/inicio')await expect(page.getByRole('heading',{level:1})).toHaveText(/^(?:Mis estudios|Mi enseñanza|Administración)$/);
+  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+  const menu=page.locator('button[aria-controls="av-sidebar"]');
+  if(await menu.isVisible()){
+    if(await menu.getAttribute('aria-expanded')!=='true')await activate(page,menu);
+    await expect(menu).toHaveAttribute('aria-expanded','true');
+  }
 }
 export async function typeField(page:Page,target:Locator,value:string){
   await keyboardTo(page,target);

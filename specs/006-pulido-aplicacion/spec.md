@@ -5,9 +5,25 @@
 **Created**: 2026-11-23, America/Lima.
 
 **Status**: Especificación, [planificación](plan.md) y [tareas](tasks.md) documentadas,
-8/55 completadas. Primera referencia visual de alumno implementada y comprobada
-con datos ficticios; [resultado y límites](evidence/visual-reference.md).
-Sin aceptación integral de US1/006; otras pantallas/roles aún por adaptar.
+57/57 completadas. Referencia visual de alumno heredada de `52ed047` y extensión
+en esta sesión a acceso/recuperación y destinos de los tres roles. Inventario
+reconciliado; [avance, pruebas y límites](evidence/session-coverage.md).
+T040 acredita [contraste renderizado y 61/61 casos](evidence/contrast.md).
+T042 acredita [estructura programática y 43/43 casos](evidence/accessibility.md)
+el 2026-11-24. T043–T045 acreditan [203/203 casos y checkpoint US4](evidence/us4-checkpoint.md)
+el 2026-11-25. T046 acredita la integración local de CI; T047/T048 acreditan
+[regresión con incidencias resueltas y paridad](evidence/automated.md): 808 E2E,
+1.892 unitarias y 138 comparaciones sin discrepancias. El código 1 de integración
+inicial se conserva junto a las verificaciones completas posteriores.
+T049 acredita el [protocolo humano preparado](evidence/human-acceptance.md).
+T050/T051 completas por [validación declarada del responsable](evidence/t050-t051-results.json):
+P06-01 consintió los tres roles, comunicó recorridos sin fallos, reconocimiento
+con NVDA y validación final con teclado. Guía previa y límites del relato agregado
+conservados; no se inventan anuncios individuales ni observación directa del agente.
+T052 reconcilia requisitos/escenarios/rutas/familias; T053 sincroniza documentos.
+T054/T055 completan la [aceptación local de 006](evidence/final-acceptance.md), con sus límites. Móvil físico,
+zoom humano, variantes sin relato y proveedores externos no acreditados por este ensayo.
+El cierre de 006 no acepta el MVP integral, 005/007 ni operación pública.
 
 **Input**: «entonces creesmo ese sigueinte spec», sobre 006: revisar paneles por
 rol contra datos/permisos/operaciones existentes y pulir también las pantallas
@@ -183,7 +199,7 @@ visitante; distinguir automatización, emulación y observación humana.
   no deducir totales de una página ni anunciar datos anteriores como recién confirmados.
 - **FR-006**: Clases DEBEN enlazarse con estados reales preparada/en vivo/finalizada
   y permiso actual. No calcular «próxima clase» desde horario de grupo ni ofrecer sesiones inexistentes.
-- **FR-007**: El pulido DEBE abarcar todas las familias inventariadas: entrada pública,
+- **FR-007**: Índigo editorial DEBE cubrir todas las pantallas y recorridos existentes, incluidos inicio de sesión, recuperación de acceso y las vistas de todos los roles (alumno, docente y administrador). El pulido DEBE abarcar todas las familias inventariadas: entrada pública,
   identidad/perfil/cuentas, oferta/grupos, reservas/órdenes/matrículas, gestión
   administrativa, materiales y clases/chat/moderación/video propio.
 - **FR-008**: Navegación, títulos, etiquetas, tipografía, espaciado, controles y

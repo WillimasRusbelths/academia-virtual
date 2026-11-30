@@ -2,7 +2,7 @@ import type { BrowserContext, Page } from '@playwright/test';
 import type { AcademicOfferingDataset } from '../../../api/tests/support/academic-offering.js';
 import { academicFingerprint, preparationSeed } from '../../../api/tests/support/academic-preparation.js';
 import { test, expect } from '../support/academic-offering-fixture';
-import { activate, typeField, accessibleErrors, controlsAccessible, pageFits } from '../support/accessibility';
+import { activate, typeField, accessibleErrors, controlsAccessible, openPrimaryNavigation, pageFits } from '../support/accessibility';
 
 // Enlaces/labels accesibles del recorrido previsto; sin UI sustituta ni respuestas API simuladas.
 async function session(page: Page, context: BrowserContext, offering: AcademicOfferingDataset) {
@@ -11,12 +11,14 @@ async function session(page: Page, context: BrowserContext, offering: AcademicOf
     url: 'http://localhost:5173', httpOnly: true, sameSite: 'Lax' }]);
   const response = await page.request.get('/api/v1/me'); expect(response.status()).toBe(200);
   expect((await response.json()).data.id).toBe(account.id);
-  await page.goto('/inicio'); await expect(page.getByText(account.name, { exact: true })).toBeVisible();
+  await page.goto('/inicio'); await openPrimaryNavigation(page);
+  await expect(page.locator('.av-identity').getByText(account.name, { exact: true })).toBeVisible();
 }
 async function openOffering(page: Page) {
-  const link = page.getByRole('link', { name: 'Gestionar oferta', exact: true });
+  const link = page.getByRole('navigation', { name: 'Navegación principal', exact: true })
+    .getByRole('link', { name: 'Oferta académica', exact: true });
   // Gate por caso tras render de identidad: fallo académico explícito, no timeout de fixture.
-  expect(await link.count(), 'T029 pendiente: enlace Gestionar oferta ausente').toBe(1);
+  expect(await link.count(), 'T029 pendiente: enlace Oferta académica ausente').toBe(1);
   await activate(page, link); await expect(page).toHaveURL(/\/admin\/oferta$/);
 }
 async function groupPage(page: Page, id: string) {

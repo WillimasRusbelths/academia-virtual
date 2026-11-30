@@ -1,7 +1,22 @@
-# 006 — Guía de ejecución y validación futura
+# 006 — Guía de ejecución y validación
 
-2026-11-23. **EJECUCIÓN PARCIAL: primer panel visual de alumno**; el protocolo
-completo de 006 continúa pendiente. [Resultado y límites](evidence/visual-reference.md).
+2026-11-26. **Implementación y regresión de todas las familias** desde
+`52ed047`; 57/57 tareas acreditadas. [Resultado y límites](evidence/session-coverage.md).
+T038: [82/82 casos, recuperación y alcance](evidence/recovery-checkpoint.md).
+T040: [61/61 casos y contraste renderizado](evidence/contrast.md).
+T042: [43/43 casos de estructura programática](evidence/accessibility.md), 2026-11-24.
+T043–T045: [203/203 casos y checkpoint US4](evidence/us4-checkpoint.md), 2026-11-25.
+T046 acredita la integración local de CI; T047/T048 tienen [evidencia](evidence/automated.md):
+808 E2E, 1.892 unitarias y paridad de 138 casos. Integración inicial código 1 con
+dos fallos; verificaciones completas posteriores 25/25 + 25/25, sin sumarlas.
+T049 deja preparado el [protocolo humano](evidence/human-acceptance.md), con
+consentimiento específico de P06-01 para tres roles. T050/T051 completas por
+[validación declarada con teclado/NVDA](evidence/t050-t051-results.json), con guía
+previa y sin observación directa del agente ni anuncios individuales inventados.
+T052 reconcilia la matriz; T053 sincroniza documentos. T054/T055 completan la
+[aceptación local de 006](evidence/final-acceptance.md), sin aceptar MVP integral ni operación pública. Móvil físico, zoom humano y variantes sin relato no acreditados;
+005 sin aceptación integral, ensayo YouTube final aplazado, 007 separado y
+Cloudflare fuera. Sin capacidad/costo/SLA demostrados.
 Diseño en [plan](plan.md),
 [UI](contracts/ui.md) e [integración](contracts/integration.md). Las [tareas](tasks.md)
 ya están generadas; análisis documental previo realizado. No ejecutar esta guía
@@ -41,14 +56,17 @@ Comandos existentes, a ejecutar **después de implementar** dentro del harness:
 ```powershell
 docker @composeArgs exec -T api npm run lint
 docker @composeArgs exec -T api npm run build
-docker @composeArgs exec -T api npm run test:unit
+docker @composeArgs exec -T api npm run test:unit --workspaces -- --maxWorkers=1 --testTimeout=120000
+docker @composeArgs exec -T api npm exec --workspace apps/api -- tsc -p tsconfig.enrollment.json
+docker @composeArgs exec -T api npm exec --workspace apps/api -- tsc -p tsconfig.materials.json
 docker @composeArgs exec -T api npm run typecheck:enrollment --workspace @academia/web
 docker @composeArgs exec -T api npm run typecheck:materials --workspace @academia/web
 docker @composeArgs exec -T api npm run typecheck:classes --workspace @academia/web
+docker @composeArgs exec -T api npm run typecheck:polish --workspace @academia/web
 docker @composeArgs exec -T api npm run typecheck:classes --workspace @academia/api
 docker @composeArgs exec -T api npm run probe:generate
 docker @composeArgs exec -T api npm run db:generate
-docker @composeArgs exec -T api npm run test:integration --workspace @academia/api -- --maxWorkers=1
+docker @composeArgs exec -T api npm run test:integration --workspace @academia/api -- --maxWorkers=1 --testTimeout=120000
 docker @composeArgs exec -T api npm run test:crypto-mail
 docker @composeArgs --profile tests build browser-tests
 ```
@@ -58,10 +76,12 @@ Ejecutar los 14 grupos E2E y sus configuraciones de
 invocación genérica que mezcle fixtures o excluya historias. Añadir el grupo
 de pulido sin quitar ninguno de esos grupos. La configuración
 `apps/web/playwright.polish.config.ts` ya existe y está incluida en tipos mediante
-`tsconfig.polish.json`; su integración completa con CI sigue pendiente:
+`tsconfig.polish.json`; los scripts y pasos de CI ya están configurados localmente.
+No se ejecutó Actions remoto. El registro local de T047 conserva ejecución,
+fallos originales y verificaciones de correcciones; para repetir pulido:
 
 ```powershell
-# Panel actual: pruebas acotadas del alumno, no la aceptación completa:
+# Pulido: rutas públicas y los tres roles, no la aceptación humana/integral:
 docker @composeArgs run --rm --no-deps browser-tests npm run test:e2e --workspace @academia/web -- --config playwright.polish.config.ts --workers=1 --retries=0
 ```
 

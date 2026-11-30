@@ -28,6 +28,7 @@ export function EnrollmentsPage({state,actions,materialsHref,classesHref}:{state
   const page=state.enrollments as Page<Enrollment>|undefined,detail=state.enrollment as Enrollment|undefined;
   const items=status==='READY'?(detail?[detail]:page?.items??[]):[];
   return <EnrollmentLayout title="Mis matrículas"><div ref={notice}><Notice status={status} message={status==='NOT_FOUND'?'Matrícula no encontrada.':undefined}/></div>
+    {status==='EMPTY'&&<section><h2>Tus matrículas</h2><p>No hay matrículas en esta página.</p><a href="/reservar">Explorar cursos para reservar</a></section>}
     {detail&&status==='READY'&&<p><a href="/mis-matriculas">Volver a mis matrículas</a></p>}
     <button type="button" disabled={!actions||status==='LOADING'} onClick={actions?.refresh}>Consultar mis matrículas</button>
     {status==='INCIDENT'&&<p role="status">Pago en conciliación, sin matrícula.</p>}

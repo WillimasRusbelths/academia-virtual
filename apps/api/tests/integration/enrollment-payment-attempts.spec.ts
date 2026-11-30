@@ -54,7 +54,9 @@ pg('PA22a PV22: timeout después de posible envío conserva UNKNOWN y no reenví
 for(const state of ['INITIATION_UNKNOWN','PENDING'] as const)pg('PA22b PV22: '+state+' recupera con la misma clave sin otro initiate',async f=>{
   const service=f.service();f.gateway.control.result=state==='PENDING'?{state,providerReference:'fixture-operation'}:{state};
   const result=await service.initiate(f.actor,f.input(),randomUUID()),rows=await f.rows();
-  const restarted=f.service();await restarted.recover({attemptId:result.id,requestId:randomUUID()});expect(f.gateway.calls).toHaveLength(1);expect(f.gateway.recoveries).toHaveLength(1);expect(f.gateway.recoveries[0]).toEqual(f.gateway.calls[0]);expect(await f.rows()).toEqual(rows);await f.unchangedOrder();
+  const restarted=f.service();await restarted.recover({attemptId:result.id,requestId:randomUUID()});expect(f.gateway.calls).toHaveLength(1);expect(f.gateway.recoveries).toHaveLength(1);
+  expect(f.gateway.recoveries[0]).toEqual({...f.gateway.calls[0],...(state==='PENDING'?{providerReference:'fixture-operation'}:{})});
+  expect(await f.rows()).toEqual(rows);await f.unchangedOrder();
 });
 for(const stage of ['BEFORE_EXTERNAL','EXTERNAL_ACCEPTED'] as const)pg('PA22c PV22: caída de proceso '+stage+' conserva SUBMITTING y consulta al reiniciar',async f=>{
   f.service(); // Disponibilidad antes de levantar el proceso que ejecuta el mismo objetivo real.

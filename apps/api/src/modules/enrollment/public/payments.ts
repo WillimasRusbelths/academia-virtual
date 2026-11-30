@@ -5,6 +5,7 @@ export interface PaymentIdentity { readonly providerScope: string; readonly prov
 export interface GatewayAttempt {
   readonly attemptId: UUID; readonly merchantReference: string; readonly externalIdempotencyKey: string;
   readonly providerScope: string; readonly amountMinor: bigint; readonly currency: 'PEN';
+  readonly providerReference?: string;
 }
 export type GatewayInitiation =
   | { readonly state: 'PENDING'; readonly providerReference: string }
@@ -29,4 +30,6 @@ export interface PaymentGateway {
   initiate(attempt: GatewayAttempt): Promise<GatewayInitiation>;
   recover(attempt: GatewayAttempt): Promise<GatewayObservation>;
   verify(receipt: { readonly receiptId: UUID; readonly normalizedEvidenceReference: string }): Promise<GatewayObservation>;
+  /** URL efímera para continuar el mismo checkout, obtenida sin nueva iniciación. */
+  checkout?(attempt: GatewayAttempt): Promise<string|undefined>;
 }

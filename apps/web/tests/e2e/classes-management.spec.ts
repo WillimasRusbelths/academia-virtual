@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { test,expect } from '../support/classes-fixture';
+import {contrastCheckpoint} from '../support/polish-contrast';
+import {checkSemantics} from '../support/polish-semantics';
 
 test.beforeEach(async({context,classes:f})=>{
   await context.addCookies([{name:f.cookieName,value:f.teacher.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
@@ -54,6 +56,8 @@ test('CM03 revisión obsoleta conserva borrador y exige comparación/adopción e
   await page.getByRole('button',{name:'Guardar corrección'}).click();await expect(page.getByRole('heading',{name:'Revisar conflicto'})).toBeVisible();
   await expect(page.getByLabel('Título',{exact:true})).toHaveValue('Mi borrador');
   await page.getByRole('button',{name:'Consultar versión actual'}).click();await expect(page.getByText('Servidor: Cambio remoto; Servidor. Preparada, revisión 2.',{exact:true})).toBeVisible();
+  await contrastCheckpoint(page,'classes:conflict');
+  await checkSemantics(page,'classes:conflict');
   await page.getByRole('button',{name:'Adoptar revisión actual y conservar mi borrador'}).click();await page.getByRole('button',{name:'Guardar corrección'}).click();
   await expect(page.getByText('Estado: Preparada. Revisión 3.',{exact:true})).toBeVisible();
   expect((await f.pool.query('SELECT title,revision::text,"createdBy" FROM "ClassSession" WHERE id=$1',[f.prepared.id])).rows[0]).toEqual({title:'Mi borrador',revision:'3',createdBy:f.previousTeacher.userId});
@@ -69,6 +73,8 @@ test('CM04 respuesta perdida tras COMMIT real recupera la clase y replay no dupl
   });
   await page.goto(`/clases/grupos/${groupId}`);await page.getByLabel('Título',{exact:true}).fill('Respuesta perdida');await page.getByRole('button',{name:'Preparar clase',exact:true}).click();
   await expect(page.getByRole('button',{name:'Consultar comando pendiente'})).toBeVisible();
+  await contrastCheckpoint(page,'classes:uncertain');
+  await checkSemantics(page,'classes:uncertain');
   expect((await f.pool.query('SELECT count(*)::int AS n FROM "ClassSession" WHERE "groupId"=$1',[groupId])).rows[0].n).toBe(1);
   await page.getByRole('button',{name:'Consultar comando pendiente'}).click();await expect(page.getByText('Estado: Preparada. Revisión 1.',{exact:true})).toBeVisible();expect(posts).toBe(1);
   const replay=await page.request.post(`/api/v1/classes/groups/${groupId}/sessions`,{headers:csrf,data:payload});expect(replay.status()).toBe(200);expect((await replay.json()).data.command.replayed).toBe(true);

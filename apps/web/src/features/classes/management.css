@@ -4,8 +4,10 @@
 .classes-page li { margin: .75rem 0; }
 .class-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
 .classes-page button, .class-actions button { min-height: 2.75rem; }
-.classes-page [tabindex="-1"]:focus { outline: 3px solid #2457a6; outline-offset: 3px; }
+.classes-page [tabindex="-1"]:focus { outline: 3px solid var(--av-indigo); outline-offset: 3px; }
 @media (max-width: 30rem) {
   .classes-page fieldset { padding: .65rem; }
   .class-actions { flex-direction: column; align-items: stretch; }
 }
+
+ .classes-page > section, .classes-page > ul { padding: 1.5rem; background: var(--av-surface); border: 1px solid var(--av-line); border-radius: var(--av-radius); }

@@ -1,7 +1,36 @@
 # 006 — Base visual inicial y comprobaciones
 
+## Continuación de `52ed047` — cierre de T005/T010/T011/T012
+
+2026-11-23, America/Lima. [Registro actual](session-coverage.md).
+Lint y build del monorepo aprobados; tipos de matrícula/materiales/clases/pulido
+aprobados; último pase de unitarias web **905/905** en 61 archivos (incluidos
+navegación por rol, guardia, adaptadores, estados y pago pendiente). El pase
+anterior de 904 se conserva como historial y no se suma.
+
+`polish-harness.spec.ts`: login/me/lectura positivos reales, más de cinco
+matrículas y órdenes y fingerprint financiero antes/después. Configuración
+360/768/1280, retries/traces/video/capturas privadas automáticas apagados; capturas
+sintéticas solo opt-in. API y PG reales con schema aislado por prueba.
+
+`protected-route.test.tsx` cubre suspensión con usuario aún presente y rechazo
+por rol. `polish-session.spec.ts` comprueba el proveedor real: /me retenido,
+fallo, cero GET de dominio durante suspensión, recuperación explícita y respuesta
+vieja después de iniciar otra cuenta. `polish-panels.spec.ts` comprueba logout
+fallido sin datos/lecturas protegidos y recuperación manual. Los 16 casos de
+pulido móvil (incluidos los anteriores) aprobaron; el panel conserva además
+sus 12 casos positivos/fallos/teclado originales en los tres anchos.
+
+El método de T005 pasa de un unitario del proveedor con hooks simulados a casos
+de navegador con el proveedor y API reales; mantiene todos los comportamientos
+exigidos. AppFrame ya se compone en todos los destinos/roles. La base aprobada
+no sustituye los checkpoints completos de US1–US4, contraste integral o humanos.
+
+## Registro histórico de la primera referencia
+
 2026-11-23. [Entorno](test-environment.md), [base](baseline.md) y
-[referencia visual](visual-reference.md). No es todavía el cierre de T012.
+[referencia visual](visual-reference.md). El registro inicial no cerraba T012;
+la continuación documentada abajo sí completa la base, sin aceptar historias completas.
 
 Ejecutado en la imagen local con fuentes actuales montadas en solo lectura:
 
@@ -52,4 +81,5 @@ Contraste muestreado en estilos computados del panel persistente, 1280 px:
 | Cerrar sesión / lateral | 11,38:1 |
 
 Muestra normal, no totalidad de estados/gradientes/foco/controles del spec.
-T040 permanece pendiente; no se anuncia certificación de accesibilidad.
+Este muestreo dejó T040 pendiente. El [pase posterior de contraste](contrast.md)
+completa esa tarea con medición renderizada; no anuncia certificación de accesibilidad.

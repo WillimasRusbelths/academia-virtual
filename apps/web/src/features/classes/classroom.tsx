@@ -1,3 +1,4 @@
+import { Page as ContentPage } from '../../shared/ui/page';
 import { useEffect,useMemo,useSyncExternalStore } from 'react';
 import { ApiFailure } from '../../shared/api-client';
 import type { StudentClassesApi,StudentClass,ClassVideoAccess } from './api';
@@ -45,12 +46,12 @@ export function Classroom({api,classId,chatApi}:{readonly api:StudentClassesApi;
   const controller=useMemo(()=>createClassroomController(api,classId),[api,classId]);
   const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot);
   useEffect(()=>{void controller.load();return()=>controller.dispose();},[controller]);
-  return <main className="classes-page"><h1>Aula</h1><nav aria-label="Navegación del aula"><a href="/inicio">Inicio</a> · <a href="/clases">Mis clases</a>
+  return <ContentPage className="classes-page" title="Aula"><nav aria-label="Navegación del aula"><a href="/inicio">Inicio</a> · <a href="/clases">Mis clases</a>
     {state.value&&<> · <a href={'/clases/grupos/'+state.value.session.groupId}>Clases del grupo</a></>}</nav>
     <StudentReadNotice phase={state.phase}/>
     <button type="button" disabled={state.phase==='LOADING'||state.phase==='DENIED'} onClick={()=>void controller.load()}>Consultar clase</button>
     {state.phase==='READY'&&state.value&&<ClassroomContent {...state.value} videoStatus={state.value.session.state!=='LIVE'}/>}
     {state.phase==='READY'&&state.value?.session.state==='LIVE'&&<VideoPlayer api={api} classId={classId} onDenied={controller.deny}/>}
     {chatApi&&state.phase==='READY'&&state.value&&['LIVE','FINISHED'].includes(state.value.session.state)&&<Chat api={chatApi} classId={classId} state={state.value.session.state} onDenied={controller.deny}/>}
-  </main>;
+  </ContentPage>;
 }

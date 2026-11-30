@@ -1,3 +1,4 @@
+import { Page as ContentPage } from '../../shared/ui/page';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ApiFailure, RequestCancelled } from '../../shared/api-client';
 import type { ClassesApi, ClassGroup, ManagedClass, Page, ClassState, CommandResult, CreateInput, CommandInput, EditInput } from './api';
@@ -119,8 +120,8 @@ export function ClassEditor({controller,canPrepare=false}:{readonly controller:C
             <small id="class-title-help">De 1 a 160 caracteres. Guardar no inicia la clase.</small>{s.fields.title&&<p className="field-error" id="class-title-error">{s.fields.title}</p>}</div>
           <div className="form-field"><label htmlFor="class-description">Descripción opcional</label><textarea id="class-description" rows={4} value={s.description} aria-invalid={!!s.fields.description} aria-describedby={s.fields.description?'class-description-error':'class-description-help'} onChange={event=>controller.setDescription(event.target.value)}/>
             <small id="class-description-help">Hasta 2000 caracteres.</small>{s.fields.description&&<p className="field-error" id="class-description-error">{s.fields.description}</p>}</div>
-          <button type="submit">{s.resource?'Guardar corrección':'Preparar clase'}</button>
-          {' '}<button type="button" onClick={()=>controller.discardDraft()}>Descartar borrador local</button>
+          <div className="class-actions"><button type="submit">{s.resource?'Guardar corrección':'Preparar clase'}</button>
+          <button type="button" onClick={()=>controller.discardDraft()}>Descartar borrador local</button></div>
         </fieldset>
       </form>
       {s.resource&&<div className="class-actions">{(['start','finish','cancel'] as const).map(action=>s.resource!.actions[action]&&<button type="button" key={action} disabled={blocked} onClick={()=>controller.ask(action)}>{action==='start'?'Iniciar clase':action==='finish'?'Finalizar clase':'Cancelar clase'}</button>)}
@@ -176,8 +177,8 @@ export function ClassesManagementPage({api,videoApi,chatApi,groupId,classId}:{re
   },[client,groupId,classId,page,filter,refresh,scope]);
   useEffect(()=>{if(error)notice.current?.focus();},[error]);
   const total=data?.groups?.total??data?.sessions?.total;
-  return <main className="classes-page"><nav aria-label="Navegación de clases"><a href="/inicio">Inicio</a>{' · '}<a href="/clases">Clases</a>{data?.resource&&<> · <a href={'/clases/grupos/'+data.resource.groupId}>Clases del grupo</a></>}</nav>
-    <h1>{classId?'Gestionar clase':groupId?'Clases del grupo':'Clases'}</h1>
+  return <ContentPage className="classes-page" title={classId?'Gestionar clase':groupId?'Clases del grupo':'Clases'}><nav aria-label="Navegación de clases"><a href="/inicio">Inicio</a>{' · '}<a href="/clases">Clases</a>{data?.resource&&<> · <a href={'/clases/grupos/'+data.resource.groupId}>Clases del grupo</a></>}</nav>
+
     <div ref={notice} tabIndex={-1}>{loading&&<p role="status">Consultando clases…</p>}{error&&<div role="alert"><p>{error.message}</p>{error.status===503&&<button type="button" onClick={()=>setRefresh(n=>n+1)}>Reintentar consulta</button>}</div>}</div>
     {data?.groups&&<section aria-label="Grupos accesibles"><h2>Grupos</h2>{!data.groups.items.length&&<p role="status">No hay grupos accesibles.</p>}<ul>{data.groups.items.map(g=><li key={g.id}><a href={'/clases/grupos/'+g.id}>{g.name}</a> · {g.courseName}{g.state==='CANCELLED'?' · Cancelado (histórico)':''}</li>)}</ul></section>}
     {data?.group&&<><h2>{data.group.name}</h2><p>{data.group.courseName}</p>{data.group.state==='CANCELLED'&&<p role="status">Grupo cancelado: solo gestión histórica. No permite preparar ni iniciar clases.</p>}
@@ -191,6 +192,6 @@ export function ClassesManagementPage({api,videoApi,chatApi,groupId,classId}:{re
     {locked&&<p>Resuelve la acción pendiente o guarda/descarta el borrador antes de cambiar la consulta.</p>}
     {total!==undefined&&<nav aria-label="Páginas de clases"><p>{total} {total===1?'resultado':'resultados'}. Página {page}.</p><button type="button" disabled={loading||locked||page<=1} onClick={()=>setPage(n=>n-1)}>Anterior</button>{' '}<button type="button" disabled={loading||locked||page*20>=total} onClick={()=>setPage(n=>n+1)}>Siguiente</button></nav>}
     {data&&<p><a href={groupId?'/clases/grupos/'+groupId:classId?'/clases/sesiones/'+classId:'/clases'}>Volver a consultar (descarta el borrador local)</a></p>}
-  </main>;
+  </ContentPage>;
 }
 const emptySubscribe=()=>()=>{},emptySnapshot=():Snapshot|null=>null;

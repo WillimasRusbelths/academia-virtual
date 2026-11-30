@@ -1,0 +1,78 @@
+{
+  "baseline": "52ed047",
+  "routeResults": [
+    {
+      "file": "apps/web/src/app/App.tsx",
+      "routePoliciesUnchanged": true
+    },
+    {
+      "file": "apps/web/src/app/enrollment-routes.tsx",
+      "routePoliciesUnchanged": true
+    },
+    {
+      "file": "apps/web/src/app/materials-routes.tsx",
+      "routePoliciesUnchanged": true
+    },
+    {
+      "file": "apps/web/src/app/classes-routes.tsx",
+      "routePoliciesUnchanged": true
+    }
+  ],
+  "routeAuthorizationUnchanged": true,
+  "backendChanges": 0,
+  "backendProductionChanges": 0,
+  "backendTestChanges": [
+    {
+      "file": "apps/api/tests/integration/classes-fixture-clock.spec.ts",
+      "sha256": "a24c7c4067b24d26d7fdd5c2b57da76bb44e67fa8eb5dc9db76fa71e073ea31d"
+    },
+    {
+      "file": "apps/api/tests/integration/mail-delivery.spec.ts",
+      "sha256": "feb826b47ca1263a8aa09596be75598f4624e1b90ad25ef59b2426cbb473fe7d"
+    },
+    {
+      "file": "apps/api/tests/support/classes.ts",
+      "sha256": "fbbe47bdb4435387377e1447625fa8971ce5f5ea1bdffbd10050531e5b66a471"
+    }
+  ],
+  "migrationChanges": 0,
+  "unchanged": [
+    {
+      "file": "package-lock.json",
+      "sha256": "1c7f5dc86e82ab36d1104853ba4496d0bfa54b01859e492faed5b305440cc2e8"
+    },
+    {
+      "file": "apps/api/prisma/schema.prisma",
+      "sha256": "cc8776f645b2ac939df616ae5f434607cedd2000d8ce41143c499bcda4ad419b"
+    },
+    {
+      "file": "apps/api/src/modules/authorization/domain/permissions.ts",
+      "sha256": "be08845f43347b8192b36ac0184b179208e07242225fa9b340d5e99109ad9c2f"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/api.ts",
+      "sha256": "e58f67afc1cca96e594b75ebc95c8289ac5b1aeb29773ddcb61881a18b00fcd0"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/api.ts",
+      "sha256": "4cdb8afa56e92ac0494f44a14b8c3b1dad3a4c569bf63daff8f518d0a6318e2a"
+    },
+    {
+      "file": "apps/web/src/features/materials/api.ts",
+      "sha256": "b72802ac2302ee6c90ed4e6bb53908ea1bc3e7479708a381552f2b31fa778032"
+    },
+    {
+      "file": "apps/web/src/features/classes/api.ts",
+      "sha256": "79d12f9307d5b84f76c04d1d402251c53dd7c9dcfef460188b90ae8d4029f2b6"
+    },
+    {
+      "file": "apps/web/src/app/http.ts",
+      "sha256": "4c278ae80c4d5e9dedb730a2759931df61b640d97654e5e38b4da55d996f0b6f"
+    },
+    {
+      "file": "apps/web/src/app/session.tsx",
+      "sha256": "111e05aff0cfc04cebc06796954b08da2aef7b8f2a3159694e79a96e4a4a8a5e"
+    }
+  ],
+  "limits": "Paridad de producto; tres cambios de pruebas declarados aparte (reloj del seed y coordinación del lote de correo). No sustituye fingerprint financiero ni regresión de ejecución."
+}

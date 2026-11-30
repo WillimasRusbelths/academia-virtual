@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../support/academic-offering-fixture';
-import { activate, choose, controlsAccessible, typeField, accessibleErrors } from '../support/accessibility';
+import { activate, choose, controlsAccessible, openPrimaryNavigation, typeField, accessibleErrors } from '../support/accessibility';
 import type { AcademicOfferingDataset } from '../../../api/tests/support/academic-offering.js';
 import { academicFingerprint, preparationSeed } from '../../../api/tests/support/academic-preparation.js';
 
@@ -29,13 +29,15 @@ for (const role of ['VISITOR','STUDENT','TEACHER'] as const) test(`U01 acceso di
 });
 
 test('U02 inicio conserva perfil, cuentas y cierre al navegar por teclado hacia oferta', async ({ page, offering }) => {
-  await admin(page, offering); await page.goto('/inicio');
+  await admin(page, offering); await page.goto('/inicio'); await openPrimaryNavigation(page);
   await activate(page, page.getByRole('link', { name: 'Mi perfil', exact: true }));
   await expect(page.getByRole('heading', { name: /perfil/i })).toBeVisible();
   await page.goto('/inicio'); await activate(page, page.getByRole('link', { name: 'Gestionar cuentas', exact: true }));
   await expect(page.getByRole('heading', { name: 'Gestión de cuentas', exact: true })).toBeVisible();
-  await page.goto('/inicio'); await expect(page.getByRole('button', { name: 'Cerrar sesión', exact: true })).toBeVisible();
-  await activate(page, page.getByRole('link', { name: 'Gestionar oferta', exact: true }));
+  await page.goto('/inicio'); await openPrimaryNavigation(page);
+  await expect(page.getByRole('button', { name: 'Cerrar sesión', exact: true })).toBeVisible();
+  await activate(page, page.getByRole('navigation', { name: 'Navegación principal', exact: true })
+    .getByRole('link', { name: 'Oferta académica', exact: true }));
   await expect(page.getByRole('heading', { name: 'Gestión de oferta académica' })).toBeVisible(); await controlsAccessible(page);
 });
 

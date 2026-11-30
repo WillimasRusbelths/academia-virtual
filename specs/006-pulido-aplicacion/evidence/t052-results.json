@@ -1,0 +1,178 @@
+{
+  "task": "T052",
+  "date": "2026-11-26",
+  "timezone": "America/Lima",
+  "method": "Reconciliación documental; no ejecuta producto ni acredita aceptación humana completa",
+  "counts": {
+    "functionalRequirements": 20,
+    "successCriteria": 8,
+    "scenarios": 20,
+    "routePatterns": 32,
+    "documentedVariants": 39,
+    "screenReaderFamilies": 14,
+    "validations": 12,
+    "localLinksChecked": 290
+  },
+  "ids": {
+    "requirements": [
+      "FR-001",
+      "FR-002",
+      "FR-003",
+      "FR-004",
+      "FR-005",
+      "FR-006",
+      "FR-007",
+      "FR-008",
+      "FR-009",
+      "FR-010",
+      "FR-011",
+      "FR-012",
+      "FR-013",
+      "FR-014",
+      "FR-015",
+      "FR-016",
+      "FR-017",
+      "FR-018",
+      "FR-019",
+      "FR-020"
+    ],
+    "criteria": [
+      "SC-001",
+      "SC-002",
+      "SC-003",
+      "SC-004",
+      "SC-005",
+      "SC-006",
+      "SC-007",
+      "SC-008"
+    ],
+    "scenarios": [
+      "US1.1",
+      "US1.2",
+      "US1.3",
+      "US1.4",
+      "US1.5",
+      "US2.1",
+      "US2.2",
+      "US2.3",
+      "US2.4",
+      "US3.1",
+      "US3.2",
+      "US3.3",
+      "US3.4",
+      "US4.1",
+      "US4.2",
+      "US4.3",
+      "US4.4",
+      "US4.5",
+      "US4.6",
+      "US4.7"
+    ],
+    "validations": [
+      "V006-01",
+      "V006-02",
+      "V006-03",
+      "V006-04",
+      "V006-05",
+      "V006-06",
+      "V006-07",
+      "V006-08",
+      "V006-09",
+      "V006-10",
+      "V006-11",
+      "V006-12"
+    ],
+    "families": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F10",
+      "F11",
+      "F12",
+      "F13",
+      "F14"
+    ]
+  },
+  "checks": [
+    {
+      "command": "node ops/specs/update-006-coverage.mjs",
+      "exitCode": 0,
+      "output": "{\"totalTasks\":57,\"completedTasks\":52,\"requirements\":28,\"acceptance\":\"No inferida desde el índice\"}"
+    },
+    {
+      "command": "node ops/specs/check-006-routes.mjs",
+      "exitCode": 0,
+      "output": "{\"patterns\":32,\"documentedVariants\":39,\"roles\":[\"STUDENT\",\"TEACHER\",\"ADMIN\"],\"missingRoutes\":0,\"missingTaskReferences\":0,\"acceptance\":\"El inventario no acredita ejecución de recorridos\"}"
+    },
+    {
+      "command": "node ops/specs/check-006-evidence.mjs",
+      "exitCode": 0,
+      "output": "{\"e2ePassed\":808,\"groups\":15,\"quality\":18,\"integrationOriginalExit\":1,\"integrationInitialFailures\":2,\"verifiedFileCases\":50,\"reviewedSources\":807,\"financialSnapshots\":138,\"unchangedCapacityAndPeriods\":true}"
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "progress": {
+    "completed": 52,
+    "total": 57,
+    "open": [
+      "T050",
+      "T051",
+      "T053",
+      "T054",
+      "T055"
+    ]
+  },
+  "human": {
+    "participant": "P06-01",
+    "roles": [
+      "STUDENT",
+      "TEACHER",
+      "ADMIN"
+    ],
+    "publicAudienceReported": true,
+    "reportedFailures": 0,
+    "reportScope": "Recorridos principales comunicados; detalle completo por paso y retorno pendiente",
+    "directAgentObservation": false
+  },
+  "reader": {
+    "tool": "NVDA",
+    "version": "2026.3.1",
+    "os": "Windows 11",
+    "browserDetected": "Chrome 158.0.8127.37",
+    "concreteReport": "Identificación de correo, contraseña y botón de acceso A06",
+    "inputReported": "Portátil, teclado y ratón; no acredita teclado exclusivo",
+    "remaining": "Controles/avisos representativos de todas las familias"
+  },
+  "productChecksRerun": false,
+  "previousProductResults": "T047/T048 conservan los informes originales y sus correcciones; no se suman checkpoints",
+  "limitations": [
+    "T050/T051 pendientes con relatos parciales",
+    "Móvil físico y zoom humano no comunicados",
+    "YouTube y pagos reales no acreditados",
+    "005/007 y capacidad/costo/SLA no promovidos",
+    "T053 conserva sincronización de spec/plan/quickstart/hoja de ruta"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256 UTF-8 normalized LF",
+    "files": {
+      "specs/006-pulido-aplicacion/verification.md": "b899a7577fa166a25474b1210e01585ee7cc19a7b82765603d79b162dbe4ea51",
+      "specs/006-pulido-aplicacion/tasks.md": "63a3ffc2f66464b205ea67587e184433b7e63ce4ef4d5d13a6e8e6eda8ac90d0",
+      "specs/006-pulido-aplicacion/evidence/human-acceptance.md": "d3797ce6baffc6081004c684d5ea702ba46739b44e261ba7e65d2e0eaa74653f",
+      "specs/006-pulido-aplicacion/evidence/accessibility.md": "b5b91abca5f5316515e7d0a47bdc412ab5111f49e8da182a3c84b24c974ecb37",
+      "specs/006-pulido-aplicacion/evidence/session-coverage.md": "08d29760b7623f757cccdb62bd21c728ddec09fbca03d6c742bf9cd903fc4305",
+      "specs/006-pulido-aplicacion/spec.md": "d10912eeef50c2d1152e4866776098f857e49fede7f8b4395a298015604474f5",
+      "specs/006-pulido-aplicacion/route-coverage.md": "88fd235b06abafc8d0f76e445367c4a1148bfd8f6ff0bc664444445fee2dd7a8",
+      "specs/006-pulido-aplicacion/evidence/tasks-coverage.json": "11df959e67cc98ad37e52b3ac834966809051719fbd266f53e488b93fd3f331b"
+    }
+  }
+}

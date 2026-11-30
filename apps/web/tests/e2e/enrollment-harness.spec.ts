@@ -14,7 +14,7 @@ test('harness de matrícula conecta alumno ficticio, oferta y teclado sin simula
   const hidden = await page.request.get(`/api/v1/academic/courses/${enrollment.offer.hiddenCourseId}/groups/${enrollment.offer.hiddenGroupId}`);
   expect(hidden.status()).toBe(404);
   await page.goto('/perfil');
-  await expect(page.getByText(enrollment.account('STUDENT').name, { exact: true })).toBeVisible();
+  await expect(page.getByRole('main').getByText(enrollment.account('STUDENT').name, { exact: true })).toBeVisible();
   await page.keyboard.press('Tab');
   expect(await page.evaluate(() => document.activeElement?.tagName !== 'BODY')).toBe(true);
   expect(new URL(page.url()).origin).toBe('http://localhost:5173');

@@ -1,5 +1,12 @@
 # Especificación: clases en vivo y chat por grupo — 005
 
+<!-- capacity-targets-20261127 -->
+> **Aclaración vigente del responsable, 2026-11-27:** objetivo de **2500 usuarios
+> concurrentes en matrícula y 500 en clases**, ambos sin acreditar. Prevalece sobre
+> la interpretación anterior de 2500 activos agregados. La coincidencia de ambas
+> cargas requiere un ensayo conjunto; no se presume aprobada. Los históricos no
+> cambian. [Protocolo inicial de matrícula](../../load-tests/enrollment/README.md).
+
 ## Estado vigente — revisión T084/T085, 2026-11-22
 
 **80/86 tareas registradas:** T001–T038, T041–T080 y T084–T085.

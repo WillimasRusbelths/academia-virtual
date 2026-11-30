@@ -11,12 +11,13 @@ RUN --mount=type=secret,id=npm_ca,required=false \
 COPY apps ./apps
 COPY ops/local/compatibility ./ops/local/compatibility
 COPY ops/lint ./ops/lint
+COPY ops/coverage ./ops/coverage
 COPY ops/docker/configure.mjs ./ops/docker/configure.mjs
 COPY .env.example .env.test.example ./
 ENV NPM_CONFIG_CACHE=/tmp/npm-cache
 RUN npm run probe:generate && npm run db:generate && npm run build --workspace @academia/api \
-    && mkdir -p /workspace/node_modules/.vite-temp /workspace/node_modules/.vite \
-    && chown -R node:node /workspace/apps /workspace/node_modules/.vite-temp /workspace/node_modules/.vite
+    && mkdir -p /workspace/docs/testing /workspace/node_modules/.vite-temp /workspace/node_modules/.vite \
+    && chown -R node:node /workspace/docs /workspace/apps /workspace/node_modules/.vite-temp /workspace/node_modules/.vite
 USER node
 EXPOSE 3000
 CMD ["node", "apps/api/dist/src/main.js"]

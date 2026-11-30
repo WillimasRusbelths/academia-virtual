@@ -1,3 +1,5 @@
+import {contrastCheckpoint} from '../support/polish-contrast';
+import {checkSemantics} from '../support/polish-semantics';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../support/academic-offering-fixture';
 import { activate, typeField, pageFits } from '../support/accessibility';
@@ -17,7 +19,7 @@ test('P01 edición sin guardar bloquea publicación; Escape cancela y devuelve f
   await expect(page.getByRole('button', { name: 'Publicar curso', exact: true })).toBeDisabled();
   await typeField(page, page.getByLabel('Nombre', { exact: true }), 'Curso preparado');
   await activate(page, page.getByRole('button', { name: 'Publicar curso', exact: true }));
-  await expect(page.getByRole('dialog')).toBeVisible(); await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeVisible(); await contrastCheckpoint(page,'offering:dialog-confirm'); await checkSemantics(page,'offering:dialog-confirm'); await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Publicar curso', exact: true })).toBeFocused();
   expect((await offering.observerPool.query('SELECT count(*)::int AS n FROM "AcademicCommand"')).rows[0].n).toBe(0);
@@ -50,6 +52,8 @@ test('P03 respuesta perdida después de commit: confirmación manual repite comm
   await activate(page, page.getByRole('button', { name: 'Publicar curso', exact: true })); await activate(page, confirming(page));
   await expect(page.getByRole('dialog').getByRole('alert')).toBeVisible();
   await expect(page.getByText(/El resultado es incierto/)).toBeVisible();
+  await contrastCheckpoint(page,'offering:dialog-uncertain');
+  await checkSemantics(page,'offering:dialog-uncertain');
   const response = page.waitForResponse(r => r.url().endsWith('/publish')); await activate(page, confirming(page));
   const result = await response; expect(result.status()).toBe(200); expect((await result.json()).data.command.replayed).toBe(true);
   await expect(page.getByRole('dialog')).toHaveCount(0); expect(bodies).toHaveLength(2); expect(bodies[0]).toBe(bodies[1]);

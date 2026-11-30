@@ -142,13 +142,28 @@ test('dos ejecutores nunca reclaman más de dos leases y un ciclo no se superpon
   for (let i=0;i<4;i++) await seed();
   const gate=deferred(); let active=0; let maximum=0;
   const send=vi.fn(async () => { active++; maximum=Math.max(maximum,active); await gate.promise; active--; });
-  const first=executor({ send }); const second=executor({ send },new PostgresDeliveryStore(context.database.pool,rates));
+  // Ambos ciclos deben leer el mismo lote antes de reclamarlo. Una lectura
+  // posterior puede seleccionar otros pendientes y completar tres envíos en total
+  // sin exceder nunca dos leases simultáneos.
+  const selected=deferred(); let readers=0;
+  class SameBatchStore extends PostgresDeliveryStore {
+    override async candidates() {
+      const rows=await super.candidates();
+      if (++readers===2) selected.resolve();
+      await selected.promise;
+      return rows;
+    }
+  }
+  const first=executor({ send },new SameBatchStore(context.database.pool,rates));
+  const second=executor({ send },new SameBatchStore(context.database.pool,rates));
   const a=first.tick(); expect(first.tick()).toBe(a); const b=second.tick();
+  try {
   await eventually(async () => send.mock.calls.length===2);
   await executor(fakeMailer()).tick();
   const count=(await context.database.pool.query<{ count: string }>('SELECT count(*) FROM "MailDelivery" WHERE status=\'SENDING\'')).rows[0];
   expect(Number(count.count)).toBe(2); expect(maximum).toBe(2);
   gate.resolve(); await Promise.all([a,b]);
+  } finally { selected.resolve(); gate.resolve(); await Promise.allSettled([a,b]); }
   const remaining=fakeMailer(); await executor(remaining).tick(); expect(remaining.send).toHaveBeenCalledTimes(2);
 });
 

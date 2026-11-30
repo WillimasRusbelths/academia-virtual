@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { test,expect } from '../support/us2-fixture';
 import type { Us2Dataset } from '../../../api/tests/support/us2.js';
+import {openPrimaryNavigation} from '../support/accessibility';
 
 const headers={Origin:'http://localhost:5173','X-CSRF-Protection':'1'};
 async function authenticate(page:Page,data:Us2Dataset,role:'ADMIN'|'STUDENT'|'TEACHER'='ADMIN') {
@@ -75,7 +76,7 @@ for(const width of [360,1366]) {
     await expect(page).toHaveURL(/\/login$/);await expect(page.getByLabel('Nombre',{exact:true})).toHaveCount(0);
     expect((await identity.context.database.pool.query('SELECT name FROM "User" WHERE id=$1',[target.id])).rows[0].name===target.name).toBe(true);
     expect((await identity.context.database.pool.query('SELECT count(*)::int AS n FROM "AuditEvent"')).rows[0].n).toBe(0);
-    await authenticate(page,identity);await page.goto('/inicio');await expect(page.getByText('Administrador',{exact:true})).toBeVisible();
+    await authenticate(page,identity);await page.goto('/inicio');await openPrimaryNavigation(page);await expect(page.getByText('Administrador',{exact:true})).toBeVisible();
     expect(mutations).toBe(1);await clean(page);
   });
 }

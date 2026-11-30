@@ -1,3 +1,5 @@
+import './materials.css';
+import { Page as ContentPage } from '../../shared/ui/page';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ApiFailure, RequestCancelled } from '../../shared/api-client';
 import { createMaterialsManagementController, hashMaterialFile, MaterialsManagementPage } from './management-page';
@@ -14,6 +16,8 @@ export function MaterialsScreen({api,groupId}:{readonly api:MaterialsApi;readonl
   const [group,setGroup]=useState<MaterialGroup>(),[groups,setGroups]=useState<Page<MaterialGroup>>(),[items,setItems]=useState<Page<ManagedMaterial>>();
   const [page,setPage]=useState(1),[filter,setFilter]=useState<MaterialState|''>(''),[loading,setLoading]=useState(true),[error,setError]=useState<ApiFailure>();
   const [retry,setRetry]=useState(0),generation=useRef(0),notice=useRef<HTMLDivElement>(null);
+  const readKey=JSON.stringify([groupId??'',page,filter,retry]);
+  const [readyKey,setReadyKey]=useState<string>();
   const [actions,setActions]=useState<MaterialActionsController>(),actionsRef=useRef<MaterialActionsController|undefined>(undefined);
   const [permissions,setPermissions]=useState<MaterialGroup['actions']>();
   const actionState=useSyncExternalStore<{readonly state:string;readonly busy:boolean}>(actions?.subscribe??noSubscribe,
@@ -34,7 +38,7 @@ export function MaterialsScreen({api,groupId}:{readonly api:MaterialsApi;readonl
     actionsRef.current=next;setActions(next);setPermissions(group.actions);
   }
   useEffect(()=>{
-    const epoch=++generation.current;setLoading(true);setError(undefined);setItems(undefined);setGroups(undefined);
+    const epoch=++generation.current;setLoading(true);setReadyKey(undefined);setError(undefined);setItems(undefined);setGroups(undefined);
     // Clear previously authorized context before every fresh decision.
     setGroup(undefined);
     void (async()=>{
@@ -43,7 +47,7 @@ export function MaterialsScreen({api,groupId}:{readonly api:MaterialsApi;readonl
           const [context,result]=await Promise.all([client.group(groupId),client.items(groupId,{page,pageSize:20,...(filter?{state:filter}:{})})]);
           if(epoch!==generation.current||scope.signal.aborted)return;
           if(!isManagedGroup(context)||!result.items.every(isManagedMaterial))throw safe(undefined);
-          setGroup(context);setItems({...result,items:result.items});
+          setGroup(context);setItems({...result,items:result.items});setReadyKey(readKey);
         } else {
           const result=await client.groups({page,pageSize:20});if(epoch!==generation.current||scope.signal.aborted)return;
           if(!result.items.every(isManagedGroup))throw safe(undefined);
@@ -55,13 +59,13 @@ export function MaterialsScreen({api,groupId}:{readonly api:MaterialsApi;readonl
       }}
       finally {if(epoch===generation.current&&!scope.signal.aborted)setLoading(false);}
     })();
-  },[client,groupId,page,filter,retry,scope]);
+  },[client,groupId,page,filter,retry,scope,readKey]);
   // Successful durable writes refresh only reads; never replay a mutation.
   useEffect(()=>{if(flow.writeVersion>0)setRetry(value=>value+1);},[flow.writeVersion]);
   useEffect(()=>{if(error)notice.current?.focus();},[error]);
   const total=groupId?items?.total:groups?.total,denied=flow.state==='DENIED'||flow.state==='AUTH_REQUIRED';
-  return <main><nav aria-label="Navegación de materiales"><a href="/inicio">Inicio</a>{' · '}<a href="/materiales">Materiales</a></nav>
-    <h1>{groupId?'Materiales del grupo':'Materiales'}</h1>
+  return <ContentPage className="materials-page" title={groupId?'Materiales del grupo':'Materiales'}><nav aria-label="Navegación de materiales"><a href="/inicio">Inicio</a>{' · '}<a href="/materiales">Materiales</a></nav>
+
     <div ref={notice} tabIndex={-1}>{loading&&!denied&&<p role="status">Consultando materiales…</p>}
       {error&&<div role="alert"><p>{error.message}</p>{error.status===503&&<button type="button" onClick={()=>setRetry(value=>value+1)}>Reintentar consulta</button>}</div>}</div>
     {groups&&<section aria-label="Grupos accesibles"><h2>Grupos</h2>{!groups.items.length&&<p role="status">No hay grupos accesibles en esta consulta.</p>}
@@ -74,8 +78,10 @@ export function MaterialsScreen({api,groupId}:{readonly api:MaterialsApi;readonl
     {groupId&&(!loading&&!error||flow.busy||denied)&&<MaterialsManagementPage controller={controller} items={items?.items??[]}
       canPrepare={group?.actions.prepare??false} canPublish={group?.actions.publish??false} onRefresh={()=>setRetry(value=>value+1)} onInspect={inspect} actionsBlocked={actionLocked}/>}
     {actions&&<MaterialActions controller={actions} canEdit={permissions?.edit??false} canPublish={permissions?.publish??false}
-      canWithdraw={permissions?.withdraw??false} canPrepare={permissions?.prepare??false} onPrepareNew={()=>document.getElementById('material-title')?.focus()}/>}
+      canWithdraw={permissions?.withdraw??false} canPrepare={permissions?.prepare??false}
+      prepareReady={readyKey===readKey&&!loading&&!error&&(group?.actions.prepare??false)&&!flow.busy&&!['UNCERTAIN','CONFLICT','COMPARING','DENIED','AUTH_REQUIRED'].includes(flow.state)}
+      onPrepareNew={()=>document.getElementById('material-title')?.focus()}/>}
     {total!==undefined&&<nav aria-label="Páginas de materiales"><button type="button" disabled={loading||flow.busy||actionLocked||page<=1} onClick={()=>setPage(value=>value-1)}>Anterior</button>
       <span> Página {page} · {total} resultados </span><button type="button" disabled={loading||flow.busy||actionLocked||page*20>=total} onClick={()=>setPage(value=>value+1)}>Siguiente</button></nav>}
-  </main>;
+  </ContentPage>;
 }

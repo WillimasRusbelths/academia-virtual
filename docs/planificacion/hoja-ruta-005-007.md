@@ -1,18 +1,37 @@
 # Hoja de ruta: 005 clases/chat → 006 pulido → 007 despliegue y validación
 
-## Actualización vigente — 2026-11-23
+## Actualización vigente — 2026-11-26
 
 El responsable autorizó crear el [spec 006 de pulido](../../specs/006-pulido-aplicacion/spec.md),
 con [revisión actual de paneles y pantallas](../../specs/006-pulido-aplicacion/evidence/panel-review.md).
 Se creó la rama local `feat/006-pulido-aplicacion` desde `172acc1`; el puntero de
 Spec Kit pasa a 006. La [planificación de 006](../../specs/006-pulido-aplicacion/plan.md)
 también está preparada, con modelo de vistas, contratos UI/integración y guía de
-validación. Las [55 tareas de 006](../../specs/006-pulido-aplicacion/tasks.md) están
-generadas (8 completadas). Dirección A — Índigo editorial adoptada: primera
-referencia navegable del alumno y componentes compartidos, con
-[capturas y comprobaciones acotadas](../../specs/006-pulido-aplicacion/evidence/visual-reference.md).
-Otras tareas tienen código inicial y conservan pendientes sus puertas completas.
-Sin aceptación integral de 006, push, contratación o publicación.
+validación. Las [57 tareas de 006](../../specs/006-pulido-aplicacion/tasks.md) registran
+57 completas. Índigo editorial abarca acceso/recuperación y todas las vistas
+existentes de alumno, docente y admin. Paneles y familias adaptados; prioridad
+login → inicio alumno → reserva con cupos/sin resultados → órdenes → matrículas
+verificada. [Inventario](../../specs/006-pulido-aplicacion/route-coverage.md) y
+[evidencia técnica](../../specs/006-pulido-aplicacion/evidence/session-coverage.md).
+T038 acredita [estados y recuperación por familia](../../specs/006-pulido-aplicacion/evidence/recovery-checkpoint.md).
+T040 acredita [contraste renderizado y 61/61 casos](../../specs/006-pulido-aplicacion/evidence/contrast.md).
+T042 acredita [estructura programática y 43/43 casos](../../specs/006-pulido-aplicacion/evidence/accessibility.md).
+T043–T045 acreditan [carreras y checkpoint US4, 203/203 casos](../../specs/006-pulido-aplicacion/evidence/us4-checkpoint.md).
+T046 acredita la integración local de CI. T047/T048 acreditan regresión/paridad:
+808 E2E, 1.892 unitarias y 138 comparaciones sin diferencias. Integración inicial
+código 1 con dos fallos; archivos afectados verificados completos 25/25 + 25/25
+tras las correcciones registradas; no se declara un pase conjunto limpio.
+T049 acredita el [protocolo preparado](../../specs/006-pulido-aplicacion/evidence/human-acceptance.md)
+con consentimiento específico de P06-01 para los tres roles. T050/T051 completas
+por [validación declarada del responsable](../../specs/006-pulido-aplicacion/evidence/t050-t051-results.json):
+recorridos sin fallos, reconocimiento por NVDA y confirmación final con teclado.
+Se conservan guía previa y límites del relato agregado; móvil físico, zoom humano,
+variantes sin relato y señal externa no acreditados. T052 reconcilia la matriz;
+T053 sincroniza documentos. T054/T055 completan la
+[aceptación local del pulido 006](../../specs/006-pulido-aplicacion/evidence/final-acceptance.md),
+con guía y modalidades no acreditadas explícitas; no acepta el MVP integral ni
+opera como cierre de 005/007 o autorización de apertura pública.
+Sin push, contratación o publicación.
 007 conserva su alcance futuro separado.
 
 005 sigue en 80/86: T039/T040/T081/T082/T083/T086 pendientes. El responsable

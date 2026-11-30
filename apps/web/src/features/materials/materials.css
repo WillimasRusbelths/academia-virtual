@@ -1,0 +1,6 @@
+.materials-page { max-width: 1120px; }
+.materials-page > section, .materials-page > form { background: var(--av-surface); border: 1px solid var(--av-line); border-radius: var(--av-radius); padding: 1.5rem; margin-block: 1.5rem; min-width: 0; }
+.materials-page li { padding: .75rem 0; overflow-wrap: anywhere; }
+.materials-page button { margin: .25rem .5rem .25rem 0; }
+.materials-page label { line-height: 1.6; }
+.materials-page textarea { width: 100%; }

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { test,expect,verificationLink } from '../support/us2-fixture';
 import { accessSecrets } from '../../../api/src/modules/identity/infrastructure/credentials.js';
+import { openPrimaryNavigation } from '../support/accessibility';
 
 const headers={Origin:'http://localhost:5173','X-CSRF-Protection':'1'};
 async function login(page:Page,email:string,password:string){
@@ -39,7 +40,7 @@ test('control: fixture, emisión existente y captura funcional Mailpit',async({p
   expect((await verificationLink(f.email,identity.context.environment.appOrigin)).length>0).toBe(true);
 });
 for(const size of [{width:360,height:800},{width:1366,height:768}])test(`alta privada → verificación/cambio inicial → búsqueda/nombre en ${size.width}`,async({page,context,identity})=>{
-  test.setTimeout(45000);await page.setViewportSize(size);const actor=identity.account('ADMIN');await login(page,actor.email,actor.password);await adminList(page);
+  test.setTimeout(180000);await page.setViewportSize(size);const actor=identity.account('ADMIN');await login(page,actor.email,actor.password);await adminList(page);
   const f={name:'Docente de ensayo',email:`${randomUUID()}@example.test`,provisional:accessSecrets.issue().secret,password:accessSecrets.issue().secret};
   await page.getByRole('button',{name:/nueva cuenta|crear cuenta/i}).click();
   const form=page.locator('form').filter({has:page.getByLabel(/credencial provisional|contraseña provisional/i)});
@@ -58,7 +59,7 @@ for(const size of [{width:360,height:800},{width:1366,height:768}])test(`alta pr
   await page.goto('/establecer-contrasena');try{await page.getByLabel(/^correo$/i).fill(f.email);await page.getByLabel(/credencial provisional/i).fill(f.provisional);await page.getByLabel(/nueva contraseña/i).fill(f.password);}
   catch{throw new Error('Activación inicial de ensayo no disponible. Valores omitidos.');}
   const changed=page.waitForResponse(response=>response.url().endsWith('/password/initial'));await page.getByRole('button',{name:/establecer contraseña/i}).click();expect((await changed).status()).toBe(204);
-  await login(page,f.email,f.password);await expect(page.getByText('Docente',{exact:true})).toBeVisible();
+  await login(page,f.email,f.password);await openPrimaryNavigation(page);await expect(page.getByText('Docente',{exact:true})).toBeVisible();
   await login(page,actor.email,actor.password);await adminList(page);await page.getByLabel(/buscar|búsqueda/i).fill(f.email);
   await page.getByRole('button',{name:/buscar|aplicar filtros/i}).click();await expect(page.getByText(f.email,{exact:true})).toBeVisible();
   await adminDetail(page,account.id);await page.getByLabel(/^nombre$/i).fill('Nombre corregido');

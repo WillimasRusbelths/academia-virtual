@@ -2,7 +2,7 @@ import { expect, expectTypeOf, test } from 'vitest';
 import type { SessionActor } from '../../src/modules/authorization/public/session.js';
 import type { AdministrativeEnrollmentPermission, EnrollmentAuthorization, EnrollmentPermission, OwnEnrollmentPermission, ReservationCoordinator, TemporalDecision } from '../../src/modules/enrollment/application/ports.js';
 import type { ReservationSelection } from '../../src/modules/enrollment/public/enrollment.js';
-import type { PaymentGateway, AuthenticPaymentEvidence } from '../../src/modules/enrollment/public/payments.js';
+import type { PaymentGateway, AuthenticPaymentEvidence, GatewayAttempt } from '../../src/modules/enrollment/public/payments.js';
 import type { GroupCommitmentPolicy } from '../../src/modules/enrollment/public/commitments.js';
 import type { ReservationOfferingAccess } from '../../src/modules/academic-offering/public/reservation-boundary.js';
 import { effectiveSchedulesOverlap } from '../../src/modules/academic-offering/public/schedule.js';
@@ -11,7 +11,8 @@ import type { EffectiveSchedule } from '../../src/modules/academic-offering/publ
 test('T010 contratos de dueño: selección sin precios/reloj y participantes sin conexión', () => {
   expectTypeOf<keyof ReservationSelection>().toEqualTypeOf<'intentionId' | 'groupIds'>();
   expectTypeOf<keyof ReservationOfferingAccess>().toEqualTypeOf<'discover' | 'snapshots'>();
-  expectTypeOf<keyof PaymentGateway>().toEqualTypeOf<'initiate' | 'recover' | 'verify'>();
+  expectTypeOf<keyof PaymentGateway>().toEqualTypeOf<'initiate' | 'recover' | 'verify' | 'checkout'>();
+  expectTypeOf<PaymentGateway['checkout']>().toEqualTypeOf<((attempt:GatewayAttempt)=>Promise<string|undefined>)|undefined>();
   expectTypeOf<Parameters<GroupCommitmentPolicy['check']>[0]['evaluatedAt']>().toEqualTypeOf<bigint>();
   expectTypeOf<Parameters<EnrollmentAuthorization['revalidate']>[0]>().toEqualTypeOf<SessionActor>();
   expectTypeOf<Parameters<ReservationCoordinator['run']>[0]>().toEqualTypeOf<SessionActor>();

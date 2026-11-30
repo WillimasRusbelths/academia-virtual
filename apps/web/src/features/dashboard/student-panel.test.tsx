@@ -17,3 +17,7 @@ test('carga, vacío y error tienen textos y acciones diferentes; error no implic
   const empty=render({status:'EMPTY',preview:{items:[],total:0,page:1,pageSize:5,destination:'/mis-matriculas'}});expect(empty).toContain('Aún no tienes matrículas');
   const failure=render({status:'ERROR'});expect(failure).toContain('Reintentar mis matrículas');expect(failure).not.toContain('Aún no tienes matrículas');expect(failure).not.toContain('0 de 0');
 });
+test('orden con pago pendiente conserva su detalle y no crea accesos académicos',()=>{
+  const html=renderToStaticMarkup(<StudentPanel name="Alumno ficticio" studies={{status:'EMPTY',preview:{items:[],total:0,page:1,pageSize:5,destination:'/mis-matriculas'}}} orders={{status:'READY',preview:{page:1,pageSize:5,total:1,destination:'/mis-ordenes',items:[{id:'o1',courseNames:['Curso reservado'],state:'RESERVED',paymentState:'PENDING',expiresAt:'2090-01-01T12:00:00Z',href:'/mis-ordenes/o1'}]}}} onStudiesRetry={()=>{}} onOrdersRetry={()=>{}}/>);
+  expect(html).toContain('Pago pendiente');expect(html).toContain('href="/mis-ordenes/o1"');expect(html).not.toContain('href="/clases');expect(html).not.toContain('href="/materiales');expect(html).not.toContain('Matrícula vigente');
+});

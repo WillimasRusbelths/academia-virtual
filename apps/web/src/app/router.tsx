@@ -1,5 +1,7 @@
 import { Fragment,useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
+import { PublicLayout } from '../shared/ui/public-layout';
+import { Page } from '../shared/ui/page';
 
 export type RouteAccess='authenticated'|'admin'|'student'|'teacher'|'enrollment'|'materials-manager'|'classes-manager';
 export function permitsRoute(role:'STUDENT'|'TEACHER'|'ADMIN',access:RouteAccess):boolean {
@@ -49,6 +51,6 @@ export function AppRouter({routes,protect}: {readonly routes:readonly AppRoute[]
   const revision=useSyncExternalStore(subscribeFragment,()=>fragmentRevision,()=>0);
   const route=routes.find(candidate=>matchRoute(candidate.path,location)!==null);
   const element=route?.render?route.render(matchRoute(route.path,location)!):route?.element;
-  return <Fragment key={`${location}:${revision}`}>{route?.access?protect(element,route.access):element??<main><h1>Página no disponible</h1><p>Revisa la dirección o vuelve al inicio.</p></main>}</Fragment>;
+  return <Fragment key={`${location}:${revision}`}>{route?.access?protect(element,route.access):<PublicLayout>{element??<Page title="Página no disponible"><p>Revisa la dirección o vuelve al inicio.</p><a href="/">Volver a la entrada</a></Page>}</PublicLayout>}</Fragment>;
 }
 export function useLocation():string {return useSyncExternalStore(subscribe,() => window.location.pathname,() => '/');}

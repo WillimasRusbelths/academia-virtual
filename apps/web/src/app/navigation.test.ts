@@ -5,7 +5,9 @@ test('navegación usa segmentos completos y una entrada activa',()=>{
   expect(navigationFor('STUDENT','/mis-matriculas-ajenas').some(link=>link.active)).toBe(false);
   expect(navigationFor('STUDENT','/inicio/extra').some(link=>link.active)).toBe(false);
 });
-test('marco inicial no inventa enlaces para roles pendientes ni muestra administración al alumno',()=>{
-  expect(navigationFor('ADMIN','/inicio')).toEqual([]);expect(navigationFor('TEACHER','/inicio')).toEqual([]);
+test('cada rol recibe destinos permitidos sin administración o finanzas para docente/alumno',()=>{
+  expect(navigationFor('ADMIN','/admin/incidencias/abc').filter(link=>link.active).map(link=>link.href)).toEqual(['/admin/compromisos']);
+  expect(navigationFor('TEACHER','/inicio').some(link=>link.href==='/mis-grupos')).toBe(true);
+  expect(navigationFor('TEACHER','/inicio').some(link=>link.href.startsWith('/admin')||link.href==='/reservar')).toBe(false);
   expect(navigationFor('STUDENT','/inicio').some(link=>link.href.startsWith('/admin'))).toBe(false);
 });

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { test,expect,verificationLink,passwordResetLink } from '../support/us2-fixture';
-import { activate,accessibleErrors,choose,controlsAccessible,keyboardTo,pageFits,typeField } from '../support/accessibility';
+import { activate,accessibleErrors,choose,controlsAccessible,keyboardTo,openPrimaryNavigation,pageFits,typeField } from '../support/accessibility';
 import { seedAction } from '../../../api/tests/support/us2.js';
 import type { Us2Dataset } from '../../../api/tests/support/us2.js';
 import { accessSecrets } from '../../../api/src/modules/identity/infrastructure/credentials.js';
@@ -18,8 +18,10 @@ async function signIn(page:Page,account:Pick<FixtureAccount,'email'|'password'>)
   const response=page.waitForResponse(value=>value.url().endsWith('/api/v1/auth/login')&&value.request().method()==='POST');
   await activate(page,page.getByRole('button',{name:'Iniciar sesión',exact:true}));expect((await response).status()).toBe(200);
   await expect.poll(()=>page.evaluate(()=>location.pathname)).toBe('/inicio');
+  await openPrimaryNavigation(page);
 }
 async function signOut(page:Page){
+  await openPrimaryNavigation(page);
   const response=page.waitForResponse(value=>value.url().endsWith('/api/v1/auth/logout'));
   await activate(page,page.getByRole('button',{name:'Cerrar sesión',exact:true}));expect((await response).status()).toBe(204);
   await expect.poll(()=>page.evaluate(()=>location.pathname)).toBe('/login');
@@ -69,7 +71,10 @@ async function visitAndStatus(page:Page){return (await page.goto('/login'))?.sta
 for(const role of ['STUDENT','TEACHER','ADMIN'] as const){
   test(`inicio ${role}: identidad única y enlaces autorizados, incluido perfil`,async({page,identity})=>{
     const account=identity.account(role);await signIn(page,account);
-    const text=await page.locator('main').innerText();expect(text.includes(account.name)&&text.includes(labels[role])).toBe(true);
+    await expect(page.getByRole('heading',{level:1})).toHaveText({STUDENT:'Mis estudios',TEACHER:'Mi enseñanza',ADMIN:'Administración'}[role]);
+    const identityRegion=page.locator('.av-identity');
+    await expect(identityRegion.getByText(account.name,{exact:true})).toHaveCount(1);
+    await expect(identityRegion.getByText(labels[role],{exact:true})).toBeVisible();
     expect(await page.getByRole('combobox').count()).toBe(0);
     expect(await page.getByRole('link',{name:'Gestionar cuentas',exact:true}).count()).toBe(role==='ADMIN'?1:0);
     expect(await page.getByRole('link',{name:/perfil/i}).count()>0,'US3_PENDING_HOME_PROFILE: inicio debe ofrecer acceso al perfil').toBe(true);
@@ -226,5 +231,5 @@ test('rechazo administrativo propio: mensaje anunciado, sin modificación',async
   await controlsAccessible(page);await activate(page,page.getByRole('button',{name:'Confirmar cambio',exact:true}));
   await expect(page.getByRole('alert')).toContainText(/propia|propio|administrador/i);await pageFits(page);
   expect((await identity.context.database.pool.query('SELECT role FROM "User" WHERE id=$1',[actor.id])).rows[0].role==='ADMIN').toBe(true);
-  await keyboardTo(page,page.getByRole('link',{name:'Inicio',exact:true}));
+  await keyboardTo(page,page.locator('main').getByRole('link',{name:'Inicio',exact:true}));
 });

@@ -1,0 +1,1402 @@
+{
+  "cases": 138,
+  "financialTables": 15,
+  "financialMismatches": 0,
+  "capacityOrPeriodMismatches": 0,
+  "projects": [
+    {
+      "project": "360",
+      "cases": 46
+    },
+    {
+      "project": "768",
+      "cases": 46
+    },
+    {
+      "project": "1280",
+      "cases": 46
+    }
+  ],
+  "records": [
+    {
+      "project": "1280",
+      "test": "T042 público: estructura, formularios y lectura computada",
+      "before": "e35bfbc73dee1497aac16b82da4eb4b14ea7bb5f6ce875f9fe43ec57ae7ca048",
+      "after": "e35bfbc73dee1497aac16b82da4eb4b14ea7bb5f6ce875f9fe43ec57ae7ca048",
+      "equal": true,
+      "capacityBefore": "35915c1cf2f8522172c0578dd2b48e41b4f5c13a36f78d43aed07f43ac119676",
+      "capacityAfter": "35915c1cf2f8522172c0578dd2b48e41b4f5c13a36f78d43aed07f43ac119676",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T042 público: ramas con fragmento sintético y errores de campo sin enviar",
+      "before": "9b06dba3865e876351aaee398ef32775251fe4744ae116ff6d089da0748361e5",
+      "after": "9b06dba3865e876351aaee398ef32775251fe4744ae116ff6d089da0748361e5",
+      "equal": true,
+      "capacityBefore": "58d3f7dc08eb02fb91e2fd9f20b8ae5205cf5b7f88d23976f0cee4baa4a38c6f",
+      "capacityAfter": "58d3f7dc08eb02fb91e2fd9f20b8ae5205cf5b7f88d23976f0cee4baa4a38c6f",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T042 STUDENT: todos los destinos, árbol, labels y orden",
+      "before": "1c62ab89cd94843223b304786cd180c7a67c9ef45216c56b009c9a88a0e8f20f",
+      "after": "1c62ab89cd94843223b304786cd180c7a67c9ef45216c56b009c9a88a0e8f20f",
+      "equal": true,
+      "capacityBefore": "79404942319500c701d3e8628e0d2097967b015ebd38de17bacb6b657454e6a7",
+      "capacityAfter": "79404942319500c701d3e8628e0d2097967b015ebd38de17bacb6b657454e6a7",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T042 STUDENT: avisos de carga/error y vacío por familia",
+      "before": "7ffcc9401fc90b653d1ba25c0714558d6fd42d56a4d60672d194025a02064848",
+      "after": "7ffcc9401fc90b653d1ba25c0714558d6fd42d56a4d60672d194025a02064848",
+      "equal": true,
+      "capacityBefore": "04c00b03be73ea7d145625ab8253de943440ed4be19ff5d2ceb04c22272ce5a0",
+      "capacityAfter": "04c00b03be73ea7d145625ab8253de943440ed4be19ff5d2ceb04c22272ce5a0",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T042 TEACHER: todos los destinos, árbol, labels y orden",
+      "before": "59c503833617fca3651a3e28f5e9a3aa16aa8d3738effc1a733d450915c2f748",
+      "after": "59c503833617fca3651a3e28f5e9a3aa16aa8d3738effc1a733d450915c2f748",
+      "equal": true,
+      "capacityBefore": "ed691784971f82255bbd713db668bccd17e2161ab06e3c0c242504b7522c76bc",
+      "capacityAfter": "ed691784971f82255bbd713db668bccd17e2161ab06e3c0c242504b7522c76bc",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T042 TEACHER: avisos de carga/error y vacío por familia",
+      "before": "a79f79a00e9eba981b24d36120160e48c02347cb0ff42cba81d89ae8570f0b96",
+      "after": "a79f79a00e9eba981b24d36120160e48c02347cb0ff42cba81d89ae8570f0b96",
+      "equal": true,
+      "capacityBefore": "860f263af402d21c33b781b1d53e60b1703c04675f0174e4129187bafd07d274",
+      "capacityAfter": "860f263af402d21c33b781b1d53e60b1703c04675f0174e4129187bafd07d274",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T042 ADMIN: todos los destinos, árbol, labels y orden",
+      "before": "6bb1d6e7d5c414cd4b8df35eee6306363d738fe5956a0b1edf3ddf4d36a1fc49",
+      "after": "6bb1d6e7d5c414cd4b8df35eee6306363d738fe5956a0b1edf3ddf4d36a1fc49",
+      "equal": true,
+      "capacityBefore": "eb1f8e516b7bebb9d40ae0c42910ce78e54a11ac381958e3eaa46e0c92537437",
+      "capacityAfter": "eb1f8e516b7bebb9d40ae0c42910ce78e54a11ac381958e3eaa46e0c92537437",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T042 ADMIN: avisos de carga/error y vacío por familia",
+      "before": "4a194f0122ff789022b56f3b79a2778cc46cba65fdff319e56fdc813c9e76b43",
+      "after": "4a194f0122ff789022b56f3b79a2778cc46cba65fdff319e56fdc813c9e76b43",
+      "equal": true,
+      "capacityBefore": "7a84f7d1033f67ec0600b1abb2cdeb3f81927cab1e8efd2336738d5b39cd36a5",
+      "capacityAfter": "7a84f7d1033f67ec0600b1abb2cdeb3f81927cab1e8efd2336738d5b39cd36a5",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T040 layout STUDENT: teclado y texto 200% en formularios modificados",
+      "before": "d588f43ac24f8a699358971bc71c5937b346724129cc8974900656e4c4da686f",
+      "after": "d588f43ac24f8a699358971bc71c5937b346724129cc8974900656e4c4da686f",
+      "equal": true,
+      "capacityBefore": "0237a33b49d61b1b0f3fc314dcf4caa786449413fc3308e9510cf5b0afbaa47d",
+      "capacityAfter": "0237a33b49d61b1b0f3fc314dcf4caa786449413fc3308e9510cf5b0afbaa47d",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T040 layout TEACHER: teclado y texto 200% en formularios modificados",
+      "before": "8a499a5cabb71971e830a2440e20677737ce63e82fa4f50ba20e602306087453",
+      "after": "8a499a5cabb71971e830a2440e20677737ce63e82fa4f50ba20e602306087453",
+      "equal": true,
+      "capacityBefore": "65eea1bb3d72c8fda5525aaf0232da8eb3ae0a4e22258afda8de7d4ec21e3d02",
+      "capacityAfter": "65eea1bb3d72c8fda5525aaf0232da8eb3ae0a4e22258afda8de7d4ec21e3d02",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T040 layout ADMIN: teclado y texto 200% en formularios modificados",
+      "before": "55e64357ac4aa0989ed85f11a95e9ee67bb9fa6306aad03dbcf3726ae47d1689",
+      "after": "55e64357ac4aa0989ed85f11a95e9ee67bb9fa6306aad03dbcf3726ae47d1689",
+      "equal": true,
+      "capacityBefore": "59cc83e1ae53161836aa4184ae2ba8dfef9d988b27e42c91af40d715ddcebf66",
+      "capacityAfter": "59cc83e1ae53161836aa4184ae2ba8dfef9d988b27e42c91af40d715ddcebf66",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T040 STUDENT: carga, errores aplicables, vacío y controles recuperables",
+      "before": "aec0c4e9bde952e65e72e74d37d9d2badd22a40543b224f2a013107c2c4a6d70",
+      "after": "aec0c4e9bde952e65e72e74d37d9d2badd22a40543b224f2a013107c2c4a6d70",
+      "equal": true,
+      "capacityBefore": "3a45a377ea03b2ec0742e5fb08ce7d194c49dd4c8b200997a2076a015582a9ca",
+      "capacityAfter": "3a45a377ea03b2ec0742e5fb08ce7d194c49dd4c8b200997a2076a015582a9ca",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T040 TEACHER: carga, errores aplicables, vacío y controles recuperables",
+      "before": "f0d15b5529b51a6ad3db0ea0476eb22087a9b4f156d8a5b6e26653e15dd71b3d",
+      "after": "f0d15b5529b51a6ad3db0ea0476eb22087a9b4f156d8a5b6e26653e15dd71b3d",
+      "equal": true,
+      "capacityBefore": "2c40e11ce8616a3e63141d31d01bfb175ab892524a995b4823c20b46cb00ab41",
+      "capacityAfter": "2c40e11ce8616a3e63141d31d01bfb175ab892524a995b4823c20b46cb00ab41",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T040 ADMIN: carga, errores aplicables, vacío y controles recuperables",
+      "before": "68a4418449293b3edf461dcc3550810bac276cc42f8ce3681d458c821fcf0fd1",
+      "after": "68a4418449293b3edf461dcc3550810bac276cc42f8ce3681d458c821fcf0fd1",
+      "equal": true,
+      "capacityBefore": "8d56c8a932bcc4d77dbfa16cc761ee4b3747780b36c1a4292bc2d5732716d416",
+      "capacityAfter": "8d56c8a932bcc4d77dbfa16cc761ee4b3747780b36c1a4292bc2d5732716d416",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T040 público: todas las pantallas, validación, errores y foco",
+      "before": "6234c6ca517df1c5c076a04c5c55060942e1efef5d1705832a05fb07334a156b",
+      "after": "6234c6ca517df1c5c076a04c5c55060942e1efef5d1705832a05fb07334a156b",
+      "equal": true,
+      "capacityBefore": "ccb75dc9f26e803d734eee477fc45f8c4eac434d7a37e06e01bef13eb10f61b5",
+      "capacityAfter": "ccb75dc9f26e803d734eee477fc45f8c4eac434d7a37e06e01bef13eb10f61b5",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T040 STUDENT: todas las pantallas y navegación con pintura real",
+      "before": "a4c3479fc1c53be3dd9d310e502e1f27132c9d5af8220e2f30ec2dec8b5300a1",
+      "after": "a4c3479fc1c53be3dd9d310e502e1f27132c9d5af8220e2f30ec2dec8b5300a1",
+      "equal": true,
+      "capacityBefore": "cb0bd665da13452a7de165fbf453678b93c58405c1c53b7c4e7f27b157f2ee88",
+      "capacityAfter": "cb0bd665da13452a7de165fbf453678b93c58405c1c53b7c4e7f27b157f2ee88",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T040 TEACHER: todas las pantallas y navegación con pintura real",
+      "before": "86e7b6e32a88bc9153c96c10805616a9515005026af81c5a52d5371596197ae3",
+      "after": "86e7b6e32a88bc9153c96c10805616a9515005026af81c5a52d5371596197ae3",
+      "equal": true,
+      "capacityBefore": "a7ae3f72c61f719e9e280474fe25066f34433229be2b6430702438f6e9b90f6c",
+      "capacityAfter": "a7ae3f72c61f719e9e280474fe25066f34433229be2b6430702438f6e9b90f6c",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T040 ADMIN: todas las pantallas y navegación con pintura real",
+      "before": "4503292dffc4ad117a21be5bbf75973dc005d857bc17cecf76ee577fec85419a",
+      "after": "4503292dffc4ad117a21be5bbf75973dc005d857bc17cecf76ee577fec85419a",
+      "equal": true,
+      "capacityBefore": "38327e52260490fe298a2a4402149d12e41b70bf4970b7f586d3ef701aebac12",
+      "capacityAfter": "38327e52260490fe298a2a4402149d12e41b70bf4970b7f586d3ef701aebac12",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "harness aislado: login/me y más de cinco matrículas/órdenes reales",
+      "before": "3a29f1a504e348b137c5b020b12b0eab7521969cda7471d420bc8a0a7e60efdb",
+      "after": "3a29f1a504e348b137c5b020b12b0eab7521969cda7471d420bc8a0a7e60efdb",
+      "equal": true,
+      "capacityBefore": "c8741a23cd0c25963d76e9a11187f5c25331ff08955c933e4a48746f7d40ad08",
+      "capacityAfter": "c8741a23cd0c25963d76e9a11187f5c25331ff08955c933e4a48746f7d40ad08",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "público: todas las rutas, recuperación y teclado/texto 200%",
+      "before": "b404c8d5a866b6a4fbf787a5fba53ff18fd038b0524220553762fb9d26c879e4",
+      "after": "b404c8d5a866b6a4fbf787a5fba53ff18fd038b0524220553762fb9d26c879e4",
+      "equal": true,
+      "capacityBefore": "680c97dc7cf62141c7b97bd81483221583a3631c5f793b0417eb87caafc5d557",
+      "capacityAfter": "680c97dc7cf62141c7b97bd81483221583a3631c5f793b0417eb87caafc5d557",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T043 STUDENT: lectura tardía, logout y otro rol en la misma aplicación",
+      "before": "12da1b9a325b189edcd6512f003c72d6b81264ded851dbd3e2f47c6cf12558cd",
+      "after": "12da1b9a325b189edcd6512f003c72d6b81264ded851dbd3e2f47c6cf12558cd",
+      "equal": true,
+      "capacityBefore": "54b53848fb9ec5b11e5027449adf569d013f70aa19dc7268263880c805a4be95",
+      "capacityAfter": "54b53848fb9ec5b11e5027449adf569d013f70aa19dc7268263880c805a4be95",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T043 TEACHER: lectura tardía, logout y otro rol en la misma aplicación",
+      "before": "ac2650bcc316a83ac496d0459daef3eaa00c89b6fdd836f6fcc2aae35d508dcb",
+      "after": "ac2650bcc316a83ac496d0459daef3eaa00c89b6fdd836f6fcc2aae35d508dcb",
+      "equal": true,
+      "capacityBefore": "184f6aa7ea129ebe8ed165d23f579960808f0bd3bdc5b185e908dd906a470694",
+      "capacityAfter": "184f6aa7ea129ebe8ed165d23f579960808f0bd3bdc5b185e908dd906a470694",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T043 ADMIN: lectura tardía, logout y otro rol en la misma aplicación",
+      "before": "a57b0e1bc0d96536b5abcdb4cb6609284db20cd1c0d9b948e0c76563f343937d",
+      "after": "a57b0e1bc0d96536b5abcdb4cb6609284db20cd1c0d9b948e0c76563f343937d",
+      "equal": true,
+      "capacityBefore": "c56b3a9f374b9f84bb9134bde621ecd943b2baf2d66ad2601816e0db288c20e2",
+      "capacityAfter": "c56b3a9f374b9f84bb9134bde621ecd943b2baf2d66ad2601816e0db288c20e2",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "STUDENT: cada destino positivo, retorno, teclado y reflujo",
+      "before": "b37535bfacd49b77918c3f4e3a84bd8ed1e42a2a02081923247018e8f57a3029",
+      "after": "b37535bfacd49b77918c3f4e3a84bd8ed1e42a2a02081923247018e8f57a3029",
+      "equal": true,
+      "capacityBefore": "63f3b4be4b0ff020146e4fc8499a30b108c198bcdf4aecdea89e9837fe61f9e7",
+      "capacityAfter": "63f3b4be4b0ff020146e4fc8499a30b108c198bcdf4aecdea89e9837fe61f9e7",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "TEACHER: cada destino positivo, retorno, teclado y reflujo",
+      "before": "21401de26d82cd157170858cca90298f068d41c8536644575198d9e7bb098da6",
+      "after": "21401de26d82cd157170858cca90298f068d41c8536644575198d9e7bb098da6",
+      "equal": true,
+      "capacityBefore": "d898b210a67e3833dcd15ac8b2b42f5ee7ef4600bf4f638c2da635ead93e1487",
+      "capacityAfter": "d898b210a67e3833dcd15ac8b2b42f5ee7ef4600bf4f638c2da635ead93e1487",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "ADMIN: cada destino positivo, retorno, teclado y reflujo",
+      "before": "c298088f727eba528d8e62ec589266c921f0bcb23cbe1aa72ef1411376a1b031",
+      "after": "c298088f727eba528d8e62ec589266c921f0bcb23cbe1aa72ef1411376a1b031",
+      "equal": true,
+      "capacityBefore": "2e063a16cfebb259625ce1d67bf6f9d0bcc6ddf1a7bb5f9f39edebe79ced9eb3",
+      "capacityAfter": "2e063a16cfebb259625ce1d67bf6f9d0bcc6ddf1a7bb5f9f39edebe79ced9eb3",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "alumno: dos GET acotados reales, datos propios, destinos y teclado",
+      "before": "8cc63472afc1d2af612e93705abfe738416d6e912597df0b15cf7e5034b23466",
+      "after": "8cc63472afc1d2af612e93705abfe738416d6e912597df0b15cf7e5034b23466",
+      "equal": true,
+      "capacityBefore": "c101e31be5002cd9c55a098b83c08725f73915bd74cc0ce22a40c02fb9d22253",
+      "capacityAfter": "c101e31be5002cd9c55a098b83c08725f73915bd74cc0ce22a40c02fb9d22253",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "carga/error local y recuperación manual; vacío real de otro titular",
+      "before": "b911cded90ae1672f47179324e81ead8700fdec0a3d3b9ef61e2bdd648ab8cb8",
+      "after": "b911cded90ae1672f47179324e81ead8700fdec0a3d3b9ef61e2bdd648ab8cb8",
+      "equal": true,
+      "capacityBefore": "a10e461f35fd38d848d5053a69ef857ef8cf146fbdfe2a9bce81f4c0d2e9356a",
+      "capacityAfter": "a10e461f35fd38d848d5053a69ef857ef8cf146fbdfe2a9bce81f4c0d2e9356a",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "login real, logout fallido retira ambas secciones; recuperación confirmada",
+      "before": "0721fe029a37c7ed5ff620a3be2d3dd65477154f650ea50b2ee5b357e4161649",
+      "after": "0721fe029a37c7ed5ff620a3be2d3dd65477154f650ea50b2ee5b357e4161649",
+      "equal": true,
+      "capacityBefore": "bdf323cfe9c524696f4760bb67687b363f6d4984c9564bb7767f648f3a6a0484",
+      "capacityAfter": "bdf323cfe9c524696f4760bb67687b363f6d4984c9564bb7767f648f3a6a0484",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "texto al 200% y permisos reales: alumno ajeno no obtiene la matrícula",
+      "before": "ee2e0defc11631d3367a16fad39d85ea4cff95ac1f22c67b6225b7aa156e3ce3",
+      "after": "ee2e0defc11631d3367a16fad39d85ea4cff95ac1f22c67b6225b7aa156e3ce3",
+      "equal": true,
+      "capacityBefore": "9f06873c1164e7f421e9151a0e608b0add4b0bfc7fd4d4a7bc36e17dbae7623b",
+      "capacityAfter": "9f06873c1164e7f421e9151a0e608b0add4b0bfc7fd4d4a7bc36e17dbae7623b",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T043 cambio real de rol revoca sesión y reautenticación confirma nuevo alcance",
+      "before": "c3a297eff340bd6da1c1590232abdff6e64fbd89dab42d439972e301129eb85e",
+      "after": "c3a297eff340bd6da1c1590232abdff6e64fbd89dab42d439972e301129eb85e",
+      "equal": true,
+      "capacityBefore": "548e3460d4bf7ea66855783d3592edc45485fc543d86a11d07800f0ff01234a6",
+      "capacityAfter": "548e3460d4bf7ea66855783d3592edc45485fc543d86a11d07800f0ff01234a6",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T043 sesión revoked: servidor rechaza, retira panel y otra cuenta no hereda datos",
+      "before": "66c608288cff5afc9e2d870c5b45bf7d15ca12dc670918a11a3a80d867f75ec0",
+      "after": "66c608288cff5afc9e2d870c5b45bf7d15ca12dc670918a11a3a80d867f75ec0",
+      "equal": true,
+      "capacityBefore": "d757bc785c20ab41d3daadf7a0fc54f24a04dca2e4b043eb617b48fe6ac1ca14",
+      "capacityAfter": "d757bc785c20ab41d3daadf7a0fc54f24a04dca2e4b043eb617b48fe6ac1ca14",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T043 sesión expired: servidor rechaza, retira panel y otra cuenta no hereda datos",
+      "before": "b3f38d301350a6a4295ede81d7469a6c21cc92ed9935a42e0610821648ecd9a2",
+      "after": "b3f38d301350a6a4295ede81d7469a6c21cc92ed9935a42e0610821648ecd9a2",
+      "equal": true,
+      "capacityBefore": "f333fd2a727436e787b71f8ef95b9ad407276d7f7e0159b0283a5b5262bf927a",
+      "capacityAfter": "f333fd2a727436e787b71f8ef95b9ad407276d7f7e0159b0283a5b5262bf927a",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T043 orders: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "e8c54031fe0842976bc565d05bbb05f42f2565156231650fed2f178201d27901",
+      "after": "e8c54031fe0842976bc565d05bbb05f42f2565156231650fed2f178201d27901",
+      "equal": true,
+      "capacityBefore": "0f5bee87e7b8db7f009ce393de54eac73f9f33021fb27fecae4e5028783a505d",
+      "capacityAfter": "0f5bee87e7b8db7f009ce393de54eac73f9f33021fb27fecae4e5028783a505d",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T043 materials: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "9e6cde3b9164af37c949a28e08b7f0f43967c346809c30173fc30c897f6d6153",
+      "after": "9e6cde3b9164af37c949a28e08b7f0f43967c346809c30173fc30c897f6d6153",
+      "equal": true,
+      "capacityBefore": "8d706d6b78452b70b9cada231dd08690ff08212854033e4bec90edd863259b96",
+      "capacityAfter": "8d706d6b78452b70b9cada231dd08690ff08212854033e4bec90edd863259b96",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T043 classes: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "139aa52a5eabf91b9b27c3c7d5dc9792a4724ce1c0e065490bbe682c31b7ed8e",
+      "after": "139aa52a5eabf91b9b27c3c7d5dc9792a4724ce1c0e065490bbe682c31b7ed8e",
+      "equal": true,
+      "capacityBefore": "24ec0d6ddce131af64a55a9ab1aeb499d90d00a28162f4880f0ede0427fe5283",
+      "capacityAfter": "24ec0d6ddce131af64a55a9ab1aeb499d90d00a28162f4880f0ede0427fe5283",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T043 offering: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "eb9b7da40afea26bda732ce4867198de2c0963b8bbc77f8dfad3c821e7629aa4",
+      "after": "eb9b7da40afea26bda732ce4867198de2c0963b8bbc77f8dfad3c821e7629aa4",
+      "equal": true,
+      "capacityBefore": "b717c06fda65c6aadfd8dd7904c091ef698ad3598f41b194f6f16fd925377bdc",
+      "capacityAfter": "b717c06fda65c6aadfd8dd7904c091ef698ad3598f41b194f6f16fd925377bdc",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T038 público: login y recuperación positivos, carga/error/cuota sin reenvío automático",
+      "before": "0f9b4a25e6c960f609e6fd9390ef1e4c98d23a5b9e4fb7b5f70753bbace51f4e",
+      "after": "0f9b4a25e6c960f609e6fd9390ef1e4c98d23a5b9e4fb7b5f70753bbace51f4e",
+      "equal": true,
+      "capacityBefore": "acf08dc04f6e3cac2fdfb73bdfb22b77298b7524964e7475a2ac626babaa615c",
+      "capacityAfter": "acf08dc04f6e3cac2fdfb73bdfb22b77298b7524964e7475a2ac626babaa615c",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T038 STUDENT: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+      "before": "af4da60ab2183c315ca0321ce34f32e44dfa8be43f59b1f3f6c69ff8f4f27e21",
+      "after": "af4da60ab2183c315ca0321ce34f32e44dfa8be43f59b1f3f6c69ff8f4f27e21",
+      "equal": true,
+      "capacityBefore": "2a32c478e45c7864d5f58b627e890ad07eb76d1a51abeaa9efbaf22d00bcbf17",
+      "capacityAfter": "2a32c478e45c7864d5f58b627e890ad07eb76d1a51abeaa9efbaf22d00bcbf17",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T038 TEACHER: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+      "before": "78e5e4de6b658f0e8f43543bdc75ec5d367117c79cc9d458dfaab392749a912f",
+      "after": "78e5e4de6b658f0e8f43543bdc75ec5d367117c79cc9d458dfaab392749a912f",
+      "equal": true,
+      "capacityBefore": "9f3935a523f78172d94a97ceae35830b34fad57bba5595d713c30626ab80f200",
+      "capacityAfter": "9f3935a523f78172d94a97ceae35830b34fad57bba5595d713c30626ab80f200",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "T038 ADMIN: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+      "before": "c311e96908e4c002a9fab13ede0b229e42cf4db9e8c66fa3f6a7e12693534342",
+      "after": "c311e96908e4c002a9fab13ede0b229e42cf4db9e8c66fa3f6a7e12693534342",
+      "equal": true,
+      "capacityBefore": "8b535abf144251d51420e095b14eff9804d6e9301bafa9fc0c7e2daecab0d57b",
+      "capacityAfter": "8b535abf144251d51420e095b14eff9804d6e9301bafa9fc0c7e2daecab0d57b",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "docente: una página de grupos, error manual, vacío real y suspensión sin datos",
+      "before": "f5275ea3e01faca6f0808260a5e74618deb60e8e1ed1195d372ee72de1fd0c1c",
+      "after": "f5275ea3e01faca6f0808260a5e74618deb60e8e1ed1195d372ee72de1fd0c1c",
+      "equal": true,
+      "capacityBefore": "4c90cd1d3d042572e5a8078283b5a776bfd24f50075bc085c01b2215cb9f389a",
+      "capacityAfter": "4c90cd1d3d042572e5a8078283b5a776bfd24f50075bc085c01b2215cb9f389a",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "admin: cero lecturas de dominio al inicio; alumno/docente denegados antes de leer cuentas",
+      "before": "a70221a09d7631da82c3258e75eb62202bfbc35e888ce7516126e0835de94641",
+      "after": "a70221a09d7631da82c3258e75eb62202bfbc35e888ce7516126e0835de94641",
+      "equal": true,
+      "capacityBefore": "9555109993703cce5e6968aaa8bf4a0fc898be8a003326f4851d732afc10d64c",
+      "capacityAfter": "9555109993703cce5e6968aaa8bf4a0fc898be8a003326f4851d732afc10d64c",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "recursos alumno: error recuperable y vacíos reales de clases y materiales",
+      "before": "09d57b9d17caaa45df5a86f09ac195b686f5d5328a1ba4422ec265574198627e",
+      "after": "09d57b9d17caaa45df5a86f09ac195b686f5d5328a1ba4422ec265574198627e",
+      "equal": true,
+      "capacityBefore": "224aef60ea47a838ccdce67c78ba29ea91c3e9092cef3c9a2defd3b8c12e8293",
+      "capacityAfter": "224aef60ea47a838ccdce67c78ba29ea91c3e9092cef3c9a2defd3b8c12e8293",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "sesión en carga/error: cero lecturas de dominio y recuperación explícita",
+      "before": "22337012cd52a2444778e5d77b72f5fca570da517847126a7cbfe0421cda959b",
+      "after": "22337012cd52a2444778e5d77b72f5fca570da517847126a7cbfe0421cda959b",
+      "equal": true,
+      "capacityBefore": "16377f342698763b36c962f758adcac9d464b80e28fa7dabe360ac6fe13e5bf7",
+      "capacityAfter": "16377f342698763b36c962f758adcac9d464b80e28fa7dabe360ac6fe13e5bf7",
+      "capacityEqual": true
+    },
+    {
+      "project": "1280",
+      "test": "respuesta /me anterior no restaura identidad tras login de otra cuenta",
+      "before": "af98bcd76f80cfffc8aec8f7c340dafbf56a969f3df82a005cd2d8e73ad65c3c",
+      "after": "af98bcd76f80cfffc8aec8f7c340dafbf56a969f3df82a005cd2d8e73ad65c3c",
+      "equal": true,
+      "capacityBefore": "c8149fd4a8025b8312ec26aa2f8aeed3e0ed5a79bbdecfe0db2318a363dd982b",
+      "capacityAfter": "c8149fd4a8025b8312ec26aa2f8aeed3e0ed5a79bbdecfe0db2318a363dd982b",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T042 público: estructura, formularios y lectura computada",
+      "before": "ae4f1ae55d28f8e4843ea5de6c3a2f26bc103efea3fbc954ea769f9bdebc12b3",
+      "after": "ae4f1ae55d28f8e4843ea5de6c3a2f26bc103efea3fbc954ea769f9bdebc12b3",
+      "equal": true,
+      "capacityBefore": "0b9a0bca3a22e4841fcfc54d090189ebbf5f9fb55cb4d87bb7798ff682ad1632",
+      "capacityAfter": "0b9a0bca3a22e4841fcfc54d090189ebbf5f9fb55cb4d87bb7798ff682ad1632",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T042 público: ramas con fragmento sintético y errores de campo sin enviar",
+      "before": "b6dea0a2c9cfa6a5b33602772634eaaf07df3dc56ff692985b67941bb2344f07",
+      "after": "b6dea0a2c9cfa6a5b33602772634eaaf07df3dc56ff692985b67941bb2344f07",
+      "equal": true,
+      "capacityBefore": "d14b9b299ec683c991c70dc56b2967b58b73f19b5cc154afab3a6afb9dc0d3f4",
+      "capacityAfter": "d14b9b299ec683c991c70dc56b2967b58b73f19b5cc154afab3a6afb9dc0d3f4",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T042 STUDENT: todos los destinos, árbol, labels y orden",
+      "before": "09c3a61d07e8c23336eee47b625508f8bc128cbebe1d4749bc181deb7be46998",
+      "after": "09c3a61d07e8c23336eee47b625508f8bc128cbebe1d4749bc181deb7be46998",
+      "equal": true,
+      "capacityBefore": "56926b625fca85b1090ae47daaf416aedc2725551a9b222d9052eef56f029b1e",
+      "capacityAfter": "56926b625fca85b1090ae47daaf416aedc2725551a9b222d9052eef56f029b1e",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T042 STUDENT: avisos de carga/error y vacío por familia",
+      "before": "40516830f7b09235a48edfc67efa751870245927571a6a7b4b756277fe4eb60d",
+      "after": "40516830f7b09235a48edfc67efa751870245927571a6a7b4b756277fe4eb60d",
+      "equal": true,
+      "capacityBefore": "b7437eeddbc208fb145fd4956c72d3f6802a974c10d161200720531825dcd9c3",
+      "capacityAfter": "b7437eeddbc208fb145fd4956c72d3f6802a974c10d161200720531825dcd9c3",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T042 TEACHER: todos los destinos, árbol, labels y orden",
+      "before": "0bda248ac10afa65ea57e52021570e3435bb2a2beb7ce607eccd725b2aa89d92",
+      "after": "0bda248ac10afa65ea57e52021570e3435bb2a2beb7ce607eccd725b2aa89d92",
+      "equal": true,
+      "capacityBefore": "05e7d12b3775b25a16d34ceab045b34a298090a84ed6b859ee70c201e74b99d1",
+      "capacityAfter": "05e7d12b3775b25a16d34ceab045b34a298090a84ed6b859ee70c201e74b99d1",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T042 TEACHER: avisos de carga/error y vacío por familia",
+      "before": "3332c86a07390e2072bc27670a686fbe31906345ef3288f4a6d34aa097b52b70",
+      "after": "3332c86a07390e2072bc27670a686fbe31906345ef3288f4a6d34aa097b52b70",
+      "equal": true,
+      "capacityBefore": "80363a152bb41b66379f78393d623fd346ed8d57bc0e92c701d3328730307f52",
+      "capacityAfter": "80363a152bb41b66379f78393d623fd346ed8d57bc0e92c701d3328730307f52",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T042 ADMIN: todos los destinos, árbol, labels y orden",
+      "before": "40d97802910989cf604aaad112d396f5b207fe7bf3b12e95e7885c1fd811d5a3",
+      "after": "40d97802910989cf604aaad112d396f5b207fe7bf3b12e95e7885c1fd811d5a3",
+      "equal": true,
+      "capacityBefore": "16d3dd390a0e2faffa34de3d96c94204a8ba07ca1d60cd8c8b85be84f920fb8a",
+      "capacityAfter": "16d3dd390a0e2faffa34de3d96c94204a8ba07ca1d60cd8c8b85be84f920fb8a",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T042 ADMIN: avisos de carga/error y vacío por familia",
+      "before": "9be2a4ff6b2ce6bfa20bfe87d636b030b1dcd9b491f1886505aaa7cc69f17781",
+      "after": "9be2a4ff6b2ce6bfa20bfe87d636b030b1dcd9b491f1886505aaa7cc69f17781",
+      "equal": true,
+      "capacityBefore": "3faa57b900b39415a06a6acbfbef97568cab7474ab4927c8b2f1a2c34b791bab",
+      "capacityAfter": "3faa57b900b39415a06a6acbfbef97568cab7474ab4927c8b2f1a2c34b791bab",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T040 layout STUDENT: teclado y texto 200% en formularios modificados",
+      "before": "0b9fc1fb2d35d6c988c80a4965de272f789746308c46643cd9fbae767c0881cd",
+      "after": "0b9fc1fb2d35d6c988c80a4965de272f789746308c46643cd9fbae767c0881cd",
+      "equal": true,
+      "capacityBefore": "2160d86dd6e5744030dceab213a3b9d0d326c4c905bf48b9ec9e27905c6726bb",
+      "capacityAfter": "2160d86dd6e5744030dceab213a3b9d0d326c4c905bf48b9ec9e27905c6726bb",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T040 layout TEACHER: teclado y texto 200% en formularios modificados",
+      "before": "81563e097e17a24d80cb9f489b6545da4e5d7ae0ea6ad690b8334f7d38be5bef",
+      "after": "81563e097e17a24d80cb9f489b6545da4e5d7ae0ea6ad690b8334f7d38be5bef",
+      "equal": true,
+      "capacityBefore": "1370269ac8bdea7f59e0bedd937e3e9eb5009892bf90b93d3a9631a7d80aa282",
+      "capacityAfter": "1370269ac8bdea7f59e0bedd937e3e9eb5009892bf90b93d3a9631a7d80aa282",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T040 layout ADMIN: teclado y texto 200% en formularios modificados",
+      "before": "34c0d06b133087ea34dabb03deecdc259079b70f9152b8142dbd71e89e246d50",
+      "after": "34c0d06b133087ea34dabb03deecdc259079b70f9152b8142dbd71e89e246d50",
+      "equal": true,
+      "capacityBefore": "795b54b492cb20536db1372aba43400377ae8aac10440815027d497bf63dc271",
+      "capacityAfter": "795b54b492cb20536db1372aba43400377ae8aac10440815027d497bf63dc271",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T040 STUDENT: carga, errores aplicables, vacío y controles recuperables",
+      "before": "da5006c4043c20897667ae8643671e15be2f4a3a86d2b4633ec79e6b762a962b",
+      "after": "da5006c4043c20897667ae8643671e15be2f4a3a86d2b4633ec79e6b762a962b",
+      "equal": true,
+      "capacityBefore": "447a03bad1d41c18a2680344eb13931fd4da2439142e701aad672187fdce3745",
+      "capacityAfter": "447a03bad1d41c18a2680344eb13931fd4da2439142e701aad672187fdce3745",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T040 TEACHER: carga, errores aplicables, vacío y controles recuperables",
+      "before": "1a1bcd8dffaa343146e76b3f354715473939724b323de31be2bb11770613578d",
+      "after": "1a1bcd8dffaa343146e76b3f354715473939724b323de31be2bb11770613578d",
+      "equal": true,
+      "capacityBefore": "b38a438edba2656dfc0d4ca526f675c476a807b3861f6cf277a51574d5b58622",
+      "capacityAfter": "b38a438edba2656dfc0d4ca526f675c476a807b3861f6cf277a51574d5b58622",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T040 ADMIN: carga, errores aplicables, vacío y controles recuperables",
+      "before": "f62de1df7eaeb913d69b02fa9ea9f011b05f40aaaceb9c4d9d6ec8475da97fe9",
+      "after": "f62de1df7eaeb913d69b02fa9ea9f011b05f40aaaceb9c4d9d6ec8475da97fe9",
+      "equal": true,
+      "capacityBefore": "f9abf341a108d0e15b1d780b8c9f3ef324b1fd3d6862ebf33945fa58d86cd814",
+      "capacityAfter": "f9abf341a108d0e15b1d780b8c9f3ef324b1fd3d6862ebf33945fa58d86cd814",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T040 público: todas las pantallas, validación, errores y foco",
+      "before": "cfd718f3aca8a339f1dd659f87f488621557c67e545bcf219da461f7e9e99cdf",
+      "after": "cfd718f3aca8a339f1dd659f87f488621557c67e545bcf219da461f7e9e99cdf",
+      "equal": true,
+      "capacityBefore": "0c3f7e19892e226c50eca0edebd5067e154495e72125202044d22404e21c9cce",
+      "capacityAfter": "0c3f7e19892e226c50eca0edebd5067e154495e72125202044d22404e21c9cce",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T040 STUDENT: todas las pantallas y navegación con pintura real",
+      "before": "f3f1676e6a124fe72304f9d0a75fbc79f45c362fc8de7703420b5aa85d49fec6",
+      "after": "f3f1676e6a124fe72304f9d0a75fbc79f45c362fc8de7703420b5aa85d49fec6",
+      "equal": true,
+      "capacityBefore": "091a0e59440c46040b61151370d3476b36dfaef9eb52cb642afe10ab928e617f",
+      "capacityAfter": "091a0e59440c46040b61151370d3476b36dfaef9eb52cb642afe10ab928e617f",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T040 TEACHER: todas las pantallas y navegación con pintura real",
+      "before": "34efbc421f158f00f389cca90de0cf52c56cb4bb547eff979f9ed2c754d1b6f4",
+      "after": "34efbc421f158f00f389cca90de0cf52c56cb4bb547eff979f9ed2c754d1b6f4",
+      "equal": true,
+      "capacityBefore": "4d7e29002fce8090dc920b30353a9f1a94e721149e7782221bd93a34b30fb4c0",
+      "capacityAfter": "4d7e29002fce8090dc920b30353a9f1a94e721149e7782221bd93a34b30fb4c0",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T040 ADMIN: todas las pantallas y navegación con pintura real",
+      "before": "90a13439d77149abd606315985fc823e1e70f9a7118e330d00e72fe923fbab83",
+      "after": "90a13439d77149abd606315985fc823e1e70f9a7118e330d00e72fe923fbab83",
+      "equal": true,
+      "capacityBefore": "65b4d0a3acea756a543c9346ba8c8d864af60b018bf9443471cd8d3c72e264c9",
+      "capacityAfter": "65b4d0a3acea756a543c9346ba8c8d864af60b018bf9443471cd8d3c72e264c9",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "harness aislado: login/me y más de cinco matrículas/órdenes reales",
+      "before": "ddeaa3acb2e073ee936b60f0a6faf359aba978c5bc7b10a4e961ca38f52da4ea",
+      "after": "ddeaa3acb2e073ee936b60f0a6faf359aba978c5bc7b10a4e961ca38f52da4ea",
+      "equal": true,
+      "capacityBefore": "d6870f9364ce21cf675f4a550f1f543ef4688c89f8b91e08b3d4e7d7d25e0345",
+      "capacityAfter": "d6870f9364ce21cf675f4a550f1f543ef4688c89f8b91e08b3d4e7d7d25e0345",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "público: todas las rutas, recuperación y teclado/texto 200%",
+      "before": "9c5ff77e67ea5a5dd59d7959f6940312b702c01bd77283e041466a4a4a275c54",
+      "after": "9c5ff77e67ea5a5dd59d7959f6940312b702c01bd77283e041466a4a4a275c54",
+      "equal": true,
+      "capacityBefore": "5be93063ffb26e57aa5e73d25a97d314eb77f4bb0a059dc8075defbcc9d9e631",
+      "capacityAfter": "5be93063ffb26e57aa5e73d25a97d314eb77f4bb0a059dc8075defbcc9d9e631",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T043 STUDENT: lectura tardía, logout y otro rol en la misma aplicación",
+      "before": "2da5c333e57668a57100ba0e3b84ad4a068d4e9d948b0662974bbb915d8c0da2",
+      "after": "2da5c333e57668a57100ba0e3b84ad4a068d4e9d948b0662974bbb915d8c0da2",
+      "equal": true,
+      "capacityBefore": "365a970f3959e1e4b4e76aae4160bbaa81e89b09f37566228934144cf1139ff1",
+      "capacityAfter": "365a970f3959e1e4b4e76aae4160bbaa81e89b09f37566228934144cf1139ff1",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T043 TEACHER: lectura tardía, logout y otro rol en la misma aplicación",
+      "before": "0dd94ab2c5b2aaf1335939a20dfbfc34edef372e35b636c608d69c16ced92b40",
+      "after": "0dd94ab2c5b2aaf1335939a20dfbfc34edef372e35b636c608d69c16ced92b40",
+      "equal": true,
+      "capacityBefore": "90ebde4dbc24f2c1043cee348b29b505a29d271ce1d26eeffd6eb02e88650404",
+      "capacityAfter": "90ebde4dbc24f2c1043cee348b29b505a29d271ce1d26eeffd6eb02e88650404",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T043 ADMIN: lectura tardía, logout y otro rol en la misma aplicación",
+      "before": "c37787be9fea92c9fda92eb62d02a65ccbe843d06a874329870dd0ad2372e0d5",
+      "after": "c37787be9fea92c9fda92eb62d02a65ccbe843d06a874329870dd0ad2372e0d5",
+      "equal": true,
+      "capacityBefore": "b71fca1ae8c7557096ced0d14a112c0d2c3d240cda3f5995bc31c3bf78cdad42",
+      "capacityAfter": "b71fca1ae8c7557096ced0d14a112c0d2c3d240cda3f5995bc31c3bf78cdad42",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "STUDENT: cada destino positivo, retorno, teclado y reflujo",
+      "before": "de195ced53c8ca764d13836603cae9a845236f6d1bcaa4ad29d6bb8de104e039",
+      "after": "de195ced53c8ca764d13836603cae9a845236f6d1bcaa4ad29d6bb8de104e039",
+      "equal": true,
+      "capacityBefore": "f236074d6ec066bf38cce25521274dccf9523455c5c6c807f7cea9181b2ea60a",
+      "capacityAfter": "f236074d6ec066bf38cce25521274dccf9523455c5c6c807f7cea9181b2ea60a",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "TEACHER: cada destino positivo, retorno, teclado y reflujo",
+      "before": "53a8d044d21281b5aed1e2d10df401a3ba4611ad11f0bdc3f4304edde212f2f4",
+      "after": "53a8d044d21281b5aed1e2d10df401a3ba4611ad11f0bdc3f4304edde212f2f4",
+      "equal": true,
+      "capacityBefore": "f320bc103715d5fd01c10b6269378a982908cff89f294119729f4464954aafb7",
+      "capacityAfter": "f320bc103715d5fd01c10b6269378a982908cff89f294119729f4464954aafb7",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "ADMIN: cada destino positivo, retorno, teclado y reflujo",
+      "before": "b436b8c059b3dc1bd81543cf016f0ea7aaefea34f0b8097d9f4c4b84237d5a47",
+      "after": "b436b8c059b3dc1bd81543cf016f0ea7aaefea34f0b8097d9f4c4b84237d5a47",
+      "equal": true,
+      "capacityBefore": "de7a21ee0e2f612957bf5d99928c224edaf3465e25cccf00809b9863797c7d09",
+      "capacityAfter": "de7a21ee0e2f612957bf5d99928c224edaf3465e25cccf00809b9863797c7d09",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "alumno: dos GET acotados reales, datos propios, destinos y teclado",
+      "before": "edcb75d3a202fe9387da2f21f005435efcda02442db3ed7436676bdf8885d9ae",
+      "after": "edcb75d3a202fe9387da2f21f005435efcda02442db3ed7436676bdf8885d9ae",
+      "equal": true,
+      "capacityBefore": "5234bd62dffd0550c43c738d89fc18e49388a09cb91d7ab5e5934bf4998a12cb",
+      "capacityAfter": "5234bd62dffd0550c43c738d89fc18e49388a09cb91d7ab5e5934bf4998a12cb",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "carga/error local y recuperación manual; vacío real de otro titular",
+      "before": "b9c6c78303fbe1202a758227e09605846191a029460671a967df5b219f60f5a9",
+      "after": "b9c6c78303fbe1202a758227e09605846191a029460671a967df5b219f60f5a9",
+      "equal": true,
+      "capacityBefore": "64c717faf454f67e8a3802b0dafb5458e912c0775c54a319e13699e6900b21fa",
+      "capacityAfter": "64c717faf454f67e8a3802b0dafb5458e912c0775c54a319e13699e6900b21fa",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "login real, logout fallido retira ambas secciones; recuperación confirmada",
+      "before": "c0f890de1729593346def8610f30523406e564966420098fa277fb8ca28ecb4c",
+      "after": "c0f890de1729593346def8610f30523406e564966420098fa277fb8ca28ecb4c",
+      "equal": true,
+      "capacityBefore": "e5403584b81752a214003f9f19ed88069bda01c7912960ae337a99ee72bde595",
+      "capacityAfter": "e5403584b81752a214003f9f19ed88069bda01c7912960ae337a99ee72bde595",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "texto al 200% y permisos reales: alumno ajeno no obtiene la matrícula",
+      "before": "a54f63091f48750c826fde7f031994ad3fe44e95ea778086ab6f1b63d77214e7",
+      "after": "a54f63091f48750c826fde7f031994ad3fe44e95ea778086ab6f1b63d77214e7",
+      "equal": true,
+      "capacityBefore": "c1271d3574eed57b110fa231b0df530d1e40d01874fc5b7b5a983f9a391bc866",
+      "capacityAfter": "c1271d3574eed57b110fa231b0df530d1e40d01874fc5b7b5a983f9a391bc866",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T043 cambio real de rol revoca sesión y reautenticación confirma nuevo alcance",
+      "before": "bc3409fa48e3d5eced7703faefe2538640a92f802ef65c401d14c6997005fa07",
+      "after": "bc3409fa48e3d5eced7703faefe2538640a92f802ef65c401d14c6997005fa07",
+      "equal": true,
+      "capacityBefore": "17dc08007fc57b68aff32fff8a35077f8fdf5d6828657ffcf4c19312ba216331",
+      "capacityAfter": "17dc08007fc57b68aff32fff8a35077f8fdf5d6828657ffcf4c19312ba216331",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T043 sesión revoked: servidor rechaza, retira panel y otra cuenta no hereda datos",
+      "before": "65266c38fe007b28bf234a25ffe60637ed9b7eeb747a51377984065025b71ade",
+      "after": "65266c38fe007b28bf234a25ffe60637ed9b7eeb747a51377984065025b71ade",
+      "equal": true,
+      "capacityBefore": "c0fba61fb356bae1e16bcb18a382f015ed027e2e12cbc1a7f4b8b32a52443b56",
+      "capacityAfter": "c0fba61fb356bae1e16bcb18a382f015ed027e2e12cbc1a7f4b8b32a52443b56",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T043 sesión expired: servidor rechaza, retira panel y otra cuenta no hereda datos",
+      "before": "3b231c9abdcb5011864cb244585a49f268892f3bac1f04f150cdd25679cfd369",
+      "after": "3b231c9abdcb5011864cb244585a49f268892f3bac1f04f150cdd25679cfd369",
+      "equal": true,
+      "capacityBefore": "821ce93ee9d7d8de906eb3b6cce46ac85b6ed7ea6e919537457541626f4971d6",
+      "capacityAfter": "821ce93ee9d7d8de906eb3b6cce46ac85b6ed7ea6e919537457541626f4971d6",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T043 orders: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "6794a1f65e45daeca344b09186ab557c7ac892c1334352be67cfecc239252868",
+      "after": "6794a1f65e45daeca344b09186ab557c7ac892c1334352be67cfecc239252868",
+      "equal": true,
+      "capacityBefore": "fb62792dad2e3e79904c3eaf25940af868368af1de66b887113d996d2a419de0",
+      "capacityAfter": "fb62792dad2e3e79904c3eaf25940af868368af1de66b887113d996d2a419de0",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T043 materials: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "5c83da5a4f493f4143aafaceb750f122a67f21fb58a6ffe4d9b59e7ca67e372c",
+      "after": "5c83da5a4f493f4143aafaceb750f122a67f21fb58a6ffe4d9b59e7ca67e372c",
+      "equal": true,
+      "capacityBefore": "919573f6d889ba6664f8782f06c2ff61ee2b5a8f166b9095a4860fd2a3f49b32",
+      "capacityAfter": "919573f6d889ba6664f8782f06c2ff61ee2b5a8f166b9095a4860fd2a3f49b32",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T043 classes: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "9121c6324ca2c8f6fcad0fb2e306c742e2d10c3ff167873163dc72758afbc48b",
+      "after": "9121c6324ca2c8f6fcad0fb2e306c742e2d10c3ff167873163dc72758afbc48b",
+      "equal": true,
+      "capacityBefore": "c41684452670d1380247fe9f116fed2247af582f535032db8ffc38911ac262f4",
+      "capacityAfter": "c41684452670d1380247fe9f116fed2247af582f535032db8ffc38911ac262f4",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T043 offering: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "181f1ebec2139352a48b8b7a7d5d2dcf3d6654b21f8a5223313ec6f264565b69",
+      "after": "181f1ebec2139352a48b8b7a7d5d2dcf3d6654b21f8a5223313ec6f264565b69",
+      "equal": true,
+      "capacityBefore": "7fd47769a28a5ad41b3077b2887bc182f1e940e515ba1c5f3d0737968178572f",
+      "capacityAfter": "7fd47769a28a5ad41b3077b2887bc182f1e940e515ba1c5f3d0737968178572f",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T038 público: login y recuperación positivos, carga/error/cuota sin reenvío automático",
+      "before": "f3915dc389af0fd7f80a8ef07467fda7faf380bd642b2300306dd8713aec7699",
+      "after": "f3915dc389af0fd7f80a8ef07467fda7faf380bd642b2300306dd8713aec7699",
+      "equal": true,
+      "capacityBefore": "7b3aa3541a993e989fed5424b6cffcf4dce61648585b7daa063691bfcaff5b7d",
+      "capacityAfter": "7b3aa3541a993e989fed5424b6cffcf4dce61648585b7daa063691bfcaff5b7d",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T038 STUDENT: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+      "before": "c1151759dbeae6758c3e220d5ff2c0f9f1414c10a05aaac7278a77f1d9ff8856",
+      "after": "c1151759dbeae6758c3e220d5ff2c0f9f1414c10a05aaac7278a77f1d9ff8856",
+      "equal": true,
+      "capacityBefore": "416b142c6ef18af380237a43197391087ceedbb8cf4499ed64f36c6a5ed0b18f",
+      "capacityAfter": "416b142c6ef18af380237a43197391087ceedbb8cf4499ed64f36c6a5ed0b18f",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T038 TEACHER: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+      "before": "96257c6babe8a87473cb0c69baae903c0dabb6ff177664fe296e7e13d4784c74",
+      "after": "96257c6babe8a87473cb0c69baae903c0dabb6ff177664fe296e7e13d4784c74",
+      "equal": true,
+      "capacityBefore": "14c61dafac84ba3a067a31aeb48c1c9d3920791334ad0c689ed1af179a33a7d9",
+      "capacityAfter": "14c61dafac84ba3a067a31aeb48c1c9d3920791334ad0c689ed1af179a33a7d9",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "T038 ADMIN: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+      "before": "f7105cbd274759a8e9addbcb57c6fa8a580b23b6471b9e46d344bc7311cc79fa",
+      "after": "f7105cbd274759a8e9addbcb57c6fa8a580b23b6471b9e46d344bc7311cc79fa",
+      "equal": true,
+      "capacityBefore": "934bb7f49bc9baa345a6a8743f9624e1cdef371bf2d286703498b4ec9096a475",
+      "capacityAfter": "934bb7f49bc9baa345a6a8743f9624e1cdef371bf2d286703498b4ec9096a475",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "docente: una página de grupos, error manual, vacío real y suspensión sin datos",
+      "before": "887334f2a117300e769eff630612806eebda60ea5e3ee770f212ed854bc7e1b3",
+      "after": "887334f2a117300e769eff630612806eebda60ea5e3ee770f212ed854bc7e1b3",
+      "equal": true,
+      "capacityBefore": "b3d9e02641d53e38753e2dd77d1457885b009d1235ec495cc8aad26533ff1d05",
+      "capacityAfter": "b3d9e02641d53e38753e2dd77d1457885b009d1235ec495cc8aad26533ff1d05",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "admin: cero lecturas de dominio al inicio; alumno/docente denegados antes de leer cuentas",
+      "before": "1bf18284769a1055d89528ec1bc6703eae7e8d2264eaa648f4b68e9c2bc1e21f",
+      "after": "1bf18284769a1055d89528ec1bc6703eae7e8d2264eaa648f4b68e9c2bc1e21f",
+      "equal": true,
+      "capacityBefore": "f921865922557b04241c821ff03bac417d1862602bcb8cc1fe5e5516c806632c",
+      "capacityAfter": "f921865922557b04241c821ff03bac417d1862602bcb8cc1fe5e5516c806632c",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "recursos alumno: error recuperable y vacíos reales de clases y materiales",
+      "before": "927f09a53c3a17faafc84b2fc81f1ae4e522e8c85557b277a5dcf79433c1f470",
+      "after": "927f09a53c3a17faafc84b2fc81f1ae4e522e8c85557b277a5dcf79433c1f470",
+      "equal": true,
+      "capacityBefore": "cc09943f1daf5c59c5e3547e8f0ec15c00358f1bb69ec40b4f4267eb3ae2dde9",
+      "capacityAfter": "cc09943f1daf5c59c5e3547e8f0ec15c00358f1bb69ec40b4f4267eb3ae2dde9",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "sesión en carga/error: cero lecturas de dominio y recuperación explícita",
+      "before": "ecc4b86ec574d0838ce681285a4a007dee01325aff71b19069d0243380cb797a",
+      "after": "ecc4b86ec574d0838ce681285a4a007dee01325aff71b19069d0243380cb797a",
+      "equal": true,
+      "capacityBefore": "6d5c5112cf228f9536c2a0d655dfd4e971595442ad9844ed6a01beaf6444c3f7",
+      "capacityAfter": "6d5c5112cf228f9536c2a0d655dfd4e971595442ad9844ed6a01beaf6444c3f7",
+      "capacityEqual": true
+    },
+    {
+      "project": "360",
+      "test": "respuesta /me anterior no restaura identidad tras login de otra cuenta",
+      "before": "fb17dbd5c234bf26d376128ba28872d0dfbe34dc7c13e183f1a02294cfe2e12d",
+      "after": "fb17dbd5c234bf26d376128ba28872d0dfbe34dc7c13e183f1a02294cfe2e12d",
+      "equal": true,
+      "capacityBefore": "0c664f74a070b50d583fb13b09e341e8cc72357559fd4cac19c9c647454aa77d",
+      "capacityAfter": "0c664f74a070b50d583fb13b09e341e8cc72357559fd4cac19c9c647454aa77d",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T042 público: estructura, formularios y lectura computada",
+      "before": "a159a803bb974ba546cf06ca1f37761fb09e93ca098c3b2beb6489ed33eb0e1e",
+      "after": "a159a803bb974ba546cf06ca1f37761fb09e93ca098c3b2beb6489ed33eb0e1e",
+      "equal": true,
+      "capacityBefore": "fe3bd37b5b12dba15d2ecbe5cd5d6ac1754ac2d8628a2c16f12b5b076653cc9b",
+      "capacityAfter": "fe3bd37b5b12dba15d2ecbe5cd5d6ac1754ac2d8628a2c16f12b5b076653cc9b",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T042 público: ramas con fragmento sintético y errores de campo sin enviar",
+      "before": "c4baba8bf81a2f664fb212716956432b6d35a7d856ec54c236f141f8d0ca0447",
+      "after": "c4baba8bf81a2f664fb212716956432b6d35a7d856ec54c236f141f8d0ca0447",
+      "equal": true,
+      "capacityBefore": "f8dae90dd040c8cf49a12038fe3eb698bace6c23b6a8d457c1006b642f04f8f4",
+      "capacityAfter": "f8dae90dd040c8cf49a12038fe3eb698bace6c23b6a8d457c1006b642f04f8f4",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T042 STUDENT: todos los destinos, árbol, labels y orden",
+      "before": "07c5861b029c8edcc1980d56e41173cbf07944b44fbb62715fa60c0d9e20c3b1",
+      "after": "07c5861b029c8edcc1980d56e41173cbf07944b44fbb62715fa60c0d9e20c3b1",
+      "equal": true,
+      "capacityBefore": "a21ebb61eb8a8a7bd3e1efbac1033c3570c88015a3bf2c3b3e506e430db4e4b1",
+      "capacityAfter": "a21ebb61eb8a8a7bd3e1efbac1033c3570c88015a3bf2c3b3e506e430db4e4b1",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T042 STUDENT: avisos de carga/error y vacío por familia",
+      "before": "31eba978a41d935f97e8cff8d44a90e7d2e8cc72ff32886c22cecd21e69c8cf8",
+      "after": "31eba978a41d935f97e8cff8d44a90e7d2e8cc72ff32886c22cecd21e69c8cf8",
+      "equal": true,
+      "capacityBefore": "46823f8617244e1e0b2d347c24d8f79d3b36848104d71162ecfeafa92e65ab57",
+      "capacityAfter": "46823f8617244e1e0b2d347c24d8f79d3b36848104d71162ecfeafa92e65ab57",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T042 TEACHER: todos los destinos, árbol, labels y orden",
+      "before": "6e6109e6d8830d764bf9cb04464971089c9e7891c65e188b0c5cb7a25e7ce721",
+      "after": "6e6109e6d8830d764bf9cb04464971089c9e7891c65e188b0c5cb7a25e7ce721",
+      "equal": true,
+      "capacityBefore": "530becdbffbb2cc3b0d325fab945e0ba2ed814330c8304bc0875909a60195673",
+      "capacityAfter": "530becdbffbb2cc3b0d325fab945e0ba2ed814330c8304bc0875909a60195673",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T042 TEACHER: avisos de carga/error y vacío por familia",
+      "before": "5824cc85b01c4d8bc48c63338c88eafb41ffb6c393aed11a23f0b0dc763bd3c8",
+      "after": "5824cc85b01c4d8bc48c63338c88eafb41ffb6c393aed11a23f0b0dc763bd3c8",
+      "equal": true,
+      "capacityBefore": "040818754defd2c2036a8d3ce66637690f6aa927e270e55286fcbb102cf5a536",
+      "capacityAfter": "040818754defd2c2036a8d3ce66637690f6aa927e270e55286fcbb102cf5a536",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T042 ADMIN: todos los destinos, árbol, labels y orden",
+      "before": "1315b580113c689f2a72ec44092764e3b9a397494e7bd9c949558e250c71afa4",
+      "after": "1315b580113c689f2a72ec44092764e3b9a397494e7bd9c949558e250c71afa4",
+      "equal": true,
+      "capacityBefore": "77aea34580fe12923c4c455d17568e1abdcd0f670c107bbc8740859c9bd18ca3",
+      "capacityAfter": "77aea34580fe12923c4c455d17568e1abdcd0f670c107bbc8740859c9bd18ca3",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T042 ADMIN: avisos de carga/error y vacío por familia",
+      "before": "44b96c6d1aa100b514dd8b08f429cfdb5ccb0e1dee852e7e29fd7d80ae6d093e",
+      "after": "44b96c6d1aa100b514dd8b08f429cfdb5ccb0e1dee852e7e29fd7d80ae6d093e",
+      "equal": true,
+      "capacityBefore": "e9eccc77e7e2451519eb9d76bd69122f78444a6c1242253651578740b91ee3a8",
+      "capacityAfter": "e9eccc77e7e2451519eb9d76bd69122f78444a6c1242253651578740b91ee3a8",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T040 layout STUDENT: teclado y texto 200% en formularios modificados",
+      "before": "fc3c4ac512d6c605f34633627d7a4b2451bab9a9be0b8492999cac94b9eadda6",
+      "after": "fc3c4ac512d6c605f34633627d7a4b2451bab9a9be0b8492999cac94b9eadda6",
+      "equal": true,
+      "capacityBefore": "ff06028864f930e6834ade92db651d86f0f176ed5dc1a291a2e4f5593829c47a",
+      "capacityAfter": "ff06028864f930e6834ade92db651d86f0f176ed5dc1a291a2e4f5593829c47a",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T040 layout TEACHER: teclado y texto 200% en formularios modificados",
+      "before": "99ce326f143bbd85d78c31b9b808d291c6c3b4213223e594ac3c4891f34b1b33",
+      "after": "99ce326f143bbd85d78c31b9b808d291c6c3b4213223e594ac3c4891f34b1b33",
+      "equal": true,
+      "capacityBefore": "d16a0d1da1e43f2f4dd587b3478cdd6517639bbeeeeb9a4aa681c580a184d973",
+      "capacityAfter": "d16a0d1da1e43f2f4dd587b3478cdd6517639bbeeeeb9a4aa681c580a184d973",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T040 layout ADMIN: teclado y texto 200% en formularios modificados",
+      "before": "fa2c0ae5e5c9fe752fd48daf722b4430592c7eeead6893d707b701447df02835",
+      "after": "fa2c0ae5e5c9fe752fd48daf722b4430592c7eeead6893d707b701447df02835",
+      "equal": true,
+      "capacityBefore": "2b088344b95ed0f77ac2d8e4d0b37384aa94cb127d8f4bf64de3b6f32c6aa14f",
+      "capacityAfter": "2b088344b95ed0f77ac2d8e4d0b37384aa94cb127d8f4bf64de3b6f32c6aa14f",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T040 STUDENT: carga, errores aplicables, vacío y controles recuperables",
+      "before": "4dfd2e0070552f9424ecff8b8499b4f2952ffb4dfd25106f817753301b74e515",
+      "after": "4dfd2e0070552f9424ecff8b8499b4f2952ffb4dfd25106f817753301b74e515",
+      "equal": true,
+      "capacityBefore": "d88244b89c80f7bbae9e0f76195efd23bd0518806ab5afc591a4a08bc0a140a3",
+      "capacityAfter": "d88244b89c80f7bbae9e0f76195efd23bd0518806ab5afc591a4a08bc0a140a3",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T040 TEACHER: carga, errores aplicables, vacío y controles recuperables",
+      "before": "2c54d2ccbfef43860ff311f7a7ce7cbaf6d11d32c1c1553831a98e50a18bf663",
+      "after": "2c54d2ccbfef43860ff311f7a7ce7cbaf6d11d32c1c1553831a98e50a18bf663",
+      "equal": true,
+      "capacityBefore": "4868772b7299f42db22cc1e80dbde278c84844ebf4bf937f84242a656d693b64",
+      "capacityAfter": "4868772b7299f42db22cc1e80dbde278c84844ebf4bf937f84242a656d693b64",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T040 ADMIN: carga, errores aplicables, vacío y controles recuperables",
+      "before": "348721e97e5a3afe1e21137cff5a514d3f8dcaf4fcf58c9090b4f1a7e45688b9",
+      "after": "348721e97e5a3afe1e21137cff5a514d3f8dcaf4fcf58c9090b4f1a7e45688b9",
+      "equal": true,
+      "capacityBefore": "691595c8a869f925a13a2333b852498e9c683754761ec7c5a0afcd4137c76c08",
+      "capacityAfter": "691595c8a869f925a13a2333b852498e9c683754761ec7c5a0afcd4137c76c08",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T040 público: todas las pantallas, validación, errores y foco",
+      "before": "ac06c1cd4f8b51939cde807bc8ceec235e7c3e7f041a59b04f26084d0fe8e1d6",
+      "after": "ac06c1cd4f8b51939cde807bc8ceec235e7c3e7f041a59b04f26084d0fe8e1d6",
+      "equal": true,
+      "capacityBefore": "42a045681732c45d7fefc6b7591436b89f49e4a8886c9647c029617056be3ee2",
+      "capacityAfter": "42a045681732c45d7fefc6b7591436b89f49e4a8886c9647c029617056be3ee2",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T040 STUDENT: todas las pantallas y navegación con pintura real",
+      "before": "401f542454cdd47ed556b86d5bfbb383abf257f5fb2e9b1abab583ce29f24abb",
+      "after": "401f542454cdd47ed556b86d5bfbb383abf257f5fb2e9b1abab583ce29f24abb",
+      "equal": true,
+      "capacityBefore": "d0eeeb8da827045ec8c4e16d605d64805001a0a43874d77afe8cfd36313f7aca",
+      "capacityAfter": "d0eeeb8da827045ec8c4e16d605d64805001a0a43874d77afe8cfd36313f7aca",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T040 TEACHER: todas las pantallas y navegación con pintura real",
+      "before": "0b5a3c9f1e33313c5cf48bc635afa895987c9320b89a53d633cbece342af1906",
+      "after": "0b5a3c9f1e33313c5cf48bc635afa895987c9320b89a53d633cbece342af1906",
+      "equal": true,
+      "capacityBefore": "b5b0009c52245eda4d610878b5bbe2204056c4b0a0abcdfd241bddd0cbabbe82",
+      "capacityAfter": "b5b0009c52245eda4d610878b5bbe2204056c4b0a0abcdfd241bddd0cbabbe82",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T040 ADMIN: todas las pantallas y navegación con pintura real",
+      "before": "1d9304e3a60328958fde47a06bc5c2486b24ae2ce360897c43c58bfc1882a715",
+      "after": "1d9304e3a60328958fde47a06bc5c2486b24ae2ce360897c43c58bfc1882a715",
+      "equal": true,
+      "capacityBefore": "60d98f4b41bba73f6a5104e9e48e12d67404d06766d65c24942495b5ab09ce7f",
+      "capacityAfter": "60d98f4b41bba73f6a5104e9e48e12d67404d06766d65c24942495b5ab09ce7f",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "harness aislado: login/me y más de cinco matrículas/órdenes reales",
+      "before": "a417f51f509920f23f617d4871cce8162e03f5983f35022f5034d8b23aa38bd6",
+      "after": "a417f51f509920f23f617d4871cce8162e03f5983f35022f5034d8b23aa38bd6",
+      "equal": true,
+      "capacityBefore": "fc7f00989b8167c3383e5d9e50ad6b5e7595dbf34c961687b6be8402b37440bd",
+      "capacityAfter": "fc7f00989b8167c3383e5d9e50ad6b5e7595dbf34c961687b6be8402b37440bd",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "público: todas las rutas, recuperación y teclado/texto 200%",
+      "before": "bae5524db9590d6584b07e7a8f362eb1eb69127a8f050e43438d1611e7ae50fb",
+      "after": "bae5524db9590d6584b07e7a8f362eb1eb69127a8f050e43438d1611e7ae50fb",
+      "equal": true,
+      "capacityBefore": "f914f49fc81854735bbebc695be714cb2c74ad07cdaa1fb99958c3835f378690",
+      "capacityAfter": "f914f49fc81854735bbebc695be714cb2c74ad07cdaa1fb99958c3835f378690",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T043 STUDENT: lectura tardía, logout y otro rol en la misma aplicación",
+      "before": "7cb5445695935389746cdae613c6fcd9a2bc903f1e257512d7feccba88aa91d6",
+      "after": "7cb5445695935389746cdae613c6fcd9a2bc903f1e257512d7feccba88aa91d6",
+      "equal": true,
+      "capacityBefore": "b5cd1c8ff9eaa632166acdc0ad02548c889d43cd221d4d1f5cc56d343752fbf4",
+      "capacityAfter": "b5cd1c8ff9eaa632166acdc0ad02548c889d43cd221d4d1f5cc56d343752fbf4",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T043 TEACHER: lectura tardía, logout y otro rol en la misma aplicación",
+      "before": "2ca19060ca0010f5add494580cdfd225aeb0d07e5e031e9c0fbd9927b8f7a40e",
+      "after": "2ca19060ca0010f5add494580cdfd225aeb0d07e5e031e9c0fbd9927b8f7a40e",
+      "equal": true,
+      "capacityBefore": "7d6c6fc65e17aa820ea08e53a2cf29022ef9d0665ba86fc0a475a5e95ce5571f",
+      "capacityAfter": "7d6c6fc65e17aa820ea08e53a2cf29022ef9d0665ba86fc0a475a5e95ce5571f",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T043 ADMIN: lectura tardía, logout y otro rol en la misma aplicación",
+      "before": "cc7ab0c0505acd542b17479209b06c6271722ae681e45f820e73518b4ec4930a",
+      "after": "cc7ab0c0505acd542b17479209b06c6271722ae681e45f820e73518b4ec4930a",
+      "equal": true,
+      "capacityBefore": "ce87dcd8a6fa6fe7daacd616a20537564d395113141e173307010be287458c55",
+      "capacityAfter": "ce87dcd8a6fa6fe7daacd616a20537564d395113141e173307010be287458c55",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "STUDENT: cada destino positivo, retorno, teclado y reflujo",
+      "before": "d6c50d7dccf5da32e39a777d6672221cbf7d3d169a406929936fd32fd4e24d0f",
+      "after": "d6c50d7dccf5da32e39a777d6672221cbf7d3d169a406929936fd32fd4e24d0f",
+      "equal": true,
+      "capacityBefore": "0369b75cbb8a7bb489bb469d9449ad1f5e38290219107758ab5e3a1e1f33a314",
+      "capacityAfter": "0369b75cbb8a7bb489bb469d9449ad1f5e38290219107758ab5e3a1e1f33a314",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "TEACHER: cada destino positivo, retorno, teclado y reflujo",
+      "before": "5ac6be60e082c1fc7e94410991b81e7eb473d2e6cc2297c792d5ccc4027d1827",
+      "after": "5ac6be60e082c1fc7e94410991b81e7eb473d2e6cc2297c792d5ccc4027d1827",
+      "equal": true,
+      "capacityBefore": "f3979b774428b40032c3768b44c0068ef5211002160059ff0bb08d4aa733232f",
+      "capacityAfter": "f3979b774428b40032c3768b44c0068ef5211002160059ff0bb08d4aa733232f",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "ADMIN: cada destino positivo, retorno, teclado y reflujo",
+      "before": "c67b5b04c4f1a9bae9aa2df3d1b64a18b5ee8ec03fa4e803afe44079427f718e",
+      "after": "c67b5b04c4f1a9bae9aa2df3d1b64a18b5ee8ec03fa4e803afe44079427f718e",
+      "equal": true,
+      "capacityBefore": "92a0a2457287910e987ffff4a31c6c127fbb894c32902ccace76623ee369e2d5",
+      "capacityAfter": "92a0a2457287910e987ffff4a31c6c127fbb894c32902ccace76623ee369e2d5",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "alumno: dos GET acotados reales, datos propios, destinos y teclado",
+      "before": "c46f562fac2b12685679f4cef0061a3e2cd0d2128719cab3f77c1e929b75109c",
+      "after": "c46f562fac2b12685679f4cef0061a3e2cd0d2128719cab3f77c1e929b75109c",
+      "equal": true,
+      "capacityBefore": "60877f0a89d3ca9562ce59777886ecfd946083c44981501622d02ec1a87b1060",
+      "capacityAfter": "60877f0a89d3ca9562ce59777886ecfd946083c44981501622d02ec1a87b1060",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "carga/error local y recuperación manual; vacío real de otro titular",
+      "before": "9c8150f0daf0f8448eb68fa323a8416eed282a4fbc53d7885beaeb34ca5a1766",
+      "after": "9c8150f0daf0f8448eb68fa323a8416eed282a4fbc53d7885beaeb34ca5a1766",
+      "equal": true,
+      "capacityBefore": "663cf0dd5ba02dfdcdc104c61acca7ad5e1d038bd6aa7df2917e9b204cf37581",
+      "capacityAfter": "663cf0dd5ba02dfdcdc104c61acca7ad5e1d038bd6aa7df2917e9b204cf37581",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "login real, logout fallido retira ambas secciones; recuperación confirmada",
+      "before": "a8734453d262e134701cb510370e4159b9332bfa724ffbdf5734addc6625b0bd",
+      "after": "a8734453d262e134701cb510370e4159b9332bfa724ffbdf5734addc6625b0bd",
+      "equal": true,
+      "capacityBefore": "0acaae41b0af32fb05511d7e9912179844797f6b6c55d6f2d478a71f77577042",
+      "capacityAfter": "0acaae41b0af32fb05511d7e9912179844797f6b6c55d6f2d478a71f77577042",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "texto al 200% y permisos reales: alumno ajeno no obtiene la matrícula",
+      "before": "66d097498e779acb13a38ea3c1a33c004ce53ca013ab63507f76c257ca48eee9",
+      "after": "66d097498e779acb13a38ea3c1a33c004ce53ca013ab63507f76c257ca48eee9",
+      "equal": true,
+      "capacityBefore": "8e8548c00ea7caacc2bf8b77c1e3e8866fbe3b07c439221160b22aebc7438b65",
+      "capacityAfter": "8e8548c00ea7caacc2bf8b77c1e3e8866fbe3b07c439221160b22aebc7438b65",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T043 cambio real de rol revoca sesión y reautenticación confirma nuevo alcance",
+      "before": "dc1ee5951fa6e8d89396d04574761ff8ed4a01d987595b0513774b1765efb517",
+      "after": "dc1ee5951fa6e8d89396d04574761ff8ed4a01d987595b0513774b1765efb517",
+      "equal": true,
+      "capacityBefore": "73101ecedd04a8b709a929a2a3fc12b99346bf952080131fac85695c156bfa91",
+      "capacityAfter": "73101ecedd04a8b709a929a2a3fc12b99346bf952080131fac85695c156bfa91",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T043 sesión revoked: servidor rechaza, retira panel y otra cuenta no hereda datos",
+      "before": "50d602d9100a73bbb7608d186c0c6e22302636296711330237943f0a841fe498",
+      "after": "50d602d9100a73bbb7608d186c0c6e22302636296711330237943f0a841fe498",
+      "equal": true,
+      "capacityBefore": "9bc3286d10f2c2e7165075e5775e5c17b539b278d4a0cbb7f7c1e756c90a66b9",
+      "capacityAfter": "9bc3286d10f2c2e7165075e5775e5c17b539b278d4a0cbb7f7c1e756c90a66b9",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T043 sesión expired: servidor rechaza, retira panel y otra cuenta no hereda datos",
+      "before": "b6b3bc2c8618fb8419a7c53bd1ff0099112b16d7e65c8d9dfeb520885c8d760d",
+      "after": "b6b3bc2c8618fb8419a7c53bd1ff0099112b16d7e65c8d9dfeb520885c8d760d",
+      "equal": true,
+      "capacityBefore": "6a51c2cbcb74e087b04a226199295e599507a1c488ac12ade6f32a66c84d65f3",
+      "capacityAfter": "6a51c2cbcb74e087b04a226199295e599507a1c488ac12ade6f32a66c84d65f3",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T043 orders: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "38bbee6d35146d49272035d74422f36825087c179d0d96c3966afdc440c2d895",
+      "after": "38bbee6d35146d49272035d74422f36825087c179d0d96c3966afdc440c2d895",
+      "equal": true,
+      "capacityBefore": "6f52b18c8cbe45d77b0a9eac81bb8c1c284280048dded7cfcf4ef544c2263f69",
+      "capacityAfter": "6f52b18c8cbe45d77b0a9eac81bb8c1c284280048dded7cfcf4ef544c2263f69",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T043 materials: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "7349a1bbb6781f629c1878f3aa4a3840e54e8496284e6c0c1c62a2ba330f8903",
+      "after": "7349a1bbb6781f629c1878f3aa4a3840e54e8496284e6c0c1c62a2ba330f8903",
+      "equal": true,
+      "capacityBefore": "f55f5841c33dfaa630f6366a4d634aa87bddd72fbefa523acb8ba305fce47fd0",
+      "capacityAfter": "f55f5841c33dfaa630f6366a4d634aa87bddd72fbefa523acb8ba305fce47fd0",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T043 classes: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "742044514fa3b23e7f333fdd4c57830f0a0892a6dae8b251ef6c66689855c149",
+      "after": "742044514fa3b23e7f333fdd4c57830f0a0892a6dae8b251ef6c66689855c149",
+      "equal": true,
+      "capacityBefore": "480df9d085aac30588b3a3b5a99765c3b000824d174f43f63bd02ab5db5375dd",
+      "capacityAfter": "480df9d085aac30588b3a3b5a99765c3b000824d174f43f63bd02ab5db5375dd",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T043 offering: respuesta de dominio anterior no cruza cambio de cuenta",
+      "before": "661bb86eb6361bae453db81b125b8a21a23b5c05fd4a00f730b4c44d0c9c43fb",
+      "after": "661bb86eb6361bae453db81b125b8a21a23b5c05fd4a00f730b4c44d0c9c43fb",
+      "equal": true,
+      "capacityBefore": "d0b3c2058eaffecd0709896372f6918aa541450bff6ea5bb8ccf36138fa4f29e",
+      "capacityAfter": "d0b3c2058eaffecd0709896372f6918aa541450bff6ea5bb8ccf36138fa4f29e",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T038 público: login y recuperación positivos, carga/error/cuota sin reenvío automático",
+      "before": "87b3dbdbe531042872f2653da5c0dcf061a17354e76d0756e168d5b65dabe501",
+      "after": "87b3dbdbe531042872f2653da5c0dcf061a17354e76d0756e168d5b65dabe501",
+      "equal": true,
+      "capacityBefore": "9c6a04d70f5e422875a7663027be08fdc96da2053fdd7ef2a6af3793bff1b840",
+      "capacityAfter": "9c6a04d70f5e422875a7663027be08fdc96da2053fdd7ef2a6af3793bff1b840",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T038 STUDENT: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+      "before": "9589a7ecd05a5accad2dede5865ad1c8b813fcfd50a88deea127f0ef4f58fbc1",
+      "after": "9589a7ecd05a5accad2dede5865ad1c8b813fcfd50a88deea127f0ef4f58fbc1",
+      "equal": true,
+      "capacityBefore": "5eafea0d2b5d854708a3bf52da454bfb6c9d62bb0a762fe2e09be316450a1b7f",
+      "capacityAfter": "5eafea0d2b5d854708a3bf52da454bfb6c9d62bb0a762fe2e09be316450a1b7f",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T038 TEACHER: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+      "before": "c0b9f7a22c04e911e7ea06ca35363dfba7a6f8e626ea39c8683552e0c529f6e5",
+      "after": "c0b9f7a22c04e911e7ea06ca35363dfba7a6f8e626ea39c8683552e0c529f6e5",
+      "equal": true,
+      "capacityBefore": "7f2291d590ca65a72325f64048ca3d56adcde0db844b0aae6505c7cdfa80eecd",
+      "capacityAfter": "7f2291d590ca65a72325f64048ca3d56adcde0db844b0aae6505c7cdfa80eecd",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "T038 ADMIN: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+      "before": "4e24f215fb132064aa2401b3a3452c91004e3b1114ee8b36bf108cbf2a5313f6",
+      "after": "4e24f215fb132064aa2401b3a3452c91004e3b1114ee8b36bf108cbf2a5313f6",
+      "equal": true,
+      "capacityBefore": "c4f51478713b0a718ea8ed05ab1175e96c072efbfbaa284a8a6f589a86da6996",
+      "capacityAfter": "c4f51478713b0a718ea8ed05ab1175e96c072efbfbaa284a8a6f589a86da6996",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "docente: una página de grupos, error manual, vacío real y suspensión sin datos",
+      "before": "39701510c84a7d2de995e5f3b5d97dfee40ad2914dedc250c838f4c0355fd12c",
+      "after": "39701510c84a7d2de995e5f3b5d97dfee40ad2914dedc250c838f4c0355fd12c",
+      "equal": true,
+      "capacityBefore": "137467f97db57f731942547fdd71482f13871e61e84ebb8478532c8686314f8d",
+      "capacityAfter": "137467f97db57f731942547fdd71482f13871e61e84ebb8478532c8686314f8d",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "admin: cero lecturas de dominio al inicio; alumno/docente denegados antes de leer cuentas",
+      "before": "8c3b9ab756f6ee0cd3954a8ec9cdde21681d805494766db05fe1a188f15dfd70",
+      "after": "8c3b9ab756f6ee0cd3954a8ec9cdde21681d805494766db05fe1a188f15dfd70",
+      "equal": true,
+      "capacityBefore": "a3738b3e2c15addde31e922b53ffb127985e4bd66b44e0e8e0a5ee87edeebd93",
+      "capacityAfter": "a3738b3e2c15addde31e922b53ffb127985e4bd66b44e0e8e0a5ee87edeebd93",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "recursos alumno: error recuperable y vacíos reales de clases y materiales",
+      "before": "d0b29b50791b150d744516eadbc71898f68778fa6ce90aa2bc446fd8355cb089",
+      "after": "d0b29b50791b150d744516eadbc71898f68778fa6ce90aa2bc446fd8355cb089",
+      "equal": true,
+      "capacityBefore": "1cd178ac5d55424f096a13acbe63ec5436bd4ce4347ac2fa2aa1789f84dbf154",
+      "capacityAfter": "1cd178ac5d55424f096a13acbe63ec5436bd4ce4347ac2fa2aa1789f84dbf154",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "sesión en carga/error: cero lecturas de dominio y recuperación explícita",
+      "before": "4d951d4748825049f13c6dfd0afe1a48cbabb61b2e7750b227decc6cd73244bb",
+      "after": "4d951d4748825049f13c6dfd0afe1a48cbabb61b2e7750b227decc6cd73244bb",
+      "equal": true,
+      "capacityBefore": "f4fb67603940ec724062c8fedfa14b915dd1b8e501f2bb3483d3a51cfc864f96",
+      "capacityAfter": "f4fb67603940ec724062c8fedfa14b915dd1b8e501f2bb3483d3a51cfc864f96",
+      "capacityEqual": true
+    },
+    {
+      "project": "768",
+      "test": "respuesta /me anterior no restaura identidad tras login de otra cuenta",
+      "before": "ba8ab1a2104f7a566a1e1a092f8ee33cab3c470beaf494e27462c9c367ba50a2",
+      "after": "ba8ab1a2104f7a566a1e1a092f8ee33cab3c470beaf494e27462c9c367ba50a2",
+      "equal": true,
+      "capacityBefore": "a84ce1aa2d44330a7d4c57f4bdbc0a7ec7af0cd48c69c7cd55d6e3ad6923bce1",
+      "capacityAfter": "a84ce1aa2d44330a7d4c57f4bdbc0a7ec7af0cd48c69c7cd55d6e3ad6923bce1",
+      "capacityEqual": true
+    }
+  ]
+}

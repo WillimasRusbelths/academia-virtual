@@ -36,8 +36,8 @@ export function createEnrollmentQueries(pool:Pool,authorization:EnrollmentTransa
       ($1::boolean AND o."studentId"=$2) OR (o.id=$3::uuid AND o."studentId"=$2)
       OR EXISTS (SELECT 1 FROM "EnrollmentOrderItem" i WHERE i."orderId"=o.id AND i."groupId"=ANY($4::uuid[])) ORDER BY o.id`,
     [selection.ownOrders??false,studentId,selection.orderId??null,groups])).rows.map(r=>r.id);
-    const items=(await client.query<{courseId:string;groupId:string}>('SELECT "courseId","groupId" FROM "EnrollmentOrderItem" WHERE "orderId"=ANY($1::uuid[])',[orders])).rows;
-    const groupIds=[...new Set([...groups,...items.map(i=>i.groupId)])].sort(),refs=await offering.discover(groupIds);
+    const items=orders.length?(await client.query<{courseId:string;groupId:string}>('SELECT "courseId","groupId" FROM "EnrollmentOrderItem" WHERE "orderId"=ANY($1::uuid[])',[orders])).rows:[];
+    const groupIds=[...new Set([...groups,...items.map(i=>i.groupId)])].sort(),refs=groupIds.length?await offering.discover(groupIds):[];
     // Una referencia solicitada inexistente se maneja como ausencia de oferta.
     return {...t,orderIds:orders,groupIds:refs.map(r=>r.groupId),courseIds:[...new Set([...items.map(i=>i.courseId),...refs.map(r=>r.courseId)])].sort()};
   }
@@ -64,13 +64,20 @@ export function createEnrollmentQueries(pool:Pool,authorization:EnrollmentTransa
     const snapshots=await offeringFactory(context.client).snapshots(groupIds);
     if(snapshots.some(s=>!context.locked.groupIds.includes(s.groupId)||!context.locked.courseIds.includes(s.courseId)))throw new ReadTopologyChanged();
     if(strict&&(snapshots.length!==groupIds.length||snapshots.some(s=>!s.studentVisible)))throw new EnrollmentError({code:'OFFERING_NOT_RESERVABLE'});
-    const rows:InventoryItem[]=[];
-    for(const s of snapshots.filter(s=>s.studentVisible)){
-      const row=(await context.client.query<{reserved:number;occupied:number;priceMinor:string|null}>(`SELECT
+    const visible=snapshots.filter(s=>s.studentVisible);
+    if(!visible.length)return [];
+    // Un viaje al motor para toda la página; usa las referencias del dueño de
+    // oferta, el mismo token y los locks ya adquiridos por el protocolo lector.
+    const counts=(await context.client.query<{groupId:string;reserved:number;occupied:number;priceMinor:string|null}>(`SELECT selected."groupId",
         (SELECT count(*)::int FROM "SeatReservation" r JOIN "EnrollmentOrderItem" i ON i.id=r."orderItemId" JOIN "EnrollmentOrder" o ON o.id=i."orderId"
-          WHERE i."groupId"=$1 AND r.state='CONFIRMED' AND o.state='RESERVED' AND o."confirmedAt"<=$2::timestamptz AND $2::timestamptz<o."expiresAt") AS reserved,
-        (SELECT count(*)::int FROM "Enrollment" e WHERE e."groupId"=$1 AND e."confirmedAt"<=$2::timestamptz AND $2::timestamptz<e."validUntil") AS occupied,
-        (SELECT "amountMinor"::text FROM "CoursePrice" WHERE "courseId"=$3) AS "priceMinor"`,[s.groupId,postgresInstantParameter(context.decision.at),s.courseId])).rows[0];
+          WHERE i."groupId"=selected."groupId" AND r.state='CONFIRMED' AND o.state='RESERVED' AND o."confirmedAt"<=$3::timestamptz AND $3::timestamptz<o."expiresAt") AS reserved,
+        (SELECT count(*)::int FROM "Enrollment" e WHERE e."groupId"=selected."groupId" AND e."confirmedAt"<=$3::timestamptz AND $3::timestamptz<e."validUntil") AS occupied,
+        (SELECT "amountMinor"::text FROM "CoursePrice" WHERE "courseId"=selected."courseId") AS "priceMinor"
+        FROM unnest($1::uuid[],$2::uuid[]) AS selected("groupId","courseId")`,
+    [visible.map(s=>s.groupId),visible.map(s=>s.courseId),postgresInstantParameter(context.decision.at)])).rows;
+    const byGroup=new Map(counts.map(row=>[row.groupId,row])),rows:InventoryItem[]=[];
+    for(const s of visible){
+      const row=byGroup.get(s.groupId);if(!row)throw new EnrollmentTransactionUnavailable();
       if(s.capacity===null||!Number.isInteger(s.capacity)||s.capacity<1||s.capacity>50||row.reserved+row.occupied>s.capacity)throw new EnrollmentTransactionUnavailable();
       rows.push({groupId:s.groupId,courseId:s.courseId,courseName:s.courseName,groupName:s.groupName,teacherName:s.teacherName,
         periodStart:s.periodStart,periodEnd:s.periodEnd,timeZone:s.timeZone,schedule:s.schedule,capacity:s.capacity,

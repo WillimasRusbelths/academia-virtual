@@ -39,7 +39,14 @@ export default defineConfig({
     proxy: {
       '^/api/v1/classes/socket\\.io/?(?:\\?|$)':{target:process.env.API_PROXY_TARGET??'http://api:3000',ws:true,changeOrigin:false},
       '/api': { target: process.env.API_PROXY_TARGET ?? 'http://api:3000', changeOrigin: false,ws:false },
+      '/health': { target: process.env.API_PROXY_TARGET ?? 'http://api:3000', changeOrigin: false,ws:false },
     } },
   preview:{cors:false},
-  test: { environment: 'node' }
+  test: { environment: 'node', coverage: {
+    provider: 'v8',
+    include: ['src/**/*.{ts,tsx}'],
+    exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.spec.{ts,tsx}', 'src/**/*.d.ts'],
+    reporter: ['text-summary', 'html', 'lcov', 'json-summary'],
+    reportsDirectory: 'coverage',
+  } }
 });

@@ -1,0 +1,5 @@
+# Update only the API image of the existing isolated Indigo review.
+# The private descriptor retains its schema, accounts, networks and volumes.
+services:
+  api:
+    image: academia-openapi-api:local

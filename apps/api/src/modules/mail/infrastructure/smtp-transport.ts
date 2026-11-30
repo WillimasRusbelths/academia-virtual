@@ -52,7 +52,7 @@ export function createSmtpTransport(environment: Environment): Mailer {
       try {
         const verification = data.template === 'VERIFY_EMAIL';
         const result = await transport.sendMail({ from: environment.smtp.from, to: data.recipient,
-          subject: verification ? 'Verifica tu correo en Academia Virtual' : 'Recupera tu acceso a Academia Virtual',
+          subject: verification ? 'Verifica tu correo en AcademiaMedix' : 'Recupera tu acceso a AcademiaMedix',
           text: `${verification ? 'Confirma tu correo' : 'Restablece tu contraseña'}: ${data.link}`,
           disableFileAccess: true, disableUrlAccess: true });
         if (result.accepted.length !== 1 || result.rejected.length !== 0) throw new MailTransportFailure('PERMANENT');

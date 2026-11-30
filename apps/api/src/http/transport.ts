@@ -19,7 +19,7 @@ export function strictDto(body: unknown, schema: Record<string, (value: unknown)
 
 /** Crear Nest con bodyParser:false; no habilita CORS ni registra solicitudes. */
 export function configureTransport(app: NestExpressApplication,
-  environment: Pick<Environment, 'appOrigin' | 'trustedProxy'>,
+  environment: Pick<Environment, 'appOrigin' | 'trustedProxy' | 'mercadoPagoSandbox'>,
   logs: Pick<SecurityEvents,'record'> = securityEvents): void {
   app.useLogger(false);
   app.getHttpAdapter().getInstance().set('trust proxy', environment.trustedProxy);
@@ -37,8 +37,10 @@ export function configureTransport(app: NestExpressApplication,
         if (typeof type !== 'string' || !/^application\/octet-stream$/i.test(type)
           || encoding !== undefined && (typeof encoding !== 'string' || !/^identity$/i.test(encoding))) return next(new TransportFailure(415, 'UNSUPPORTED_MEDIA_TYPE'));
       } else if (typeof type !== 'string' || !/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(type)) return next(new TransportFailure(415, 'UNSUPPORTED_MEDIA_TYPE'));
-      if (request.headers.origin !== environment.appOrigin || request.headers['x-csrf-protection'] !== '1'
-        || request.headers['sec-fetch-site'] === 'cross-site') return next(new TransportFailure(403, 'REQUEST_NOT_ALLOWED'));
+      const providerNotification=request.method==='POST'&&request.path==='/api/v1/enrollment/mercadopago/webhook'
+        &&Boolean(environment.mercadoPagoSandbox?.webhookSecret);
+      if (!providerNotification&&(request.headers.origin !== environment.appOrigin || request.headers['x-csrf-protection'] !== '1'
+        || request.headers['sec-fetch-site'] === 'cross-site')) return next(new TransportFailure(403, 'REQUEST_NOT_ALLOWED'));
     }
     next();
   });

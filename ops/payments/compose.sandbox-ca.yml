@@ -1,0 +1,10 @@
+services:
+  api:
+    build:
+      secrets: [npm_ca]
+    secrets: [npm_ca]
+    environment:
+      NODE_EXTRA_CA_CERTS: /run/secrets/npm_ca
+secrets:
+  npm_ca:
+    file: ./.cache/docker/npm-ca.crt
