@@ -1,7 +1,7 @@
 name: Despliegue de AcademiaMedix
 on:
   workflow_run:
-    workflows: ['Docker Compose - validación', Preparacion de Azure]
+    workflows: ['Validación automática', Preparacion de Azure]
     branches: [main]
     types: [completed]
   workflow_dispatch:

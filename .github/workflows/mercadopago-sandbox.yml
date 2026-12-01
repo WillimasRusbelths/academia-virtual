@@ -1,0 +1,55 @@
+name: Mercado Pago sandbox
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Verificar cuenta o consultar una orden sandbox existente
+        type: choice
+        options: [account, approved, rejected]
+        default: account
+        required: true
+      order_id:
+        description: ID ORDTST de una orden existente (vacio para verificar solo cuenta)
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: mercadopago-sandbox
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    name: Verificar vendedor y orden de prueba
+    if: github.ref == 'refs/heads/main'
+    environment: mercadopago-sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Construir adaptador de pagos sin credenciales
+        run: docker build -f apps/api/Dockerfile -t medix-sandbox-check .
+      - name: Consultar Mercado Pago sandbox sin crear cobros
+        shell: bash
+        env:
+          MP_SANDBOX_ACCESS_TOKEN: ${{ secrets.MP_SANDBOX_ACCESS_TOKEN }}
+          MP_SANDBOX_SELLER_ID: ${{ vars.MP_SANDBOX_SELLER_ID }}
+          SANDBOX_CHECK_MODE: ${{ inputs.mode }}
+          SANDBOX_ORDER_ID: ${{ inputs.order_id }}
+        run: |
+          mkdir -p .cache/sandbox-results
+          docker run --rm --entrypoint node \
+            -e MP_SANDBOX_ACCESS_TOKEN -e MP_SANDBOX_SELLER_ID \
+            -e SANDBOX_CHECK_MODE -e SANDBOX_ORDER_ID \
+            -v "$PWD/ops/payments:/checks:ro" medix-sandbox-check \
+            /checks/check-sandbox.mjs | tee .cache/sandbox-results/result.json
+          cat .cache/sandbox-results/result.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Guardar resultado sin credenciales ni datos de comprador
+        uses: actions/upload-artifact@v7
+        with:
+          name: mercadopago-sandbox-${{ github.run_id }}
+          path: .cache/sandbox-results/result.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7

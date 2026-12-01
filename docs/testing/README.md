@@ -90,17 +90,17 @@ fuente medido se conservan igualmente.
 
 ## CI configurado
 
-El workflow [Docker Compose - validación](../../.github/workflows/v00-linux.yml)
+El workflow [Validación automática](../../.github/workflows/v00-linux.yml)
 se ejecuta en pushes y PR a `main`, y también de forma manual. Muestra estos
 resultados por separado:
 
 - **Calidad del código:** lint, compilación y contratos de tipos de API/web.
-- **Pruebas unitarias y arquitectura:** suites de API/web con cobertura.
-- **Pruebas de integración y compatibilidad:** API/PostgreSQL, Argon2 y SMTP.
+- **Pruebas unitarias:** suites de API/web, arquitectura y contratos, con cobertura.
+- **Pruebas de integración:** API/PostgreSQL, Argon2 y SMTP.
 - **E2E:** los 17 trabajos existentes, que cubren 15 familias funcionales.
 
-Los tres primeros trabajos usan una matriz con condiciones por grupo. Cada uno
-prepara su propio runner, claves, PostgreSQL y correo temporal; no comparten datos.
+Los tres primeros son trabajos independientes, no una matriz de categorias. Cada
+uno prepara su propio runner, claves, PostgreSQL y correo temporal; no comparten datos.
 Un fallo no cancela los otros grupos y todos cuentan para el resultado del workflow.
 El despliegue Azure sigue exigiendo el éxito del workflow completo.
 
@@ -108,9 +108,10 @@ El trabajo de unitarias copia ambos reportes desde el contenedor y los guarda co
 artefacto `cobertura-vitest-<run>-<intento>` por siete días. Para mostrarlos, abrir
 la ejecución en Actions, seleccionar ese trabajo y descargar el artefacto.
 
-Los scripts de carga con k6 se mantienen en `load-tests/`. No forman parte de esta
-matriz ni se ejecutan automáticamente con cada cambio: la medición de capacidad
-se realiza aparte contra un entorno dedicado y con un generador externo.
+Los workflows manuales **Mercado Pago sandbox** y **Carga con k6** tienen sus propios
+resultados. No se ejecutan con cada cambio. La [guía de Actions](github-actions.md)
+explica su jerarquía, ejecución, configuración y límites. La medición de capacidad
+contra Azure sigue requiriendo un entorno dedicado y un generador externo.
 
 Siguiente ampliación recomendada: instrumentar las suites de integración en su
 entorno aislado y combinar sus contadores con las unitarias antes de decidir

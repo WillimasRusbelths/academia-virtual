@@ -1,0 +1,8 @@
+# Solo junto a load-tests/enrollment/compose.yml, cuyo directorio resuelve los binds.
+services:
+  runner:
+    image: academiamedix-k6-ci:check
+  api:
+    image: academiamedix-k6-ci:check
+  diagnostic-bench:
+    image: academiamedix-k6-ci:check

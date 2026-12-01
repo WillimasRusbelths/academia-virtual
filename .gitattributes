@@ -1,2 +1,3 @@
 # El script se ejecuta en Linux, incluso desde checkouts hechos en Windows.
 ops/azure/*.sh text eol=lf
+ops/ci/*.sh text eol=lf

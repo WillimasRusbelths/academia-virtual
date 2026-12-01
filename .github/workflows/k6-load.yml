@@ -1,0 +1,52 @@
+name: Carga con k6
+on:
+  workflow_dispatch:
+    inputs:
+      users:
+        description: Usuarios virtuales del diagnostico aislado de matricula (no Azure)
+        required: true
+        type: choice
+        options: ['2', '50', '100']
+        default: '2'
+permissions:
+  contents: read
+concurrency:
+  group: k6-diagnostico-aislado
+  cancel-in-progress: false
+jobs:
+  enrollment:
+    name: Matrícula - diagnóstico aislado
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.23.1
+      - name: Revisar archivos para publicacion
+        run: node ops/release/check-publication.mjs --tracked-only
+      - name: Ejecutar k6 y verificar reservas en PostgreSQL
+        id: load
+        env:
+          LOAD_USERS: ${{ inputs.users }}
+        run: bash ops/ci/run-k6.sh
+      - name: Guardar metricas e invariantes sin cuentas ni secretos
+        if: always() && steps.load.outputs.results != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: k6-matricula-${{ github.run_id }}
+          path: |
+            ${{ steps.load.outputs.results }}/k6-summary.json
+            ${{ steps.load.outputs.results }}/invariants.json
+            ${{ steps.load.outputs.results }}/settings.json
+            ${{ steps.load.outputs.results }}/run.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - name: Explicar alcance del ensayo
+        if: always()
+        run: |
+          echo 'k6: diagnostico de reservas con datos ficticios, sin pagos y en el mismo runner que la API.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'No acredita 2500 usuarios de matricula ni 500 en clases. Esa medicion requiere despliegue y generador externo.' >> "$GITHUB_STEP_SUMMARY"
