@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { test,expect } from '../support/enrollment-expiration-fixture';
+import { openPrimaryNavigation } from '../support/accessibility';
 const headers={origin:'http://localhost:5173','x-csrf-protection':'1'};
 test.beforeEach(async({context,payment})=>{await context.addCookies([{name:'av_session_dev',value:payment.prepared.actors.owner.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);});
 test('EE00 control: reserva real24h y worker detenido no materializa al abrir',async({page,payment,expiration})=>{
@@ -19,7 +20,7 @@ test('EE02 TV22 reinicio real API y reload conservan plazo/resultado sin reenví
 });
 test('EE03 TV22 logout/login ocultan datos y recuperan orden vencida sin pago',async({page,payment,expiration})=>{
   await expiration.boundary(0);await page.goto('/mis-ordenes/'+payment.orderId);await expect(page.getByText('Reserva vencida según el servidor. Puedes preparar una nueva selección.',{exact:true})).toBeVisible();
-  await page.goto('/inicio');await page.getByRole('button',{name:/Cerrar sesión/i}).click();await page.goto('/mis-ordenes/'+payment.orderId);await expect(page.getByText('Curso ficticio de reservas',{exact:true})).toHaveCount(0);
+  await page.goto('/inicio');await openPrimaryNavigation(page);await page.getByRole('button',{name:/Cerrar sesión/i}).click();await page.goto('/mis-ordenes/'+payment.orderId);await expect(page.getByText('Curso ficticio de reservas',{exact:true})).toHaveCount(0);
   const account=payment.data.account('STUDENT');expect((await page.request.post('/api/v1/auth/login',{headers,data:{email:account.email,password:account.password}})).status()).toBe(200);
   await page.goto('/mis-ordenes/'+payment.orderId);await expect(page.getByText('Reserva vencida según el servidor. Puedes preparar una nueva selección.',{exact:true})).toBeVisible();expect(payment.calls).toHaveLength(0);
 });

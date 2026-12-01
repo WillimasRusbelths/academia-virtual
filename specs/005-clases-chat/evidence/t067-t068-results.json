@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "c672f7b",
+  "sourceCommit": "7c7684a83aa2996b29f54c7f3e393d184b3d8ec8",
+  "block": [
+    "T067",
+    "T068"
+  ],
+  "completedTasks": 66,
+  "totalTasks": 86,
+  "status": "RESTRICCIONES_Y_COMPOSICION_DE_MODERACION_VERIFICADAS",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "api-unit": {
+      "report": "t067-t068-api-unit.json",
+      "sha256": "4b33db2826c4df9e9dd843d587d1b58ce6a7a56d2edf7aecdcfa6ea4b10083c1",
+      "passed": 980,
+      "failed": 0,
+      "pending": 0
+    },
+    "store": {
+      "report": "t067-t068-store.json",
+      "sha256": "fdff1443c7beccbb534c10eca927458c8564b3a8c119c08af3ee587767bea28f",
+      "passed": 25,
+      "failed": 0,
+      "pending": 0
+    },
+    "matrix": {
+      "report": "t067-t068-matrix.json",
+      "sha256": "d6041cdfaf3a854420a263f281d599a5cb343fca351b3d7f60f14d2f019433c4",
+      "passed": 215,
+      "failed": 0,
+      "pending": 0,
+      "suites": {
+        "classes-author-projection.spec.ts": 7,
+        "classes-authority.spec.ts": 40,
+        "classes-chat-store.spec.ts": 16,
+        "classes-chat.spec.ts": 45,
+        "classes-command-store.spec.ts": 8,
+        "classes-moderation-store.spec.ts": 16,
+        "classes-session.spec.ts": 8,
+        "classes-socket.spec.ts": 28,
+        "classes-sync.spec.ts": 47
+      },
+      "initialPassed": 214,
+      "initialFailed": 1,
+      "consolidated": true,
+      "method": "214 correctos en matriz inicial + caso histórico corregido y suite ledger completa repetida; los casos repetidos no se suman otra vez."
+    },
+    "privacy": {
+      "report": "t067-t068-privacy.json",
+      "sha256": "c0701676c90fe188fa22d4a2b35c2c9706c1169828b446a973fd3c4f592c0773",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "http-red": {
+      "report": "t067-t068-http-red.json",
+      "sha256": "7a2082b36d144a5d4e4b36ade2207a443c4a8630fdd97186513f895902759816",
+      "passed": 0,
+      "failed": 18,
+      "pending": 0
+    },
+    "ledger-final": {
+      "report": "t067-t068-ledger-final.json",
+      "sha256": "1d54ee221f4bf2154bd13949c05d5499042cac4cf0462568d40a85463e4c346b",
+      "passed": 8,
+      "failed": 0,
+      "pending": 0
+    },
+    "build-lint-types": "PASS"
+  },
+  "initialAttempt": {
+    "report": "t067-t068-first-store.json",
+    "sha256": "41195c42e6db2ed4cd5efd2fd5242c3c0355c6124420834c0f6830448440cb42",
+    "passed": 23,
+    "failed": 2,
+    "correction": "Rechazos asíncronos coherentes en la aplicación; reconstrucción de API con validación de revisión previa a secuencia."
+  },
+  "sourceHashes": {
+    "apps/api/src/app.module.ts": "079efc83bac063b56abbd89b144c985fd9a2db326740f50dd733770fe90f9fc5",
+    "apps/api/src/infrastructure/database/classes-transaction.ts": "fc6ea8c366600c72e60fcb364204ecd6f3c2e4a5db94270e1687a87a0c240bf1",
+    "apps/api/src/modules/classes/domain/moderation.ts": "93ba5d042bd7f64ab9996d32099ef9a0c17769e015c1ffa8929e57cdb3f0f6c0",
+    "apps/api/src/modules/classes/application/moderation.ts": "e88b7fef32a3313c80d1df1a6e9304022673fde2e65d6ce4cd6e0aff3cab4113",
+    "apps/api/src/modules/classes/infrastructure/restriction-store.ts": "89aa883ea5d64f9ec533c0513e6b1d4a78df913e6d46284f9e21062d0d9364e0",
+    "apps/api/src/modules/classes/infrastructure/class-store.ts": "0bd30dea82ebaad43584814f066a423cd0d307ada1d7756c57f6547dc4b64e86",
+    "apps/api/src/modules/users/public/class-authors.ts": "1fefa2e264142dd896a54d42e7d8222aaae0122572ccbe8de05ed621f1af7d17",
+    "apps/api/src/modules/users/infrastructure/class-authors.ts": "20c3574e18fb6244bda9f63b0f9787685e9a18e45e1d6118b797a3d2a25d8642",
+    "apps/api/tests/integration/classes-restrictions.spec.ts": "848d15eebc0b553a76f0055b71273c29a15f901940a3489b0f51a0011b2a5e05",
+    "apps/api/tests/integration/classes-author-projection.spec.ts": "feeae4f7098d7a19a0d699c19c7a245e22caef247ea26507ef710a13b53aed72",
+    "apps/api/tests/integration/classes-command-store.spec.ts": "d2f93e1b69d7ed643acdba8bf401910068e6469629b0c50e5fda508414f17354"
+  },
+  "limitations": [
+    "Operaciones invocadas por el puerto de aplicación con composición real; las rutas POST de moderación y controles UI se implementarán en T069/T070. Los 18 contratos HTTP siguen detenidos en su puerta positiva; no acreditan sus negativas.",
+    "GET commands, historial/delta y Socket.IO sí usan transporte real. Varias conexiones usan la misma cuenta y sesión sintética; no son participantes humanos.",
+    "Socket.IO solo avisa con objeto vacío después del COMMIT. Ventana quieta de 200 ms sin avisos por replay/NO_CHANGE/rechazo, no SLA o carga. Video propio conserva GET autorizado, sin ensayo del proveedor.",
+    "No se repiten web/E2E o CI. US4, FR-016/017 y SC-005 siguen pendientes de rutas/UI/carreras/aceptación. T039/T040, humanos, restore, D10/D13, capacidad/costo y metas 15.000/2.500 no alcanzadas."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-23",
+  "timezone": "America/Lima",
+  "status": "CALIDAD_DOCUMENTAL_REVISADA_NO_IMPLEMENTADO",
+  "baselineCommit": "172acc12d03e9bd224597e87cdef79afdfbcf76e",
+  "branch": "feat/006-pulido-aplicacion",
+  "template": ".specify/templates/spec-template.md",
+  "templateLayer": "core",
+  "featureDirectory": "specs/006-pulido-aplicacion",
+  "stories": 4,
+  "acceptanceScenarios": 20,
+  "functionalRequirements": 20,
+  "successCriteria": 8,
+  "checklistChecked": 16,
+  "checklistPending": 0,
+  "blockingClarifications": 0,
+  "uniqueRoutePatternsReviewed": 32,
+  "newSummaryQueriesIncluded": [],
+  "smallQueriesExcluded": [
+    "Q006-01",
+    "Q006-02"
+  ],
+  "localLinksChecked": 117,
+  "brokenLocalLinks": 0,
+  "previousSpecsUnchanged": true,
+  "applicationCodeChanged": false,
+  "testsExecuted": false,
+  "planCreated": false,
+  "tasksCreated": false,
+  "spec007Created": false,
+  "push": false,
+  "production": false,
+  "inherited005Pending": [
+    "T039",
+    "T040",
+    "T081",
+    "T082",
+    "T083",
+    "T086"
+  ],
+  "documents": [
+    {
+      "path": "specs/006-pulido-aplicacion/spec.md",
+      "sha256": "863bd52872a04ef7ed2618277abc9c4d2f2860ae46fcd68a9ade71178bab4dda"
+    },
+    {
+      "path": "specs/006-pulido-aplicacion/checklists/requirements.md",
+      "sha256": "4f19ae91f4ea7b868803be53f494a581e2e0745daf9b6f462fd3aab19ad28f95"
+    },
+    {
+      "path": "specs/006-pulido-aplicacion/evidence/panel-review.md",
+      "sha256": "820a3567544195439faedb47b6219275d9b1ecf132e6b8487ef8f082efdbce92"
+    },
+    {
+      "path": "docs/planificacion/revision-paneles-006.md",
+      "sha256": "da1abe1cd1a258fcabae81786b51f0bd74350f57846a92b2dfc83388eafac66c"
+    },
+    {
+      "path": "docs/planificacion/hoja-ruta-005-007.md",
+      "sha256": "49bf1965c2a0bcadccd023c8d63852b8914fa898e9e3f5c1552de9d9afd1f5c1"
+    }
+  ]
+}

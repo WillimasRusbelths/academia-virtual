@@ -1,3 +1,4 @@
+import { Page } from '../../shared/ui/page';
 import { useEffect,useRef } from 'react';
 import type { ReactNode } from 'react';
 import { ApiFailure } from '../../shared/api-client';
@@ -12,8 +13,7 @@ export function adminFailure(error:unknown,write=false):string {
 }
 export const denied=(status:string)=>['AUTH_REQUIRED','FORBIDDEN'].includes(status);
 export function AdminLayout({title,children}:{title:string;children:ReactNode}){
-  const heading=useRef<HTMLHeadingElement>(null);useEffect(()=>heading.current?.focus(),[]);
-  return <main className="enrollment-page enrollment-admin"><h1 ref={heading} tabIndex={-1}>{title}</h1><nav aria-label="Administración de compromisos"><a href="/inicio">Inicio</a><a href="/admin/precios">Precios</a><a href="/admin/compromisos">Compromisos e incidencias</a></nav>{children}</main>;
+  return <Page className="enrollment-page enrollment-admin" title={title}><nav aria-label="Administración de compromisos"><a href="/inicio">Inicio</a><a href="/admin/precios">Precios</a><a href="/admin/compromisos">Compromisos e incidencias</a></nav>{children}</Page>;
 }
 export function AdminNotice({status,saved}:{status:string;saved?:string}){
   const ref=useRef<HTMLParagraphElement>(null);useEffect(()=>{if(status!=='READY'&&status!=='EMPTY')ref.current?.focus();},[status]);

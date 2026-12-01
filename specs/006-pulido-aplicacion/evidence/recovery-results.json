@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-23",
+  "timezone": "America/Lima",
+  "baseline": "52ed047",
+  "task": "T038",
+  "environment": {
+    "mode": "Docker local aislado; API y PostgreSQL reales",
+    "node": "22.23.1",
+    "playwright": "1.63.0",
+    "browser": "Chromium"
+  },
+  "matrix": {
+    "roleReadPoints": {
+      "STUDENT": 8,
+      "TEACHER": 6,
+      "ADMIN": 7
+    },
+    "viewports": [
+      360,
+      768,
+      1280
+    ],
+    "statuses": [
+      503,
+      429,
+      403,
+      404,
+      401
+    ],
+    "controlledReadFailures": 315,
+    "controlledPublicFailures": 15,
+    "domainWritesInReadMatrix": 0
+  },
+  "finalRuns": [
+    {
+      "name": "polish",
+      "log": "t038-polish-final.log",
+      "sha256": "d54087f78a31708a115e49fc01b268372ebb2bcda93afe18c47ddd420f0882db",
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "21.9m",
+      "byProject": {
+        "360": 15,
+        "768": 15,
+        "1280": 15
+      }
+    },
+    {
+      "name": "materials",
+      "log": "recovery-materials.log",
+      "sha256": "250b7637b6cb8b394dfa9f896f53f621fe0a00fbbd4afd28dff9e9967f68e232",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "1.7m",
+      "byProject": {
+        "desktop": 3,
+        "mobile": 3
+      }
+    },
+    {
+      "name": "classes",
+      "log": "recovery-classes.log",
+      "sha256": "04adebf3b619f53bced5ed3053e53c2d58dab0d4d35210701a16f94c295ba8b7",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "1.9m",
+      "byProject": {
+        "desktop": 4,
+        "mobile": 4
+      }
+    },
+    {
+      "name": "enrollment-admin",
+      "log": "recovery-enrollment.log",
+      "sha256": "6ba62f5f66fd4d3ece53196062e4c73f69837a8548d7f525070fdaccadb16944",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "1.6m",
+      "byProject": {
+        "desktop": 3,
+        "mobile": 3
+      }
+    },
+    {
+      "name": "password-reset",
+      "log": "t038-password-reset.log",
+      "sha256": "1aef1c861c18cce92a586c1d7647b8e2f5f12cacd047e870b06f43a60f0ed6c1",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "56.7s",
+      "byProject": {
+        "movil": 2,
+        "escritorio": 2
+      }
+    },
+    {
+      "name": "registration",
+      "log": "t038-registration.log",
+      "sha256": "2f200cd99f649c3fbd08647bc6481bc0f416c1a3803a0edc934205a0668dd193",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "57.5s",
+      "byProject": {
+        "default": 5
+      }
+    },
+    {
+      "name": "initial-password",
+      "log": "t038-initial-password.log",
+      "sha256": "52be3d847d62409055335cbfaa6078eef3ef051f7446bad5a199631de1347356",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "36.9s",
+      "byProject": {
+        "default": 2
+      }
+    },
+    {
+      "name": "offering",
+      "log": "t038-offering.log",
+      "sha256": "5e4ab12c5d6d7a9e13ac12761816ebb0a6416d23965c8f1a7eee06501ee1a42e",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "1.9m",
+      "byProject": {
+        "desktop": 3,
+        "mobile": 3
+      }
+    }
+  ],
+  "totalPassed": 82,
+  "newTestCases": 12,
+  "existingTestCases": 70,
+  "pilotsExcluded": true,
+  "lint": "PASS",
+  "types": {
+    "enrollment": "PASS",
+    "materials": "PASS",
+    "classes": "PASS",
+    "polish": "PASS"
+  },
+  "build": {
+    "api": "PASS",
+    "web": "PASS",
+    "warning": "Bundle web >500 kB; sin supresión"
+  },
+  "qualityLogs": [
+    {
+      "log": "t038-lint.log",
+      "sha256": "74985ea46d6fbe56a920aac8ebcae2b7e7da5b389a79d2965a136ca926e82581"
+    },
+    {
+      "log": "t038-types.log",
+      "sha256": "e6df10068679bb62ed3f6034b2f6bf5fc041ac9f10249fdbe46535d490524923"
+    },
+    {
+      "log": "t038-build.log",
+      "sha256": "e389cffb607159d9c7c9b29b2f9b959b956b37509d5f260f44dc15476aa61387"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "file": "apps/web/tests/support/polish-recovery.ts",
+      "sha256": "4bb3d2a0246bccc147cd6a31734aca52bd5bb06f28d974e07ad1282135321bc4"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-recovery.spec.ts",
+      "sha256": "fb4960293ff80a32424ad201c3670c46a58a72a7fdbfc7232c2bc5ffc993eb30"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-session.spec.ts",
+      "sha256": "c02734721a8ac0e7a2dab917520fa954d7b8648b801adb11528155054cd7f4a6"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-panels.spec.ts",
+      "sha256": "dcea29e1dfca4821e06d0ecb1bc55d096fb4d90b891e8a8949137268e6e75e55"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-enrollment.spec.ts",
+      "sha256": "653249da3f7caa39b789647431f85865386f5780b95e660063aa3e34860592b0"
+    }
+  ],
+  "limits": "No ejecución integral de los 14 grupos, CI remota, lector real o observación humana; carreras globales T043 pendientes. No sumar pilotos o el pase histórico de 315 casos."
+}

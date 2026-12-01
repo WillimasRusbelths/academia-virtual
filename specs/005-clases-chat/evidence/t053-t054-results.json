@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "59188ef",
+  "sourceCommit": "30a6c9a50e87dc0a588fc2300d49fbd8f116fb5a",
+  "block": [
+    "T053",
+    "T054"
+  ],
+  "completedTasks": 52,
+  "totalTasks": 86,
+  "status": "ADAPTADOR_Y_CLIENTE_VERIFICADOS_AISLADOS_ADMISION_Y_COMPOSICION_PENDIENTES",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "apiFullUnit": {
+      "report": "t053-t054-api-unit.json",
+      "sha256": "c8f833a89b041cf84066b82a08603c9f23fa869263e91eafbc796a26fbacbf24",
+      "passed": 941,
+      "failed": 0,
+      "pending": 0
+    },
+    "webFullUnit": {
+      "report": "t053-t054-web-unit.json",
+      "sha256": "c1164bf8fe4b460a3bc47ec18cf2e1d8ea71a6cee7182a1256b9fcb49ec9b538",
+      "passed": 829,
+      "failed": 0,
+      "pending": 0
+    },
+    "integration": {
+      "report": "t053-t054-final-tickets.json",
+      "sha256": "6f988757960f963ec3dbf765ba61cefe20ca5b75e97b0213492ccad23ffa72f9",
+      "passed": 65,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t053-t054-final-privacy.json",
+      "sha256": "1c48009c979c6e8347fe3796ed32449c9e576f273b994ac7d3ccb083c3849831",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "apiBuild": "PASS",
+    "apiClassesTypes": "PASS",
+    "webBuild": "PASS",
+    "webLint": "PASS",
+    "webClassesTypes": "PASS",
+    "browser": {
+      "report": "t053-t054-final-e2e.log",
+      "sha256": "2ebab5c22755ca7b8eb17047a86806c54734ab96173b11ab08808d7355b17177",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0,
+      "realApiPostgresManualRegressionCases": 12,
+      "controlledTransportProbeCases": 2,
+      "projects": [
+        "desktop 1280x900",
+        "mobile 360x800"
+      ]
+    },
+    "initialIntegration": {
+      "report": "t053-t054-tickets.json",
+      "sha256": "92a91b3d2a50e4773f4428809814080f3fda355842fb12cdd7036e97c8aebb73",
+      "passed": 64,
+      "failed": 1,
+      "reason": "La prueba exigía recovered === false; el cliente devuelve undefined sin recovery. Se valida Boolean(recovered) === false y CONNECT sin pid."
+    }
+  },
+  "sourceHashes": {
+    "apps/api/src/modules/classes/entrypoints/realtime/class-socket.ts": "e8dbdccd95aec2ebfaa3ba50d65a3a08d4fd2aa8841d2aa802856696b6f47353",
+    "apps/api/tests/integration/classes-socket-adapter.spec.ts": "ece12edd3fbfb5d87790e1fc924dfdc48b815c8fca7495ab209ed1b434632817",
+    "apps/api/tests/integration/classes-socket.spec.ts": "5d46cbad1942204279d3e5a0812b5953a6697bec3bf572c234b0e36075851a84",
+    "apps/web/src/app/classes-chat-client.test.ts": "b336e0a8df403caf6a3c252e7f8204406e973aced51465e1ab8b3d490302c2fc",
+    "apps/web/src/app/http.ts": "240c728ed593beb4a9f23d7e573290ab22e39184200a9b8fe892ace49769c789",
+    "apps/web/src/features/classes/chat-api.test.ts": "ad0fb2305d049a9505654226ecbd7c806a530183288ae429984f670c583109ef",
+    "apps/web/src/features/classes/chat-api.ts": "e780b4c89f78cc121564a8e567c10970c09bed16ae8e63b0fcc24424f09e885e",
+    "apps/web/src/features/classes/chat-connection.test.ts": "38ab40181207458e1455bd3a66239905f4e5eb435e570b87d8581e223901f45b",
+    "apps/web/src/features/classes/chat-connection.ts": "c24830ec807d6238cb27241199fe98bba45d53421853c979716e7c63c1ef87ec"
+  },
+  "limits": [
+    "Adaptador montado explícitamente por el ensayo sobre API/PG reales; no hay montaje en main.ts ni admisión/barrido de T055/T056.",
+    "Cliente probado con puertos de lectura y señales controlados; aún no está conectado al aula. La interfaz continúa manual.",
+    "Avisos del adaptador se invocan explícitamente en el ensayo: no acreditan fanout automático tras commit.",
+    "27 contratos de aceptación global Socket.IO no repetidos; falta T055/T056. No se declara la suite total de integración o CI verde.",
+    "Sin WSS/HTTPS real, carga o video real. T039/T040 externos; 006/007 sin iniciar."
+  ]
+}

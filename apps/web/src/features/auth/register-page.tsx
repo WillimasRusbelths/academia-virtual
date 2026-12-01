@@ -1,3 +1,4 @@
+import { Page } from '../../shared/ui/page';
 import { useRef,useState } from 'react';
 import type { FormEvent } from 'react';
 import { ApiFailure,RequestCancelled } from '../../shared/api-client';
@@ -27,8 +28,7 @@ export function RegisterPage({api}:{readonly api:ApiClient}) {
       if(safe.status===429){setAccepted(true);wait.start(safe.retryAfterSeconds??60);}
     }}finally{busy.current=false;setSending(false);}
   }
-  return <main style={{maxWidth:'32rem',margin:'2rem auto',padding:'0 1rem',overflowWrap:'anywhere'}}>
-    <h1>Crear cuenta de alumno</h1>
+  return <Page className="av-auth-page" eyebrow="TU ESPACIO DE APRENDIZAJE" title="Crear cuenta de alumno">
     {!accepted&&<form onSubmit={submit} noValidate aria-busy={sending}>
       <FormField id="register-name" label="Nombre" autoComplete="name" value={name} error={fields.name} disabled={sending} onChange={event=>setName(event.target.value)}/>
       <FormField id="register-email" label="Correo" type="email" autoComplete="email" value={email} error={fields.email} disabled={sending} onChange={event=>setEmail(event.target.value)}/>
@@ -40,5 +40,5 @@ export function RegisterPage({api}:{readonly api:ApiClient}) {
     {accepted&&<><p>{wait.seconds>0?`Podrás solicitar un nuevo envío en ${wait.seconds} segundos.`:'Puedes solicitar un nuevo envío.'}</p>
       <p><a href="/verificar-correo" aria-disabled={wait.seconds>0} onClick={event=>{if(wait.seconds>0)event.preventDefault();}}>Solicitar nuevo envío</a></p></>}
     <p><a href="/login">Iniciar sesión</a></p>
-  </main>;
+  </Page>;
 }

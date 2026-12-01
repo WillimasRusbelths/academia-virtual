@@ -1,5 +1,16 @@
 # Arquitectura inicial de Academia Virtual
 
+<!-- sprint2-current -->
+## Uso de este documento
+
+Esta página conserva el **corte inicial histórico**, no el estado del Sprint 2.
+La [arquitectura implementada al 2026-11-27](implementacion-sprint2.md) es la
+referencia actual para módulos, pantallas, persistencia e integraciones.
+Consultar también la [entrega y pendientes](../sprint-2/README.md).
+
+<details>
+<summary>Referencia histórica de diseño y estados anteriores</summary>
+
 > Requisitos vigentes al 2026-10-23: ≥15 000 cuentas; objetivo 2500 activos sin demostrar;
 > reserva confirmada de 24 h. Véase [planificación vigente](../planificacion/reservas-capacidad.md).
 > Estados/figuras de implementaciones anteriores y el protocolo T103 de 1000 se conservan
@@ -93,3 +104,5 @@ video y control de acceso; D09–D10, alojamiento y criterios de carga; D12–D1
 materiales, paneles y recuperación. D11 tiene comportamiento definido sin aceptación
 funcional. Izipay, correo externo, YouTube Live y recuperación requieren implementación
 y validación. Los **2500 usuarios concurrentes activos siguen siendo un objetivo no demostrado**.
+
+</details>

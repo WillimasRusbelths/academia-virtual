@@ -1,0 +1,15 @@
+{
+  "recordedAtUtc": "2026-11-27T12:37:57.808Z",
+  "origin": "http://localhost:5173",
+  "operations": 88,
+  "openapiValid": true,
+  "exportedRouteParity": true,
+  "swaggerRendered": true,
+  "javascriptErrors": [],
+  "databaseReadiness": 200,
+  "profileWithoutSession": 401,
+  "logoutWithoutSession": 204,
+  "swaggerCsrfHeader": true,
+  "writeWithoutCsrf": 403,
+  "scope": "Real local API/PostgreSQL and Swagger UI in Chrome. Fresh session; idempotent logout only. No login, account mutation, payments or load test."
+}

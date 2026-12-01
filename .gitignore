@@ -37,6 +37,8 @@ __pycache__/
 dist/
 build/
 coverage/
+!ops/coverage/
+!ops/coverage/**
 *.tsbuildinfo
 test-results/
 playwright-report/
@@ -82,6 +84,8 @@ Desktop.ini
 /tmp/
 /temp/
 /.codex/
+/.azure/
+/.aws/
 /compose.override.yml
 
 # No excluir .specify/, .agents/skills/, docs/, specs/ ni archivos de bloqueo.

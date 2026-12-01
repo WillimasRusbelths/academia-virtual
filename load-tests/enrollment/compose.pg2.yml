@@ -1,0 +1,4 @@
+# Experimento aislado: solo cambia la cuota CPU de PostgreSQL.
+services:
+  db:
+    cpus: 2

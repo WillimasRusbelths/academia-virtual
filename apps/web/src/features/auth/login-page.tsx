@@ -1,3 +1,4 @@
+import { Page } from '../../shared/ui/page';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ApiFailure, RequestCancelled } from '../../shared/api-client';
@@ -12,7 +13,7 @@ export function LoginPage({onLogin,notice}:{readonly onLogin:(email:string,passw
     event.preventDefault();if(sending)return;
     const invalid={email:!/^\S+@\S+\.\S+$/.test(email.trim())?'Introduce un correo válido.':undefined,
       password:Array.from(password).length<12||Array.from(password).length>128?'Usa entre 12 y 128 caracteres.':undefined};
-    setFields(invalid);setError(undefined);if(invalid.email||invalid.password)return;
+    setFields(invalid);setError(undefined);if(invalid.email||invalid.password){requestAnimationFrame(()=>document.getElementById(invalid.email?'login-email':'login-password')?.focus());return;}
     setSending(true);
     const request=onLogin(email,password);setPassword('');
     try {await request;}catch(failure){if(!(failure instanceof RequestCancelled)){
@@ -20,8 +21,7 @@ export function LoginPage({onLogin,notice}:{readonly onLogin:(email:string,passw
       setError(publicError);setFields(Object.fromEntries(publicError.fields.filter(field=>field==='email'||field==='password').map(field=>[field,'Revisa este campo.'])));
     }}finally{setSending(false);}
   }
-  return <main style={{maxWidth:'32rem',margin:'2rem auto',padding:'0 1rem',overflowWrap:'anywhere'}}>
-    <h1>Iniciar sesión</h1><Feedback message={notice}/>
+  return <Page className="av-auth-page" eyebrow="TU ESPACIO DE APRENDIZAJE" title="Iniciar sesión"><Feedback message={notice}/>
     <form onSubmit={submit} noValidate aria-busy={sending}>
       <FormField id="login-email" label="Correo" type="email" autoComplete="username" value={email} error={fields.email}
         onChange={event=>setEmail(event.target.value)} disabled={sending}/>
@@ -32,5 +32,5 @@ export function LoginPage({onLogin,notice}:{readonly onLogin:(email:string,passw
     </form>
     <Feedback error={error} onRetry={()=>credential.current?.focus()}/>
     <p><a href="/registro">Crear cuenta</a> · <a href="/recuperar">Recuperar contraseña</a> · <a href="/verificar-correo">Verificar correo</a></p>
-  </main>;
+  </Page>;
 }

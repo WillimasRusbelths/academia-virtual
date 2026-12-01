@@ -1,0 +1,2862 @@
+{
+  "date": "2026-11-24",
+  "task": "T042",
+  "baseline": "52ed047",
+  "environment": {
+    "node": "22.23.1",
+    "playwright": "1.63.0",
+    "browser": "Chromium on Linux",
+    "viewports": [
+      360,
+      768,
+      1280
+    ],
+    "retries": 0,
+    "workersPerContainer": 1
+  },
+  "totalPassed": 43,
+  "newCases": 27,
+  "existingRegressionCases": 16,
+  "failed": 0,
+  "skipped": 0,
+  "inventory": {
+    "public": 7,
+    "STUDENT": 15,
+    "TEACHER": 9,
+    "ADMIN": 18,
+    "visitsPerViewport": 49
+  },
+  "checkpointCount": 432,
+  "runs": [
+    {
+      "name": "polish-accessibility",
+      "width": 360,
+      "expected": 9,
+      "log": "t042-24-360.log",
+      "exit": "t042-24-360.exit",
+      "command": "npx playwright test --config apps/web/playwright.polish.config.ts polish-accessibility.spec.ts polish-accessibility-reservation.spec.ts --project=360",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "0b046cc7dab980006f2e98304829cfb9a5aec906aedcc8c823b7958d2a1b47e2"
+    },
+    {
+      "name": "polish-accessibility",
+      "width": 768,
+      "expected": 9,
+      "log": "t042-24-768.log",
+      "exit": "t042-24-768.exit",
+      "command": "npx playwright test --config apps/web/playwright.polish.config.ts polish-accessibility.spec.ts polish-accessibility-reservation.spec.ts --project=768",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "167e517f28264bdf49ede01833b29da3bf903d191744c90ab324ed8bca0166f4"
+    },
+    {
+      "name": "polish-accessibility",
+      "width": 1280,
+      "expected": 9,
+      "log": "t042-24-1280.log",
+      "exit": "t042-24-1280.exit",
+      "command": "npx playwright test --config apps/web/playwright.polish.config.ts polish-accessibility.spec.ts polish-accessibility-reservation.spec.ts --project=1280",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "d015295db680a6aee4a7baf2253ea34ba09e034b0cc1cc82d55019567740b232"
+    },
+    {
+      "name": "materials",
+      "projects": [
+        "desktop",
+        "mobile"
+      ],
+      "expected": 4,
+      "log": "t042-24-materials.log",
+      "exit": "t042-24-regressions.exit",
+      "command": "npx playwright test --config apps/web/playwright.materials.config.ts materials-actions.spec.ts --grep 'MA04|MA05' --timeout=180000",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "0db139beed58de94a325d3bd650d81a85995f552c2add3e3b2633ae36bcda80c"
+    },
+    {
+      "name": "classes",
+      "projects": [
+        "desktop",
+        "mobile"
+      ],
+      "expected": 4,
+      "log": "t042-24-classes.log",
+      "exit": "t042-24-regressions.exit",
+      "command": "npx playwright test --config apps/web/playwright.classes.config.ts classes-management.spec.ts --grep 'CM03|CM04' --timeout=180000",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "cef7b50eb45923ff7773aa2de5c5949b05ce26588b9bb081d2c0764c3e98681e"
+    },
+    {
+      "name": "offering",
+      "projects": [
+        "desktop",
+        "mobile"
+      ],
+      "expected": 4,
+      "log": "t042-24-offering.log",
+      "exit": "t042-24-regressions.exit",
+      "command": "npx playwright test --config apps/web/playwright.academic-offering.config.ts academic-offering-publication-ui.spec.ts --grep 'P01|P03' --timeout=180000",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "6f1ba5911d85a38d2d704e109b504f74370a6c7df6c756a0f11c791731c2ada8"
+    },
+    {
+      "name": "enrollment",
+      "projects": [
+        "desktop",
+        "mobile"
+      ],
+      "expected": 4,
+      "log": "t042-24-enrollment.log",
+      "exit": "t042-24-regressions.exit",
+      "command": "npx playwright test --config apps/web/playwright.enrollment.config.ts enrollment-admin-ui.spec.ts --grep 'AU01|AU02' --timeout=180000",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "13843caa7aa16ea2d2c4398654e31a0fb5ef541d1c0a03ec9fb1fc0a33c4b4e4"
+    }
+  ],
+  "quality": [
+    {
+      "name": "lint",
+      "exit": 0,
+      "logSha256": "74985ea46d6fbe56a920aac8ebcae2b7e7da5b389a79d2965a136ca926e82581"
+    },
+    {
+      "name": "types",
+      "exit": 0,
+      "logSha256": "e6df10068679bb62ed3f6034b2f6bf5fc041ac9f10249fdbe46535d490524923"
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "logSha256": "c71766f6f1cfa874b13e733e5afa7bd6052b5ec48ffcb87801f70ac64fdcf118"
+    }
+  ],
+  "checkpoints": [
+    {
+      "group": 360,
+      "count": 152,
+      "widths": [
+        360
+      ],
+      "sha256": "735870c4e584e8e0d75eb1e4957fbc413f4494dde7700b6a158c885137c1ff59",
+      "scenes": [
+        {
+          "scene": "STUDENT:reservation:available",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:selected",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:preview",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:consent",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:empty",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/login",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/registro",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/verificar-correo",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/establecer-contrasena",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/recuperar",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/restablecer",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:login:native-validation",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:not-found",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:reset:local-token-branch",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:reset:field-error",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:verification:local-token-branch",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:register:field-error",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/inicio",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/perfil",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/materiales",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/materiales/grupos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/clases",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/clases/grupos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/clases/sesiones/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/oferta",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/oferta/cursos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/oferta/cursos/:id/grupos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/reservar",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-ordenes",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-ordenes/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-matriculas",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-matriculas/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/enrollments",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/enrollments",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/enrollments",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/academic/courses",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/academic/courses",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/academic/courses",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/offerings",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/offerings",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/offerings",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/orders",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/orders",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/orders",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/enrollments",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/enrollments",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/enrollments",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/materials/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/materials/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/materials/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/classes/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/classes/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/classes/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/inicio",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/perfil",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/materiales",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/materiales/grupos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/clases",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/clases/grupos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/clases/sesiones/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:moderation:confirmation",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/mis-grupos",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/mis-grupos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/teaching/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/teaching/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/teaching/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/teaching/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/teaching/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/teaching/groups",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/materials/groups/:id/items",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/materials/groups/:id/items",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/materials/groups/:id/items",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/classes/groups/:id/sessions",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/classes/groups/:id/sessions",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/classes/groups/:id/sessions",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/inicio",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/perfil",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/materiales",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/materiales/grupos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/clases",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/clases/grupos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/clases/sesiones/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:moderation:confirmation",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/oferta",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/oferta/cursos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/oferta/cursos/:id/grupos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/cuentas",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/cuentas/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/oferta",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/oferta/cursos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/oferta/grupos/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/precios",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/compromisos",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/incidencias/:id",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/admin/users",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/admin/users",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/admin/users",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/admin/academic/courses",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/admin/academic/courses",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/admin/academic/courses",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/admin/enrollment/orders",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/admin/enrollment/orders",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/admin/enrollment/orders",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/materials/groups/:id/items",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/materials/groups/:id/items",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/materials/groups/:id/items",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/classes/groups/:id/sessions",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/classes/groups/:id/sessions",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/classes/groups/:id/sessions",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        }
+      ]
+    },
+    {
+      "group": 768,
+      "count": 152,
+      "widths": [
+        768
+      ],
+      "sha256": "d540d4b1dc6570ff20e9b52613834899a74e527a70600cc0ab88a272f896f3d2",
+      "scenes": [
+        {
+          "scene": "STUDENT:reservation:available",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:selected",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:preview",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:consent",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:empty",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/login",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/registro",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/verificar-correo",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/establecer-contrasena",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/recuperar",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/restablecer",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:login:native-validation",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:not-found",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:reset:local-token-branch",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:reset:field-error",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:verification:local-token-branch",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:register:field-error",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/inicio",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/perfil",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/materiales",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/materiales/grupos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/clases",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/clases/grupos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/clases/sesiones/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/oferta",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/oferta/cursos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/oferta/cursos/:id/grupos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/reservar",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-ordenes",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-ordenes/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-matriculas",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-matriculas/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/enrollments",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/enrollments",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/enrollments",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/academic/courses",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/academic/courses",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/academic/courses",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/offerings",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/offerings",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/offerings",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/orders",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/orders",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/orders",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/enrollments",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/enrollments",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/enrollments",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/materials/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/materials/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/materials/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/classes/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/classes/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/classes/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/inicio",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/perfil",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/materiales",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/materiales/grupos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/clases",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/clases/grupos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/clases/sesiones/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:moderation:confirmation",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/mis-grupos",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/mis-grupos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/teaching/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/teaching/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/teaching/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/teaching/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/teaching/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/teaching/groups",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/materials/groups/:id/items",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/materials/groups/:id/items",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/materials/groups/:id/items",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/classes/groups/:id/sessions",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/classes/groups/:id/sessions",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/classes/groups/:id/sessions",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/inicio",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/perfil",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/materiales",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/materiales/grupos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/clases",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/clases/grupos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/clases/sesiones/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:moderation:confirmation",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/oferta",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/oferta/cursos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/oferta/cursos/:id/grupos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/cuentas",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/cuentas/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/oferta",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/oferta/cursos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/oferta/grupos/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/precios",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/compromisos",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/incidencias/:id",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:menu-open",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/admin/users",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/admin/users",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/admin/users",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/admin/academic/courses",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/admin/academic/courses",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/admin/academic/courses",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/admin/enrollment/orders",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/admin/enrollment/orders",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/admin/enrollment/orders",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/materials/groups/:id/items",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/materials/groups/:id/items",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/materials/groups/:id/items",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/classes/groups/:id/sessions",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/classes/groups/:id/sessions",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/classes/groups/:id/sessions",
+          "width": 768,
+          "dom": true,
+          "computedAX": true
+        }
+      ]
+    },
+    {
+      "group": 1280,
+      "count": 110,
+      "widths": [
+        1280
+      ],
+      "sha256": "3afa2f3c6d9c81e7823c5c6643eb90c1a57453623cf79e24fa59e97f46145e88",
+      "scenes": [
+        {
+          "scene": "STUDENT:reservation:available",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:selected",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:preview",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:consent",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:reservation:empty",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/login",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/registro",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/verificar-correo",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/establecer-contrasena",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/recuperar",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:/restablecer",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:login:native-validation",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:not-found",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:reset:local-token-branch",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:reset:field-error",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:verification:local-token-branch",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "PUBLIC:register:field-error",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/inicio",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/perfil",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/materiales",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/materiales/grupos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/clases",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/clases/grupos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/clases/sesiones/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/oferta",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/oferta/cursos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/oferta/cursos/:id/grupos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/reservar",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-ordenes",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-ordenes/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-matriculas",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:/mis-matriculas/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/enrollments",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/enrollments",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/enrollments",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/academic/courses",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/academic/courses",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/academic/courses",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/offerings",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/offerings",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/offerings",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/orders",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/orders",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/orders",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/enrollment/enrollments",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/enrollment/enrollments",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/enrollment/enrollments",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/materials/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/materials/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/materials/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:ready-or-empty:/classes/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:loading:/classes/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "STUDENT:error:/classes/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/inicio",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/perfil",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/materiales",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/materiales/grupos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/clases",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/clases/grupos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/clases/sesiones/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:moderation:confirmation",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/mis-grupos",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:/mis-grupos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/teaching/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/teaching/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/teaching/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/teaching/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/teaching/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/teaching/groups",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/materials/groups/:id/items",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/materials/groups/:id/items",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/materials/groups/:id/items",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:ready-or-empty:/classes/groups/:id/sessions",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:loading:/classes/groups/:id/sessions",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "TEACHER:error:/classes/groups/:id/sessions",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/inicio",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/perfil",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/materiales",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/materiales/grupos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/clases",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/clases/grupos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/clases/sesiones/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:moderation:confirmation",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/oferta",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/oferta/cursos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/oferta/cursos/:id/grupos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/cuentas",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/cuentas/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/oferta",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/oferta/cursos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/oferta/grupos/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/precios",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/compromisos",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:/admin/incidencias/:id",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/admin/users",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/admin/users",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/admin/users",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/admin/academic/courses",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/admin/academic/courses",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/admin/academic/courses",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/admin/enrollment/orders",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/admin/enrollment/orders",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/admin/enrollment/orders",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/materials/groups/:id/items",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/materials/groups/:id/items",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/materials/groups/:id/items",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:ready-or-empty:/classes/groups/:id/sessions",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:loading:/classes/groups/:id/sessions",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:error:/classes/groups/:id/sessions",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        }
+      ]
+    },
+    {
+      "group": "regressions",
+      "count": 18,
+      "widths": [
+        1280,
+        412,
+        360
+      ],
+      "sha256": "3d435263708466583469a9e801c320d041df2dc18c4c21b6bc493555ae9682c7",
+      "scenes": [
+        {
+          "scene": "materials:conflict",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "materials:uncertain",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "materials:recovered",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "materials:conflict",
+          "width": 412,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "materials:uncertain",
+          "width": 412,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "materials:recovered",
+          "width": 412,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "classes:conflict",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "classes:uncertain",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "classes:conflict",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "classes:uncertain",
+          "width": 360,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "offering:dialog-confirm",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "offering:dialog-uncertain",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "offering:dialog-confirm",
+          "width": 412,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "offering:dialog-uncertain",
+          "width": 412,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:price:conflict",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:price:uncertain",
+          "width": 1280,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:price:conflict",
+          "width": 412,
+          "dom": true,
+          "computedAX": true
+        },
+        {
+          "scene": "ADMIN:price:uncertain",
+          "width": 412,
+          "dom": true,
+          "computedAX": true
+        }
+      ]
+    }
+  ],
+  "reviewedSources": [
+    {
+      "path": "apps/web/tests/support/polish-semantics.ts",
+      "sha256": "4606fa3ef430d7483137dc83f30b3677ca51fbf79b2fa06ec8ab787a08a5e7ce"
+    },
+    {
+      "path": "apps/web/tests/e2e/polish-accessibility.spec.ts",
+      "sha256": "35fe31b05ed70d202c100dcbe555557fda5cb847399733fd24860474dac8442c"
+    },
+    {
+      "path": "apps/web/tests/e2e/polish-accessibility-reservation.spec.ts",
+      "sha256": "344a2d5263e6c8b21aec2efa1571a8a34c60dc7c39fece01ac6308020a465da6"
+    },
+    {
+      "path": "apps/web/tests/e2e/materials-actions.spec.ts",
+      "sha256": "b64e0c8e517323dae9312f24f13f39f1e86b34811ff0290810f2661df8703b06"
+    },
+    {
+      "path": "apps/web/tests/e2e/classes-management.spec.ts",
+      "sha256": "9e6fe858741d5752ef0c4e97e8cf50782299c8b2a0d00afad44f275dfbb9aa83"
+    },
+    {
+      "path": "apps/web/tests/e2e/academic-offering-publication-ui.spec.ts",
+      "sha256": "38decdce27487de96d44f606682ce4cd2d944c039e4c78627fc84fd8d5957f9c"
+    },
+    {
+      "path": "apps/web/tests/e2e/enrollment-admin-ui.spec.ts",
+      "sha256": "33f28426efac3f63993dac6c6b41e50fa5d7a2fdc24bd28201d3a1fe5bd7269c"
+    },
+    {
+      "path": "apps/web/tests/support/polish-pages.ts",
+      "sha256": "95a7631ea02c2fb19d7a5dc5bb42d13a6797c00dd99f15cc7c734fd2b215476e"
+    },
+    {
+      "path": "apps/web/playwright.polish.config.ts",
+      "sha256": "655e1a69221b3f17a9fd0139e1ac34fb195df06b83b2dc5c666a6d38c5c98692"
+    },
+    {
+      "path": "apps/web/tsconfig.polish.json",
+      "sha256": "b51ee5d2d829dbc785b9805772413ab7a579786e505358778eff6fcbd48e7457"
+    },
+    {
+      "path": "apps/web/src/shared/ui/tokens.css",
+      "sha256": "24f8b1f1620a856e5e0ca93bff18821305df7ade68f1551e9b35d9435e19ec44"
+    },
+    {
+      "path": "apps/web/src/shared/ui/layout.css",
+      "sha256": "fe401a8276e7c905f36e4ab152cd090692f43146657e77ae3294a5049ac42178"
+    },
+    {
+      "path": "apps/web/src/features/enrollment/enrollment.css",
+      "sha256": "95a9f209668df660a5e2341b3aae9b4d9987c56c1d5475668891c42555c8968f"
+    },
+    {
+      "path": "apps/web/src/features/enrollment/reservation-page.tsx",
+      "sha256": "c9abe5cb2bc9c89f329b537b65d84007c3625907f60cd225f472455b345dd76a"
+    },
+    {
+      "path": "apps/web/src/features/classes/management-page.tsx",
+      "sha256": "cdd1c6cb7952d482c1d6b08b811a79fb952684aad49762d57a99985c389dea5b"
+    },
+    {
+      "path": "apps/web/src/features/admin-users/admin-users.css",
+      "sha256": "50b7cde7cf4801fbeca56f4ed2b086ed0d5e39d17049918388ca574efea13ac8"
+    },
+    {
+      "path": "apps/web/src/features/admin-users/account-detail-page.tsx",
+      "sha256": "bb523efebc029390ce94d1273995db6529ebb4b8af3e39444b9e32e64cd44c9c"
+    },
+    {
+      "path": "apps/web/src/features/academic-offering/offering.css",
+      "sha256": "d8c6ef8d2034d0569699fa0f451b2de3db505ad063e6a193d32afe285af670c4"
+    }
+  ],
+  "limitations": [
+    "Programmatic DOM/Chromium AX only; T051 human screen-reader run remains pending.",
+    "Local synthetic token branches are not server-issued links or successful recovery.",
+    "503 states are controlled transport failures following real authorized reads.",
+    "No physical device, external provider UI, complete regression gate or integral acceptance credited.",
+    "Interrupted/diagnostic November 23 runs are excluded; T040 remains a separate historical checkpoint."
+  ]
+}

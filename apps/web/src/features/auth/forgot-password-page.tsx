@@ -1,3 +1,4 @@
+import { Page } from '../../shared/ui/page';
 import { useRef,useState } from 'react';
 import type { FormEvent } from 'react';
 import { ApiFailure,RequestCancelled } from '../../shared/api-client';
@@ -23,8 +24,7 @@ export function ForgotPasswordPage({api}:{readonly api:ApiClient}) {
       if(safe.status===429){setMessage(mailInstructions);wait.start(safe.retryAfterSeconds??60);}
     }}finally{busy.current=false;setSending(false);}
   }
-  return <main style={{maxWidth:'32rem',margin:'2rem auto',padding:'0 1rem',overflowWrap:'anywhere'}}>
-    <h1>Recuperar contraseña</h1>
+  return <Page className="av-auth-page" eyebrow="TU ESPACIO DE APRENDIZAJE" title="Recuperar contraseña">
     <form onSubmit={submit} noValidate aria-busy={sending}>
       <FormField id="forgot-email" label="Correo" type="email" autoComplete="email" value={email}
         error={error?.fields.includes('email')?'Revisa este campo.':undefined}
@@ -35,5 +35,5 @@ export function ForgotPasswordPage({api}:{readonly api:ApiClient}) {
     {wait.seconds>0&&<p role="status">Espera {wait.seconds} segundos antes de solicitar otro envío.</p>}
     <p>La recuperación requiere acceso al correo verificado. La solicitud no cierra tus sesiones.</p>
     <p><a href="/login">Iniciar sesión</a> · <a href="/verificar-correo">Verificar correo</a></p>
-  </main>;
+  </Page>;
 }

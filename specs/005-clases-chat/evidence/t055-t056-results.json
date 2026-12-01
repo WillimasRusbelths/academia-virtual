@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "1519cee",
+  "sourceCommit": "08f861daa31575a094bab5d21b6cb5f4486aa047",
+  "block": [
+    "T055",
+    "T056"
+  ],
+  "completedTasks": 54,
+  "totalTasks": 86,
+  "status": "ADMISION_Y_CHAT_AUTOMATICO_INTEGRADOS_VERIFICADOS",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "apiFullUnit": {
+      "report": "t055-t056-api-final-api-unit.json",
+      "sha256": "bcd07e1158d1670771789479e171d51ae3dbcbe356ef080728b47736d945a98a",
+      "passed": 948,
+      "failed": 0,
+      "pending": 0
+    },
+    "webFullUnit": {
+      "report": "t055-t056-final-web-web-unit.json",
+      "sha256": "bbfd9393c176922dbd82736f0212214fbea70d74c3610ea8bbde49c46babb445",
+      "passed": 835,
+      "failed": 0,
+      "pending": 0
+    },
+    "integration": {
+      "report": "t055-t056-api-final-tickets.json",
+      "sha256": "f82343d5bc3ff6a916d225f4cf2f7b5aec444075b1dc917aa6914f03a1998474",
+      "passed": 183,
+      "failed": 0,
+      "pending": 0,
+      "suites": {
+        "classes-management-http.spec.ts": 55,
+        "classes-session-activity.spec.ts": 7,
+        "classes-socket-adapter.spec.ts": 13,
+        "classes-socket.spec.ts": 28,
+        "classes-sync.spec.ts": 47,
+        "classes-tickets.spec.ts": 5,
+        "environment.spec.ts": 28
+      }
+    },
+    "privacy": {
+      "report": "t055-t056-api-final-privacy.json",
+      "sha256": "07ad6ec053505ece0769efa114055ac0c33e9fb993da1463bb5130b7e14b0cac",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "browserFull": {
+      "report": "t055-t056-browser-e2e.log",
+      "sha256": "9acf97204c9403a1925cd9c29abd9bfb602e054080e6c48548323d279cbcaae7",
+      "passed": 56,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0
+    },
+    "browserFinalAffected": {
+      "report": "t055-t056-final-web-e2e.log",
+      "sha256": "6e472f2cb1d8102e3ae8f05a58e070d96ed4067828b622e85d2d910bfc0f635f",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0
+    },
+    "identityFinal": {
+      "report": "t055-t056-identity-final-identity.log",
+      "sha256": "211acbba8e1fa9ab002fec69df5c97bf5aa821ac090cd2c2102a6be891b3494e",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0
+    },
+    "apiBuild": {
+      "status": "PASS",
+      "report": "t055-t056-api-final-api-build.log",
+      "sha256": "34fc8f532e8455212c5eeba2f44af8dd0d5a13e2138025e81ecd8272dd2f48fa"
+    },
+    "apiClassesTypes": {
+      "status": "PASS",
+      "report": "t055-t056-api-final-api-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "webBuild": {
+      "status": "PASS",
+      "report": "t055-t056-final-web-web-build.log",
+      "sha256": "73b96fa7c22a7248d094783fe2e4eef006d49b4a5d53a98c8dc20a693b2c862a"
+    },
+    "webLint": {
+      "status": "PASS",
+      "report": "t055-t056-final-web-web-lint.log",
+      "sha256": "cf3f7ae7b60362c052317aa0266c49bcaa648cb3d87bb4f85e9b7c6ad3f0c4c3"
+    },
+    "webClassesTypes": {
+      "status": "PASS",
+      "report": "t055-t056-final-web-web-types.log",
+      "sha256": "a8839cb9654b906706d6ea7af9aba209e1b396c2607a3394137539819011547c"
+    },
+    "initialIntegration": {
+      "report": "t055-t056-tickets.json",
+      "sha256": "d78e3c09b431a5eaf2551b512d4aeb420c9deeb7d9f9a244dca8301ca27ebee8",
+      "passed": 170,
+      "failed": 12,
+      "reason": "Cierre prematuro descartaba CONNECT_ERROR; fixture de sesión incumplía vencimiento exacto; faltaban plantillas públicas en la imagen. Corregidos cierre acotado, timestamps clonados y mounts de solo lectura. Repetición final: 183/183, incluye SO27 nuevo."
+    }
+  },
+  "sourceHashes": {
+    ".env.example": "1b474c0a5d19e863d3f117c6fda0b9e1aeb236966476b05a584ba37df8b0710b",
+    ".env.test.example": "9b7a0ad65d325750f30654c5b467d5db95950ddfd76b7bd3ebbc565b7110d391",
+    "apps/api/src/app.module.ts": "6c8f6432c39d439cf874e84cc8278fa9d9554999ffd2e6a88ca46aeecfa02632",
+    "apps/api/src/infrastructure/config/environment.ts": "c08c79c728b7e516cfc3f484183390930aebdb8eb9ec00b38138478523a7703a",
+    "apps/api/src/main.ts": "2801750287a8cf3dd24bcfd5a5261d26e9d3714fecd32ccff23962665f675a38",
+    "apps/api/src/modules/classes/application/ports.ts": "5a4614db9ea0b35d1d230f24d2e47da16e03b452d22559a91937e19487239db5",
+    "apps/api/src/modules/classes/classes.module.ts": "eecf3dde6fc43a727a965c362d6bc49c16c7df132fe1054b184f1b7b4ac3e0a9",
+    "apps/api/src/modules/classes/entrypoints/realtime/class-socket.ts": "ab51c3113518b1740323f167c9f830da55365ae054b9df92ceea9b03e94c67fe",
+    "apps/api/src/modules/classes/infrastructure/socket-lifecycle.test.ts": "5bea9129bff3c8486dfa5b96271f2b854f68ce7ab24080ecde88a807819058a0",
+    "apps/api/src/modules/classes/infrastructure/socket-lifecycle.ts": "121c155f78bd38cb2c36937d01b901ad0561ac672cddab8f314f8c231c89c134",
+    "apps/api/tests/integration/classes-socket-adapter.spec.ts": "8431d09822b42116e5b6d457f44b65da5f3290bdeb3e45754843ade934a5c62d",
+    "apps/api/tests/integration/classes-socket.spec.ts": "90503c626b7fdd8eb2cde33662062785ffdcb0508f5e6e913b4088c157c6944e",
+    "apps/api/tests/integration/environment.spec.ts": "521ff93b28d7b6d4ef1e06e04de5c6e3dab3be1fd853cab30353639e35a2a6c0",
+    "apps/api/tests/support/classes-chat-fixture.ts": "6513274072c676f2d492e8abc90c1d990036fe285545af0679d4c3086d271dfb",
+    "apps/api/tests/support/us1-http.ts": "153fc170d50facadbcb60b6cdf0d69d87b9845d08670628c745d7266791ec732",
+    "apps/web/src/app/App.tsx": "8a776edd246634abae31f4d6b6cbb60545059a492e62abf9f24ce36d7e98e913",
+    "apps/web/src/app/http.ts": "ed52d15da536fafd9968a44951ec6249b56136d748c0d8c2263997cac0d18e59",
+    "apps/web/src/app/session.tsx": "d89384bbd79a0cf7332da03826ced533ff640c631a0cbf697d8b11ec24558eb9",
+    "apps/web/src/features/classes/chat-api.ts": "8b47b8f633fda62a96afea09b62fb9d799f1791375d3782c7bbe95ccb617fa15",
+    "apps/web/src/features/classes/chat-connection.test.ts": "50dd5de40ea598b490c1ab8fe1440e6270c1e956c411b328d0e67c5cc59eef03",
+    "apps/web/src/features/classes/chat-connection.ts": "722ff53e9caea836a92c9dad395278708c434e8fcbfa3248a05c08c8ec6fcd00",
+    "apps/web/src/features/classes/chat.test.tsx": "c21788565f86fe59dbda52b2b2aef50615294feda1771013426054c1e533bd3a",
+    "apps/web/src/features/classes/chat.tsx": "aa989ff0c5404e1d647e650c74ff5a88c99fcb432a44512a1c469056973d9368",
+    "apps/web/tests/e2e/classes-chat-ui.spec.ts": "65054bd4b3abbfcedd0cc039f0bcdaf14d1b88c10061fd607e1393cdee6cd391"
+  },
+  "limits": [
+    "56 casos de navegador completos; tras endurecer descarte inmediato de generación y recorrido SPA de logout se repitieron los 12 casos afectados con el código final. Son pruebas superpuestas, no 68 casos únicos.",
+    "Límites 3.000/proceso y 4/actor verificados funcionalmente con reservas y configuración; no prueban 3.000 sockets reales ni capacidad de 2.500 usuarios.",
+    "Integración enfocada en clases/sesión/transporte; no se ejecutó la suite total de integración ni CI.",
+    "T057/T058 ampliarán matriz de sesión y respuestas tardías. Moderación y aceptación global siguen pendientes.",
+    "Sin WSS/HTTPS, carga, video real o producción. T039/T040 externos; 006/007 sin iniciar."
+  ]
+}

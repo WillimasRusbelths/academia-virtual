@@ -1,5 +1,32 @@
 # Patrones de diseño
 
+<!-- sprint2-current -->
+## Patrones implementados · 2026-11-27
+
+**Adapter / puertos y adaptadores:** los casos de uso consumen contratos; los
+adaptadores PostgreSQL, Argon2 y SMTP conectan tecnologías. La
+[composición](../../../apps/api/src/app.module.ts) elige implementaciones.
+No se afirma sustitución productiva de Izipay o SMTP a partir de una interfaz.
+
+**Transactional Outbox para correo:** el cambio y su entrega pendiente se
+persisten transaccionalmente; el [ejecutor](../../../apps/api/src/modules/mail/application/deliver-pending.ts)
+procesa entregas con reintentos y elegibilidad. Véanse
+[entregas persistidas](../../../specs/001-identidad-acceso-roles/evidence/entregas-persistidas.md)
+y [retención](../../../specs/001-identidad-acceso-roles/evidence/retention.md).
+No promete entrega exactamente una vez en el buzón externo.
+
+**Idempotencia e invariantes transaccionales:** reservas/pagos aplican validación
+y efecto único; la [aceptación 003](../../../specs/003-reservas-ordenes-matricula/evidence/acceptance.md)
+delimita pruebas con pagos verificados simulados. Esto no acredita autenticidad
+de notificaciones Izipay.
+
+Recuperación de contraseña, entregas y purga ya tienen implementación local;
+SMTP externo sigue pendiente. La [matriz](../../sprint-2/matriz-validacion.md)
+define límites actuales. Las notas siguientes conservan estados históricos.
+
+<details>
+<summary>Referencia histórica de diseño y estados anteriores</summary>
+
 > Requisitos vigentes al 2026-10-23: ≥15 000 cuentas; objetivo 2500 activos sin demostrar;
 > reserva confirmada de 24 h. Véase [planificación vigente](../../planificacion/reservas-capacidad.md).
 > Estados/figuras de implementaciones anteriores y el protocolo T103 de 1000 se conservan
@@ -112,3 +139,5 @@ El nombre **SessionRepository** no basta para afirmar Repository como colección
 | Clean Architecture, monolito por capas y SOLID | Enfoque de dependencias, estilo arquitectónico y principios, respectivamente; no se presentan como patrones internos. Docker Compose organiza la ejecución local |
 
 Esta clasificación conserva funciones y contratos específicos donde son suficientes. No incorpora patrones a módulos académicos aún no detallados ni atribuye funcionalidades completas a los fundamentos existentes. Los 2500 usuarios concurrentes activos permanecen pendientes de pruebas de carga; la evidencia local no acredita disponibilidad de producción.
+
+</details>

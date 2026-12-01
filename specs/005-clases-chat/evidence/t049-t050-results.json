@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "315f805",
+  "sourceCommit": "adcd45ccb39f204f125e7018f2b82e5b1788c2c0",
+  "block": [
+    "T049",
+    "T050"
+  ],
+  "completedTasks": 48,
+  "totalTasks": 86,
+  "status": "CLIENTE_Y_CHAT_WEB_MANUAL_VERIFICADOS_TRANSPORTE_PENDIENTE",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false,
+    "production": false
+  },
+  "checks": {
+    "webLint": "PASS",
+    "webBuild": "PASS",
+    "webClassesTypes": "PASS",
+    "apiBuild": "PASS",
+    "webFullUnit": {
+      "report": "t049-t050-final-web-unit.json",
+      "sha256": "10442b1b2059549d4b56d43d9bacdee9c9d70e9d6891c6bf5519f23949c590e0",
+      "total": 808,
+      "passed": 808,
+      "failed": 0,
+      "pending": 0
+    },
+    "apiFullUnit": {
+      "report": "t049-t050-final-api-unit.json",
+      "sha256": "316c450c216722488837f90ff6a8ce02d5607725a740b13fc1f493372ea5c9f4",
+      "total": 931,
+      "passed": 931,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t049-t050-final-privacy.json",
+      "sha256": "78f41f21e1fd6ad2b0ac1459eff36490c4ac27a19fc4a60ce5add552ea214178",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "browser": {
+      "report": "t049-t050-final-e2e.log",
+      "sha256": "2fe48f527e2059a3ebb5c9b03acd6100aafb8aa8f1aeb4c61122c8cd09b9cb45",
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "newChatCases": 8,
+      "existingRegressionCases": 42,
+      "projects": [
+        "desktop 1280x900",
+        "mobile 360x800"
+      ],
+      "realApiPostgres": true,
+      "retries": 0
+    }
+  },
+  "limits": [
+    "Actualización manual: no socket, reconexión o sondeo de chat; T051–T056 pendientes.",
+    "No comandos/UI de moderación: ocultación usa hechos de fixture; silencio/lectura se prueban también con respuestas controladas.",
+    "Los 27 contratos de socket conservan su pendiente observado en T047/T048; no se repiten en este bloque.",
+    "Sin ensayo YouTube real, WSS, carga, CI verde o aceptación global nueva de FR/SC. T039/T040 pendientes externos. 006/007 sin iniciar."
+  ],
+  "sourceHashes": {
+    "apps/web/playwright.classes.config.ts": "9f5215ff97d5910dbae93e141b228b2f9f41a399dc84f392d062d2f1f7880316",
+    "apps/web/src/app/App.tsx": "8131e052cf707d06f5170510a2339635351a3fb94bfaba4c44f79a64adfa581b",
+    "apps/web/src/app/classes-chat-client.test.ts": "73f7116a4a5cf1068460659b6bfe67315add1dbcbf0d15096606e56537df916a",
+    "apps/web/src/app/classes-client.test.ts": "c626ef80acc9c53e9c68cf2d8ce347c737029b1308c226cc4d52ad950264f150",
+    "apps/web/src/app/classes-routes.tsx": "062c16da8ec542f76cb1a590d84a352f164bad9e93882c4df17b96daa75abd1f",
+    "apps/web/src/app/http.ts": "a85c4d5ac2c84f0e581cf717ac5d5e6a98c129d1315ea9dc66a5283e7ff57cf1",
+    "apps/web/src/features/classes/api.ts": "79d12f9307d5b84f76c04d1d402251c53dd7c9dcfef460188b90ae8d4029f2b6",
+    "apps/web/src/features/classes/chat-api.test.ts": "82d1fc26fd829ffe8492c21ac7c024b5348bf51cd30e868f1574378b3d3f21bd",
+    "apps/web/src/features/classes/chat-api.ts": "52388086cdbd341a73d1371a41d752bfac633cba07779918a36f8783a73d9d6e",
+    "apps/web/src/features/classes/chat-state.test.ts": "b15799e9970a3678617aea423eed3e0f08f9037f57da833b88c5161efa949f65",
+    "apps/web/src/features/classes/chat-state.ts": "3576324597b7c4e26759374b7ce1b2807327011a620ff900828fcd4cf77d617a",
+    "apps/web/src/features/classes/chat.css": "3bfdb0d5583494d768d34853514d89b97a80a170ec2f1b4013d502f157ab2234",
+    "apps/web/src/features/classes/chat.test-data.ts": "93ff26cf5b17f533cea6a303dc1f24ec5b462efbf05fa94b46a22b73fe238687",
+    "apps/web/src/features/classes/chat.test.tsx": "389f88b1b7e023ad3ce491f50fbf282738d319a8395b233c89379e9cdcf8aad0",
+    "apps/web/src/features/classes/chat.tsx": "189632d407f6a5747db20591a0d072ee09d5593fcb0fbfc434fa6474b8d2505f",
+    "apps/web/src/features/classes/classroom.tsx": "dc961031b85baad1c72373d738bc803f5da30d720b05dfae2e154ece2971a85f",
+    "apps/web/src/features/classes/management-page.tsx": "2d0e490a9f8206b3f00fa9b36439abb3fbfdb42c92879794ed4762a50aa340c6",
+    "apps/web/src/features/classes/student-page.tsx": "8f62628c490ff73bf1cad26f282815abba3f1a76972b6d518b3004f57df49cbe",
+    "apps/web/src/shared/api-client.ts": "179e4e31b74a86016f59ec1ebdc3e5e82f6ad52f726dd650faf955f124b8631d",
+    "apps/web/tests/e2e/classes-chat-ui.spec.ts": "63a1fcd7892fc4774624cc37a93aeaf44c3a5952ff54e7c0c7e7baa6075edde3",
+    "apps/web/tests/e2e/classes-student.spec.ts": "48e3405af1a408da376775237df19b07e407c894c6064786b0abc83cb01124f2"
+  }
+}

@@ -1,0 +1,3440 @@
+{
+  "at": "2026-11-29T03:34:43.379141+00:00",
+  "scope": "Reservas locales 100 VU sin pagos; objetivos 2500 matrícula/500 clases sin acreditar",
+  "runs": {
+    "baseline": {
+      "run": {
+        "subnet": "10.252.200.32/28",
+        "failure": null,
+        "gitHead": "52ed047aac41c0434aff01fcdf31f2f3b8a17a4b",
+        "users": 100,
+        "project": "enrollment-load-b73001aeee0f",
+        "at": "2026-11-27T13:36:19.9509579+00:00",
+        "dirty": true,
+        "scope": "Reserva local sin pagos; no demuestra 2500 matrícula ni 500 clases",
+        "invariantsExit": 1,
+        "k6Exit": 108,
+        "sharedHost": true
+      },
+      "settings": {
+        "at": "2026-11-27T13:35:10.004Z",
+        "node": "v22.23.1",
+        "lockSha256": "be161f9d901bc33859024ed1f52c7faa21574e765b67684a89f00104b67a3377",
+        "postgres": "16.14 (Debian 16.14-1.pgdg12+1)",
+        "pool": 10,
+        "argon2": {
+          "type": 2,
+          "memoryCost": 19456,
+          "timeCost": 2,
+          "parallelism": 1,
+          "hashLength": 32
+        },
+        "users": 100,
+        "instrumentation": "Diagnostics histórico: login/me/logout y resto agrupado como other; muestreo en pool compartido"
+      },
+      "hostBefore": {
+        "totalMemoryBytes": 14966218752,
+        "freeMemoryBytes": 4178612224,
+        "docker": {
+          "ServerVersion": "29.8.1",
+          "NCPU": 8,
+          "MemTotal": 7236878336
+        },
+        "at": "2026-11-27T13:33:21.1687630+00:00"
+      },
+      "hostAfter": {
+        "totalMemoryBytes": 14966218752,
+        "freeMemoryBytes": 3647139840,
+        "docker": {
+          "ServerVersion": "29.8.1",
+          "NCPU": 8,
+          "MemTotal": 7236878336
+        },
+        "at": "2026-11-27T13:36:15.6933230+00:00"
+      },
+      "functionalPassed": false,
+      "diagnosticReferencesPassed": false,
+      "metrics": {
+        "login_ms": {
+          "thresholds": {
+            "p(95)<3000": {
+              "ok": false
+            }
+          },
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 4714.89527105,
+            "p(99)": 4781.839151970001,
+            "max": 4857.742251,
+            "avg": 2433.02114259,
+            "min": 524.87846,
+            "med": 1992.5589415
+          }
+        },
+        "read_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 4187.79735575,
+            "p(99)": 4762.940690530001,
+            "max": 5014.693414,
+            "avg": 2371.4549336814803,
+            "min": 362.753004,
+            "med": 2335.5289245000004
+          },
+          "thresholds": {
+            "p(95)<1000": {
+              "ok": false
+            }
+          }
+        },
+        "admission_ms": {
+          "contains": "time",
+          "values": {
+            "avg": 2130.5399684499994,
+            "min": 285.715015,
+            "med": 2490.0250020000003,
+            "p(95)": 3646.7833720999997,
+            "p(99)": 3817.66252286,
+            "max": 3831.054536
+          },
+          "thresholds": {
+            "p(95)<3000": {
+              "ok": false
+            }
+          },
+          "type": "trend"
+        },
+        "confirmation_ms": {
+          "values": {
+            "max": 30806,
+            "avg": 17050.217391304348,
+            "min": 1507,
+            "med": 17550,
+            "p(95)": 30751.899999999998,
+            "p(99)": 30800.94
+          },
+          "thresholds": {
+            "p(95)<10000": {
+              "ok": false
+            }
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "unexpected_errors": {
+          "thresholds": {
+            "rate<0.01": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "fails": 1015,
+            "rate": 0,
+            "passes": 0
+          }
+        },
+        "users_authenticated": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 100,
+            "rate": 2.470454538360579
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": true
+            }
+          }
+        },
+        "users_confirmed": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 23,
+            "rate": 0.5682045438229332
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          }
+        },
+        "idempotent_replays": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "rate": 0.5187954530557216,
+            "count": 21
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          }
+        },
+        "http_reqs": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1015,
+            "rate": 25.075113564359878
+          }
+        },
+        "iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 57,
+            "rate": 1.40815908686553
+          }
+        },
+        "vus": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 100,
+            "min": 2,
+            "max": 100
+          }
+        },
+        "vus_max": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+          }
+        },
+        "checks": {
+          "values": {
+            "rate": 0.9990375360923965,
+            "passes": 1038,
+            "fails": 1
+          },
+          "thresholds": {
+            "rate==1": {
+              "ok": false
+            }
+          },
+          "type": "rate",
+          "contains": "default"
+        }
+      },
+      "failedThresholds": [
+        {
+          "metric": "idempotent_replays",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "confirmation_ms",
+          "threshold": "p(95)<10000"
+        },
+        {
+          "metric": "read_ms",
+          "threshold": "p(95)<1000"
+        },
+        {
+          "metric": "admission_ms",
+          "threshold": "p(95)<3000"
+        },
+        {
+          "metric": "login_ms",
+          "threshold": "p(95)<3000"
+        },
+        {
+          "metric": "users_confirmed",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "checks",
+          "threshold": "rate==1"
+        }
+      ],
+      "invariants": {
+        "at": "2026-11-27T13:37:18.632Z",
+        "expectedUsers": 100,
+        "sql": {
+          "requests": 100,
+          "confirmed": 39,
+          "unconfirmed": 61,
+          "orders": 39,
+          "students": 39,
+          "seats": 39,
+          "invalidOrders": 0,
+          "duplicateStudents": 0,
+          "duplicateRequests": 0,
+          "enrollments": 0,
+          "payments": 0
+        },
+        "groups": [
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 9
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 9
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 1
+          }
+        ],
+        "checks": {
+          "allConfirmed": false,
+          "oneRequestAndOrderPerUser": false,
+          "noDuplicateOrders": true,
+          "noOverselling": true,
+          "oneSeatPerUser": false,
+          "correctPriceAndDeadline": true,
+          "sameOwnerAndSelection": true,
+          "noPaymentsOrPaidEnrollments": true
+        },
+        "passed": false
+      },
+      "observations": {
+        "samples": 46,
+        "recentUsersMax": 100,
+        "samplesWithAllUsersRecent": 16,
+        "queuedMax": 81,
+        "confirmedMax": 38,
+        "poolWaitingMax": 83,
+        "lockWaitersMax": 4,
+        "apiMemoryMaxBytes": 223547392,
+        "eventLoopP99MaxMs": 159.907839,
+        "hashWaitMaxMs": 44.48524600000019,
+        "routes": {
+          "background/pool": {
+            "count": 236,
+            "total": 62871.26936399998,
+            "p50": 1.6706365000000005,
+            "p95": 1116.993210749999,
+            "p99": 1410.6305814500001,
+            "max": 1642.3090280000033
+          },
+          "background/sql/OTHER": {
+            "count": 1177,
+            "total": 10556.872434000046,
+            "p50": 5.484222999999474,
+            "p95": 28.529281599997937,
+            "p99": 56.23915799999639,
+            "max": 100.70606100000077
+          },
+          "background/sql/BEGIN": {
+            "count": 108,
+            "total": 701.3112709999771,
+            "p50": 2.746943000000101,
+            "p95": 26.06564774999875,
+            "p99": 37.51269514999903,
+            "max": 38.532641000000694
+          },
+          "background/sql/LOCK_SESSION": {
+            "count": 316,
+            "total": 6965.094372000066,
+            "p50": 5.716339500001595,
+            "p95": 77.95618449999984,
+            "p99": 348.3852000999977,
+            "max": 633.8695770000013
+          },
+          "background/sql/COMMIT": {
+            "count": 108,
+            "total": 1954.3562289999907,
+            "p50": 8.97491600000103,
+            "p95": 58.5620514500001,
+            "p99": 134.76753360999925,
+            "max": 308.18827299999975
+          },
+          "background/sql/SELECT_SESSION": {
+            "count": 46,
+            "total": 431.0236450000284,
+            "p50": 7.9757210000007035,
+            "p95": 22.083606000001055,
+            "p99": 30.971783400003517,
+            "max": 36.63201300000219
+          },
+          "other/pool": {
+            "count": 3043,
+            "total": 2036248.258666998,
+            "p50": 643.6535719999956,
+            "p95": 1276.6944539999977,
+            "p99": 1471.6177029799978,
+            "max": 1658.2239719999998
+          },
+          "other/sql/OTHER": {
+            "count": 13273,
+            "total": 155760.94987699974,
+            "p50": 8.315263999997114,
+            "p95": 32.33047099999819,
+            "p99": 59.37472528000143,
+            "max": 312.2943099999975
+          },
+          "other/wall": {
+            "count": 938,
+            "total": 2170506.272738,
+            "p50": 2416.102640500001,
+            "p95": 3886.6284660500028,
+            "p99": 4237.884050609999,
+            "max": 4996.413378000001
+          },
+          "other/queries": {
+            "count": 938,
+            "total": 26388,
+            "p50": 26,
+            "p95": 43,
+            "p99": 66,
+            "max": 66
+          },
+          "other/sqlTotal": {
+            "count": 938,
+            "total": 322136.9507890001,
+            "p50": 307.6804209999973,
+            "p95": 698.9256241999777,
+            "p99": 1019.6948874700013,
+            "max": 1308.7213990000091
+          },
+          "other/poolTotal": {
+            "count": 938,
+            "total": 1839529.2738929978,
+            "p50": 2110.437237000002,
+            "p95": 3495.894269849989,
+            "p99": 3733.437277019998,
+            "max": 4311.331178999993
+          },
+          "login/pool": {
+            "count": 400,
+            "total": 191967.8580859999,
+            "p50": 396.2460979999996,
+            "p95": 1381.9406742499964,
+            "p99": 1589.7230513600018,
+            "max": 1633.8396700000012
+          },
+          "login/sql/BEGIN": {
+            "count": 300,
+            "total": 3812.2315280000057,
+            "p50": 9.236327000002348,
+            "p95": 38.24157290000022,
+            "p99": 52.27239255000106,
+            "max": 63.60304299999552
+          },
+          "login/sql/OTHER": {
+            "count": 600,
+            "total": 6953.787875999997,
+            "p50": 8.561321500001213,
+            "p95": 30.762204199998806,
+            "p99": 50.837844040005095,
+            "max": 64.10539100000096
+          },
+          "login/sql/INSERT_RATE": {
+            "count": 200,
+            "total": 2639.2606569999625,
+            "p50": 9.923310500000298,
+            "p95": 33.5443626499953,
+            "p99": 54.51032343000099,
+            "max": 56.73599100000138
+          },
+          "login/sql/LOCK_SESSION": {
+            "count": 200,
+            "total": 2447.4487329999683,
+            "p50": 9.134033499998623,
+            "p95": 31.74692430000121,
+            "p99": 46.20478795999872,
+            "max": 66.11901899999793
+          },
+          "login/sql/UPDATE_RATE": {
+            "count": 500,
+            "total": 6186.130093999958,
+            "p50": 9.005084999998871,
+            "p95": 32.68383794999911,
+            "p99": 61.07028737000171,
+            "max": 105.97448799999984
+          },
+          "login/sql/SELECT_RATE": {
+            "count": 300,
+            "total": 3560.7981279999603,
+            "p50": 9.991446499998347,
+            "p95": 33.044358349998035,
+            "p99": 57.097677239998184,
+            "max": 73.63668600000528
+          },
+          "login/sql/COMMIT": {
+            "count": 300,
+            "total": 5418.480033999991,
+            "p50": 11.749911499999143,
+            "p95": 51.03601249999957,
+            "p99": 79.63713345999861,
+            "max": 129.58584500000143
+          },
+          "login/sql/SELECT_USER": {
+            "count": 100,
+            "total": 1205.4877320000269,
+            "p50": 10.221250999999029,
+            "p95": 25.914054800003388,
+            "p99": 49.31496451999769,
+            "max": 52.94277200000215
+          },
+          "login/sql/LOCK_USER": {
+            "count": 100,
+            "total": 1099.8236039999829,
+            "p50": 8.537783999996464,
+            "p95": 30.333942050001852,
+            "p99": 43.31906357999958,
+            "max": 45.51692099999855
+          },
+          "login/sql/INSERT_SESSION": {
+            "count": 100,
+            "total": 1331.9430129999964,
+            "p50": 8.610407500002111,
+            "p95": 37.1560351500002,
+            "p99": 49.43133784999792,
+            "max": 51.702878000000055
+          },
+          "login/sql/DELETE_RATE": {
+            "count": 100,
+            "total": 1064.5948889999745,
+            "p50": 9.323930000000473,
+            "p95": 24.244444949998613,
+            "p99": 32.58610717999461,
+            "max": 68.01139400000102
+          },
+          "login/wall": {
+            "count": 100,
+            "total": 239894.77217200003,
+            "p50": 1966.7448519999998,
+            "p95": 4675.621987249999,
+            "p99": 4758.782655859997,
+            "max": 4838.443189999998
+          },
+          "login/queries": {
+            "count": 100,
+            "total": 2800,
+            "p50": 28,
+            "p95": 28,
+            "p99": 28,
+            "max": 28
+          },
+          "login/sqlTotal": {
+            "count": 100,
+            "total": 35719.98628799981,
+            "p50": 332.00049750000653,
+            "p95": 608.2280199500013,
+            "p99": 715.2005286999953,
+            "max": 732.1180150000037
+          },
+          "login/poolTotal": {
+            "count": 100,
+            "total": 191967.858086,
+            "p50": 1585.746004499997,
+            "p95": 4217.433626300004,
+            "p99": 4280.786264070001,
+            "max": 4327.871462999996
+          },
+          "other/sql/SESSION_SNAPSHOT": {
+            "count": 3022,
+            "total": 37891.70288299974,
+            "p50": 9.564005999998699,
+            "p95": 32.208373100001154,
+            "p99": 58.0437297399984,
+            "max": 101.0681119999972
+          },
+          "other/sql/BEGIN": {
+            "count": 2023,
+            "total": 22278.64374599994,
+            "p50": 8.644800999994914,
+            "p95": 26.376180499999442,
+            "p99": 47.71829660000002,
+            "max": 96.93548200000077
+          },
+          "other/sql/LOCK_USER": {
+            "count": 2924,
+            "total": 34608.7700730003,
+            "p50": 8.108382999998867,
+            "p95": 28.766830649999235,
+            "p99": 56.69023076000205,
+            "max": 656.9093890000004
+          },
+          "other/sql/SAVEPOINT": {
+            "count": 1024,
+            "total": 10718.334591999948,
+            "p50": 7.778892000000269,
+            "p95": 28.586379899999155,
+            "p99": 49.14341184999779,
+            "max": 80.50723399999697
+          },
+          "other/sql/LOCK_SESSION": {
+            "count": 2269,
+            "total": 35046.9313259999,
+            "p50": 8.374864999997953,
+            "p95": 39.91119579999789,
+            "p99": 158.08383848000292,
+            "max": 689.9684560000023
+          },
+          "other/sql/RELEASE": {
+            "count": 1024,
+            "total": 10115.867948999989,
+            "p50": 7.437402499999735,
+            "p95": 24.325639900000866,
+            "p99": 48.42188878000035,
+            "max": 66.01426499999798
+          },
+          "other/sql/COMMIT": {
+            "count": 1998,
+            "total": 31973.323703000064,
+            "p50": 11.239809499998955,
+            "p95": 48.620470600003316,
+            "p99": 76.06346356000056,
+            "max": 197.52971699999762
+          },
+          "other/sql/UPDATE_SESSION": {
+            "count": 999,
+            "total": 11577.441375000137,
+            "p50": 8.592544999999518,
+            "p95": 29.428583700001,
+            "p99": 57.267935740002414,
+            "max": 83.33469799999875
+          },
+          "background/sql/LOCK_USER": {
+            "count": 78,
+            "total": 716.8296739999969,
+            "p50": 6.892908499998157,
+            "p95": 28.919804100000313,
+            "p99": 37.80110067000085,
+            "max": 44.474559000002046
+          },
+          "background/sql/SAVEPOINT": {
+            "count": 39,
+            "total": 311.0272229999864,
+            "p50": 5.490828000001784,
+            "p95": 19.36898290000319,
+            "p99": 43.38814042000181,
+            "max": 52.3899190000011
+          },
+          "background/sql/SESSION_SNAPSHOT": {
+            "count": 39,
+            "total": 493.9412350000166,
+            "p50": 7.520560000000842,
+            "p95": 52.83932080000196,
+            "p99": 59.97322468000149,
+            "max": 63.3669910000026
+          },
+          "background/sql/RELEASE": {
+            "count": 39,
+            "total": 450.0311180000208,
+            "p50": 6.327369999999064,
+            "p95": 44.12401039999862,
+            "p99": 65.26731461999748,
+            "max": 66.9432669999951
+          },
+          "other/sql/ROLLBACK": {
+            "count": 25,
+            "total": 261.9781880000046,
+            "p50": 7.616665000001376,
+            "p95": 31.70581559999986,
+            "p99": 39.307285399999515,
+            "max": 40.52020099999936
+          }
+        }
+      },
+      "stop": null,
+      "limitations": [
+        "Referencia local instrumentada en laptop compartida",
+        "No acredita 2500 matrícula ni 500 clases",
+        "Solo reservas sin pagos: no valida toda la matrícula",
+        "No hay población de 15000 ni pico al último cupo",
+        "Latencias propuestas, D10 sin aprobar",
+        "SQL y pool instrumentados; rutas académicas agrupadas como other; no hay perfiles de consultas por sentencia",
+        "Muestras con todos recientes no prueban continuidad completa de meseta"
+      ]
+    },
+    "dispatchOnly": {
+      "run": {
+        "subnet": "10.252.200.48/28",
+        "failure": null,
+        "gitHead": "52ed047aac41c0434aff01fcdf31f2f3b8a17a4b",
+        "users": 100,
+        "project": "enrollment-load-ede8c01b05ff",
+        "at": "2026-11-27T14:01:51.1294530+00:00",
+        "dirty": true,
+        "scope": "Reserva local sin pagos; no demuestra 2500 matrícula ni 500 clases",
+        "invariantsExit": 1,
+        "k6Exit": 108,
+        "sharedHost": true
+      },
+      "settings": {
+        "at": "2026-11-27T14:00:31.710Z",
+        "node": "v22.23.1",
+        "sourceSha256": {
+          "apps/api/src/modules/enrollment/infrastructure/dispatch.ts": "e120ff0ad0c7f168b5f4aad0454a35f1987bb21a1f3a89c2820a00760410de6e",
+          "apps/api/src/modules/enrollment/infrastructure/queries.ts": "1e2b03526fe25c79a49ecc5996a8a9a6239300aad0a96130f346b8984d97f439",
+          "load-tests/enrollment/scenario.js": "013330262464419228167a533be01c41fbfffe9a05428b0ab1028609e05677cc",
+          "load-tests/enrollment/compose.yml": "2411f854e7b64749056bf67dbcc46b092c8c3988f0b26b0d578cc740a01c3e3f"
+        },
+        "lockSha256": "be161f9d901bc33859024ed1f52c7faa21574e765b67684a89f00104b67a3377",
+        "postgres": "16.14 (Debian 16.14-1.pgdg12+1)",
+        "pool": 10,
+        "argon2": {
+          "type": 2,
+          "memoryCost": 19456,
+          "timeCost": 2,
+          "parallelism": 1,
+          "hashLength": 32
+        },
+        "users": 100,
+        "instrumentation": "Diagnostics histórico: login/me/logout y resto agrupado como other; muestreo en pool compartido"
+      },
+      "hostBefore": {
+        "totalMemoryBytes": 14966218752,
+        "freeMemoryBytes": 3304517632,
+        "docker": {
+          "ServerVersion": "29.8.1",
+          "NCPU": 8,
+          "MemTotal": 7236878336
+        },
+        "at": "2026-11-27T13:57:27.4581772+00:00"
+      },
+      "hostAfter": {
+        "totalMemoryBytes": 14966218752,
+        "freeMemoryBytes": 2869997568,
+        "docker": {
+          "ServerVersion": "29.8.1",
+          "NCPU": 8,
+          "MemTotal": 7236878336
+        },
+        "at": "2026-11-27T14:01:47.4371662+00:00"
+      },
+      "functionalPassed": false,
+      "diagnosticReferencesPassed": false,
+      "metrics": {
+        "login_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 4353.000679679999,
+            "min": 847.009628,
+            "med": 4240.65831,
+            "p(95)": 7412.3217892,
+            "p(99)": 7553.677838160001,
+            "max": 7754.329272
+          },
+          "thresholds": {
+            "p(95)<3000": {
+              "ok": false
+            }
+          }
+        },
+        "read_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 3902.522502559091,
+            "min": 1041.799865,
+            "med": 3605.0046535,
+            "p(95)": 6333.7866978,
+            "p(99)": 7622.9924497500015,
+            "max": 8285.603486
+          },
+          "thresholds": {
+            "p(95)<1000": {
+              "ok": false
+            }
+          }
+        },
+        "admission_ms": {
+          "contains": "time",
+          "values": {
+            "med": 4186.248453,
+            "p(95)": 6086.2845178,
+            "p(99)": 6206.865375440001,
+            "max": 6338.806976,
+            "avg": 4300.0687652900015,
+            "min": 2077.704417
+          },
+          "thresholds": {
+            "p(95)<3000": {
+              "ok": false
+            }
+          },
+          "type": "trend"
+        },
+        "confirmation_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 19855.153846153848,
+            "min": 6457,
+            "med": 17773,
+            "p(95)": 32723.799999999996,
+            "p(99)": 34049.56,
+            "max": 34381
+          },
+          "thresholds": {
+            "p(95)<10000": {
+              "ok": false
+            }
+          }
+        },
+        "unexpected_errors": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 685
+          },
+          "thresholds": {
+            "rate<0.01": {
+              "ok": true
+            }
+          }
+        },
+        "users_authenticated": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "rate": 2.1171167632124406,
+            "count": 100
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": true
+            }
+          }
+        },
+        "users_confirmed": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 13,
+            "rate": 0.27522517921761724
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          }
+        },
+        "idempotent_replays": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 10,
+            "rate": 0.21171167632124405
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          }
+        },
+        "http_reqs": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 685,
+            "rate": 14.502249828005217
+          }
+        },
+        "iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 21,
+            "rate": 0.4445945202746125
+          }
+        },
+        "vus": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 100,
+            "min": 2,
+            "max": 100
+          }
+        },
+        "vus_max": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "min": 100,
+            "max": 100,
+            "value": 100
+          }
+        },
+        "checks": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0.9985693848354793,
+            "passes": 698,
+            "fails": 1
+          },
+          "thresholds": {
+            "rate==1": {
+              "ok": false
+            }
+          }
+        }
+      },
+      "failedThresholds": [
+        {
+          "metric": "idempotent_replays",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "login_ms",
+          "threshold": "p(95)<3000"
+        },
+        {
+          "metric": "checks",
+          "threshold": "rate==1"
+        },
+        {
+          "metric": "admission_ms",
+          "threshold": "p(95)<3000"
+        },
+        {
+          "metric": "confirmation_ms",
+          "threshold": "p(95)<10000"
+        },
+        {
+          "metric": "users_confirmed",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "read_ms",
+          "threshold": "p(95)<1000"
+        }
+      ],
+      "invariants": {
+        "at": "2026-11-27T14:01:41.581Z",
+        "expectedUsers": 100,
+        "sql": {
+          "requests": 100,
+          "confirmed": 53,
+          "unconfirmed": 47,
+          "orders": 53,
+          "students": 53,
+          "seats": 53,
+          "invalidOrders": 0,
+          "duplicateStudents": 0,
+          "duplicateRequests": 0,
+          "enrollments": 0,
+          "payments": 0
+        },
+        "groups": [
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 3
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          }
+        ],
+        "checks": {
+          "allConfirmed": false,
+          "oneRequestAndOrderPerUser": false,
+          "noDuplicateOrders": true,
+          "noOverselling": true,
+          "oneSeatPerUser": false,
+          "correctPriceAndDeadline": true,
+          "sameOwnerAndSelection": true,
+          "noPaymentsOrPaidEnrollments": true
+        },
+        "passed": false
+      },
+      "observations": {
+        "samples": 33,
+        "recentUsersMax": 100,
+        "samplesWithAllUsersRecent": 12,
+        "queuedMax": 87,
+        "confirmedMax": 50,
+        "poolWaitingMax": 92,
+        "lockWaitersMax": 3,
+        "apiMemoryMaxBytes": 223272960,
+        "eventLoopP99MaxMs": 180.748287,
+        "hashWaitMaxMs": 72.06869899999947,
+        "routes": {
+          "background/pool": {
+            "count": 206,
+            "total": 102408.80934400004,
+            "p50": 0.8970750000007683,
+            "p95": 2102.151173750004,
+            "p99": 3707.9046371999884,
+            "max": 4438.630876000003
+          },
+          "background/sql/OTHER": {
+            "count": 1412,
+            "total": 14613.465357999865,
+            "p50": 3.2945064999985334,
+            "p95": 42.44066880000119,
+            "p99": 87.86465088,
+            "max": 170.30809500000032
+          },
+          "background/sql/BEGIN": {
+            "count": 107,
+            "total": 829.6529789999959,
+            "p50": 2.2815780000000814,
+            "p95": 31.510732899999837,
+            "p99": 61.512606560002425,
+            "max": 104.14495399999942
+          },
+          "background/sql/LOCK_SESSION": {
+            "count": 384,
+            "total": 13701.335998000093,
+            "p50": 2.819886499997665,
+            "p95": 48.95778069999722,
+            "p99": 1176.2759542999984,
+            "max": 2002.9534559999993
+          },
+          "background/sql/COMMIT": {
+            "count": 107,
+            "total": 1675.7768980000255,
+            "p50": 7.479176000000734,
+            "p95": 57.895396299999945,
+            "p99": 151.1079021799972,
+            "max": 182.10129400000005
+          },
+          "background/sql/SELECT_SESSION": {
+            "count": 33,
+            "total": 631.6768710000288,
+            "p50": 11.823786000008113,
+            "p95": 49.31124820000113,
+            "p99": 65.87614051999829,
+            "max": 73.06388099999822
+          },
+          "other/pool": {
+            "count": 2083,
+            "total": 2857770.071701005,
+            "p50": 1220.2548370000004,
+            "p95": 2847.8021211000014,
+            "p99": 3988.442673579997,
+            "max": 4278.164469000003
+          },
+          "other/sql/OTHER": {
+            "count": 9236,
+            "total": 170731.30699699995,
+            "p50": 11.699344000002384,
+            "p95": 55.78744225000264,
+            "p99": 90.88461455000103,
+            "max": 839.2794319999994
+          },
+          "other/wall": {
+            "count": 602,
+            "total": 2529585.848613999,
+            "p50": 4037.5521955000004,
+            "p95": 6169.550706100001,
+            "p99": 7507.24361906,
+            "max": 8241.484181000003
+          },
+          "other/queries": {
+            "count": 602,
+            "total": 17060,
+            "p50": 26,
+            "p95": 43,
+            "p99": 66,
+            "max": 89
+          },
+          "other/sqlTotal": {
+            "count": 602,
+            "total": 332701.4123269999,
+            "p50": 470.18696000000637,
+            "p95": 1168.9007406999938,
+            "p99": 1684.0621630100002,
+            "max": 2874.3352600000035
+          },
+          "other/poolTotal": {
+            "count": 602,
+            "total": 2187857.4908479997,
+            "p50": 3471.003637499998,
+            "p95": 5527.626607350005,
+            "p99": 6166.651508380003,
+            "max": 6554.361545999993
+          },
+          "login/pool": {
+            "count": 400,
+            "total": 351929.84680099995,
+            "p50": 843.1476715000008,
+            "p95": 2128.0720643999985,
+            "p99": 2374.421033849999,
+            "max": 2494.598554999997
+          },
+          "login/sql/BEGIN": {
+            "count": 300,
+            "total": 6289.201554999991,
+            "p50": 16.02383649999865,
+            "p95": 54.86338980000038,
+            "p99": 85.72547385999802,
+            "max": 128.26707700000043
+          },
+          "login/sql/OTHER": {
+            "count": 600,
+            "total": 12073.47576300009,
+            "p50": 13.902828000002046,
+            "p95": 59.72134050000106,
+            "p99": 98.58709023000095,
+            "max": 153.5536220000031
+          },
+          "login/sql/INSERT_RATE": {
+            "count": 200,
+            "total": 4579.101593999994,
+            "p50": 17.442838000000847,
+            "p95": 57.39641635000235,
+            "p99": 93.03077958000077,
+            "max": 100.51209300000119
+          },
+          "login/sql/LOCK_SESSION": {
+            "count": 200,
+            "total": 4147.349416999952,
+            "p50": 15.42080150000038,
+            "p95": 58.34553175000063,
+            "p99": 88.0038787199991,
+            "max": 102.35345900000175
+          },
+          "login/sql/UPDATE_RATE": {
+            "count": 500,
+            "total": 9898.401138999961,
+            "p50": 14.01978699999745,
+            "p95": 57.377236049999844,
+            "p99": 90.59810806000011,
+            "max": 182.03713399999833
+          },
+          "login/sql/SELECT_RATE": {
+            "count": 300,
+            "total": 6333.676021000041,
+            "p50": 16.206076500000563,
+            "p95": 57.38488929999878,
+            "p99": 81.81150334999728,
+            "max": 108.99141200000304
+          },
+          "login/sql/COMMIT": {
+            "count": 300,
+            "total": 7650.695087999955,
+            "p50": 17.010018500001024,
+            "p95": 77.63404399999892,
+            "p99": 93.9053586800013,
+            "max": 112.93568699999742
+          },
+          "login/sql/SELECT_USER": {
+            "count": 100,
+            "total": 2310.7574470000145,
+            "p50": 15.547108000000662,
+            "p95": 62.542579399999134,
+            "p99": 79.88927287999819,
+            "max": 152.8432520000024
+          },
+          "login/sql/LOCK_USER": {
+            "count": 100,
+            "total": 2078.4412650000013,
+            "p50": 13.342689999999493,
+            "p95": 62.838699499999066,
+            "p99": 81.11173847999977,
+            "max": 97.20819599999959
+          },
+          "login/sql/INSERT_SESSION": {
+            "count": 100,
+            "total": 2291.7383090000276,
+            "p50": 14.485920999999507,
+            "p95": 64.33774315000109,
+            "p99": 153.90825158000192,
+            "max": 171.79919300000256
+          },
+          "login/sql/DELETE_RATE": {
+            "count": 100,
+            "total": 1600.233959000032,
+            "p50": 11.770191499999783,
+            "p95": 44.396670549999534,
+            "p99": 69.13041083999849,
+            "max": 78.2381970000024
+          },
+          "login/wall": {
+            "count": 100,
+            "total": 430550.593407,
+            "p50": 4168.981620999999,
+            "p95": 7391.708274599997,
+            "p99": 7533.352642550003,
+            "max": 7731.615344000005
+          },
+          "login/queries": {
+            "count": 100,
+            "total": 2800,
+            "p50": 28,
+            "p95": 28,
+            "p99": 28,
+            "max": 28
+          },
+          "login/sqlTotal": {
+            "count": 100,
+            "total": 59253.07155700006,
+            "p50": 533.9711405000107,
+            "p95": 1051.3996269000022,
+            "p99": 1259.5765700800112,
+            "max": 1421.270109999994
+          },
+          "login/poolTotal": {
+            "count": 100,
+            "total": 351929.84680100007,
+            "p50": 3368.6750654999996,
+            "p95": 6716.794535750006,
+            "p99": 6878.807718880011,
+            "max": 6887.986987
+          },
+          "other/sql/SESSION_SNAPSHOT": {
+            "count": 2065,
+            "total": 42290.546227000195,
+            "p50": 13.853895000000193,
+            "p95": 59.202162200002924,
+            "p99": 103.37056967999605,
+            "max": 470.72199900000123
+          },
+          "other/sql/BEGIN": {
+            "count": 1381,
+            "total": 24034.908647999993,
+            "p50": 12.658296000001428,
+            "p95": 50.28798000000097,
+            "p99": 75.35693839999897,
+            "max": 174.51837499999965
+          },
+          "other/sql/LOCK_USER": {
+            "count": 1965,
+            "total": 38922.74455200005,
+            "p50": 12.014798999996856,
+            "p95": 52.86262280000228,
+            "p99": 96.1796195600013,
+            "max": 1938.318725000001
+          },
+          "other/sql/SAVEPOINT": {
+            "count": 697,
+            "total": 11102.45943700002,
+            "p50": 10.748224999995728,
+            "p95": 46.59791139999866,
+            "p99": 69.79709679999779,
+            "max": 166.70709200000056
+          },
+          "other/sql/LOCK_SESSION": {
+            "count": 1607,
+            "total": 44293.685898000105,
+            "p50": 12.201476000002003,
+            "p95": 75.45775219999804,
+            "p99": 360.4771482400015,
+            "max": 1059.731147999999
+          },
+          "other/sql/RELEASE": {
+            "count": 697,
+            "total": 9771.941171999952,
+            "p50": 10.23110699999961,
+            "p95": 39.09429900000104,
+            "p99": 60.582823919996265,
+            "max": 96.54039399999601
+          },
+          "other/sql/COMMIT": {
+            "count": 1368,
+            "total": 46404.023072999895,
+            "p50": 17.493428000001586,
+            "p95": 91.21518349999846,
+            "p99": 336.2964878300034,
+            "max": 690.6551410000029
+          },
+          "other/sql/UPDATE_SESSION": {
+            "count": 684,
+            "total": 12057.086977999905,
+            "p50": 13.060519500000737,
+            "p95": 50.65193914999474,
+            "p99": 70.46806346999766,
+            "max": 155.85162599999603
+          },
+          "background/sql/LOCK_USER": {
+            "count": 106,
+            "total": 1199.8083130000596,
+            "p50": 2.899387500001467,
+            "p95": 49.624710749998485,
+            "p99": 150.9631255000072,
+            "max": 171.25998200000322
+          },
+          "background/sql/SAVEPOINT": {
+            "count": 53,
+            "total": 512.8824790000035,
+            "p50": 1.7921409999980824,
+            "p95": 46.674552600001306,
+            "p99": 105.55900860000152,
+            "max": 133.92928300000494
+          },
+          "background/sql/SESSION_SNAPSHOT": {
+            "count": 53,
+            "total": 396.31090799999583,
+            "p50": 3.5923230000043986,
+            "p95": 25.741306400001484,
+            "p99": 33.77728043999987,
+            "max": 35.97793499999534
+          },
+          "background/sql/RELEASE": {
+            "count": 53,
+            "total": 322.6575739999862,
+            "p50": 1.5527759999968112,
+            "p95": 28.85688660000013,
+            "p99": 44.40668319999879,
+            "max": 47.26156899999842
+          },
+          "other/sql/ROLLBACK": {
+            "count": 13,
+            "total": 235.8858709999986,
+            "p50": 14.017713000001095,
+            "p95": 36.72982299999711,
+            "p99": 40.26289660000096,
+            "max": 41.14616500000193
+          }
+        }
+      },
+      "stop": null,
+      "limitations": [
+        "Referencia local instrumentada en laptop compartida",
+        "No acredita 2500 matrícula ni 500 clases",
+        "Solo reservas sin pagos: no valida toda la matrícula",
+        "No hay población de 15000 ni pico al último cupo",
+        "Latencias propuestas, D10 sin aprobar",
+        "SQL y pool instrumentados; rutas académicas agrupadas como other; no hay perfiles de consultas por sentencia",
+        "Muestras con todos recientes no prueban continuidad completa de meseta"
+      ]
+    },
+    "dispatchAndQueriesInitial": {
+      "run": {
+        "subnet": "10.252.200.64/28",
+        "failure": null,
+        "gitHead": "52ed047aac41c0434aff01fcdf31f2f3b8a17a4b",
+        "users": 100,
+        "project": "enrollment-load-7727d7d73ad1",
+        "at": "2026-11-27T14:09:24.9928410+00:00",
+        "dirty": true,
+        "scope": "Reserva local sin pagos; no demuestra 2500 matrícula ni 500 clases",
+        "invariantsExit": 1,
+        "k6Exit": 108,
+        "sharedHost": true
+      },
+      "settings": {
+        "at": "2026-11-27T14:08:51.907Z",
+        "node": "v22.23.1",
+        "sourceSha256": {
+          "apps/api/src/modules/enrollment/infrastructure/dispatch.ts": "e120ff0ad0c7f168b5f4aad0454a35f1987bb21a1f3a89c2820a00760410de6e",
+          "apps/api/src/modules/enrollment/infrastructure/queries.ts": "6e308f5c7b3626a3ddafa01597220ae10016a349ded58971bca59920bd0b1335",
+          "load-tests/enrollment/scenario.js": "013330262464419228167a533be01c41fbfffe9a05428b0ab1028609e05677cc",
+          "load-tests/enrollment/compose.yml": "2411f854e7b64749056bf67dbcc46b092c8c3988f0b26b0d578cc740a01c3e3f"
+        },
+        "lockSha256": "be161f9d901bc33859024ed1f52c7faa21574e765b67684a89f00104b67a3377",
+        "postgres": "16.14 (Debian 16.14-1.pgdg12+1)",
+        "pool": 10,
+        "argon2": {
+          "type": 2,
+          "memoryCost": 19456,
+          "timeCost": 2,
+          "parallelism": 1,
+          "hashLength": 32
+        },
+        "users": 100,
+        "instrumentation": "Diagnostics histórico: login/me/logout y resto agrupado como other; muestreo en pool compartido"
+      },
+      "hostBefore": {
+        "totalMemoryBytes": 14966218752,
+        "freeMemoryBytes": 3032162304,
+        "docker": {
+          "ServerVersion": "29.8.1",
+          "NCPU": 8,
+          "MemTotal": 7236878336
+        },
+        "at": "2026-11-27T14:07:26.4768229+00:00"
+      },
+      "hostAfter": {
+        "totalMemoryBytes": 14966218752,
+        "freeMemoryBytes": 3097591808,
+        "docker": {
+          "ServerVersion": "29.8.1",
+          "NCPU": 8,
+          "MemTotal": 7236878336
+        },
+        "at": "2026-11-27T14:09:22.3371118+00:00"
+      },
+      "functionalPassed": false,
+      "diagnosticReferencesPassed": false,
+      "metrics": {
+        "login_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "med": 974.285377,
+            "p(95)": 1700.3006125999998,
+            "p(99)": 1753.3896265800001,
+            "max": 1774.878939,
+            "avg": 1016.2386458181817,
+            "min": 360.140268
+          },
+          "thresholds": {
+            "p(95)<3000": {
+              "ok": true
+            }
+          }
+        },
+        "read_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 387.402536,
+            "med": 810.8913004999999,
+            "p(95)": 1612.4617850999998,
+            "p(99)": 2117.82105658,
+            "max": 2529.220365,
+            "avg": 903.0298153839287
+          },
+          "thresholds": {
+            "p(95)<1000": {
+              "ok": false
+            }
+          }
+        },
+        "admission_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 199.794485,
+            "med": 699.041639,
+            "p(95)": 1323.2924046,
+            "p(99)": 1445.5140752400002,
+            "max": 1501.919712,
+            "avg": 729.2251651111111
+          },
+          "thresholds": {
+            "p(95)<3000": {
+              "ok": true
+            }
+          }
+        },
+        "confirmation_ms": {
+          "values": {
+            "avg": 4517.111111111111,
+            "min": 1760,
+            "med": 4992,
+            "p(95)": 6621.599999999999,
+            "p(99)": 6737.12,
+            "max": 6766
+          },
+          "thresholds": {
+            "p(95)<10000": {
+              "ok": true
+            }
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "unexpected_errors": {
+          "contains": "default",
+          "values": {
+            "rate": 0.003278688524590164,
+            "passes": 1,
+            "fails": 304
+          },
+          "thresholds": {
+            "rate<0.01": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "users_authenticated": {
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          },
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "rate": 4.525672637733409,
+            "count": 55
+          }
+        },
+        "users_confirmed": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 9,
+            "rate": 0.7405646134472851
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          }
+        },
+        "idempotent_replays": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 9,
+            "rate": 0.7405646134472851
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          }
+        },
+        "http_reqs": {
+          "values": {
+            "count": 305,
+            "rate": 25.096911900157995
+          },
+          "type": "counter",
+          "contains": "default"
+        },
+        "iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 4,
+            "rate": 0.3291398281987934
+          }
+        },
+        "vus": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 57,
+            "min": 2,
+            "max": 57
+          }
+        },
+        "vus_max": {
+          "values": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+          },
+          "type": "gauge",
+          "contains": "default"
+        },
+        "checks": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "passes": 313,
+            "fails": 1,
+            "rate": 0.9968152866242038
+          },
+          "thresholds": {
+            "rate==1": {
+              "ok": false
+            }
+          }
+        }
+      },
+      "failedThresholds": [
+        {
+          "metric": "checks",
+          "threshold": "rate==1"
+        },
+        {
+          "metric": "users_authenticated",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "read_ms",
+          "threshold": "p(95)<1000"
+        },
+        {
+          "metric": "users_confirmed",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "idempotent_replays",
+          "threshold": "count==100"
+        }
+      ],
+      "invariants": {
+        "at": "2026-11-27T14:09:18.595Z",
+        "expectedUsers": 100,
+        "sql": {
+          "requests": 49,
+          "confirmed": 49,
+          "unconfirmed": 0,
+          "orders": 49,
+          "students": 49,
+          "seats": 49,
+          "invalidOrders": 0,
+          "duplicateStudents": 0,
+          "duplicateRequests": 0,
+          "enrollments": 0,
+          "payments": 0
+        },
+        "groups": [
+          {
+            "capacity": 10,
+            "reserved": 9
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 8
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 2
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          }
+        ],
+        "checks": {
+          "allConfirmed": false,
+          "oneRequestAndOrderPerUser": false,
+          "noDuplicateOrders": true,
+          "noOverselling": true,
+          "oneSeatPerUser": false,
+          "correctPriceAndDeadline": true,
+          "sameOwnerAndSelection": true,
+          "noPaymentsOrPaidEnrollments": true
+        },
+        "passed": false
+      },
+      "observations": {
+        "samples": 24,
+        "recentUsersMax": 60,
+        "samplesWithAllUsersRecent": 0,
+        "queuedMax": 36,
+        "confirmedMax": 49,
+        "poolWaitingMax": 32,
+        "lockWaitersMax": 4,
+        "apiMemoryMaxBytes": 213262336,
+        "eventLoopP99MaxMs": 92.667903,
+        "hashWaitMaxMs": 0.08707200000003468,
+        "routes": {
+          "background/pool": {
+            "count": 156,
+            "total": 7603.111467999997,
+            "p50": 0.30190199999833567,
+            "p95": 251.55835524999975,
+            "p99": 317.1590350999988,
+            "max": 390.27005199999985
+          },
+          "background/sql/OTHER": {
+            "count": 1275,
+            "total": 5953.633803000004,
+            "p50": 1.9727810000003956,
+            "p95": 17.924983400000563,
+            "p99": 37.61348294000006,
+            "max": 76.64011399999981
+          },
+          "background/sql/BEGIN": {
+            "count": 92,
+            "total": 435.47542800000247,
+            "p50": 1.2016870000006747,
+            "p95": 17.0081164500007,
+            "p99": 40.37643495000031,
+            "max": 76.86375399999997
+          },
+          "background/sql/LOCK_SESSION": {
+            "count": 342,
+            "total": 4817.715102999973,
+            "p50": 1.6562155000010534,
+            "p95": 31.976309949997855,
+            "p99": 424.8806126699966,
+            "max": 631.837646
+          },
+          "background/sql/COMMIT": {
+            "count": 92,
+            "total": 663.1775060000041,
+            "p50": 3.528103499998906,
+            "p95": 23.604218049999652,
+            "p99": 72.30449016000041,
+            "max": 86.99418700000024
+          },
+          "other/pool": {
+            "count": 895,
+            "total": 148819.61617900006,
+            "p50": 160.9438450000016,
+            "p95": 311.14585649999896,
+            "p99": 429.7687537999999,
+            "max": 511.25502400000005
+          },
+          "other/sql/OTHER": {
+            "count": 3407,
+            "total": 37333.494524000045,
+            "p50": 6.875500999998621,
+            "p95": 31.693728299999318,
+            "p99": 72.96268742000122,
+            "max": 380.97833300000093
+          },
+          "other/wall": {
+            "count": 260,
+            "total": 203748.08759300012,
+            "p50": 722.681783,
+            "p95": 1374.4603891499994,
+            "p99": 1950.1261430000004,
+            "max": 2502.3875199999984
+          },
+          "other/queries": {
+            "count": 260,
+            "total": 7024,
+            "p50": 22,
+            "p95": 57,
+            "p99": 74.10000000000025,
+            "max": 80
+          },
+          "other/sqlTotal": {
+            "count": 260,
+            "total": 77145.02228599993,
+            "p50": 222.24953750000077,
+            "p95": 774.3453605999982,
+            "p99": 979.6833671199989,
+            "max": 1324.7488620000004
+          },
+          "other/poolTotal": {
+            "count": 260,
+            "total": 123963.48013099997,
+            "p50": 475.992080500002,
+            "p95": 925.9289910500005,
+            "p99": 1097.9447984699998,
+            "max": 1315.0177849999982
+          },
+          "background/sql/SELECT_SESSION": {
+            "count": 24,
+            "total": 184.0723409999996,
+            "p50": 4.496945000000778,
+            "p95": 22.81212244999951,
+            "p99": 30.973834769999225,
+            "max": 33.290601999999126
+          },
+          "login/pool": {
+            "count": 240,
+            "total": 35178.04493999999,
+            "p50": 139.78943199999958,
+            "p95": 309.1556370000002,
+            "p99": 445.32352551999935,
+            "max": 497.0298419999999
+          },
+          "login/sql/BEGIN": {
+            "count": 180,
+            "total": 1889.1665770000145,
+            "p50": 7.641159500000867,
+            "p95": 26.85295179999926,
+            "p99": 43.600283859999145,
+            "max": 62.15989999999874
+          },
+          "login/sql/OTHER": {
+            "count": 360,
+            "total": 3718.0622760000206,
+            "p50": 7.333741500000542,
+            "p95": 35.021429650000236,
+            "p99": 55.03942787999982,
+            "max": 65.2935890000008
+          },
+          "login/sql/INSERT_RATE": {
+            "count": 120,
+            "total": 1300.1007420000115,
+            "p50": 8.267687000001388,
+            "p95": 25.544803499999123,
+            "p99": 40.51839413999984,
+            "max": 52.64028699999835
+          },
+          "login/sql/LOCK_SESSION": {
+            "count": 120,
+            "total": 1237.4158840000182,
+            "p50": 7.317243500000586,
+            "p95": 31.189727599999507,
+            "p99": 57.365665320000204,
+            "max": 73.66449600000124
+          },
+          "login/sql/UPDATE_RATE": {
+            "count": 300,
+            "total": 3159.715476000003,
+            "p50": 7.543481000000611,
+            "p95": 29.215341850000733,
+            "p99": 54.218431840000555,
+            "max": 77.67499300000054
+          },
+          "login/sql/SELECT_RATE": {
+            "count": 180,
+            "total": 2052.558607999994,
+            "p50": 8.740968999999495,
+            "p95": 30.294817350000155,
+            "p99": 45.99383978000094,
+            "max": 71.74301000000014
+          },
+          "login/sql/COMMIT": {
+            "count": 180,
+            "total": 2240.6767280000113,
+            "p50": 9.112484999999651,
+            "p95": 32.11181569999896,
+            "p99": 52.55544792999951,
+            "max": 61.8093489999992
+          },
+          "login/sql/SELECT_USER": {
+            "count": 60,
+            "total": 687.0583869999937,
+            "p50": 8.590917000000445,
+            "p95": 29.978838600000817,
+            "p99": 48.45243030999968,
+            "max": 64.61264299999948
+          },
+          "login/sql/LOCK_USER": {
+            "count": 60,
+            "total": 601.2451960000026,
+            "p50": 7.779045000000224,
+            "p95": 31.57846335000031,
+            "p99": 44.79004733000125,
+            "max": 51.09461800000281
+          },
+          "login/sql/INSERT_SESSION": {
+            "count": 60,
+            "total": 604.2999410000066,
+            "p50": 6.855741000000307,
+            "p95": 32.38391235000042,
+            "p99": 46.15909004000017,
+            "max": 52.631062000000384
+          },
+          "login/sql/DELETE_RATE": {
+            "count": 60,
+            "total": 528.3915250000064,
+            "p50": 7.972152500001357,
+            "p95": 17.551920050001257,
+            "p99": 25.941119510000714,
+            "max": 29.447614000000613
+          },
+          "login/wall": {
+            "count": 55,
+            "total": 54261.087514000006,
+            "p50": 944.6605570000011,
+            "p95": 1691.2336503000008,
+            "p99": 1733.0910786400004,
+            "max": 1760.6265070000009
+          },
+          "login/queries": {
+            "count": 55,
+            "total": 1540,
+            "p50": 28,
+            "p95": 28,
+            "p99": 28,
+            "max": 28
+          },
+          "login/sqlTotal": {
+            "count": 55,
+            "total": 16945.255344000056,
+            "p50": 314.41504799999893,
+            "p95": 521.9562598000036,
+            "p99": 702.5609454599979,
+            "max": 718.8050370000001
+          },
+          "login/poolTotal": {
+            "count": 55,
+            "total": 31020.151488999996,
+            "p50": 594.2910500000016,
+            "p95": 1119.6091997999993,
+            "p99": 1215.8420111200014,
+            "max": 1233.2768140000026
+          },
+          "other/sql/SESSION_SNAPSHOT": {
+            "count": 885,
+            "total": 8769.26199799998,
+            "p50": 7.127678000000742,
+            "p95": 26.847428799999758,
+            "p99": 47.472163079999866,
+            "max": 94.48334500000055
+          },
+          "other/sql/BEGIN": {
+            "count": 599,
+            "total": 5678.865055000013,
+            "p50": 6.515339999999924,
+            "p95": 30.025084099999923,
+            "p99": 42.883413980001194,
+            "max": 80.76345100000071
+          },
+          "other/sql/LOCK_USER": {
+            "count": 855,
+            "total": 10027.151701000013,
+            "p50": 6.513096999999107,
+            "p95": 26.24546279999994,
+            "p99": 62.52507261999983,
+            "max": 672.453614
+          },
+          "other/sql/SAVEPOINT": {
+            "count": 314,
+            "total": 2749.890529999998,
+            "p50": 6.374846499999876,
+            "p95": 24.57877899999984,
+            "p99": 47.67148251999859,
+            "max": 55.620356999999785
+          },
+          "other/sql/LOCK_SESSION": {
+            "count": 715,
+            "total": 9585.240645999953,
+            "p50": 6.501716999999189,
+            "p95": 45.71308979999989,
+            "p99": 156.02242988000071,
+            "max": 310.9323480000003
+          },
+          "other/sql/RELEASE": {
+            "count": 314,
+            "total": 2410.5857410000144,
+            "p50": 5.704422499999055,
+            "p95": 21.87357634999961,
+            "p99": 39.91897162000014,
+            "max": 60.7705019999994
+          },
+          "other/sql/COMMIT": {
+            "count": 570,
+            "total": 6958.389125999947,
+            "p50": 8.781306999997469,
+            "p95": 34.90019305000059,
+            "p99": 62.06863419000166,
+            "max": 133.17016300000068
+          },
+          "other/sql/UPDATE_SESSION": {
+            "count": 285,
+            "total": 2644.463614999948,
+            "p50": 6.708560999999463,
+            "p95": 26.02415559999936,
+            "p99": 39.21023367999971,
+            "max": 50.05312799999956
+          },
+          "background/sql/LOCK_USER": {
+            "count": 98,
+            "total": 407.87055300002976,
+            "p50": 1.5846665000008215,
+            "p95": 13.637138699999886,
+            "p99": 29.015130669999124,
+            "max": 42.966824000001
+          },
+          "background/sql/SAVEPOINT": {
+            "count": 49,
+            "total": 145.09355100000175,
+            "p50": 0.9204780000000028,
+            "p95": 10.372119400000868,
+            "p99": 20.62403675999981,
+            "max": 27.744627000000037
+          },
+          "background/sql/SESSION_SNAPSHOT": {
+            "count": 49,
+            "total": 213.96977499999775,
+            "p50": 2.007884999999078,
+            "p95": 14.716096000000455,
+            "p99": 18.69203599999963,
+            "max": 20.529176000000007
+          },
+          "background/sql/RELEASE": {
+            "count": 49,
+            "total": 154.3249509999987,
+            "p50": 1.0180540000001201,
+            "p95": 10.16732540000048,
+            "p99": 15.505374280000211,
+            "max": 20.185080999999627
+          },
+          "other/sql/ROLLBACK": {
+            "count": 29,
+            "total": 354.1665890000131,
+            "p50": 6.287341999999626,
+            "p95": 46.388921200000176,
+            "p99": 51.41077936000074,
+            "max": 52.631618000001254
+          }
+        }
+      },
+      "stop": null,
+      "limitations": [
+        "Referencia local instrumentada en laptop compartida",
+        "No acredita 2500 matrícula ni 500 clases",
+        "Solo reservas sin pagos: no valida toda la matrícula",
+        "No hay población de 15000 ni pico al último cupo",
+        "Latencias propuestas, D10 sin aprobar",
+        "SQL y pool instrumentados; rutas académicas agrupadas como other; no hay perfiles de consultas por sentencia",
+        "Muestras con todos recientes no prueban continuidad completa de meseta"
+      ]
+    },
+    "dispatchAndQueriesDiagnostic": {
+      "run": {
+        "subnet": "10.252.200.80/28",
+        "failure": null,
+        "gitHead": "52ed047aac41c0434aff01fcdf31f2f3b8a17a4b",
+        "users": 100,
+        "project": "enrollment-load-0ad1f7757e8d",
+        "at": "2026-11-27T14:14:28.9788326+00:00",
+        "dirty": true,
+        "scope": "Reserva local sin pagos; no demuestra 2500 matrícula ni 500 clases",
+        "invariantsExit": 1,
+        "k6Exit": 108,
+        "sharedHost": true
+      },
+      "settings": {
+        "at": "2026-11-27T14:13:54.853Z",
+        "node": "v22.23.1",
+        "sourceSha256": {
+          "apps/api/src/modules/enrollment/infrastructure/dispatch.ts": "e120ff0ad0c7f168b5f4aad0454a35f1987bb21a1f3a89c2820a00760410de6e",
+          "apps/api/src/modules/enrollment/infrastructure/queries.ts": "6e308f5c7b3626a3ddafa01597220ae10016a349ded58971bca59920bd0b1335",
+          "load-tests/enrollment/scenario.js": "013330262464419228167a533be01c41fbfffe9a05428b0ab1028609e05677cc",
+          "load-tests/enrollment/compose.yml": "2411f854e7b64749056bf67dbcc46b092c8c3988f0b26b0d578cc740a01c3e3f"
+        },
+        "lockSha256": "be161f9d901bc33859024ed1f52c7faa21574e765b67684a89f00104b67a3377",
+        "postgres": "16.14 (Debian 16.14-1.pgdg12+1)",
+        "pool": 10,
+        "argon2": {
+          "type": 2,
+          "memoryCost": 19456,
+          "timeCost": 2,
+          "parallelism": 1,
+          "hashLength": 32
+        },
+        "users": 100,
+        "instrumentation": "Diagnostics histórico: login/me/logout y resto agrupado como other; muestreo en pool compartido"
+      },
+      "hostBefore": {
+        "totalMemoryBytes": 14966218752,
+        "freeMemoryBytes": 3310706688,
+        "docker": {
+          "ServerVersion": "29.8.1",
+          "NCPU": 8,
+          "MemTotal": 7236878336
+        },
+        "at": "2026-11-27T14:12:21.9931292+00:00"
+      },
+      "hostAfter": {
+        "totalMemoryBytes": 14966218752,
+        "freeMemoryBytes": 3043672064,
+        "docker": {
+          "ServerVersion": "29.8.1",
+          "NCPU": 8,
+          "MemTotal": 7236878336
+        },
+        "at": "2026-11-27T14:14:26.3934705+00:00"
+      },
+      "functionalPassed": false,
+      "diagnosticReferencesPassed": false,
+      "metrics": {
+        "login_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 1271.39410896,
+            "min": 355.739108,
+            "med": 1243.928324,
+            "p(95)": 2460.018139,
+            "p(99)": 2562.6459858000003,
+            "max": 2615.041893
+          },
+          "thresholds": {
+            "p(95)<3000": {
+              "ok": true
+            }
+          }
+        },
+        "read_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(99)": 2213.31296395,
+            "max": 2357.461276,
+            "avg": 1157.1755127179488,
+            "min": 214.295955,
+            "med": 1065.692384,
+            "p(95)": 2069.9387725
+          },
+          "thresholds": {
+            "p(95)<1000": {
+              "ok": false
+            }
+          }
+        },
+        "admission_ms": {
+          "values": {
+            "max": 2174.429167,
+            "avg": 931.2586137592593,
+            "min": 248.695698,
+            "med": 850.200261,
+            "p(95)": 1714.112011799998,
+            "p(99)": 2111.8291132299996
+          },
+          "thresholds": {
+            "p(95)<3000": {
+              "ok": true
+            }
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "confirmation_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "med": 6570.5,
+            "p(95)": 10738,
+            "p(99)": 11268.4,
+            "max": 11401,
+            "avg": 6076.8125,
+            "min": 1386
+          },
+          "thresholds": {
+            "p(95)<10000": {
+              "ok": false
+            }
+          }
+        },
+        "unexpected_errors": {
+          "contains": "default",
+          "values": {
+            "rate": 0.002173913043478261,
+            "passes": 1,
+            "fails": 459
+          },
+          "thresholds": {
+            "rate<0.01": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "users_authenticated": {
+          "values": {
+            "count": 75,
+            "rate": 4.287137163265744
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          },
+          "type": "counter",
+          "contains": "default"
+        },
+        "users_confirmed": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 16,
+            "rate": 0.914589261496692
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          }
+        },
+        "idempotent_replays": {
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          },
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 13,
+            "rate": 0.7431037749660622
+          }
+        },
+        "http_reqs": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 460,
+            "rate": 26.294441268029892
+          }
+        },
+        "iterations": {
+          "contains": "default",
+          "values": {
+            "count": 20,
+            "rate": 1.143236576870865
+          },
+          "type": "counter"
+        },
+        "vus": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 83,
+            "min": 3,
+            "max": 83
+          }
+        },
+        "vus_max": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "min": 100,
+            "max": 100,
+            "value": 100
+          }
+        },
+        "checks": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0.9978991596638656,
+            "passes": 475,
+            "fails": 1
+          },
+          "thresholds": {
+            "rate==1": {
+              "ok": false
+            }
+          }
+        }
+      },
+      "failedThresholds": [
+        {
+          "metric": "checks",
+          "threshold": "rate==1"
+        },
+        {
+          "metric": "users_confirmed",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "idempotent_replays",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "confirmation_ms",
+          "threshold": "p(95)<10000"
+        },
+        {
+          "metric": "users_authenticated",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "read_ms",
+          "threshold": "p(95)<1000"
+        }
+      ],
+      "invariants": {
+        "at": "2026-11-27T14:14:22.118Z",
+        "expectedUsers": 100,
+        "sql": {
+          "requests": 63,
+          "confirmed": 22,
+          "unconfirmed": 41,
+          "orders": 22,
+          "students": 22,
+          "seats": 22,
+          "invalidOrders": 0,
+          "duplicateStudents": 0,
+          "duplicateRequests": 0,
+          "enrollments": 0,
+          "payments": 0
+        },
+        "groups": [
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 9
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 0
+          },
+          {
+            "capacity": 10,
+            "reserved": 4
+          },
+          {
+            "capacity": 10,
+            "reserved": 9
+          }
+        ],
+        "checks": {
+          "allConfirmed": false,
+          "oneRequestAndOrderPerUser": false,
+          "noDuplicateOrders": true,
+          "noOverselling": true,
+          "oneSeatPerUser": false,
+          "correctPriceAndDeadline": true,
+          "sameOwnerAndSelection": true,
+          "noPaymentsOrPaidEnrollments": true
+        },
+        "passed": false
+      },
+      "observations": {
+        "samples": 23,
+        "recentUsersMax": 87,
+        "samplesWithAllUsersRecent": 0,
+        "queuedMax": 43,
+        "confirmedMax": 19,
+        "poolWaitingMax": 54,
+        "lockWaitersMax": 1,
+        "apiMemoryMaxBytes": 220344320,
+        "eventLoopP99MaxMs": 88.866815,
+        "hashWaitMaxMs": 22.38885400000072,
+        "routes": {
+          "background/pool": {
+            "count": 117,
+            "total": 15837.458848000004,
+            "p50": 65.39300099999991,
+            "p95": 455.1547524000007,
+            "p99": 699.6437804400005,
+            "max": 765.3970460000019
+          },
+          "background/sql/OTHER": {
+            "count": 640,
+            "total": 5969.12581500003,
+            "p50": 6.543827499999679,
+            "p95": 25.028390600000037,
+            "p99": 46.90774498999829,
+            "max": 55.184313000001566
+          },
+          "background/sql/BEGIN": {
+            "count": 55,
+            "total": 457.37203599999,
+            "p50": 5.479753999999957,
+            "p95": 27.490374600000536,
+            "p99": 41.56538627999908,
+            "max": 47.00800199999867
+          },
+          "background/sql/LOCK_SESSION": {
+            "count": 170,
+            "total": 5191.958060000026,
+            "p50": 8.131111000000601,
+            "p95": 150.0357320000005,
+            "p99": 570.2269718500011,
+            "max": 734.2673969999996
+          },
+          "background/sql/COMMIT": {
+            "count": 55,
+            "total": 477.9623430000006,
+            "p50": 4.88953500000207,
+            "p95": 20.02797199999966,
+            "p99": 45.759141339999516,
+            "max": 68.1070839999993
+          },
+          "background/sql/SELECT_SESSION": {
+            "count": 23,
+            "total": 273.8453889999978,
+            "p50": 11.231542999999874,
+            "p95": 25.12812329999905,
+            "p99": 29.026617219999757,
+            "max": 29.93122399999993
+          },
+          "other/pool": {
+            "count": 1347,
+            "total": 370078.65918100014,
+            "p50": 246.60789099999965,
+            "p95": 587.5636798999982,
+            "p99": 719.7173865799996,
+            "max": 784.2640039999969
+          },
+          "other/sql/OTHER": {
+            "count": 5216,
+            "total": 58256.91577200009,
+            "p50": 6.983033500000602,
+            "p95": 31.980732999999873,
+            "p99": 70.73100935000245,
+            "max": 315.44104400000106
+          },
+          "other/wall": {
+            "count": 394,
+            "total": 439422.0944210002,
+            "p50": 1076.849657499999,
+            "p95": 1966.5036981999983,
+            "p99": 2198.5491267300013,
+            "max": 3036.3631950000017
+          },
+          "other/queries": {
+            "count": 394,
+            "total": 10783,
+            "p50": 22,
+            "p95": 57,
+            "p99": 75.34999999999997,
+            "max": 80
+          },
+          "other/sqlTotal": {
+            "count": 394,
+            "total": 122033.73184899967,
+            "p50": 250.15395649999482,
+            "p95": 753.0449135000055,
+            "p99": 1329.4395727399994,
+            "max": 1444.872316999992
+          },
+          "other/poolTotal": {
+            "count": 394,
+            "total": 313552.34784800006,
+            "p50": 716.7174090000008,
+            "p95": 1605.391821599999,
+            "p99": 1770.2407930400004,
+            "max": 1884.3699599999964
+          },
+          "login/pool": {
+            "count": 348,
+            "total": 82460.52307999998,
+            "p50": 199.42422950000218,
+            "p95": 583.3124345000003,
+            "p99": 713.2728363600017,
+            "max": 783.4871620000013
+          },
+          "login/sql/BEGIN": {
+            "count": 261,
+            "total": 2482.082584000019,
+            "p50": 7.8141429999996035,
+            "p95": 21.278572999999597,
+            "p99": 39.62818660000026,
+            "max": 56.769052999999985
+          },
+          "login/sql/OTHER": {
+            "count": 522,
+            "total": 4650.029843000012,
+            "p50": 7.004979999999705,
+            "p95": 22.507743899999596,
+            "p99": 41.58954528000065,
+            "max": 68.49838699999964
+          },
+          "login/sql/INSERT_RATE": {
+            "count": 174,
+            "total": 1773.3758189999971,
+            "p50": 6.682487000001856,
+            "p95": 33.28227159999914,
+            "p99": 58.12199109000002,
+            "max": 91.51860999999917
+          },
+          "login/sql/LOCK_SESSION": {
+            "count": 174,
+            "total": 1707.2249160000074,
+            "p50": 7.3166599999995015,
+            "p95": 25.566018099998907,
+            "p99": 52.4398417000018,
+            "max": 54.29086300000199
+          },
+          "login/sql/UPDATE_RATE": {
+            "count": 435,
+            "total": 3804.319658000013,
+            "p50": 6.368511000000581,
+            "p95": 23.6095871999998,
+            "p99": 38.09331591999933,
+            "max": 47.52793799999927
+          },
+          "login/sql/SELECT_RATE": {
+            "count": 261,
+            "total": 2209.1316140000145,
+            "p50": 6.5784549999989395,
+            "p95": 20.136529999999766,
+            "p99": 26.941014800000264,
+            "max": 30.315531000000192
+          },
+          "login/sql/COMMIT": {
+            "count": 261,
+            "total": 3556.6378610000465,
+            "p50": 8.878794000000198,
+            "p95": 46.380778000000646,
+            "p99": 92.62515440000058,
+            "max": 112.1778460000005
+          },
+          "login/sql/SELECT_USER": {
+            "count": 87,
+            "total": 830.2347150000096,
+            "p50": 8.063200000000506,
+            "p95": 22.733760200000507,
+            "p99": 29.78541299999917,
+            "max": 30.902122999999847
+          },
+          "login/sql/LOCK_USER": {
+            "count": 87,
+            "total": 803.0065979999872,
+            "p50": 7.106143000000884,
+            "p95": 20.893702599999962,
+            "p99": 28.451826219999788,
+            "max": 35.09345399999984
+          },
+          "login/sql/INSERT_SESSION": {
+            "count": 87,
+            "total": 819.7031019999995,
+            "p50": 6.265994000001228,
+            "p95": 30.01842429999963,
+            "p99": 43.3297040999993,
+            "max": 58.78099300000031
+          },
+          "login/sql/DELETE_RATE": {
+            "count": 87,
+            "total": 646.4067489999907,
+            "p50": 5.8636420000002545,
+            "p95": 17.23565540000036,
+            "p99": 34.71131270000035,
+            "max": 37.43450699999812
+          },
+          "login/wall": {
+            "count": 75,
+            "total": 93301.142807,
+            "p50": 1226.363417999999,
+            "p95": 2425.1564374,
+            "p99": 2555.7894242199995,
+            "max": 2598.5150609999982
+          },
+          "login/queries": {
+            "count": 75,
+            "total": 2100,
+            "p50": 28,
+            "p95": 28,
+            "p99": 28,
+            "max": 28
+          },
+          "login/sqlTotal": {
+            "count": 75,
+            "total": 20788.39216000004,
+            "p50": 254.59322799999427,
+            "p95": 478.33004249999846,
+            "p99": 561.3317373400101,
+            "max": 592.7433379999984
+          },
+          "login/poolTotal": {
+            "count": 75,
+            "total": 64649.873821999965,
+            "p50": 866.5718559999987,
+            "p95": 2063.7233278,
+            "p99": 2262.9221110199987,
+            "max": 2291.098889000001
+          },
+          "other/sql/SESSION_SNAPSHOT": {
+            "count": 1338,
+            "total": 13662.876330999909,
+            "p50": 7.931262000000061,
+            "p95": 25.810539849998705,
+            "p99": 49.12537084000074,
+            "max": 65.83958200000052
+          },
+          "other/sql/BEGIN": {
+            "count": 904,
+            "total": 7937.352314999951,
+            "p50": 6.921699499998795,
+            "p95": 20.33623589999923,
+            "p99": 39.83495712999828,
+            "max": 62.93654500000048
+          },
+          "other/sql/LOCK_USER": {
+            "count": 1298,
+            "total": 13795.830311000029,
+            "p50": 6.549234500000239,
+            "p95": 23.180278599999284,
+            "p99": 57.78197723000251,
+            "max": 817.0255440000001
+          },
+          "other/sql/SAVEPOINT": {
+            "count": 473,
+            "total": 4160.182599999969,
+            "p50": 6.506844999999885,
+            "p95": 24.17363540000078,
+            "p99": 40.889933880000456,
+            "max": 68.28193699999974
+          },
+          "other/sql/LOCK_SESSION": {
+            "count": 1062,
+            "total": 15944.994136999901,
+            "p50": 7.012729500000205,
+            "p95": 40.71298579999897,
+            "p99": 211.01169299999856,
+            "max": 572.6850749999994
+          },
+          "other/sql/RELEASE": {
+            "count": 473,
+            "total": 4082.1726229999113,
+            "p50": 5.972254999996949,
+            "p95": 23.043207600001182,
+            "p99": 47.708199480000886,
+            "max": 76.31326000000081
+          },
+          "other/sql/COMMIT": {
+            "count": 862,
+            "total": 10719.595076000016,
+            "p50": 8.971302500000093,
+            "p95": 35.479338749999506,
+            "p99": 68.43985589000059,
+            "max": 111.67926500000067
+          },
+          "other/sql/UPDATE_SESSION": {
+            "count": 431,
+            "total": 3820.728684999991,
+            "p50": 6.569521000001259,
+            "p95": 23.357121500001085,
+            "p99": 42.79674460000128,
+            "max": 54.81292300000132
+          },
+          "background/sql/LOCK_USER": {
+            "count": 44,
+            "total": 621.0306359999813,
+            "p50": 10.995939999998882,
+            "p95": 41.56746084999796,
+            "p99": 56.19754612999952,
+            "max": 62.015965999999025
+          },
+          "background/sql/SAVEPOINT": {
+            "count": 22,
+            "total": 217.66349799999807,
+            "p50": 7.82730249999986,
+            "p95": 19.794069999999646,
+            "p99": 32.58802230999922,
+            "max": 35.97422799999913
+          },
+          "background/sql/SESSION_SNAPSHOT": {
+            "count": 22,
+            "total": 295.42884100000083,
+            "p50": 9.303338000000622,
+            "p95": 27.531663050000766,
+            "p99": 44.23456216000183,
+            "max": 48.611509000002115
+          },
+          "background/sql/RELEASE": {
+            "count": 22,
+            "total": 182.73818400000164,
+            "p50": 7.021148500000891,
+            "p95": 18.75263169999962,
+            "p99": 19.141844549998986,
+            "max": 19.180892999998832
+          },
+          "other/sql/ROLLBACK": {
+            "count": 42,
+            "total": 392.71970500000134,
+            "p50": 6.4023995000006835,
+            "p95": 33.75033014999959,
+            "p99": 46.04753474999937,
+            "max": 51.05848299999889
+          }
+        }
+      },
+      "stop": null,
+      "limitations": [
+        "Referencia local instrumentada en laptop compartida",
+        "No acredita 2500 matrícula ni 500 clases",
+        "Solo reservas sin pagos: no valida toda la matrícula",
+        "No hay población de 15000 ni pico al último cupo",
+        "Latencias propuestas, D10 sin aprobar",
+        "SQL y pool instrumentados; rutas académicas agrupadas como other; no hay perfiles de consultas por sentencia",
+        "Muestras con todos recientes no prueban continuidad completa de meseta"
+      ]
+    },
+    "stableRead": {
+      "run": {
+        "subnet": "10.252.200.96/28",
+        "failure": null,
+        "gitHead": "52ed047aac41c0434aff01fcdf31f2f3b8a17a4b",
+        "users": 100,
+        "project": "enrollment-load-1f167000b029",
+        "at": "2026-11-27T14:31:02.6136958+00:00",
+        "dirty": true,
+        "scope": "Reserva local sin pagos; no demuestra 2500 matrícula ni 500 clases",
+        "invariantsExit": 0,
+        "k6Exit": 108,
+        "sharedHost": true
+      },
+      "settings": {
+        "at": "2026-11-27T14:29:53.491Z",
+        "node": "v22.23.1",
+        "sourceSha256": {
+          "apps/api/src/modules/enrollment/infrastructure/dispatch.ts": "e120ff0ad0c7f168b5f4aad0454a35f1987bb21a1f3a89c2820a00760410de6e",
+          "apps/api/src/modules/enrollment/infrastructure/queries.ts": "6e308f5c7b3626a3ddafa01597220ae10016a349ded58971bca59920bd0b1335",
+          "apps/api/src/infrastructure/database/enrollment-transaction.ts": "2d57abab5edef2be727b7a2f608d6bbad145a2d8b7929289e3156b8445c1eaee",
+          "load-tests/enrollment/scenario.js": "013330262464419228167a533be01c41fbfffe9a05428b0ab1028609e05677cc",
+          "load-tests/enrollment/compose.yml": "2411f854e7b64749056bf67dbcc46b092c8c3988f0b26b0d578cc740a01c3e3f"
+        },
+        "lockSha256": "be161f9d901bc33859024ed1f52c7faa21574e765b67684a89f00104b67a3377",
+        "postgres": "16.14 (Debian 16.14-1.pgdg12+1)",
+        "pool": 10,
+        "argon2": {
+          "type": 2,
+          "memoryCost": 19456,
+          "timeCost": 2,
+          "parallelism": 1,
+          "hashLength": 32
+        },
+        "users": 100,
+        "instrumentation": "Diagnostics histórico: login/me/logout y resto agrupado como other; muestreo en pool compartido"
+      },
+      "hostBefore": {
+        "totalMemoryBytes": 14966218752,
+        "freeMemoryBytes": 3335340032,
+        "docker": {
+          "ServerVersion": "29.8.1",
+          "NCPU": 8,
+          "MemTotal": 7236878336
+        },
+        "at": "2026-11-27T14:28:29.4298924+00:00"
+      },
+      "hostAfter": {
+        "totalMemoryBytes": 14966218752,
+        "freeMemoryBytes": 3294183424,
+        "docker": {
+          "ServerVersion": "29.8.1",
+          "NCPU": 8,
+          "MemTotal": 7236878336
+        },
+        "at": "2026-11-27T14:30:58.5142350+00:00"
+      },
+      "functionalPassed": false,
+      "diagnosticReferencesPassed": false,
+      "metrics": {
+        "login_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 3276.6318631,
+            "p(99)": 3402.3061228400006,
+            "max": 3518.506664,
+            "avg": 1778.4432008800002,
+            "min": 299.914044,
+            "med": 1712.940026
+          },
+          "thresholds": {
+            "p(95)<3000": {
+              "ok": false
+            }
+          }
+        },
+        "read_ms": {
+          "values": {
+            "avg": 1579.5482500571418,
+            "min": 252.8576,
+            "med": 1459.7825205,
+            "p(95)": 2582.325656050002,
+            "p(99)": 3060.25724847,
+            "max": 3131.458063
+          },
+          "thresholds": {
+            "p(95)<1000": {
+              "ok": false
+            }
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "admission_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 1299.0484310900001,
+            "min": 185.870405,
+            "med": 1194.6248305,
+            "p(95)": 2248.1958591499993,
+            "p(99)": 2837.3446313500003,
+            "max": 2908.453693
+          },
+          "thresholds": {
+            "p(95)<3000": {
+              "ok": true
+            }
+          }
+        },
+        "confirmation_ms": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 28249.300000000003,
+            "p(99)": 29947.64,
+            "max": 29994,
+            "avg": 16545,
+            "min": 1630,
+            "med": 15586
+          },
+          "thresholds": {
+            "p(95)<10000": {
+              "ok": false
+            }
+          }
+        },
+        "unexpected_errors": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1522
+          },
+          "thresholds": {
+            "rate<0.01": {
+              "ok": true
+            }
+          }
+        },
+        "users_authenticated": {
+          "thresholds": {
+            "count==100": {
+              "ok": true
+            }
+          },
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 100,
+            "rate": 2.3090536877537935
+          }
+        },
+        "users_confirmed": {
+          "contains": "default",
+          "values": {
+            "count": 39,
+            "rate": 0.9005309382239794
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          },
+          "type": "counter"
+        },
+        "idempotent_replays": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 37,
+            "rate": 0.8543498644689036
+          },
+          "thresholds": {
+            "count==100": {
+              "ok": false
+            }
+          }
+        },
+        "http_reqs": {
+          "values": {
+            "count": 1522,
+            "rate": 35.143797127612736
+          },
+          "type": "counter",
+          "contains": "default"
+        },
+        "iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 131,
+            "rate": 3.0248603309574693
+          }
+        },
+        "vus": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 100,
+            "min": 2,
+            "max": 100
+          }
+        },
+        "vus_max": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+          }
+        },
+        "checks": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0.9993597951344431,
+            "passes": 1561,
+            "fails": 1
+          },
+          "thresholds": {
+            "rate==1": {
+              "ok": false
+            }
+          }
+        }
+      },
+      "failedThresholds": [
+        {
+          "metric": "idempotent_replays",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "checks",
+          "threshold": "rate==1"
+        },
+        {
+          "metric": "users_confirmed",
+          "threshold": "count==100"
+        },
+        {
+          "metric": "confirmation_ms",
+          "threshold": "p(95)<10000"
+        },
+        {
+          "metric": "read_ms",
+          "threshold": "p(95)<1000"
+        },
+        {
+          "metric": "login_ms",
+          "threshold": "p(95)<3000"
+        }
+      ],
+      "invariants": {
+        "at": "2026-11-27T14:30:54.696Z",
+        "expectedUsers": 100,
+        "sql": {
+          "requests": 100,
+          "confirmed": 100,
+          "unconfirmed": 0,
+          "orders": 100,
+          "students": 100,
+          "seats": 100,
+          "invalidOrders": 0,
+          "duplicateStudents": 0,
+          "duplicateRequests": 0,
+          "enrollments": 0,
+          "payments": 0
+        },
+        "groups": [
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          },
+          {
+            "capacity": 10,
+            "reserved": 10
+          }
+        ],
+        "checks": {
+          "allConfirmed": true,
+          "oneRequestAndOrderPerUser": true,
+          "noDuplicateOrders": true,
+          "noOverselling": true,
+          "oneSeatPerUser": true,
+          "correctPriceAndDeadline": true,
+          "sameOwnerAndSelection": true,
+          "noPaymentsOrPaidEnrollments": true
+        },
+        "passed": true
+      },
+      "observations": {
+        "samples": 46,
+        "recentUsersMax": 100,
+        "samplesWithAllUsersRecent": 20,
+        "queuedMax": 77,
+        "confirmedMax": 100,
+        "poolWaitingMax": 84,
+        "lockWaitersMax": 5,
+        "apiMemoryMaxBytes": 224079872,
+        "eventLoopP99MaxMs": 72.810495,
+        "hashWaitMaxMs": 4.387163999999757,
+        "routes": {
+          "background/pool": {
+            "count": 278,
+            "total": 56836.190628000026,
+            "p50": 15.346565000000282,
+            "p95": 761.7889820499993,
+            "p99": 967.42674373,
+            "max": 1378.985050000003
+          },
+          "background/sql/OTHER": {
+            "count": 2455,
+            "total": 12693.755813999962,
+            "p50": 2.3299389999956475,
+            "p95": 18.19627199999988,
+            "p99": 37.899324299999144,
+            "max": 92.67050099999688
+          },
+          "background/sql/BEGIN": {
+            "count": 153,
+            "total": 704.2692720000073,
+            "p50": 1.9766209999997955,
+            "p95": 17.054259399999864,
+            "p99": 30.599152439999788,
+            "max": 35.78546300000016
+          },
+          "background/sql/LOCK_SESSION": {
+            "count": 665,
+            "total": 14446.896111000036,
+            "p50": 1.9234829999986687,
+            "p95": 50.628618599998,
+            "p99": 543.1844221199992,
+            "max": 1149.6983050000017
+          },
+          "background/sql/COMMIT": {
+            "count": 153,
+            "total": 1114.49627499999,
+            "p50": 3.690753000002587,
+            "p95": 21.210121199999413,
+            "p99": 75.23591539999856,
+            "max": 89.09906900000033
+          },
+          "other/pool": {
+            "count": 4470,
+            "total": 1904277.6517810011,
+            "p50": 374.7359254999974,
+            "p95": 914.1576794999982,
+            "p99": 1280.1408727400046,
+            "max": 1454.4749999999985
+          },
+          "other/sql/OTHER": {
+            "count": 17032,
+            "total": 155103.42711000066,
+            "p50": 5.851859499998682,
+            "p95": 25.600518600000907,
+            "p99": 55.64036086000002,
+            "max": 540.2109369999998
+          },
+          "other/wall": {
+            "count": 1443,
+            "total": 2182631.2469799984,
+            "p50": 1433.353395000002,
+            "p95": 2667.4063080999995,
+            "p99": 2953.54792836,
+            "max": 3126.252821000002
+          },
+          "other/queries": {
+            "count": 1443,
+            "total": 37720,
+            "p50": 23,
+            "p95": 40,
+            "p99": 40,
+            "max": 40
+          },
+          "other/sqlTotal": {
+            "count": 1443,
+            "total": 355046.46194700035,
+            "p50": 205.21644100000412,
+            "p95": 526.4791570000036,
+            "p99": 909.7386180999983,
+            "max": 1470.746898000003
+          },
+          "other/poolTotal": {
+            "count": 1443,
+            "total": 1817872.9813659994,
+            "p50": 1156.3237999999983,
+            "p95": 2328.934724299996,
+            "p99": 2619.2804646599993,
+            "max": 2737.0122820000033
+          },
+          "background/sql/SELECT_SESSION": {
+            "count": 46,
+            "total": 382.68669700000964,
+            "p50": 4.802179500004058,
+            "p95": 20.639953999998852,
+            "p99": 48.45512394999925,
+            "max": 60.89920300000085
+          },
+          "login/pool": {
+            "count": 400,
+            "total": 133998.548491,
+            "p50": 299.5934670000006,
+            "p95": 873.2720193999992,
+            "p99": 990.1104597000026,
+            "max": 1038.605983999998
+          },
+          "login/sql/BEGIN": {
+            "count": 300,
+            "total": 2915.243657999994,
+            "p50": 7.004592000001139,
+            "p95": 24.876979200002282,
+            "p99": 48.43639822000179,
+            "max": 62.711998999999196
+          },
+          "login/sql/OTHER": {
+            "count": 600,
+            "total": 5961.333054999957,
+            "p50": 6.916967499999373,
+            "p95": 30.751876599996642,
+            "p99": 49.583995580000646,
+            "max": 57.955589000001055
+          },
+          "login/sql/INSERT_RATE": {
+            "count": 200,
+            "total": 2225.355775999993,
+            "p50": 7.610337500000242,
+            "p95": 31.1924457500002,
+            "p99": 51.548114119999056,
+            "max": 66.50948100000096
+          },
+          "login/sql/LOCK_SESSION": {
+            "count": 200,
+            "total": 1952.4043680000177,
+            "p50": 6.813010000000759,
+            "p95": 27.458715350000595,
+            "p99": 47.31134697999999,
+            "max": 52.49819600000046
+          },
+          "login/sql/UPDATE_RATE": {
+            "count": 500,
+            "total": 5051.855567000035,
+            "p50": 6.770753500000865,
+            "p95": 31.912850150000445,
+            "p99": 51.96887670999966,
+            "max": 125.0744760000016
+          },
+          "login/sql/SELECT_RATE": {
+            "count": 300,
+            "total": 3171.6928779999907,
+            "p50": 7.28797349999877,
+            "p95": 32.674788699999866,
+            "p99": 41.95187082000022,
+            "max": 55.59304399999928
+          },
+          "login/sql/COMMIT": {
+            "count": 300,
+            "total": 4143.759393000011,
+            "p50": 9.123413499998605,
+            "p95": 43.78511329999693,
+            "p99": 69.17661879000231,
+            "max": 106.16802900000039
+          },
+          "login/sql/SELECT_USER": {
+            "count": 100,
+            "total": 1107.209364000022,
+            "p50": 6.973947000000408,
+            "p95": 34.33648960000146,
+            "p99": 45.27485266000161,
+            "max": 86.95728400000007
+          },
+          "login/sql/LOCK_USER": {
+            "count": 100,
+            "total": 978.7957030000034,
+            "p50": 7.375320999997712,
+            "p95": 23.058585699999274,
+            "p99": 34.54108714999955,
+            "max": 70.27515199999834
+          },
+          "login/sql/INSERT_SESSION": {
+            "count": 100,
+            "total": 1068.6572459999788,
+            "p50": 7.60196999999971,
+            "p95": 29.753854749999835,
+            "p99": 55.020174629997115,
+            "max": 83.83547400000134
+          },
+          "login/sql/DELETE_RATE": {
+            "count": 100,
+            "total": 950.8692939999928,
+            "p50": 5.543283499999234,
+            "p95": 38.1925445000008,
+            "p99": 54.08424820000139,
+            "max": 55.41453099999853
+          },
+          "login/wall": {
+            "count": 100,
+            "total": 174861.79849699998,
+            "p50": 1645.1859490000006,
+            "p95": 3255.499346700002,
+            "p99": 3374.2979566300037,
+            "max": 3507.7492270000002
+          },
+          "login/queries": {
+            "count": 100,
+            "total": 2800,
+            "p50": 28,
+            "p95": 28,
+            "p99": 28,
+            "max": 28
+          },
+          "login/sqlTotal": {
+            "count": 100,
+            "total": 29527.176301999996,
+            "p50": 256.76782750000166,
+            "p95": 552.770260150003,
+            "p99": 637.054718569994,
+            "max": 722.0128129999903
+          },
+          "login/poolTotal": {
+            "count": 100,
+            "total": 133998.54849100002,
+            "p50": 1256.235146500001,
+            "p95": 2799.755723450003,
+            "p99": 2999.7450309699966,
+            "max": 3043.3411629999973
+          },
+          "other/sql/SESSION_SNAPSHOT": {
+            "count": 4449,
+            "total": 40942.270982,
+            "p50": 6.79008800000156,
+            "p95": 24.077583799998674,
+            "p99": 49.97130452000065,
+            "max": 78.54863800000021
+          },
+          "other/sql/BEGIN": {
+            "count": 2966,
+            "total": 24892.171250000123,
+            "p50": 6.128387500001736,
+            "p95": 21.620827500000814,
+            "p99": 46.25933979999972,
+            "max": 85.83130400000118
+          },
+          "other/sql/LOCK_USER": {
+            "count": 4310,
+            "total": 43124.87855500015,
+            "p50": 5.6436014999999315,
+            "p95": 22.945646499998837,
+            "p99": 53.33606124000113,
+            "max": 1033.342056999998
+          },
+          "other/sql/SAVEPOINT": {
+            "count": 1483,
+            "total": 11196.988762999994,
+            "p50": 5.058407999997144,
+            "p95": 20.626860699998335,
+            "p99": 41.394197579994845,
+            "max": 59.426987000000736
+          },
+          "other/sql/LOCK_SESSION": {
+            "count": 3244,
+            "total": 31206.085536000097,
+            "p50": 5.805040999999619,
+            "p95": 25.515284550002065,
+            "p99": 70.92827581000128,
+            "max": 372.168149000001
+          },
+          "other/sql/RELEASE": {
+            "count": 1483,
+            "total": 10670.953712999913,
+            "p50": 4.994248000002699,
+            "p95": 18.81692189999993,
+            "p99": 41.83048202000096,
+            "max": 61.17522699999972
+          },
+          "other/sql/COMMIT": {
+            "count": 2966,
+            "total": 36949.16913000011,
+            "p50": 8.015809500000614,
+            "p95": 40.058307749998676,
+            "p99": 72.58422634999603,
+            "max": 144.91323200000625
+          },
+          "other/sql/UPDATE_SESSION": {
+            "count": 1483,
+            "total": 12677.228604999835,
+            "p50": 5.946014000001014,
+            "p95": 22.9453875999985,
+            "p99": 45.26933612000009,
+            "max": 73.14932399999998
+          },
+          "background/sql/LOCK_USER": {
+            "count": 200,
+            "total": 993.7885669999978,
+            "p50": 1.7501459999984945,
+            "p95": 18.72351109999997,
+            "p99": 28.652907439997552,
+            "max": 31.81098199999542
+          },
+          "background/sql/SAVEPOINT": {
+            "count": 100,
+            "total": 464.73616199999924,
+            "p50": 1.1182694999988598,
+            "p95": 16.656412699999418,
+            "p99": 31.009389870000177,
+            "max": 41.68830900000103
+          },
+          "background/sql/SESSION_SNAPSHOT": {
+            "count": 100,
+            "total": 587.9500729999745,
+            "p50": 2.234154000001581,
+            "p95": 18.06229624999905,
+            "p99": 31.008382500003027,
+            "max": 59.34391500000493
+          },
+          "background/sql/RELEASE": {
+            "count": 100,
+            "total": 406.018832000007,
+            "p50": 1.066980000003241,
+            "p95": 15.895201949999135,
+            "p99": 22.782747140001085,
+            "max": 51.391483999999764
+          }
+        }
+      },
+      "stop": null,
+      "limitations": [
+        "Referencia local instrumentada en laptop compartida",
+        "No acredita 2500 matrícula ni 500 clases",
+        "Solo reservas sin pagos: no valida toda la matrícula",
+        "No hay población de 15000 ni pico al último cupo",
+        "Latencias propuestas, D10 sin aprobar",
+        "SQL y pool instrumentados; rutas académicas agrupadas como other; no hay perfiles de consultas por sentencia",
+        "Muestras con todos recientes no prueban continuidad completa de meseta"
+      ]
+    }
+  },
+  "validation": {
+    "unitUniqueCases": 998,
+    "unitFinalPassed": true,
+    "unitAttempts": [
+      {
+        "report": "enrollment-optimization-unit.json",
+        "total": 1000,
+        "passed": 999,
+        "failed": 1
+      },
+      {
+        "report": "enrollment-optimization-recheck.json",
+        "total": 12,
+        "passed": 12,
+        "failed": 0
+      },
+      {
+        "report": "enrollment-optimization-queries-unit.json",
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      {
+        "report": "enrollment-optimization-stable-unit.json",
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      }
+    ],
+    "postgresUniqueCases": 221,
+    "postgresPassed": true,
+    "buildPassed": true,
+    "lintAndLayersPassed": true,
+    "sameConfigurationChecks": {
+      "scenario": true,
+      "compose": true,
+      "dispatchBetweenAAndC": true,
+      "pool": true,
+      "argon2": true,
+      "runtime": true
+    },
+    "initialIncidents": [
+      "Dos controles de lifecycle fallaron antes del cambio (reproducción de la pausa)",
+      "La primera revisión de 1000 casos señaló un import de tipos en ESLint; corregido y repetido",
+      "La primera invocación PostgreSQL fue rechazada por las guardas por añadir schema=public a las URLs base; configuración corregida, guardas conservadas"
+    ]
+  },
+  "limitations": [
+    "Pocas repeticiones por variante; laptop compartida y contención variable",
+    "Las ejecuciones abortadas tienen percentiles truncados a respuestas observadas",
+    "No se recalculó cobertura; el informe anterior de 995 casos API conserva su fecha y revisión",
+    "Las regresiones se ejecutaron en schemas temporales de la BD de carga; el runner actual compila antes de invocarlas"
+  ]
+}

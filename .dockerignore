@@ -11,12 +11,15 @@
 **/.vite/
 **/dist/
 **/coverage/
+!ops/coverage/
+!ops/coverage/**
 **/playwright-report/
 **/test-results/
 **/load-test-results/
 apps/api/generated/
 .codex/
 .aws/
+.azure/
 compose.override.yml
 .secrets/
 **/.secrets/

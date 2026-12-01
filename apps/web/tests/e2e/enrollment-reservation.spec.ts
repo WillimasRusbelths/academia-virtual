@@ -1,3 +1,4 @@
+import { openPrimaryNavigation } from '../support/accessibility';
 import { test, expect } from '../support/enrollment-reservation-fixture';
 
 test.beforeEach(async({context,enrollment})=>{
@@ -66,7 +67,7 @@ test('ER05 desconexión muestra estado incierto y consulta manual al reconectar'
 });
 test('ER06 logout elimina estado privado y nuevo login solo consulta sin reenviar',async({page,enrollment,reservation})=>{
   const facts=await reservation.seed('ADMITTED');expect((await page.request.get('/api/v1/enrollment/reservation-requests')).status()).toBe(200);
-  await page.goto('/mis-ordenes');await page.getByRole('link',{name:'Inicio',exact:true}).click();await page.getByRole('button',{name:/cerrar sesi[oó]n/i}).click();await expect(page).toHaveURL(/login/);
+  await page.goto('/mis-ordenes');await page.locator('main').getByRole('link',{name:'Inicio',exact:true}).click();await openPrimaryNavigation(page);await page.getByRole('button',{name:/cerrar sesi[oó]n/i}).click();await expect(page).toHaveURL(/login/);
   expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain(facts.intentionId);
   const account=enrollment.account('STUDENT');
   try{await page.getByLabel(/correo/i).fill(account.email);await page.getByLabel(/contrase/i).fill(account.password);}

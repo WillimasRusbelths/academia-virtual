@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-22",
+  "timezone": "America/Lima",
+  "status": "REVISION_DOCUMENTAL_PRELIMINAR_COMPLETA",
+  "baselineCommit": "feedca0d48b72ac59028d50d1fe14d1dd2c904c6",
+  "tasksCompleted": [
+    "T084",
+    "T085"
+  ],
+  "completedTasks": 80,
+  "totalTasks": 86,
+  "pendingTasks": [
+    "T039",
+    "T040",
+    "T081",
+    "T082",
+    "T083",
+    "T086"
+  ],
+  "functionalRequirementsReviewed": 23,
+  "successCriteriaReviewed": 8,
+  "scenariosReviewed": 24,
+  "scenariosProvenOwnControls": 18,
+  "scenariosPartial": 6,
+  "localLinksChecked": 411,
+  "brokenLocalLinks": 0,
+  "checklistsModified": false,
+  "productionSourceUnchangedSinceT076": true,
+  "productTestsRerun": false,
+  "applicationCodeChanged": false,
+  "migrationsChanged": false,
+  "acceptance": "INTEGRAL_PENDIENTE_T086",
+  "capacityAccepted": false,
+  "d13Completed": false,
+  "realYoutubeObserved": false,
+  "externalCIExecuted": false,
+  "push": false,
+  "production": false,
+  "spec006Started": false,
+  "spec007Started": false,
+  "documents": [
+    {
+      "path": "specs/005-clases-chat/spec.md",
+      "sha256": "cc413074235946aeb60bae597038033586fa1942443d4b1e9cd4d10a2720c919"
+    },
+    {
+      "path": "specs/005-clases-chat/plan.md",
+      "sha256": "838dd3007f1fe88e369328a95ab71dfcfc009849f5a33e7ce8e618cad0d4cf26"
+    },
+    {
+      "path": "specs/005-clases-chat/quickstart.md",
+      "sha256": "f1fa14383c93d503302afb5b59ffb4069da5015f7db3ca2fc7b4186a4ebe770b"
+    },
+    {
+      "path": "specs/005-clases-chat/verification.md",
+      "sha256": "4b532082b393a110ffefabaa641ffaa3b1463e8fddcf7ca72338dde9f16307b3"
+    },
+    {
+      "path": "specs/005-clases-chat/tasks.md",
+      "sha256": "06bea395370c0c7669302a05b3f4e1df463b5636b5c55b0627ec7006cf8bde2d"
+    },
+    {
+      "path": "specs/005-clases-chat/evidence/final-acceptance.md",
+      "sha256": "15564262a89c4c9d6797808ffd676119e61c2ea0f2311a155a541948adb87337"
+    },
+    {
+      "path": "docs/planificacion/hoja-ruta-005-007.md",
+      "sha256": "0cacfef827e402fa67753c4c57ca9c483d9e4140a140bae12a683a258ccb1da1"
+    }
+  ]
+}

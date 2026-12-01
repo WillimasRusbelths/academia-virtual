@@ -1,5 +1,19 @@
 # Diagrama de arquitectura de Academia Virtual
 
+<!-- sprint2-current -->
+## Vista vigente · 2026-11-27
+
+El [diagrama Mermaid actual de ejecución](implementacion-sprint2.md#diagrama-actual-de-ejecución)
+muestra React, API NestJS, módulos, Socket.IO, PostgreSQL, Mailpit y documentación
+REST. Otro diagrama distingue dependencias de código de llamadas en ejecución.
+
+Las integraciones externas sin validación se dibujan discontinuas; los materiales
+se almacenan actualmente en PostgreSQL. Los diagramas e imágenes siguientes son
+antecedentes y no acreditan implementación ni capacidad actual. Véase la [arquitectura implementada del Sprint 2](implementacion-sprint2.md).
+
+<details>
+<summary>Referencia histórica de diseño y estados anteriores</summary>
+
 ## Descripción general
 
 Academia Virtual emplea una arquitectura de tres capas: presentación, lógica de negocio y datos. Esta separación permite distribuir las responsabilidades del sistema, facilitar su mantenimiento y evitar que las interfaces de usuario accedan directamente a la base de datos.
@@ -157,3 +171,5 @@ La protección de video exige comprobar acceso directo y permisos vencidos. Una 
 - [Arquitectura inicial](arquitectura-inicial.md)
 - [Estilo arquitectónico](estilo-arquitectonico.md)
 - [Enfoque arquitectónico](enfoque-arquitectonico.md)
+
+</details>

@@ -1,11 +1,18 @@
 {
-  "name": "@academia/api", "private": true, "type": "module",
+  "name": "@academia/api",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "lint": "eslint src tests eslint.config.js",
+    "lint": "eslint src tests vitest.config.ts eslint.config.js",
     "build": "tsc -p tsconfig.json",
+    "typecheck:classes": "tsc -p tsconfig.classes.json",
     "dev": "npm run build && node dist/src/main.js",
-    "test:unit": "vitest run tests/architecture src/modules",
+    "docs:export": "npm run build && node dist/src/cli/export-openapi.js",
+    "test:openapi": "vitest run tests/contracts/openapi.spec.ts",
+    "test:unit": "vitest run tests/architecture tests/contracts src/modules",
+    "test:coverage": "vitest run tests/architecture tests/contracts src/modules --coverage --maxWorkers=1 --testTimeout=120000 --reporter=default --reporter=json --outputFile=coverage/test-results.json",
     "test:integration": "vitest run tests/compatibility/runtime.spec.ts tests/compatibility/postgres.spec.ts tests/integration",
+    "test:integration:classes": "vitest run tests/integration/classes- --maxWorkers=1",
     "test:smoke": "vitest run tests/compatibility/runtime.spec.ts",
     "test:crypto-mail": "vitest run tests/compatibility/crypto-mail.spec.ts",
     "test:postgres": "vitest run tests/compatibility/postgres.spec.ts",
@@ -18,9 +25,25 @@
     "admin:bootstrap": "node dist/src/cli/bootstrap-admin.js"
   },
   "dependencies": {
-    "@nestjs/common": "12.1.0", "@nestjs/core": "12.1.0", "@nestjs/platform-express": "12.1.0",
-    "@prisma/client": "7.10.0", "@prisma/adapter-pg": "7.10.0", "pg": "^8.0.0",
-    "reflect-metadata": "^0.2.0", "rxjs": "^7.0.0", "argon2": "0.45.1", "nodemailer": "10.0.11"
+    "@nestjs/common": "12.1.0",
+    "@nestjs/core": "12.1.0",
+    "@nestjs/platform-express": "12.1.0",
+    "@nestjs/swagger": "12.1.3",
+    "@prisma/adapter-pg": "7.10.0",
+    "@prisma/client": "7.10.0",
+    "argon2": "0.45.1",
+    "nodemailer": "10.0.11",
+    "pg": "^8.0.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.0.0",
+    "socket.io": "4.8.4"
   },
-  "devDependencies": {"@nestjs/testing": "12.1.0", "@types/pg": "^8.0.0", "@types/nodemailer": "^7.0.0", "@types/express": "5.0.6"}
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
+    "@nestjs/testing": "12.1.0",
+    "@types/express": "5.0.6",
+    "@types/nodemailer": "^7.0.0",
+    "@types/pg": "^8.0.0",
+    "socket.io-client": "4.8.4"
+  }
 }

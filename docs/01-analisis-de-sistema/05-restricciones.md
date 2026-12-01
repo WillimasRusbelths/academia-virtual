@@ -1,5 +1,12 @@
 # 05. Restricciones
 
+<!-- capacity-targets-20261127 -->
+> **Aclaración vigente del responsable, 2026-11-27:** objetivo de **2500 usuarios
+> concurrentes en matrícula y 500 en clases**, ambos sin acreditar. Prevalece sobre
+> la interpretación anterior de 2500 activos agregados. La coincidencia de ambas
+> cargas requiere un ensayo conjunto; no se presume aprobada. Los históricos no
+> cambian. [Protocolo inicial de matrícula](../../load-tests/enrollment/README.md).
+
 > Actualizado 2026-10-23: [requisitos RC, decisiones RA y escenarios RE](../planificacion/reservas-capacidad.md).
 
 Se distinguen obligaciones del proyecto, decisiones
@@ -17,10 +24,10 @@ técnicas vigentes y propuestas aún sujetas a validación. Fuentes principales:
 | RT05 | Complejidad | No añadir microservicios, Kubernetes, Redis o balanceadores sin necesidad comprobada. Separar ≥15 000 cuentas registradas del objetivo de 2500 activos; dimensionar por mediciones. | Constitución y plan: proceso Nest único, persistencia común por entorno y ejecutor interno para correo. |
 | RT06 | Pago externo | Izipay elegida desde 2026-09-23; separar adaptador del proveedor de órdenes/matrículas. Probar carga con pagos simulados y la integración aparte en sandbox, sin cobros reales. | Constitución V–VII y D02. Tarifas, límites, sandbox y Yape pendientes; no se supone integración, disponibilidad ilimitada ni modalidad comercial. |
 | RT07 | Correo | Captura local con Mailpit sin envío real; futura salida SMTP por configuración con TLS/remitente/DNS y cuota verificados. | Plan/research R07–R08, con ejecución local mediante Compose. No hay proveedor contratado ni gratuidad garantizada. |
-| RT08 | Video y participación | Emite el docente mediante OBS hacia YouTube Live; alumnos espectadores con chat, sin audio/cámara/pantalla. YouTube Live es la elección para el MVP. | DA03 y DEC01; integración y compatibilidad con los controles de RF16 pendientes D07–D08. Deben probarse acceso directo y permisos vencidos; no prometer protección contra grabaciones. Grabaciones automáticas fuera del MVP. |
+| RT08 | Video y participación | Ensayo OBS → YouTube Live; alumnos espectadores con chat propio, sin audio/cámara/pantalla. V05/constitución 2.0.0 mantiene Cloudflare fuera del MVP. | Probar reproducción real, controles propios de referencia/aula y límites del enlace externo; no prometer revocación multimedia por matrícula o impedir grabaciones. Sin grabación automática. |
 | RT09 | Entornos y datos | Separar configuración, secretos y datos de desarrollo, demo y producción; no versionar credenciales; usar datos ficticios y migraciones controladas. | Constitución IX–X. No obliga a mantener servidores permanentes por entorno. Restauración demostrada requerida antes de demo persistente/publicación. |
 | RT10 | Alcance y reglas pendientes | Al menos 15 000 cuentas y capacidad de grupo 1–50 (002); un rol por cuenta. Reserva previa al pago de 24 h exactas desde confirmación servidor. Sin exámenes, certificados ni apps nativas. Un pago por orden y matrícula por curso siguen siendo propuestas. | Alcance, identidad y D01–D06/D12. No implementar reservas, reembolsos, vigencia o permisos académicos sin especificarlos; ninguna población prevista acredita concurrencia. |
-| RT11 | Aceptación y evidencia | 2500 usuarios concurrentes activos es objetivo por validar con escenarios reproducibles, criterios y duración acordados con el profesor. | Constitución XI y D10. No se sustituyen pruebas de carga por builds, arranque Docker, páginas abiertas o ensayos de compatibilidad. |
+| RT11 | Aceptación y evidencia | 2500 usuarios concurrentes en matrícula y 500 en clases son objetivos por validar con escenarios reproducibles, criterios y duración acordados con el profesor. | Constitución XI y D10. No se sustituyen pruebas de carga por builds, arranque Docker, páginas abiertas o ensayos de compatibilidad. |
 
 Las versiones puntuales y resultados del entorno se mantienen en
 [compatibility.md](../../ops/docker/compatibility.md) y el lockfile. Este documento no fija

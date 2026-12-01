@@ -1,3 +1,5 @@
+import './materials.css';
+import { Page as ContentPage } from '../../shared/ui/page';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { ApiFailure, RequestCancelled } from '../../shared/api-client';
@@ -91,7 +93,7 @@ export function MaterialsStudentPage({controller,navigation}:{readonly controlle
   const notice=useRef<HTMLDivElement>(null),releaseTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
   useEffect(()=>{if(['ERROR','AUTH_REQUIRED','DENIED'].includes(state.state)||state.download)notice.current?.focus();},[state.state,state.download]);
   useEffect(()=>()=>{clearTimeout(releaseTimer.current);controller.dispose();},[controller]);
-  return <main>{navigation}<h1>Materiales del grupo</h1>
+  return <ContentPage className="materials-page" title="Materiales del grupo">{navigation}
     {state.group&&<><h2>{state.group.name}</h2><p>{state.group.courseName}</p></>}
     <div ref={notice} tabIndex={-1} aria-live="polite">
       {state.state==='LOADING'&&<p role="status">Consultando materiales…</p>}
@@ -114,7 +116,7 @@ export function MaterialsStudentPage({controller,navigation}:{readonly controlle
     </article></li>)}</ul>
     {state.total>0&&<nav aria-label="Páginas de materiales"><button type="button" disabled={state.busy||state.page<=1} onClick={()=>{void controller.load(state.page-1);}}>Anterior</button>
       <span> Página {state.page} · {state.total} resultados </span><button type="button" disabled={state.busy||state.page*20>=state.total} onClick={()=>{void controller.load(state.page+1);}}>Siguiente</button></nav>}
-  </main>;
+  </ContentPage>;
 }
 
 /** The app supplies a fresh instance/key for each account or group (T045). */
@@ -137,7 +139,7 @@ export function MaterialsStudentGroupsScreen({api,navigation}:{readonly api:Mate
     return ()=>{active=false;scope.abort();};
   },[api,page,retry]);
   useEffect(()=>{if(error)notice.current?.focus();},[error]);
-  return <main>{navigation}<h1>Materiales</h1><div ref={notice} tabIndex={-1}>
+  return <ContentPage className="materials-page" title="Materiales">{navigation}<div ref={notice} tabIndex={-1}>
     {loading&&<p role="status">Consultando grupos con matrícula vigente…</p>}
     {error&&<p role="alert">{error.message}</p>}
   </div>{error&&error.status!==401&&<button type="button" onClick={()=>setRetry(value=>value+1)}>Reintentar consulta</button>}
@@ -145,5 +147,5 @@ export function MaterialsStudentGroupsScreen({api,navigation}:{readonly api:Mate
       <ul>{result.items.map(group=><li key={group.id}><a href={`/materiales/grupos/${group.id}`}>{group.name}</a> · {group.courseName}</li>)}</ul>
       <nav aria-label="Páginas de grupos"><button type="button" disabled={page<=1} onClick={()=>setPage(value=>value-1)}>Anterior</button><span> Página {page} · {result.total} grupos </span>
         <button type="button" disabled={page*20>=result.total} onClick={()=>setPage(value=>value+1)}>Siguiente</button></nav></>}
-  </main>;
+  </ContentPage>;
 }

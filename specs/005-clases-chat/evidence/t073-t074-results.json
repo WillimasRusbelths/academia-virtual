@@ -1,0 +1,185 @@
+{
+  "date": "2026-11-21",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "2a79be8",
+  "sourceCommit": "85614784f1090d6bdc00d309fcf37807afbacc8d",
+  "block": [
+    "T073",
+    "T074"
+  ],
+  "completedTasks": 72,
+  "totalTasks": 86,
+  "status": "US4_VERIFICADA_EN_AUTOMATIZACION_PROPIA",
+  "acceptedAutomated": [
+    "US4.1",
+    "US4.2",
+    "US4.3",
+    "US4.4",
+    "US4.5",
+    "FR-016",
+    "FR-017",
+    "FR-020",
+    "SC-005"
+  ],
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "api-unit": {
+      "report": "t073-t074-api-unit.json",
+      "sha256": "c82476bbd559a0b2fa086330392de0e990f47a56bbcaed66a37292cfdc879386",
+      "passed": 983,
+      "failed": 0,
+      "pending": 0
+    },
+    "audit": {
+      "report": "t073-t074-store.json",
+      "sha256": "244b95025a9922999819dbe704c6734b7c3152d232e5efca0c4e3d588e2d6373",
+      "passed": 35,
+      "failed": 0,
+      "pending": 0
+    },
+    "classes-regression": {
+      "report": "t073-t074-matrix.json",
+      "sha256": "12da6ad6e9aacb9b4f0f9271972f460b187d2fe45ef293c6b1751395af76517c",
+      "passed": 166,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t073-t074-privacy.json",
+      "sha256": "aa0765b3bed83ebd2812d4c3074ebeccdfb4cd888ccb3da15e3576d82c191afd",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "shared-audits": {
+      "report": "t073-shared-store.json",
+      "sha256": "39e41ec085d27c0595efd3e2c08e945e722bebaa402f9c5fdf62cd556fe58240",
+      "passed": 119,
+      "failed": 0,
+      "pending": 0,
+      "suites": {
+        "academic-offering-audit.spec.ts": 28,
+        "audit.spec.ts": 58,
+        "enrollment-audit.spec.ts": 18,
+        "materials-audit.spec.ts": 15
+      }
+    },
+    "shared-privacy": {
+      "report": "t073-shared-privacy.json",
+      "sha256": "66b181766413c1891f2ce4b78a26fe4fea739916ae88b74e970fb5e9b5937ce7",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "web-unit": {
+      "report": "t073-t074-final-web-unit.json",
+      "sha256": "e213caf48d2f0fc25499e051c392d23c4f4e15bb1910e354f0f1521636bb59a1",
+      "passed": 884,
+      "failed": 0,
+      "pending": 0
+    },
+    "browser": {
+      "report": "t073-t074-browser-new.json",
+      "sha256": "80bb56278653525f7f3f1196842813d1dd7596f5a2843258407a10e126e08076",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    }
+  },
+  "buildLintTypes": {
+    "api": "PASS",
+    "web": "PASS"
+  },
+  "initialAuditAttempt": {
+    "report": "t073-t074-audit-initial.json",
+    "sha256": "7b6254d116088335e733607a43f213494998a59b51f4d3a3f0cfc62302159924",
+    "passed": 33,
+    "failed": 2,
+    "corrections": [
+      "Atribución privada de rechazo por rol después de verificar identidad, sin adjuntar actor autorizado o sesión al error.",
+      "El ensayo de video usa revisión propia inicial 0, no revisión de gestión de clase."
+    ]
+  },
+  "antecedents": {
+    "t063-t064": {
+      "report": "t063-t064-results.json",
+      "sha256": "67ab1adcacb8c202502a4f412a15041375cb227bd89030c8d112c4b6f943e93d"
+    },
+    "t065-t066": {
+      "report": "t065-t066-results.json",
+      "sha256": "d83ee1ca62a6f51f1b62e8ed1173a2667a1e088f4b923a3981b5b5a9f658bf35"
+    },
+    "t067-t068": {
+      "report": "t067-t068-results.json",
+      "sha256": "12185305bd465cc36044a95954db6053d93ab46c73e51287a9570836a7b8d5ca"
+    },
+    "t069-t070": {
+      "report": "t069-t070-results.json",
+      "sha256": "04db95201addc481eb63ef77492ec40a3e8f63d3f1b192bece17a1e2d448ed61"
+    },
+    "t071-t072": {
+      "report": "t071-t072-results.json",
+      "sha256": "b1157d13a7607a9d77d0f72612ffdac79175c2b72fc3af031e266fa77503aa1b"
+    }
+  },
+  "sourceFreshness": {
+    "priorFiles": 34,
+    "explainedChanges": [],
+    "unexplainedChanges": []
+  },
+  "sourceHashes": {
+    "apps/api/src/modules/classes/domain/moderation.test.ts": "e7a19a2036f233d54014593b243f8ae7569111d8573385ce02b16d9c570427cb",
+    "apps/api/tests/integration/classes-moderation.spec.ts": "e420034211fdf06bb3c15bc547d6fd57700256953630c0ca6efd586463254aa8",
+    "apps/web/src/features/classes/moderation.test.tsx": "81d93366c48f43b22ce7ca2884950c568796c8e1032959f2f7f9f78fa24cd8cc",
+    "apps/api/src/modules/classes/domain/moderation.ts": "93ba5d042bd7f64ab9996d32099ef9a0c17769e015c1ffa8929e57cdb3f0f6c0",
+    "apps/api/src/modules/classes/public/classes.ts": "c9b708c6d8b09862fef17f77a0e8175277d48c0b31462134ff540ee48b65826c",
+    "apps/api/src/modules/classes/infrastructure/moderation-store.ts": "5a863243a7002e1e8708a20267ec2280c670431620d4f81c31e961ba922ded9c",
+    "apps/api/tests/integration/classes-moderation-store.spec.ts": "60e52ea4c83de1710aecfa9750d294c1ae55e984e3fe06a796cad71c74043c1b",
+    "apps/api/src/app.module.ts": "c8381fc6c41885dbfd310076e4f58e4d3cce385776e155746dfe64f366a14261",
+    "apps/api/src/infrastructure/database/classes-transaction.ts": "fc6ea8c366600c72e60fcb364204ecd6f3c2e4a5db94270e1687a87a0c240bf1",
+    "apps/api/src/modules/classes/application/moderation.ts": "e88b7fef32a3313c80d1df1a6e9304022673fde2e65d6ce4cd6e0aff3cab4113",
+    "apps/api/src/modules/classes/infrastructure/restriction-store.ts": "89aa883ea5d64f9ec533c0513e6b1d4a78df913e6d46284f9e21062d0d9364e0",
+    "apps/api/src/modules/classes/infrastructure/class-store.ts": "0bd30dea82ebaad43584814f066a423cd0d307ada1d7756c57f6547dc4b64e86",
+    "apps/api/src/modules/users/public/class-authors.ts": "1fefa2e264142dd896a54d42e7d8222aaae0122572ccbe8de05ed621f1af7d17",
+    "apps/api/src/modules/users/infrastructure/class-authors.ts": "20c3574e18fb6244bda9f63b0f9787685e9a18e45e1d6118b797a3d2a25d8642",
+    "apps/api/tests/integration/classes-restrictions.spec.ts": "848d15eebc0b553a76f0055b71273c29a15f901940a3489b0f51a0011b2a5e05",
+    "apps/api/tests/integration/classes-author-projection.spec.ts": "feeae4f7098d7a19a0d699c19c7a245e22caef247ea26507ef710a13b53aed72",
+    "apps/api/tests/integration/classes-command-store.spec.ts": "d2f93e1b69d7ed643acdba8bf401910068e6469629b0c50e5fda508414f17354",
+    "apps/api/src/modules/classes/classes.module.ts": "2fefc384de05f862180fe1f9e75e0e0298d392402cd6dbecffd56af1eea168a3",
+    "apps/api/src/modules/classes/entrypoints/http/classes.controller.ts": "bc6d345621e554b3986ce6d8205522084acbaa5d3de067472fd01f332ff99837",
+    "apps/api/tests/architecture/endpoint-policies.spec.ts": "00762b611d04282b6bb1d7161befe278e55b86eb5901b2550d60a078328c4e8b",
+    "apps/web/playwright.classes.config.ts": "b88d6ebc1ed827802614504f011ea6dd2be195c0ad28f3f7130742b499839ab6",
+    "apps/web/src/app/http-moderation.test.ts": "aa3399c9deeb9b75398a8387d88c5e014f05478c7ab4bff78421f7c701bd55ef",
+    "apps/web/src/app/http.ts": "81a052885be6a5c0c8555b28a101c2a3994a5c59915067df9e7dbc00a49059c9",
+    "apps/web/src/features/classes/chat-api.ts": "335488f52e06abd6b69906b30de96325e5c31e297d813282429cb8afa9574372",
+    "apps/web/src/features/classes/chat-state.ts": "1df58277a404af6515ec0405b07b26e771a6943ea40dc642cf1c2a5711021e0b",
+    "apps/web/src/features/classes/chat.css": "091b80802fbfa4fbedcfc5e5f8de943b05bdc9261244ec392e46c6ef421ea384",
+    "apps/web/src/features/classes/chat.test.tsx": "89ccb564ccf19dfe10a028b80d1f68204073cb90bbe99831747df5a160f7bdc0",
+    "apps/web/src/features/classes/chat.tsx": "410280b1739fc371c481590bc879f11c0ee2fc4190bb2f372d566beaeb0f3ebe",
+    "apps/web/src/features/classes/moderation-api.test.ts": "b7737914953770218e8a2287ed7299ffa2916d60de843bf382899277042dc30e",
+    "apps/web/src/features/classes/moderation.tsx": "c9d9335b095515b109bf9ba54bdda8b6ad7f373fdc6224d39381d324be5930c2",
+    "apps/web/tests/e2e/classes-moderation-controls.spec.ts": "de425ecb8d97a53d50f97a26f3a3ce08c37957223f2a6479630676e1d4119871",
+    "apps/web/tsconfig.classes.json": "98e73d2eb81fac6c6a996161eb6431ed7d9fe349992789c5b1fb0103fc08dd59",
+    "apps/api/tests/integration/classes-moderation-races.spec.ts": "01cd9da96c212c2edcb501aa6fe46ad51e1427f903fe22e2c3ba81903bafc410",
+    "apps/web/tests/e2e/classes-moderation.spec.ts": "7475225480a33630be403f23cde6c919f4c9d921c6d4e61d8495ae637756c3e2",
+    "apps/api/src/http/error.filter.ts": "6c33a25cc578f626d28116985c0f0137f89c45882872f3f582bba65266bdc4a2",
+    "apps/api/src/modules/authorization/application/denial-attribution.test.ts": "37eda41193d1617f32317adef2c81277dd5aaa9b512868326ba1397a3ee6c38c",
+    "apps/api/src/modules/authorization/application/session-lookup.ts": "628dc1139c3e636ef2355fdd688310567c8c18aa90e9b8281ef502f2c55639eb",
+    "apps/api/src/modules/authorization/public/session.ts": "505f3b2315477a4f7ce687af8050bbf6a6cc5d1323bd43f38d33682f753f9f6f",
+    "apps/api/tests/integration/classes-audit.spec.ts": "62f71a9c23e93579aed6cf405750437884f57d08835502d226b8b04d81cf3b76"
+  },
+  "limitations": [
+    "14 E2E de moderación repetidos con API/PG/Socket.IO reales, escritorio y móvil emulado; participantes sintéticos. Los 18 E2E de chat adicionales de T071/T072 son antecedente sin repetición, con fuentes web iguales.",
+    "Privacidad son los mismos seis casos repetidos tras dos matrices; no doce casos distintos. No CI global o regresión completa 001–004: T075/T076 pendientes.",
+    "No se aceptan FR-013/014/018/019 globales por este checkpoint; tampoco SC-002/003/006/007/008. Observación humana, video real, restore, D10/D13 y capacidad/costo pendientes.",
+    "15.000 cuentas y 2.500 concurrentes son metas no alcanzadas. Cloudflare fuera del MVP; 006/007 no iniciados."
+  ]
+}

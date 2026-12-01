@@ -3,14 +3,15 @@ import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import type { AcademicOfferingDataset } from '../../../api/tests/support/academic-offering.js';
 import { maintenanceSeed } from '../../../api/tests/support/academic-maintenance-fixture.js';
-import { activate, choose } from './accessibility';
+import { activate, choose, openPrimaryNavigation } from './accessibility';
 
 export async function enterOffering(page: Page, data: AcademicOfferingDataset, role: 'ADMIN'|'STUDENT'|'TEACHER' = 'TEACHER') {
   await page.context().clearCookies();
   await page.context().addCookies([{name:'av_session_dev',value:data.account(role).sessions[0].secret,
     url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
   expect((await page.request.get('/api/v1/me')).status()).toBe(200);
-  await page.goto('/inicio'); await expect(page.getByText(data.account(role).name,{exact:true})).toBeVisible();
+  await page.goto('/inicio'); await openPrimaryNavigation(page);
+  await expect(page.getByText(data.account(role).name,{exact:true})).toBeVisible();
 }
 /** Fixture compartido con PG, sin importar APIs del runner Vitest en Playwright. */
 export async function reviewSeed(data: AcademicOfferingDataset, withdrawn=false) {

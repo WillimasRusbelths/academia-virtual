@@ -8,6 +8,8 @@ import type { UserView } from '../shared/user-view';
 import type { ApiClient } from '../shared/api-client';
 
 interface Session {
+  readonly generation:number;
+  readonly signal:AbortSignal;
   api:ApiClient;
   user:UserView|null;loading:boolean;error:ApiFailure|undefined;notice:string|undefined;
   login(email:string,password:string):Promise<void>;logout():Promise<void>;refresh():Promise<void>;
@@ -21,26 +23,30 @@ export function SessionProvider({children}:{readonly children:ReactNode}) {
   const [loading,setLoading]=useState(()=>typeof window!=='undefined'&&isProtectedPath(window.location.pathname));
   const [error,setError]=useState<ApiFailure>();const [notice,setNotice]=useState<string>();
   const generation=useRef(0);const path=useLocation();
+  const generationScope=useRef(new AbortController());
+  function retire(){generation.current++;generationScope.current.abort();generationScope.current=new AbortController();api.cancelPending();return generation.current;}
   const [api]=useState(()=>createApiClient(()=>{
-    generation.current++;current.current=null;setUser(null);setLoading(false);setError(undefined);
+    retire();current.current=null;setUser(null);setLoading(false);setError(undefined);
     setNotice('Debes volver a iniciar sesión.');navigate('/login',true);
   }));
   async function refresh() {
-    const started=++generation.current;setLoading(true);setError(undefined);
+    const started=retire();setLoading(true);setError(undefined);
     try {const view=readUserView(await api.request('/me'));
       if(started===generation.current){current.current=view;setUser(view);setLoading(false);}}
     catch(failure){if(started===generation.current){current.current=null;setUser(null);setLoading(false);
       if(!(failure instanceof RequestCancelled))setError(safeFailure(failure));}}
   }
   async function login(email:string,password:string) {
-    const started=++generation.current;setError(undefined);setNotice(undefined);
-    readUserView(await api.request('/auth/login',{method:'POST',body:{email,password}}));
-    const view=readUserView(await api.request('/me'));
-    if(started!==generation.current)throw new RequestCancelled();
-    current.current=view;setUser(view);setLoading(false);navigate('/inicio');
+    const started=retire();current.current=null;setUser(null);setLoading(true);setError(undefined);setNotice(undefined);
+    try{
+      readUserView(await api.request('/auth/login',{method:'POST',body:{email,password}}));
+      const view=readUserView(await api.request('/me'));
+      if(started!==generation.current)throw new RequestCancelled();
+      current.current=view;setUser(view);setLoading(false);navigate('/inicio');
+    }catch(failure){if(started===generation.current)setLoading(false);throw failure;}
   }
   async function logout() {
-    const started=++generation.current;setLoading(true);setError(undefined);
+    const started=retire();setLoading(true);setError(undefined);
     try {await api.request('/auth/logout',{method:'POST'});
       if(started===generation.current){api.cancelPending();current.current=null;setUser(null);setLoading(false);setNotice(undefined);navigate('/login',true);}}
     catch(failure){if(started===generation.current){setLoading(false);setError(safeFailure(failure));}}
@@ -50,7 +56,7 @@ export function SessionProvider({children}:{readonly children:ReactNode}) {
     if(isProtectedPath(path)&&current.current===null)void refreshRef.current();
     // La hidratación se inicia por navegación, no por cambios de error ni reintentos automáticos.
   },[path]);
-  return <SessionContext.Provider value={{api,user,loading,error,notice,login,logout,refresh}}>{children}</SessionContext.Provider>;
+  return <SessionContext.Provider value={{api,user,loading,error,notice,login,logout,refresh,generation:generation.current,signal:generationScope.current.signal}}>{children}</SessionContext.Provider>;
 }
 export function useSession():Session {
   const session=useContext(SessionContext);if(!session)throw new Error('Sesión de aplicación no disponible.');return session;

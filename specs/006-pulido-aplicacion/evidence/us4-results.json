@@ -1,0 +1,2550 @@
+{
+  "date": "2026-11-25",
+  "timezone": "America/Lima",
+  "baseline": "52ed047",
+  "tasks": [
+    "T043",
+    "T044",
+    "T045"
+  ],
+  "environment": {
+    "node": "22.23.1",
+    "playwright": "1.63.0",
+    "vite": "8.3.1",
+    "browser": "Chromium/Linux",
+    "workersPerContainer": 1,
+    "retries": 0,
+    "screenshots": false,
+    "traces": false
+  },
+  "totalPassed": 203,
+  "polishCases": 159,
+  "selectedDomainCases": 44,
+  "failed": 0,
+  "skipped": 0,
+  "runs": [
+    {
+      "name": "polish-360",
+      "expected": 53,
+      "log": "us4-polish-360.log",
+      "exit": "us4-polish-360.exit",
+      "command": "npx playwright test --config apps/web/playwright.polish.config.ts --project=360 --workers=1 --retries=0",
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "03ace07eaf5e07fc2c1e5f243c9dfa0e8d6cfd6fbc61fafd99991a37dcf52b27",
+      "cases": [
+        {
+          "project": "360",
+          "file": "polish-accessibility-reservation.spec.ts",
+          "title": "T042 reserva: cupos, selección, previsualización, consentimiento y vacío",
+          "duration": "21.3s"
+        },
+        {
+          "project": "360",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 público: estructura, formularios y lectura computada",
+          "duration": "28.6s"
+        },
+        {
+          "project": "360",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 público: ramas con fragmento sintético y errores de campo sin enviar",
+          "duration": "12.3s"
+        },
+        {
+          "project": "360",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 STUDENT: todos los destinos, árbol, labels y orden",
+          "duration": "1.4m"
+        },
+        {
+          "project": "360",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 STUDENT: avisos de carga/error y vacío por familia",
+          "duration": "1.1m"
+        },
+        {
+          "project": "360",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 TEACHER: todos los destinos, árbol, labels y orden",
+          "duration": "47.3s"
+        },
+        {
+          "project": "360",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 TEACHER: avisos de carga/error y vacío por familia",
+          "duration": "41.2s"
+        },
+        {
+          "project": "360",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 ADMIN: todos los destinos, árbol, labels y orden",
+          "duration": "1.5m"
+        },
+        {
+          "project": "360",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 ADMIN: avisos de carga/error y vacío por familia",
+          "duration": "38.7s"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast-layout.spec.ts",
+          "title": "T040 layout STUDENT: teclado y texto 200% en formularios modificados",
+          "duration": "15.3s"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast-layout.spec.ts",
+          "title": "T040 layout TEACHER: teclado y texto 200% en formularios modificados",
+          "duration": "21.7s"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast-layout.spec.ts",
+          "title": "T040 layout ADMIN: teclado y texto 200% en formularios modificados",
+          "duration": "59.3s"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast-reservation.spec.ts",
+          "title": "T040 reserva: cupos, checkbox nativo, resumen, confirmación local y vacío",
+          "duration": "38.2s"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast-states.spec.ts",
+          "title": "T040 STUDENT: carga, errores aplicables, vacío y controles recuperables",
+          "duration": "2.7m"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast-states.spec.ts",
+          "title": "T040 TEACHER: carga, errores aplicables, vacío y controles recuperables",
+          "duration": "1.3m"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast-states.spec.ts",
+          "title": "T040 ADMIN: carga, errores aplicables, vacío y controles recuperables",
+          "duration": "1.2m"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 método: gradiente, alfa, opacidad de grupo, campos y fallo conocido",
+          "duration": "1.4s"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 público: todas las pantallas, validación, errores y foco",
+          "duration": "50.7s"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 STUDENT: todas las pantallas y navegación con pintura real",
+          "duration": "2.0m"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 TEACHER: todas las pantallas y navegación con pintura real",
+          "duration": "1.2m"
+        },
+        {
+          "project": "360",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 ADMIN: todas las pantallas y navegación con pintura real",
+          "duration": "2.2m"
+        },
+        {
+          "project": "360",
+          "file": "polish-enrollment.spec.ts",
+          "title": "prioridad alumno: login → inicio → cupos/reserva → órdenes → matrículas; búsqueda vacía",
+          "duration": "13.5s"
+        },
+        {
+          "project": "360",
+          "file": "polish-enrollment.spec.ts",
+          "title": "inventario: carga retira resultados; error de lectura y recuperación no reservan",
+          "duration": "6.2s"
+        },
+        {
+          "project": "360",
+          "file": "polish-harness.spec.ts",
+          "title": "harness aislado: login/me y más de cinco matrículas/órdenes reales",
+          "duration": "7.6s"
+        },
+        {
+          "project": "360",
+          "file": "polish-navigation.spec.ts",
+          "title": "público: todas las rutas, recuperación y teclado/texto 200%",
+          "duration": "29.6s"
+        },
+        {
+          "project": "360",
+          "file": "polish-navigation.spec.ts",
+          "title": "T043 STUDENT: lectura tardía, logout y otro rol en la misma aplicación",
+          "duration": "6.9s"
+        },
+        {
+          "project": "360",
+          "file": "polish-navigation.spec.ts",
+          "title": "T043 TEACHER: lectura tardía, logout y otro rol en la misma aplicación",
+          "duration": "4.1s"
+        },
+        {
+          "project": "360",
+          "file": "polish-navigation.spec.ts",
+          "title": "T043 ADMIN: lectura tardía, logout y otro rol en la misma aplicación",
+          "duration": "8.3s"
+        },
+        {
+          "project": "360",
+          "file": "polish-navigation.spec.ts",
+          "title": "STUDENT: cada destino positivo, retorno, teclado y reflujo",
+          "duration": "2.4m"
+        },
+        {
+          "project": "360",
+          "file": "polish-navigation.spec.ts",
+          "title": "TEACHER: cada destino positivo, retorno, teclado y reflujo",
+          "duration": "1.3m"
+        },
+        {
+          "project": "360",
+          "file": "polish-navigation.spec.ts",
+          "title": "ADMIN: cada destino positivo, retorno, teclado y reflujo",
+          "duration": "2.9m"
+        },
+        {
+          "project": "360",
+          "file": "polish-panels.spec.ts",
+          "title": "alumno: dos GET acotados reales, datos propios, destinos y teclado",
+          "duration": "8.4s"
+        },
+        {
+          "project": "360",
+          "file": "polish-panels.spec.ts",
+          "title": "carga/error local y recuperación manual; vacío real de otro titular",
+          "duration": "10.3s"
+        },
+        {
+          "project": "360",
+          "file": "polish-panels.spec.ts",
+          "title": "login real, logout fallido retira ambas secciones; recuperación confirmada",
+          "duration": "7.0s"
+        },
+        {
+          "project": "360",
+          "file": "polish-panels.spec.ts",
+          "title": "texto al 200% y permisos reales: alumno ajeno no obtiene la matrícula",
+          "duration": "7.6s"
+        },
+        {
+          "project": "360",
+          "file": "polish-race-commands.spec.ts",
+          "title": "T043 conflict: atrás/adelante/recarga no repiten PUT ni confirman otro precio",
+          "duration": "6.5s"
+        },
+        {
+          "project": "360",
+          "file": "polish-race-commands.spec.ts",
+          "title": "T043 uncertain: atrás/adelante/recarga no repiten PUT ni confirman otro precio",
+          "duration": "6.0s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 cambio real de rol revoca sesión y reautenticación confirma nuevo alcance",
+          "duration": "5.4s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 sesión revoked: servidor rechaza, retira panel y otra cuenta no hereda datos",
+          "duration": "5.3s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 sesión expired: servidor rechaza, retira panel y otra cuenta no hereda datos",
+          "duration": "6.6s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 orders: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "7.7s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 materials: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "4.9s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 classes: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "6.6s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 offering: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "5.6s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 público: login y recuperación positivos, carga/error/cuota sin reenvío automático",
+          "duration": "16.9s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 STUDENT: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+          "duration": "2.4m"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 TEACHER: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+          "duration": "2.4m"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 ADMIN: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+          "duration": "2.4m"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "docente: una página de grupos, error manual, vacío real y suspensión sin datos",
+          "duration": "12.0s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "admin: cero lecturas de dominio al inicio; alumno/docente denegados antes de leer cuentas",
+          "duration": "7.0s"
+        },
+        {
+          "project": "360",
+          "file": "polish-recovery.spec.ts",
+          "title": "recursos alumno: error recuperable y vacíos reales de clases y materiales",
+          "duration": "15.0s"
+        },
+        {
+          "project": "360",
+          "file": "polish-session.spec.ts",
+          "title": "sesión en carga/error: cero lecturas de dominio y recuperación explícita",
+          "duration": "4.9s"
+        },
+        {
+          "project": "360",
+          "file": "polish-session.spec.ts",
+          "title": "respuesta /me anterior no restaura identidad tras login de otra cuenta",
+          "duration": "7.4s"
+        }
+      ]
+    },
+    {
+      "name": "polish-768",
+      "expected": 53,
+      "log": "us4-polish-768.log",
+      "exit": "us4-polish-768.exit",
+      "command": "npx playwright test --config apps/web/playwright.polish.config.ts --project=768 --workers=1 --retries=0",
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "b0c8b85431684855f61354619030a41801991872b6f7a4e936771e25663b2466",
+      "cases": [
+        {
+          "project": "768",
+          "file": "polish-accessibility-reservation.spec.ts",
+          "title": "T042 reserva: cupos, selección, previsualización, consentimiento y vacío",
+          "duration": "19.8s"
+        },
+        {
+          "project": "768",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 público: estructura, formularios y lectura computada",
+          "duration": "29.8s"
+        },
+        {
+          "project": "768",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 público: ramas con fragmento sintético y errores de campo sin enviar",
+          "duration": "11.4s"
+        },
+        {
+          "project": "768",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 STUDENT: todos los destinos, árbol, labels y orden",
+          "duration": "1.3m"
+        },
+        {
+          "project": "768",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 STUDENT: avisos de carga/error y vacío por familia",
+          "duration": "1.0m"
+        },
+        {
+          "project": "768",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 TEACHER: todos los destinos, árbol, labels y orden",
+          "duration": "46.6s"
+        },
+        {
+          "project": "768",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 TEACHER: avisos de carga/error y vacío por familia",
+          "duration": "34.6s"
+        },
+        {
+          "project": "768",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 ADMIN: todos los destinos, árbol, labels y orden",
+          "duration": "1.5m"
+        },
+        {
+          "project": "768",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 ADMIN: avisos de carga/error y vacío por familia",
+          "duration": "33.8s"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast-layout.spec.ts",
+          "title": "T040 layout STUDENT: teclado y texto 200% en formularios modificados",
+          "duration": "14.4s"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast-layout.spec.ts",
+          "title": "T040 layout TEACHER: teclado y texto 200% en formularios modificados",
+          "duration": "14.2s"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast-layout.spec.ts",
+          "title": "T040 layout ADMIN: teclado y texto 200% en formularios modificados",
+          "duration": "1.0m"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast-reservation.spec.ts",
+          "title": "T040 reserva: cupos, checkbox nativo, resumen, confirmación local y vacío",
+          "duration": "25.1s"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast-states.spec.ts",
+          "title": "T040 STUDENT: carga, errores aplicables, vacío y controles recuperables",
+          "duration": "2.8m"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast-states.spec.ts",
+          "title": "T040 TEACHER: carga, errores aplicables, vacío y controles recuperables",
+          "duration": "1.4m"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast-states.spec.ts",
+          "title": "T040 ADMIN: carga, errores aplicables, vacío y controles recuperables",
+          "duration": "1.3m"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 método: gradiente, alfa, opacidad de grupo, campos y fallo conocido",
+          "duration": "1.8s"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 público: todas las pantallas, validación, errores y foco",
+          "duration": "53.0s"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 STUDENT: todas las pantallas y navegación con pintura real",
+          "duration": "2.0m"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 TEACHER: todas las pantallas y navegación con pintura real",
+          "duration": "1.3m"
+        },
+        {
+          "project": "768",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 ADMIN: todas las pantallas y navegación con pintura real",
+          "duration": "2.2m"
+        },
+        {
+          "project": "768",
+          "file": "polish-enrollment.spec.ts",
+          "title": "prioridad alumno: login → inicio → cupos/reserva → órdenes → matrículas; búsqueda vacía",
+          "duration": "14.3s"
+        },
+        {
+          "project": "768",
+          "file": "polish-enrollment.spec.ts",
+          "title": "inventario: carga retira resultados; error de lectura y recuperación no reservan",
+          "duration": "7.8s"
+        },
+        {
+          "project": "768",
+          "file": "polish-harness.spec.ts",
+          "title": "harness aislado: login/me y más de cinco matrículas/órdenes reales",
+          "duration": "6.5s"
+        },
+        {
+          "project": "768",
+          "file": "polish-navigation.spec.ts",
+          "title": "público: todas las rutas, recuperación y teclado/texto 200%",
+          "duration": "31.3s"
+        },
+        {
+          "project": "768",
+          "file": "polish-navigation.spec.ts",
+          "title": "T043 STUDENT: lectura tardía, logout y otro rol en la misma aplicación",
+          "duration": "7.2s"
+        },
+        {
+          "project": "768",
+          "file": "polish-navigation.spec.ts",
+          "title": "T043 TEACHER: lectura tardía, logout y otro rol en la misma aplicación",
+          "duration": "3.9s"
+        },
+        {
+          "project": "768",
+          "file": "polish-navigation.spec.ts",
+          "title": "T043 ADMIN: lectura tardía, logout y otro rol en la misma aplicación",
+          "duration": "6.6s"
+        },
+        {
+          "project": "768",
+          "file": "polish-navigation.spec.ts",
+          "title": "STUDENT: cada destino positivo, retorno, teclado y reflujo",
+          "duration": "2.3m"
+        },
+        {
+          "project": "768",
+          "file": "polish-navigation.spec.ts",
+          "title": "TEACHER: cada destino positivo, retorno, teclado y reflujo",
+          "duration": "1.3m"
+        },
+        {
+          "project": "768",
+          "file": "polish-navigation.spec.ts",
+          "title": "ADMIN: cada destino positivo, retorno, teclado y reflujo",
+          "duration": "2.8m"
+        },
+        {
+          "project": "768",
+          "file": "polish-panels.spec.ts",
+          "title": "alumno: dos GET acotados reales, datos propios, destinos y teclado",
+          "duration": "9.8s"
+        },
+        {
+          "project": "768",
+          "file": "polish-panels.spec.ts",
+          "title": "carga/error local y recuperación manual; vacío real de otro titular",
+          "duration": "12.9s"
+        },
+        {
+          "project": "768",
+          "file": "polish-panels.spec.ts",
+          "title": "login real, logout fallido retira ambas secciones; recuperación confirmada",
+          "duration": "7.2s"
+        },
+        {
+          "project": "768",
+          "file": "polish-panels.spec.ts",
+          "title": "texto al 200% y permisos reales: alumno ajeno no obtiene la matrícula",
+          "duration": "6.0s"
+        },
+        {
+          "project": "768",
+          "file": "polish-race-commands.spec.ts",
+          "title": "T043 conflict: atrás/adelante/recarga no repiten PUT ni confirman otro precio",
+          "duration": "8.1s"
+        },
+        {
+          "project": "768",
+          "file": "polish-race-commands.spec.ts",
+          "title": "T043 uncertain: atrás/adelante/recarga no repiten PUT ni confirman otro precio",
+          "duration": "7.6s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 cambio real de rol revoca sesión y reautenticación confirma nuevo alcance",
+          "duration": "5.6s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 sesión revoked: servidor rechaza, retira panel y otra cuenta no hereda datos",
+          "duration": "5.5s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 sesión expired: servidor rechaza, retira panel y otra cuenta no hereda datos",
+          "duration": "5.8s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 orders: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "7.3s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 materials: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "5.6s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 classes: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "7.0s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 offering: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "5.2s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 público: login y recuperación positivos, carga/error/cuota sin reenvío automático",
+          "duration": "13.7s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 STUDENT: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+          "duration": "2.4m"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 TEACHER: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+          "duration": "2.4m"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 ADMIN: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+          "duration": "2.4m"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "docente: una página de grupos, error manual, vacío real y suspensión sin datos",
+          "duration": "12.3s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "admin: cero lecturas de dominio al inicio; alumno/docente denegados antes de leer cuentas",
+          "duration": "7.4s"
+        },
+        {
+          "project": "768",
+          "file": "polish-recovery.spec.ts",
+          "title": "recursos alumno: error recuperable y vacíos reales de clases y materiales",
+          "duration": "11.4s"
+        },
+        {
+          "project": "768",
+          "file": "polish-session.spec.ts",
+          "title": "sesión en carga/error: cero lecturas de dominio y recuperación explícita",
+          "duration": "5.7s"
+        },
+        {
+          "project": "768",
+          "file": "polish-session.spec.ts",
+          "title": "respuesta /me anterior no restaura identidad tras login de otra cuenta",
+          "duration": "5.9s"
+        }
+      ]
+    },
+    {
+      "name": "polish-1280",
+      "expected": 53,
+      "log": "us4-polish-1280.log",
+      "exit": "us4-polish-1280.exit",
+      "command": "npx playwright test --config apps/web/playwright.polish.config.ts --project=1280 --workers=1 --retries=0",
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "e85bf35ef7aa0ff33869861d4cef03fe3eeaf0bb67826bd9cb5a83735acda1aa",
+      "cases": [
+        {
+          "project": "1280",
+          "file": "polish-accessibility-reservation.spec.ts",
+          "title": "T042 reserva: cupos, selección, previsualización, consentimiento y vacío",
+          "duration": "25.3s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 público: estructura, formularios y lectura computada",
+          "duration": "28.9s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 público: ramas con fragmento sintético y errores de campo sin enviar",
+          "duration": "12.3s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 STUDENT: todos los destinos, árbol, labels y orden",
+          "duration": "58.8s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 STUDENT: avisos de carga/error y vacío por familia",
+          "duration": "1.1m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 TEACHER: todos los destinos, árbol, labels y orden",
+          "duration": "35.5s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 TEACHER: avisos de carga/error y vacío por familia",
+          "duration": "34.4s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 ADMIN: todos los destinos, árbol, labels y orden",
+          "duration": "1.2m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-accessibility.spec.ts",
+          "title": "T042 ADMIN: avisos de carga/error y vacío por familia",
+          "duration": "41.7s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast-layout.spec.ts",
+          "title": "T040 layout STUDENT: teclado y texto 200% en formularios modificados",
+          "duration": "19.4s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast-layout.spec.ts",
+          "title": "T040 layout TEACHER: teclado y texto 200% en formularios modificados",
+          "duration": "17.2s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast-layout.spec.ts",
+          "title": "T040 layout ADMIN: teclado y texto 200% en formularios modificados",
+          "duration": "1.1m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast-reservation.spec.ts",
+          "title": "T040 reserva: cupos, checkbox nativo, resumen, confirmación local y vacío",
+          "duration": "34.0s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast-states.spec.ts",
+          "title": "T040 STUDENT: carga, errores aplicables, vacío y controles recuperables",
+          "duration": "3.3m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast-states.spec.ts",
+          "title": "T040 TEACHER: carga, errores aplicables, vacío y controles recuperables",
+          "duration": "1.6m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast-states.spec.ts",
+          "title": "T040 ADMIN: carga, errores aplicables, vacío y controles recuperables",
+          "duration": "1.4m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 método: gradiente, alfa, opacidad de grupo, campos y fallo conocido",
+          "duration": "1.8s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 público: todas las pantallas, validación, errores y foco",
+          "duration": "56.3s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 STUDENT: todas las pantallas y navegación con pintura real",
+          "duration": "2.3m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 TEACHER: todas las pantallas y navegación con pintura real",
+          "duration": "1.4m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-contrast.spec.ts",
+          "title": "T040 ADMIN: todas las pantallas y navegación con pintura real",
+          "duration": "2.6m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-enrollment.spec.ts",
+          "title": "prioridad alumno: login → inicio → cupos/reserva → órdenes → matrículas; búsqueda vacía",
+          "duration": "11.5s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-enrollment.spec.ts",
+          "title": "inventario: carga retira resultados; error de lectura y recuperación no reservan",
+          "duration": "5.0s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-harness.spec.ts",
+          "title": "harness aislado: login/me y más de cinco matrículas/órdenes reales",
+          "duration": "4.7s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-navigation.spec.ts",
+          "title": "público: todas las rutas, recuperación y teclado/texto 200%",
+          "duration": "32.9s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-navigation.spec.ts",
+          "title": "T043 STUDENT: lectura tardía, logout y otro rol en la misma aplicación",
+          "duration": "5.7s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-navigation.spec.ts",
+          "title": "T043 TEACHER: lectura tardía, logout y otro rol en la misma aplicación",
+          "duration": "5.5s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-navigation.spec.ts",
+          "title": "T043 ADMIN: lectura tardía, logout y otro rol en la misma aplicación",
+          "duration": "8.3s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-navigation.spec.ts",
+          "title": "STUDENT: cada destino positivo, retorno, teclado y reflujo",
+          "duration": "3.3m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-navigation.spec.ts",
+          "title": "TEACHER: cada destino positivo, retorno, teclado y reflujo",
+          "duration": "1.5m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-navigation.spec.ts",
+          "title": "ADMIN: cada destino positivo, retorno, teclado y reflujo",
+          "duration": "4.5m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-panels.spec.ts",
+          "title": "alumno: dos GET acotados reales, datos propios, destinos y teclado",
+          "duration": "10.1s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-panels.spec.ts",
+          "title": "carga/error local y recuperación manual; vacío real de otro titular",
+          "duration": "14.2s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-panels.spec.ts",
+          "title": "login real, logout fallido retira ambas secciones; recuperación confirmada",
+          "duration": "9.0s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-panels.spec.ts",
+          "title": "texto al 200% y permisos reales: alumno ajeno no obtiene la matrícula",
+          "duration": "7.6s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-race-commands.spec.ts",
+          "title": "T043 conflict: atrás/adelante/recarga no repiten PUT ni confirman otro precio",
+          "duration": "9.9s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-race-commands.spec.ts",
+          "title": "T043 uncertain: atrás/adelante/recarga no repiten PUT ni confirman otro precio",
+          "duration": "11.5s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 cambio real de rol revoca sesión y reautenticación confirma nuevo alcance",
+          "duration": "5.5s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 sesión revoked: servidor rechaza, retira panel y otra cuenta no hereda datos",
+          "duration": "8.0s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 sesión expired: servidor rechaza, retira panel y otra cuenta no hereda datos",
+          "duration": "7.6s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 orders: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "10.9s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 materials: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "9.2s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 classes: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "13.4s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T043 offering: respuesta de dominio anterior no cruza cambio de cuenta",
+          "duration": "8.8s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 público: login y recuperación positivos, carga/error/cuota sin reenvío automático",
+          "duration": "16.5s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 STUDENT: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+          "duration": "2.5m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 TEACHER: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+          "duration": "1.9m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "T038 ADMIN: lecturas reales, carga retenida y recuperación 503/429/403/404/401",
+          "duration": "1.1m"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "docente: una página de grupos, error manual, vacío real y suspensión sin datos",
+          "duration": "5.1s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "admin: cero lecturas de dominio al inicio; alumno/docente denegados antes de leer cuentas",
+          "duration": "3.1s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-recovery.spec.ts",
+          "title": "recursos alumno: error recuperable y vacíos reales de clases y materiales",
+          "duration": "6.2s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-session.spec.ts",
+          "title": "sesión en carga/error: cero lecturas de dominio y recuperación explícita",
+          "duration": "2.6s"
+        },
+        {
+          "project": "1280",
+          "file": "polish-session.spec.ts",
+          "title": "respuesta /me anterior no restaura identidad tras login de otra cuenta",
+          "duration": "2.5s"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "expected": 6,
+      "log": "us4-chat-final2.log",
+      "exit": "us4-chat-final2.exit",
+      "command": "npx playwright test --config apps/web/playwright.classes.config.ts classes-chat-ui.spec.ts --grep 'CHUI02|CHUI03|CHUI05' --timeout=180000",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "5f9334f822934bd142f6744812b5c7f7d404692a327666e342511869882d458e",
+      "cases": [
+        {
+          "project": "desktop",
+          "file": "classes-chat-ui.spec.ts",
+          "title": "CHUI05 logout fallido conserva la sesión pero no restaura el borrador o conexión de la generación anterior",
+          "duration": "25.8s"
+        },
+        {
+          "project": "desktop",
+          "file": "classes-chat-ui.spec.ts",
+          "title": "CHUI02 respuesta perdida tras commit real se recupera sin otro POST",
+          "duration": "8.6s"
+        },
+        {
+          "project": "desktop",
+          "file": "classes-chat-ui.spec.ts",
+          "title": "CHUI03 finalizada solo lectura y revocación retira chat y borrador",
+          "duration": "11.0s"
+        },
+        {
+          "project": "mobile",
+          "file": "classes-chat-ui.spec.ts",
+          "title": "CHUI05 logout fallido conserva la sesión pero no restaura el borrador o conexión de la generación anterior",
+          "duration": "23.8s"
+        },
+        {
+          "project": "mobile",
+          "file": "classes-chat-ui.spec.ts",
+          "title": "CHUI02 respuesta perdida tras commit real se recupera sin otro POST",
+          "duration": "11.3s"
+        },
+        {
+          "project": "mobile",
+          "file": "classes-chat-ui.spec.ts",
+          "title": "CHUI03 finalizada solo lectura y revocación retira chat y borrador",
+          "duration": "11.4s"
+        }
+      ]
+    },
+    {
+      "name": "moderation",
+      "expected": 2,
+      "log": "us4-moderation.log",
+      "exit": "us4-domains-a.exit",
+      "command": "npx playwright test --config apps/web/playwright.classes.config.ts classes-moderation.spec.ts --grep 'MR72D' --timeout=180000",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "4d9113631e35eb5ea82fa7b84ce9d4a7a16d3384b1a9464e932b4dfa54d45742",
+      "cases": [
+        {
+          "project": "desktop",
+          "file": "classes-moderation.spec.ts",
+          "title": "MR72D respuesta moderadora tardía tras logout y cambio de cuenta no restaura controles, intención o borrador",
+          "duration": "22.2s"
+        },
+        {
+          "project": "mobile",
+          "file": "classes-moderation.spec.ts",
+          "title": "MR72D respuesta moderadora tardía tras logout y cambio de cuenta no restaura controles, intención o borrador",
+          "duration": "17.0s"
+        }
+      ]
+    },
+    {
+      "name": "video",
+      "expected": 4,
+      "log": "us4-video.log",
+      "exit": "us4-domains-a.exit",
+      "command": "npx playwright test --config apps/web/playwright.classes.config.ts classes-video.spec.ts --grep 'CV03|CV04' --timeout=180000",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "e3bb186a7ddaf85f751f935f4d477ef5469e46e31bde5a99c011f65d16fce5f5",
+      "cases": [
+        {
+          "project": "desktop",
+          "file": "classes-video.spec.ts",
+          "title": "CV03 respuesta PUT perdida se recupera por comando sin repetir escritura",
+          "duration": "7.6s"
+        },
+        {
+          "project": "desktop",
+          "file": "classes-video.spec.ts",
+          "title": "CV04 cambio de referencia y pérdida de sesión retiran instancias y callbacks antiguos",
+          "duration": "14.6s"
+        },
+        {
+          "project": "mobile",
+          "file": "classes-video.spec.ts",
+          "title": "CV03 respuesta PUT perdida se recupera por comando sin repetir escritura",
+          "duration": "6.5s"
+        },
+        {
+          "project": "mobile",
+          "file": "classes-video.spec.ts",
+          "title": "CV04 cambio de referencia y pérdida de sesión retiran instancias y callbacks antiguos",
+          "duration": "12.9s"
+        }
+      ]
+    },
+    {
+      "name": "materials-session",
+      "expected": 4,
+      "log": "us4-materials-session.log",
+      "exit": "us4-domains-b.exit",
+      "command": "npx playwright test --config apps/web/playwright.materials.config.ts materials-student.spec.ts --grep 'MS05|MS06' --timeout=180000",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "de81055effeff6c169db55cec1531561d461e7dda467c7bfa25e56b35ceba22e",
+      "cases": [
+        {
+          "project": "desktop",
+          "file": "materials-student.spec.ts",
+          "title": "MS05 revocación antes de descargar expira sesión y no crea enlace ni conserva materiales",
+          "duration": "11.2s"
+        },
+        {
+          "project": "desktop",
+          "file": "materials-student.spec.ts",
+          "title": "MS06 logout/cambio de cuenta descartan binario tardío y liberan URLs en la misma aplicación",
+          "duration": "13.7s"
+        },
+        {
+          "project": "mobile",
+          "file": "materials-student.spec.ts",
+          "title": "MS05 revocación antes de descargar expira sesión y no crea enlace ni conserva materiales",
+          "duration": "12.4s"
+        },
+        {
+          "project": "mobile",
+          "file": "materials-student.spec.ts",
+          "title": "MS06 logout/cambio de cuenta descartan binario tardío y liberan URLs en la misma aplicación",
+          "duration": "14.0s"
+        }
+      ]
+    },
+    {
+      "name": "materials-commands",
+      "expected": 4,
+      "log": "us4-materials-commands.log",
+      "exit": "us4-domains-b.exit",
+      "command": "npx playwright test --config apps/web/playwright.materials.config.ts materials-actions.spec.ts --grep 'MA04|MA05' --timeout=180000",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "68cda0a29cc1ee00fc01ecdcfac244bca051d430cc19e791df46821acf6fe26c",
+      "cases": [
+        {
+          "project": "desktop",
+          "file": "materials-actions.spec.ts",
+          "title": "MA04 conflicto compara valores reales, conserva borrador y solo usa revisión nueva por decisión explícita",
+          "duration": "19.2s"
+        },
+        {
+          "project": "desktop",
+          "file": "materials-actions.spec.ts",
+          "title": "MA05 respuesta real perdida conserva intención; consulta no reenvía y reintento manual recupera un solo efecto",
+          "duration": "23.9s"
+        },
+        {
+          "project": "mobile",
+          "file": "materials-actions.spec.ts",
+          "title": "MA04 conflicto compara valores reales, conserva borrador y solo usa revisión nueva por decisión explícita",
+          "duration": "22.7s"
+        },
+        {
+          "project": "mobile",
+          "file": "materials-actions.spec.ts",
+          "title": "MA05 respuesta real perdida conserva intención; consulta no reenvía y reintento manual recupera un solo efecto",
+          "duration": "22.3s"
+        }
+      ]
+    },
+    {
+      "name": "classes-commands",
+      "expected": 4,
+      "log": "us4-classes-commands.log",
+      "exit": "us4-domains-b.exit",
+      "command": "npx playwright test --config apps/web/playwright.classes.config.ts classes-management.spec.ts --grep 'CM03|CM04' --timeout=180000",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "399011cdb8495ba25f204bd5cd57f89ce913b1e11404d3e8a162096185f00cad",
+      "cases": [
+        {
+          "project": "desktop",
+          "file": "classes-management.spec.ts",
+          "title": "CM03 revisión obsoleta conserva borrador y exige comparación/adopción explícita",
+          "duration": "19.5s"
+        },
+        {
+          "project": "desktop",
+          "file": "classes-management.spec.ts",
+          "title": "CM04 respuesta perdida tras COMMIT real recupera la clase y replay no duplica efectos",
+          "duration": "13.1s"
+        },
+        {
+          "project": "mobile",
+          "file": "classes-management.spec.ts",
+          "title": "CM03 revisión obsoleta conserva borrador y exige comparación/adopción explícita",
+          "duration": "16.9s"
+        },
+        {
+          "project": "mobile",
+          "file": "classes-management.spec.ts",
+          "title": "CM04 respuesta perdida tras COMMIT real recupera la clase y replay no duplica efectos",
+          "duration": "5.3s"
+        }
+      ]
+    },
+    {
+      "name": "offering-commands",
+      "expected": 6,
+      "log": "us4-offering-commands.log",
+      "exit": "us4-domains-c.exit",
+      "command": "npx playwright test --config apps/web/playwright.academic-offering.config.ts academic-offering-publication-ui.spec.ts --grep 'P01|P02|P03' --timeout=180000",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "1784442cd2f872f0602f4e8e784fe1243df094cdb5f7e2471d0dbaa1f7e177b7",
+      "cases": [
+        {
+          "project": "desktop",
+          "file": "academic-offering-publication-ui.spec.ts",
+          "title": "P01 edición sin guardar bloquea publicación; Escape cancela y devuelve foco sin escribir",
+          "duration": "15.7s"
+        },
+        {
+          "project": "desktop",
+          "file": "academic-offering-publication-ui.spec.ts",
+          "title": "P02 revisión concurrente rechaza publicación; comparar no reemplaza hasta decisión explícita",
+          "duration": "14.6s"
+        },
+        {
+          "project": "desktop",
+          "file": "academic-offering-publication-ui.spec.ts",
+          "title": "P03 respuesta perdida después de commit: confirmación manual repite commandId y no duplica auditoría",
+          "duration": "20.0s"
+        },
+        {
+          "project": "mobile",
+          "file": "academic-offering-publication-ui.spec.ts",
+          "title": "P01 edición sin guardar bloquea publicación; Escape cancela y devuelve foco sin escribir",
+          "duration": "10.5s"
+        },
+        {
+          "project": "mobile",
+          "file": "academic-offering-publication-ui.spec.ts",
+          "title": "P02 revisión concurrente rechaza publicación; comparar no reemplaza hasta decisión explícita",
+          "duration": "11.0s"
+        },
+        {
+          "project": "mobile",
+          "file": "academic-offering-publication-ui.spec.ts",
+          "title": "P03 respuesta perdida después de commit: confirmación manual repite commandId y no duplica auditoría",
+          "duration": "11.5s"
+        }
+      ]
+    },
+    {
+      "name": "admin-commands",
+      "expected": 8,
+      "log": "us4-admin-commands.log",
+      "exit": "us4-domains-c.exit",
+      "command": "npx playwright test --config apps/web/playwright.enrollment.config.ts enrollment-admin-ui.spec.ts --timeout=180000",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "ed95fe774f3b70bb356a4b5c200c141b256eb7079ad8b0314fe79ba560f166c2",
+      "cases": [
+        {
+          "project": "desktop",
+          "file": "enrollment-admin-ui.spec.ts",
+          "title": "AU01 US4.06 conflicto permite comparar y adoptar revisión solo por decisión explícita",
+          "duration": "22.9s"
+        },
+        {
+          "project": "desktop",
+          "file": "enrollment-admin-ui.spec.ts",
+          "title": "AU02 US4.06 precio con respuesta perdida consulta y repite la misma identidad sin otra revisión",
+          "duration": "20.5s"
+        },
+        {
+          "project": "desktop",
+          "file": "enrollment-admin-ui.spec.ts",
+          "title": "AU03 US4.08 seguimiento perdido consulta y recupera una nota con actor/hora sin resolver economía",
+          "duration": "9.1s"
+        },
+        {
+          "project": "desktop",
+          "file": "enrollment-admin-ui.spec.ts",
+          "title": "AU04 US4.06 teclado conserva foco y no desborda la pantalla",
+          "duration": "6.9s"
+        },
+        {
+          "project": "mobile",
+          "file": "enrollment-admin-ui.spec.ts",
+          "title": "AU01 US4.06 conflicto permite comparar y adoptar revisión solo por decisión explícita",
+          "duration": "18.3s"
+        },
+        {
+          "project": "mobile",
+          "file": "enrollment-admin-ui.spec.ts",
+          "title": "AU02 US4.06 precio con respuesta perdida consulta y repite la misma identidad sin otra revisión",
+          "duration": "13.4s"
+        },
+        {
+          "project": "mobile",
+          "file": "enrollment-admin-ui.spec.ts",
+          "title": "AU03 US4.08 seguimiento perdido consulta y recupera una nota con actor/hora sin resolver economía",
+          "duration": "9.4s"
+        },
+        {
+          "project": "mobile",
+          "file": "enrollment-admin-ui.spec.ts",
+          "title": "AU04 US4.06 teclado conserva foco y no desborda la pantalla",
+          "duration": "4.8s"
+        }
+      ]
+    },
+    {
+      "name": "enrollment-navigation",
+      "expected": 6,
+      "log": "us4-enrollment-navigation.log",
+      "exit": "us4-domains-c.exit",
+      "command": "npx playwright test --config apps/web/playwright.enrollment.config.ts enrollment-navigation-maintenance.spec.ts --grep 'NM01|NM02|NM03' --timeout=180000",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "1e122edd5065c98d645c4f1d89f8bd22d3ad3a032ff452216813cb37fd72e764",
+      "cases": [
+        {
+          "project": "desktop",
+          "file": "enrollment-navigation-maintenance.spec.ts",
+          "title": "NM01 órdenes propias navegables, recarga e historial oculto conservan referencia y plazo",
+          "duration": "6.5s"
+        },
+        {
+          "project": "desktop",
+          "file": "enrollment-navigation-maintenance.spec.ts",
+          "title": "NM02 matrículas ocultas e históricas conservan detalle y enlazan orden original",
+          "duration": "6.4s"
+        },
+        {
+          "project": "desktop",
+          "file": "enrollment-navigation-maintenance.spec.ts",
+          "title": "NM03 referencias ajenas y desconocidas dan mismo404 y logout no conserva detalles",
+          "duration": "14.4s"
+        },
+        {
+          "project": "mobile",
+          "file": "enrollment-navigation-maintenance.spec.ts",
+          "title": "NM01 órdenes propias navegables, recarga e historial oculto conservan referencia y plazo",
+          "duration": "12.6s"
+        },
+        {
+          "project": "mobile",
+          "file": "enrollment-navigation-maintenance.spec.ts",
+          "title": "NM02 matrículas ocultas e históricas conservan detalle y enlazan orden original",
+          "duration": "16.4s"
+        },
+        {
+          "project": "mobile",
+          "file": "enrollment-navigation-maintenance.spec.ts",
+          "title": "NM03 referencias ajenas y desconocidas dan mismo404 y logout no conserva detalles",
+          "duration": "19.8s"
+        }
+      ]
+    }
+  ],
+  "quality": [
+    {
+      "name": "lint",
+      "result": "PASS",
+      "logSha256": "6d411a3dba10accd4f864d39a33242ee948adcef04ab09ff94d5b095d594d064"
+    },
+    {
+      "name": "types",
+      "result": "PASS",
+      "logSha256": "5e5441c692587d233ddcf0d6a97d7e55e888ff314b4c7cc6a0899f246bccba6f"
+    },
+    {
+      "name": "build",
+      "result": "PASS",
+      "logSha256": "9587b3247620c77bd4b2367d3fb7aa4142c34b3165af34891df092782216027a"
+    }
+  ],
+  "reviewedSources": [
+    {
+      "file": "apps/web/eslint.config.js",
+      "sha256": "bc34db9cef103385ff2aec5fc9367ad100845d43e3d8fe73c06a877a067e7bbe"
+    },
+    {
+      "file": "apps/web/package.json",
+      "sha256": "acd56ea0a08d9b3005434e397e624de9214f9f866d7c2c2938f595b130166add"
+    },
+    {
+      "file": "apps/web/playwright.academic-offering.config.ts",
+      "sha256": "86869d54e41678c8b5a30f62d75faf0cf4fc7bd0bdf0944c05989748c13b3ddb"
+    },
+    {
+      "file": "apps/web/playwright.accessibility.config.ts",
+      "sha256": "65f858cc9b176e97e412878e7c8831da32f56a2a112400ed8a8f993986f0997a"
+    },
+    {
+      "file": "apps/web/playwright.admin-users.config.ts",
+      "sha256": "b6c41b26a820197f7fa9b9c907504aa37177417755d90a569353958f6b0ef57b"
+    },
+    {
+      "file": "apps/web/playwright.classes.config.ts",
+      "sha256": "7381d0b89d15a59074c3d6081c56ee99bd2945d1a9751aa4f6d7cca1a24126e1"
+    },
+    {
+      "file": "apps/web/playwright.config.ts",
+      "sha256": "a768407b421b6f7a7752c401ed962dce84c227196293557cfd9fdd97aa7aefa7"
+    },
+    {
+      "file": "apps/web/playwright.enrollment.config.ts",
+      "sha256": "bf533669dafd90227da9f9e3d4dde220a5d1fea7530d12125a2d98b75f8ef848"
+    },
+    {
+      "file": "apps/web/playwright.first-admin.config.ts",
+      "sha256": "0a57fbcab06d3c3f8d4ecfe8f8e3c741c328a84caa39734cc0b833779c9784dd"
+    },
+    {
+      "file": "apps/web/playwright.identity.config.ts",
+      "sha256": "26e1916991038a98af5490205b6b961a663b313488ede79bf4cfd0fa3d97c9ea"
+    },
+    {
+      "file": "apps/web/playwright.login-timing.config.ts",
+      "sha256": "a4ab4b70d6b3edc134a6e1242e5468c8c729fc1f895cc948d9f887ffe583e05e"
+    },
+    {
+      "file": "apps/web/playwright.materials.config.ts",
+      "sha256": "01f9124fff0876894e76130803a340a307ab5f5241ff399ccf58bf6f593fc1b7"
+    },
+    {
+      "file": "apps/web/playwright.password-reset.config.ts",
+      "sha256": "8c7239526707eaa07c05a056d5ec1848385d2afd490f7fc5085ff99c3cb8d912"
+    },
+    {
+      "file": "apps/web/playwright.polish.config.ts",
+      "sha256": "655e1a69221b3f17a9fd0139e1ac34fb195df06b83b2dc5c666a6d38c5c98692"
+    },
+    {
+      "file": "apps/web/playwright.profile.config.ts",
+      "sha256": "d159ac271fbed8b7830807e01aedb89e47ad4ad074040a9ae2dbd8e2b2df407b"
+    },
+    {
+      "file": "apps/web/playwright.registration.config.ts",
+      "sha256": "c6a38a57c5ff9b72decfe72d39028532b1d2fee0ae97a817eb2ca4195ab4174b"
+    },
+    {
+      "file": "apps/web/playwright.security.config.ts",
+      "sha256": "892c99c26fc77995cecca67b7baeea2861f1d39290368d3dbb87802cdceb9dcb"
+    },
+    {
+      "file": "apps/web/src/app/App.tsx",
+      "sha256": "add6a00f13846a61c55ac864b8d79d310a9021154917241fdf47c3e038aba938"
+    },
+    {
+      "file": "apps/web/src/app/academic-catalog-api.test.ts",
+      "sha256": "61d64617b16e71d90a78a0b8c17bcf34a70182806548af3108cf6c23a1515d76"
+    },
+    {
+      "file": "apps/web/src/app/academic-offering-api.test.ts",
+      "sha256": "4c3c0f8d2f8526892916d86924c007596061ded77d0d49fbfb3b253f40cef5af"
+    },
+    {
+      "file": "apps/web/src/app/academic-offering-routes.test.tsx",
+      "sha256": "523e5c89fb7d4ab8d8ab53560d2378e5bbca38a34e2f1a87c2228024f2c6db33"
+    },
+    {
+      "file": "apps/web/src/app/academic-teaching-api.test.ts",
+      "sha256": "cbe097539d7fc5e04053178b2d63027fad6e311b72bc4429503b050c21368d86"
+    },
+    {
+      "file": "apps/web/src/app/admin-destinations.ts",
+      "sha256": "736ffa824646ac5e1d62eac83634c18e9fad144816e6befc9e7fc66769cb2cde"
+    },
+    {
+      "file": "apps/web/src/app/app-frame.tsx",
+      "sha256": "957cae5c2c9365d66f1b1633e9df4df71f48a0efaed5d3b3c8d1e1a542c1ee60"
+    },
+    {
+      "file": "apps/web/src/app/classes-chat-client.test.ts",
+      "sha256": "b336e0a8df403caf6a3c252e7f8204406e973aced51465e1ab8b3d490302c2fc"
+    },
+    {
+      "file": "apps/web/src/app/classes-client.test.ts",
+      "sha256": "cefadfb832ac64972403b7d8aa3702656d969f6282496a035a0c98d7d3ed4c19"
+    },
+    {
+      "file": "apps/web/src/app/classes-routes.test.tsx",
+      "sha256": "85cfa1b6b6e291610ddec2871667f7de7020bc129ab62b638b7d77c5a7ebb82b"
+    },
+    {
+      "file": "apps/web/src/app/classes-routes.tsx",
+      "sha256": "66310872faf2bae2de01a1baddc1ec01ab6ae6cb39fa972aff9791104cf74e83"
+    },
+    {
+      "file": "apps/web/src/app/dashboard-sources.test.ts",
+      "sha256": "da59d50c39d01d7d0e87a4e7ba8acf93dbbcf55b41dd130da946fdc43ce947c2"
+    },
+    {
+      "file": "apps/web/src/app/dashboard-sources.ts",
+      "sha256": "279525f0cabe083cd0b09b919277b0be504653ddad31f004b4e6b9606dcc0ccb"
+    },
+    {
+      "file": "apps/web/src/app/enrollment-admin-client.test.ts",
+      "sha256": "da2f0e4bbc5802534ffd8402d1d14d4957dab53dc0ad08965e163eb577576f04"
+    },
+    {
+      "file": "apps/web/src/app/enrollment-api.test.ts",
+      "sha256": "e47ee6022ef42a38648f04299c31417f7335676dc4973ae5886c4d77bd884846"
+    },
+    {
+      "file": "apps/web/src/app/enrollment-client.test.ts",
+      "sha256": "0da8d244f4f6aeb086a0f39521f46c7711f380ff1f0336b275f64cbd4572d01e"
+    },
+    {
+      "file": "apps/web/src/app/enrollment-routes.test.tsx",
+      "sha256": "261bb390f52b0bfa85a507ae2322800c532a7408e825914cb50b7d76a07c4409"
+    },
+    {
+      "file": "apps/web/src/app/enrollment-routes.tsx",
+      "sha256": "37bf777d3f5b28052dc9118433fe35ad452cdf04d53bbbc6e20ea97e695ffbed"
+    },
+    {
+      "file": "apps/web/src/app/http-moderation.test.ts",
+      "sha256": "aa3399c9deeb9b75398a8387d88c5e014f05478c7ab4bff78421f7c701bd55ef"
+    },
+    {
+      "file": "apps/web/src/app/http.test.ts",
+      "sha256": "b5fd54c3357a8bb4634789b2356c1b46bf3bb413b19acdeff74905cefbadda58"
+    },
+    {
+      "file": "apps/web/src/app/http.ts",
+      "sha256": "4c278ae80c4d5e9dedb730a2759931df61b640d97654e5e38b4da55d996f0b6f"
+    },
+    {
+      "file": "apps/web/src/app/materials-actions-client.test.ts",
+      "sha256": "88b79968bc866c96fc76733d9f5b9cb15c7ddae4a703c8c441934dcd6cdf958b"
+    },
+    {
+      "file": "apps/web/src/app/materials-client.test.ts",
+      "sha256": "a4eada038880e5d6665f6d33cc09efdebc3c10f74f8423d7be8d2df1dbe084f9"
+    },
+    {
+      "file": "apps/web/src/app/materials-download-security.test.ts",
+      "sha256": "facce0eef011dc6f7ee7a1bceef6a03c699ce4cc934f317db0ad9c9f85558dd0"
+    },
+    {
+      "file": "apps/web/src/app/materials-navigation.test.tsx",
+      "sha256": "5622caebfc9ef7fff1eddf17141ac18acd49968e5eeb538612e593748ee72e23"
+    },
+    {
+      "file": "apps/web/src/app/materials-routes.test.tsx",
+      "sha256": "e42ec93cf58b27f6ef720a2d7d25e620a7049d72ad6e2225715047b58ee69fc8"
+    },
+    {
+      "file": "apps/web/src/app/materials-routes.tsx",
+      "sha256": "b27d53bfffa23fe1f92a6def45f2c274d10585373433025daac5a623b15ce175"
+    },
+    {
+      "file": "apps/web/src/app/navigation.test.ts",
+      "sha256": "a7b0a97cc2410c8280b1db02bd2f2c55d2d90ac1d5206ae8b4fd2f4e22ff0e1c"
+    },
+    {
+      "file": "apps/web/src/app/navigation.ts",
+      "sha256": "ac18cc07c7ec820628c0ef3c3ee324a4c930c8d36927e6dfaa2f1f7a0f9ef193"
+    },
+    {
+      "file": "apps/web/src/app/protected-route.test.tsx",
+      "sha256": "f26b25aea3e39c721c736f9b3be195fbe88a2fb4774a76f4ba981fc51ce70150"
+    },
+    {
+      "file": "apps/web/src/app/protected-route.tsx",
+      "sha256": "828055f934b152ac2373783be33efc53edf739e626005e2f190ad41c78bf5aee"
+    },
+    {
+      "file": "apps/web/src/app/router.tsx",
+      "sha256": "857b9b6cb5c37bcdb3f4bb609f1597ef5b39464df91ea32656e434445dd46710"
+    },
+    {
+      "file": "apps/web/src/app/runtime.test.tsx",
+      "sha256": "253487529b878f43e3fa420df66886c30e4dc09f83cf0e346a5c0c0aa439241d"
+    },
+    {
+      "file": "apps/web/src/app/session.tsx",
+      "sha256": "111e05aff0cfc04cebc06796954b08da2aef7b8f2a3159694e79a96e4a4a8a5e"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/admin-course-page.tsx",
+      "sha256": "67459f4599a8535dd00629e3517bbe02e40ee5f3123af28fec20970dc46a3111"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/admin-courses-page.tsx",
+      "sha256": "6369d5ed866d00a74f907753f09587442aeadede6c97e47a9df970345b097080"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/admin-group-page.tsx",
+      "sha256": "da86399be8d4ee7863ccd553a18f936cecf8a1ec48022a72e82eb6de64194eb5"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/api.test.ts",
+      "sha256": "02ec2eb206ded69206b6176973725932e9cc06ae625863c3042c6a19de0287b9"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/api.ts",
+      "sha256": "4cdb8afa56e92ac0494f44a14b8c3b1dad3a4c569bf63daff8f518d0a6318e2a"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/catalog-page.tsx",
+      "sha256": "b49d988c56cf5b28afe7bbec0c44cf09e4676358bf0af1d75ee515a52f36ed38"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/course-form.tsx",
+      "sha256": "16b783855e1aecc89b5b0979ddcbbda22dcc744b3235b6c874ac4e193a10175a"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/course-page.tsx",
+      "sha256": "9de3242763259ba43de00d595450ca31f28d42bbee30b1834df3f0607d9118fc"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/group-form.tsx",
+      "sha256": "ab1176a4ee55c1e16b004df3ac25cb42e73cd115497175344d1105bfc7c150ba"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/group-page.tsx",
+      "sha256": "8e6c7ec3ed67804720c68120588c9dab6a45663fe13efc90797c22224a0c5daa"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/maintenance-action.tsx",
+      "sha256": "ffb1987fb4967588d6b1ac4aa55482211a510721e407e51e6096a3fd3dd1155d"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/offering-state.tsx",
+      "sha256": "d674de5f50c7ecee56a957b9c05c318e9d538f2f87a8417604a805d2a7d4f293"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/offering.css",
+      "sha256": "d8c6ef8d2034d0569699fa0f451b2de3db505ad063e6a193d32afe285af670c4"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/protected-maintenance.test.tsx",
+      "sha256": "b4d0dae74e0cb63ada68ebcae7dcdd802ed2f2dd9a4555cc62765a831a06f3ac"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/publication-action.tsx",
+      "sha256": "46c97318d5a991dff27875fd09c26501babfaeffd93484df727564e6994e1a15"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/schedule-editor.tsx",
+      "sha256": "18b9abb70386f2caf68a47e6d9688cbb7a866e5d81608f341f57860a634ccdd9"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/teaching-group-page.tsx",
+      "sha256": "5af1c89cf3104fb280e77adb6b37298e2f6f89971a1d7b619344afe16b3d2cdf"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/teaching-groups-page.tsx",
+      "sha256": "8e096b0ffdaa10eb47c3f0453d99b2cb4bf75db74619ec09d78863327ee8be16"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/validation.test.ts",
+      "sha256": "235ef425555dc9544d330f00fe6ce858433c238a7713088c0a9c25e7fe5fc21f"
+    },
+    {
+      "file": "apps/web/src/features/academic-offering/validation.ts",
+      "sha256": "e300c0ec117395fb991a91314b1e185a34deda43e697bb2aa166cdf58140ba8c"
+    },
+    {
+      "file": "apps/web/src/features/admin-users/account-detail-page.tsx",
+      "sha256": "bb523efebc029390ce94d1273995db6529ebb4b8af3e39444b9e32e64cd44c9c"
+    },
+    {
+      "file": "apps/web/src/features/admin-users/accounts-page.tsx",
+      "sha256": "853eb10f7df508cb353e27aa8d58ab9386ec62b2d25b11b90904c6ea8d52249f"
+    },
+    {
+      "file": "apps/web/src/features/admin-users/admin-ui.tsx",
+      "sha256": "e22299bd3dfc7b764094c312db7995dc60e1dbd31fafd47f45150052b5cd1577"
+    },
+    {
+      "file": "apps/web/src/features/admin-users/admin-users.css",
+      "sha256": "50b7cde7cf4801fbeca56f4ed2b086ed0d5e39d17049918388ca574efea13ac8"
+    },
+    {
+      "file": "apps/web/src/features/admin-users/api.test.ts",
+      "sha256": "1ef8c2c060e4987afcd4b30e122c69487fc43ef5150217a636febc889f6dc55b"
+    },
+    {
+      "file": "apps/web/src/features/admin-users/api.ts",
+      "sha256": "60c05cb489458084634e27efbd5eb200a919eb74b7e34f875aa535a22b44f2a2"
+    },
+    {
+      "file": "apps/web/src/features/admin-users/create-account-form.tsx",
+      "sha256": "6a12a70c292252fd0b01708f5a84a378eceb4410cbd4443b875ec1091bced8bd"
+    },
+    {
+      "file": "apps/web/src/features/auth/action-link.test.ts",
+      "sha256": "f3291a182fe1daaea341ed58c97732f98168e4adbc2b1e2df477a429198a44bd"
+    },
+    {
+      "file": "apps/web/src/features/auth/action-link.ts",
+      "sha256": "d0d733748bc716a31b60459bd40faf2a00f00ceb7271aaf50af5702b9bdc5f38"
+    },
+    {
+      "file": "apps/web/src/features/auth/forgot-password-page.tsx",
+      "sha256": "1e07cbd9e7ae9fb81116b2382c15f089c83a56d5fbe004af855d8290e2a35958"
+    },
+    {
+      "file": "apps/web/src/features/auth/initial-password-page.tsx",
+      "sha256": "bbaf3330c657316cb70cdffb9c99442468f1f2036c50d874dfb5b23c243477ce"
+    },
+    {
+      "file": "apps/web/src/features/auth/login-page.tsx",
+      "sha256": "0c1e70f5f62dbea61aca49a73267951e8c38afa25a1af5504e7ae8ba7ec23c23"
+    },
+    {
+      "file": "apps/web/src/features/auth/register-page.tsx",
+      "sha256": "e5d84a5c618b39929276a75374b2c0d563a005007ffa999fd552abd98022ffb4"
+    },
+    {
+      "file": "apps/web/src/features/auth/reset-password-page.tsx",
+      "sha256": "c6b7fd8a6ec67c2616f3d3e149c7d97aa1a24efc5af7695026b6cfbd1670ff91"
+    },
+    {
+      "file": "apps/web/src/features/auth/use-mail-wait.ts",
+      "sha256": "5a041baff5dff6e446e3182a14baee617366c03154439c1a42c031d4b806b840"
+    },
+    {
+      "file": "apps/web/src/features/auth/verify-email-page.tsx",
+      "sha256": "ff50de3528f049861977aa2051e1a30034c97641053f11d8ba7ee93859e40e9b"
+    },
+    {
+      "file": "apps/web/src/features/classes/api.ts",
+      "sha256": "79d12f9307d5b84f76c04d1d402251c53dd7c9dcfef460188b90ae8d4029f2b6"
+    },
+    {
+      "file": "apps/web/src/features/classes/chat-api.test.ts",
+      "sha256": "df3baaa6e03cbbcacbbb46132ea1effc8d0d778596138c6348052c3094ef2732"
+    },
+    {
+      "file": "apps/web/src/features/classes/chat-api.ts",
+      "sha256": "335488f52e06abd6b69906b30de96325e5c31e297d813282429cb8afa9574372"
+    },
+    {
+      "file": "apps/web/src/features/classes/chat-connection.test.ts",
+      "sha256": "50dd5de40ea598b490c1ab8fe1440e6270c1e956c411b328d0e67c5cc59eef03"
+    },
+    {
+      "file": "apps/web/src/features/classes/chat-connection.ts",
+      "sha256": "722ff53e9caea836a92c9dad395278708c434e8fcbfa3248a05c08c8ec6fcd00"
+    },
+    {
+      "file": "apps/web/src/features/classes/chat-state.test.ts",
+      "sha256": "6c898140b8967b039692656011d213f34917871aed78ebef9203a20e63311c0a"
+    },
+    {
+      "file": "apps/web/src/features/classes/chat-state.ts",
+      "sha256": "1df58277a404af6515ec0405b07b26e771a6943ea40dc642cf1c2a5711021e0b"
+    },
+    {
+      "file": "apps/web/src/features/classes/chat.css",
+      "sha256": "a5af061ba226f3af35012ccbba8d4a3381be9fe0b39f8945d92e8dc5e520326d"
+    },
+    {
+      "file": "apps/web/src/features/classes/chat.test-data.ts",
+      "sha256": "93ff26cf5b17f533cea6a303dc1f24ec5b462efbf05fa94b46a22b73fe238687"
+    },
+    {
+      "file": "apps/web/src/features/classes/chat.test.tsx",
+      "sha256": "ada9e8f36dc63eb39d1e11c20fae0e6765987e52a10eba43835b1093e0ecace6"
+    },
+    {
+      "file": "apps/web/src/features/classes/chat.tsx",
+      "sha256": "410280b1739fc371c481590bc879f11c0ee2fc4190bb2f372d566beaeb0f3ebe"
+    },
+    {
+      "file": "apps/web/src/features/classes/classroom.test.tsx",
+      "sha256": "747482effc5bf804b014d08834dceec84835627800e913d7432c0c13bb43a6f9"
+    },
+    {
+      "file": "apps/web/src/features/classes/classroom.tsx",
+      "sha256": "65cc1a5d45cd60ad5351c5b9083513d3297f286a0c9a7882cd581595fd15c4e1"
+    },
+    {
+      "file": "apps/web/src/features/classes/management-page.test.tsx",
+      "sha256": "3faa77c661785e1181696d88e3ee00c0254b0daec7df2870d4aecfdf5eb78bc1"
+    },
+    {
+      "file": "apps/web/src/features/classes/management-page.tsx",
+      "sha256": "cdd1c6cb7952d482c1d6b08b811a79fb952684aad49762d57a99985c389dea5b"
+    },
+    {
+      "file": "apps/web/src/features/classes/management.css",
+      "sha256": "19f5be333d08a465407272e2437dac0ef563ce32ea173e2b19c4c6ced63b1b44"
+    },
+    {
+      "file": "apps/web/src/features/classes/moderation-api.test.ts",
+      "sha256": "b7737914953770218e8a2287ed7299ffa2916d60de843bf382899277042dc30e"
+    },
+    {
+      "file": "apps/web/src/features/classes/moderation.test.tsx",
+      "sha256": "81d93366c48f43b22ce7ca2884950c568796c8e1032959f2f7f9f78fa24cd8cc"
+    },
+    {
+      "file": "apps/web/src/features/classes/moderation.tsx",
+      "sha256": "c9d9335b095515b109bf9ba54bdda8b6ad7f373fdc6224d39381d324be5930c2"
+    },
+    {
+      "file": "apps/web/src/features/classes/student-page.tsx",
+      "sha256": "f5c60c22cb3d1dc78b7b36a81fb9238dff446f8b862bddc515706cc7d11161a3"
+    },
+    {
+      "file": "apps/web/src/features/classes/video-api.test.ts",
+      "sha256": "07c58733ee4bb8661e70cfda8a803ff110ee0dc97f613cce1aa252a9c3913d82"
+    },
+    {
+      "file": "apps/web/src/features/classes/video-management.test.ts",
+      "sha256": "4e944b278cc33575ef90a9bd4fc20c582039227ad384c68a96fd17ad726c2770"
+    },
+    {
+      "file": "apps/web/src/features/classes/video-management.tsx",
+      "sha256": "9c9c3ac0f28a861863acda82d84be58cd3b5abaf9debf8a11cf1f090d057f790"
+    },
+    {
+      "file": "apps/web/src/features/classes/video-player.test.tsx",
+      "sha256": "c0f1553f9b68a9f9c76da22f947f7743a6a030b299204fcd438b1a6f85726ea5"
+    },
+    {
+      "file": "apps/web/src/features/classes/video-player.tsx",
+      "sha256": "3916f01a10779e1e28aecb41dd1ca0657f0995a1c1208a44906a3b5966cf0f3f"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/admin-panel.test.tsx",
+      "sha256": "6e348adf558d04880e90a40eb09c727f0c180413d511bf136c53a8ec5c8b9719"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/admin-panel.tsx",
+      "sha256": "aa8a9f2c8afb0356eba2753d9e75cc58d98314817442fc7f49ada8b348f97a59"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/dashboard-state.test.ts",
+      "sha256": "b7f703d29a2f765e7ed7d08622842d91ff06e8d7391904fdd64793d954d534cb"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/dashboard-state.ts",
+      "sha256": "0469f842cbc4e420d1b5466a5a2d011dd52c90c3f925eae9d1b1fa203f503b2f"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/dashboard.css",
+      "sha256": "fa2c22aa0576527e1a8d658007ee6112c102669c45aec63f150862f7daf1ea42"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/dashboard.tsx",
+      "sha256": "c4f42912a8ea3e1b3c98c0a49a1b2db63cae53ada21efd9d31c41fa9a2682f60"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/student-panel.test.tsx",
+      "sha256": "2114db8863b258dc8aa1ced59b17f908172163f42a6a70651f57ce6baf2b638d"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/student-panel.tsx",
+      "sha256": "e3af84bc26f56120a79f7a2d4475d6bc369b648f3b06147002dcb03f45e86364"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/teacher-panel.test.tsx",
+      "sha256": "5e60138ba1ed2c056901edbda1dc624d2fe5d50aa8c11ced41b89eea4458f285"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/teacher-panel.tsx",
+      "sha256": "90e5978cbd021bb1970d38e04f747bf98440ea511c8daf2d30f6d68b1f49a653"
+    },
+    {
+      "file": "apps/web/src/features/dashboard/types.ts",
+      "sha256": "271b102cebf7ec5856cf9c5dddd5a947ede1eb09ce591fe962259c34a327c64c"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/admin-controllers.test.tsx",
+      "sha256": "e90f386e8717537dfde7f40ac93b0c0b29e591d1a282902830b75f7ea78d90c9"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/admin-test-contract.ts",
+      "sha256": "c9e10d8d2f5bd5c89663d0b925ec2eaa6332b406a7163957bc8d78a2d2707f5b"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/admin-view.tsx",
+      "sha256": "6b1fa4894a19c81a380c09b38da3a4b777fcc6253f67ef59a4ef265fe63208c7"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/api.test.tsx",
+      "sha256": "3821b1e5990474f5d8eb9789359503ae44f181bc24f3fcd8331eab409c311259"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/api.ts",
+      "sha256": "e58f67afc1cca96e594b75ebc95c8289ac5b1aeb29773ddcb61881a18b00fcd0"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/commitments-page.tsx",
+      "sha256": "0bb57ba4585ca76c46417815e4ec12da1ae5e1ebf24fb2c1cb446e7bec3f970c"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/controllers.test.tsx",
+      "sha256": "fb5d384bc0731fdccf6775101cb233452da9f8ac673c7bfd34dc9150a505e501"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/enrollment.css",
+      "sha256": "95a9f209668df660a5e2341b3aae9b4d9987c56c1d5475668891c42555c8968f"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/enrollments-page.test.tsx",
+      "sha256": "5815add62d944cef1093a9b761c64d4ae9b156cf2929406d2ef0d09bbaaa26cf"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/enrollments-page.tsx",
+      "sha256": "78a4ebf5bb893360e40a5e49ddc3d62ee09718bab20cbcfd73b43983ccecad00"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/expiration-ux.test.tsx",
+      "sha256": "bd501acaa515c97f96211b0a80ab8105804e0a01758c3b8912109e795fb03e07"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/incidents-page.test.tsx",
+      "sha256": "22d38f18637eb47b6ab951244e835ab8ea049e3c1f7452f99908916a7ec5cf8e"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/incidents-page.tsx",
+      "sha256": "78c95918cbfeb231a3bee7d9a6d739b850e96db8b735f7b9538457b32b2ec8ee"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/order-page.test.tsx",
+      "sha256": "19d4fe51f362c845b597a5c04c83702fc9a67fe4d2e8d416cbabb10804330b18"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/order-page.tsx",
+      "sha256": "69470ad12ad1e136bd01a9c29ad3c28e9c9eb46af12e07896846574eb174bb81"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/own-navigation.test.tsx",
+      "sha256": "d453fe1b5407565a361bb938034962febe26995e63c383850f59c2c559dc85a6"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/payment-test-contract.ts",
+      "sha256": "540e33798d3d02aeec80bb988fab967c9ad90dd925bdc9d46089f0c928bb4a90"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/payment.test.tsx",
+      "sha256": "e61a5e2e5b774574d479dc805cc7c06ded59bc7dd660f21cb965804d5111e479"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/prices-page.test.tsx",
+      "sha256": "87610574d1fc89d128325649a8754b4a03fa52c73274bb5c3bcc91e958f69a1a"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/prices-page.tsx",
+      "sha256": "848a87b49070a8769f1976dcedb79e1e5b3219eba7af2e866cd0ce4f47cb2b5a"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/reservation-page.test.tsx",
+      "sha256": "0c5e80a08a03a3140e115ddc9a38e2422056c49a579dd834aa8046f01bb641ba"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/reservation-page.tsx",
+      "sha256": "c9abe5cb2bc9c89f329b537b65d84007c3625907f60cd225f472455b345dd76a"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/student-payments.test.tsx",
+      "sha256": "2dacbdf4e57c2695076e5cde8fe1bbe0f2a19b3e0c5bc5b941ec7dbf0b686eca"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/test-contract.ts",
+      "sha256": "ef9a213381e2eb9438d00912c401bef2e9295d7233a0d488ef790450fd6eadeb"
+    },
+    {
+      "file": "apps/web/src/features/enrollment/view.tsx",
+      "sha256": "0710d34497998273b6dae131d51b325f4523bd6a27b15e6abbd19c84e9bd20d5"
+    },
+    {
+      "file": "apps/web/src/features/materials/api.ts",
+      "sha256": "b72802ac2302ee6c90ed4e6bb53908ea1bc3e7479708a381552f2b31fa778032"
+    },
+    {
+      "file": "apps/web/src/features/materials/management-flow.test.tsx",
+      "sha256": "b56a1af9b3c195ef65953922a51d1c928e4e715d765df63f561ab45d9d2d3df3"
+    },
+    {
+      "file": "apps/web/src/features/materials/management-page.test.tsx",
+      "sha256": "b651af5fbe0ea941e5068df4259c6918858eea7af5caf0c6f337f2cb70775196"
+    },
+    {
+      "file": "apps/web/src/features/materials/management-page.tsx",
+      "sha256": "00264cb05e40696ad956df616668273ce9ac00b0487a772c88df4d3bab7586fc"
+    },
+    {
+      "file": "apps/web/src/features/materials/management-screen.tsx",
+      "sha256": "5e85c94539e41627ef6b21d26c403cdb631cdf72cdda589881952eb4ccba7367"
+    },
+    {
+      "file": "apps/web/src/features/materials/material-actions.test.tsx",
+      "sha256": "b6887c69020f7e403fc33e4d42ef05c163e83a9486338e91b3f8af24b2ccfe1b"
+    },
+    {
+      "file": "apps/web/src/features/materials/material-actions.tsx",
+      "sha256": "16a465f8991e90acf6dbc471da997767b4c3c8b9caf3d16e431a61a0345757ad"
+    },
+    {
+      "file": "apps/web/src/features/materials/materials.css",
+      "sha256": "4d89689112ea328728e70c4482b792ebae754732ce46d8a4d5af6c216f22876c"
+    },
+    {
+      "file": "apps/web/src/features/materials/student-flow.test.tsx",
+      "sha256": "52fe9033a2ae423bbed884a2d7009d2fca6c6e696bbc92e3e4e47019278390c7"
+    },
+    {
+      "file": "apps/web/src/features/materials/student-page.test.tsx",
+      "sha256": "309c062fc84ac1fa584c375c6387d2f5167cf3d9dc4c48375a4f00cac4ee89d2"
+    },
+    {
+      "file": "apps/web/src/features/materials/student-page.tsx",
+      "sha256": "9cdf40400694d48f22db73fa4bef56faa8700021ea1f9aa9615e163a763f2386"
+    },
+    {
+      "file": "apps/web/src/features/profile/home-page.tsx",
+      "sha256": "d2045b9cf28dbc3b049f01f468dd000268c2a28a9974297772dca907dcae3a61"
+    },
+    {
+      "file": "apps/web/src/features/profile/profile-page.tsx",
+      "sha256": "b40233626411471b75b2bff0eb550078e0570ee55e089f68cc6abc364a2b1e9a"
+    },
+    {
+      "file": "apps/web/src/main.tsx",
+      "sha256": "1e88b8cde55d90c9356ed0f8f35b370656b114081d861bea771abe7c24a2d250"
+    },
+    {
+      "file": "apps/web/src/shared/api-client.ts",
+      "sha256": "26035e96ed23bd9b6f5489bad3c82edaf00c19593eabf05c755acb5f05f65a1e"
+    },
+    {
+      "file": "apps/web/src/shared/ui/app-layout.test.tsx",
+      "sha256": "ff53e33b2301713a966ea510c4be3b0b9a4d519219676604601e9bd642f95592"
+    },
+    {
+      "file": "apps/web/src/shared/ui/app-layout.tsx",
+      "sha256": "a9bcd8f9a5100b4fa06faa440e7b9d7d361cab9094a199fcf09d442e078d559f"
+    },
+    {
+      "file": "apps/web/src/shared/ui/feedback.tsx",
+      "sha256": "e38a8e080243f1e231cb69c603e6e8fef6f9606190c03f2c2be4c5573050beb5"
+    },
+    {
+      "file": "apps/web/src/shared/ui/form-field.tsx",
+      "sha256": "d4f319d7f18f2e0882e68924e397cd75b12b2865d5890e380fdc62f116398048"
+    },
+    {
+      "file": "apps/web/src/shared/ui/icons.tsx",
+      "sha256": "f4b91da3d0a2862fc3b5c006bfd885e7e25e1769632b9a3650716702cbe623fe"
+    },
+    {
+      "file": "apps/web/src/shared/ui/layout.css",
+      "sha256": "fe401a8276e7c905f36e4ab152cd090692f43146657e77ae3294a5049ac42178"
+    },
+    {
+      "file": "apps/web/src/shared/ui/page.tsx",
+      "sha256": "2de391644d013be9040aba7ecd914cc1df7d587398b0cc0c432bb38c32dc9551"
+    },
+    {
+      "file": "apps/web/src/shared/ui/public-layout.tsx",
+      "sha256": "a1495bd0ddac094c3cf19dc2068027fc02d3902eb4f939fc983249e84c8846be"
+    },
+    {
+      "file": "apps/web/src/shared/ui/tokens.css",
+      "sha256": "24f8b1f1620a856e5e0ca93bff18821305df7ade68f1551e9b35d9435e19ec44"
+    },
+    {
+      "file": "apps/web/src/shared/user-view.test.ts",
+      "sha256": "673c97deba9e7b07cc0d82aba4fe9b52adafb394cbef01209819681dd5bda20d"
+    },
+    {
+      "file": "apps/web/src/shared/user-view.ts",
+      "sha256": "357a8a8dff7bb407805450a5ad242e1ff53c8ea8882674dd71b08bfa3b727349"
+    },
+    {
+      "file": "apps/web/tests/e2e/academic-offering-catalog.spec.ts",
+      "sha256": "35e5e5d6ef0c2daba58a1fb2dcff1a3e84d1c09f259ac04bb0156ce90ea98147"
+    },
+    {
+      "file": "apps/web/tests/e2e/academic-offering-harness.spec.ts",
+      "sha256": "bccaedba7e0a6655a9a0c56228fadfe1b085221dd5ca0584fcaf1f7f746aec10"
+    },
+    {
+      "file": "apps/web/tests/e2e/academic-offering-maintenance-conflicts.spec.ts",
+      "sha256": "9e696e62e4543574e8be1835f26f53c7c6b2e737bfac0f38d3c27372258d57db"
+    },
+    {
+      "file": "apps/web/tests/e2e/academic-offering-maintenance.spec.ts",
+      "sha256": "605a10703ed99b043920f9eb4fe6542b896020fa18498f41a849854e8e100c91"
+    },
+    {
+      "file": "apps/web/tests/e2e/academic-offering-preparation.spec.ts",
+      "sha256": "0fef6272fd404325febb2a78d2426d5e7e734377cfcc2d120cd2a5e88814d8e7"
+    },
+    {
+      "file": "apps/web/tests/e2e/academic-offering-publication-ui.spec.ts",
+      "sha256": "38decdce27487de96d44f606682ce4cd2d944c039e4c78627fc84fd8d5957f9c"
+    },
+    {
+      "file": "apps/web/tests/e2e/academic-offering-teacher-review.spec.ts",
+      "sha256": "8196d7184e76e84cfdc0e4fa816d2a1bfee07348cbeca1404214ece0f8bf023a"
+    },
+    {
+      "file": "apps/web/tests/e2e/academic-offering-teaching.spec.ts",
+      "sha256": "734279350102e9d409766c63ae6264e2e6d65e168775c3198582f2e1ac6b7ffb"
+    },
+    {
+      "file": "apps/web/tests/e2e/academic-offering-ui.spec.ts",
+      "sha256": "182aa0e8bd822b170e4545af03d863fbd3ef1c1ceaf8a3d3483511dc55812de7"
+    },
+    {
+      "file": "apps/web/tests/e2e/accessibility.spec.ts",
+      "sha256": "0cabe814e32ef8238fff9fc9a9398a0011f31bd379970812a7eae15e7f782e5e"
+    },
+    {
+      "file": "apps/web/tests/e2e/admin-users-ui.spec.ts",
+      "sha256": "5183cd29f1120a2a88483142b2fd07cb2c83b6706e28b025637a8706e0923e8c"
+    },
+    {
+      "file": "apps/web/tests/e2e/admin-users.spec.ts",
+      "sha256": "6c062b3ccaf1bf55611db2d7526c1a99cef328b067cfe46cba60fd25d5d94b1d"
+    },
+    {
+      "file": "apps/web/tests/e2e/classes-chat-ui.spec.ts",
+      "sha256": "1f56930fc4939bd27b4bca0b4d92a7433616f1afaa4d0419d650fa389c403e31"
+    },
+    {
+      "file": "apps/web/tests/e2e/classes-chat.spec.ts",
+      "sha256": "32ee21e4087965c54450c6cc66c34d52af1bb23c4567c5463a18737f6324966b"
+    },
+    {
+      "file": "apps/web/tests/e2e/classes-management.spec.ts",
+      "sha256": "9e6fe858741d5752ef0c4e97e8cf50782299c8b2a0d00afad44f275dfbb9aa83"
+    },
+    {
+      "file": "apps/web/tests/e2e/classes-moderation-controls.spec.ts",
+      "sha256": "de425ecb8d97a53d50f97a26f3a3ce08c37957223f2a6479630676e1d4119871"
+    },
+    {
+      "file": "apps/web/tests/e2e/classes-moderation.spec.ts",
+      "sha256": "16a0fb1b4b7dce908b23e350ed6b0c5eb7fef6be7fa9475969c3f390f927c278"
+    },
+    {
+      "file": "apps/web/tests/e2e/classes-student.spec.ts",
+      "sha256": "c631db83f279499b48314b5fa657013530327446e08d8ca6a5b17782a1f58249"
+    },
+    {
+      "file": "apps/web/tests/e2e/classes-transport.spec.ts",
+      "sha256": "81eab8809fbbea16e7cadfab2778a79bacec8db037bd3a3c3268bf834b9cb573"
+    },
+    {
+      "file": "apps/web/tests/e2e/classes-video.spec.ts",
+      "sha256": "03a78e1daa0dea49f74ec37eb3633a9f6573855ab62ff1c3ae57721993043c09"
+    },
+    {
+      "file": "apps/web/tests/e2e/csrf.spec.ts",
+      "sha256": "c820e2a456c8ba0199f09aeb244f79855e2b9eb7f5bbcfa717f3163ab6219dd1"
+    },
+    {
+      "file": "apps/web/tests/e2e/denied-access.spec.ts",
+      "sha256": "42d1a5f911d0dbee8d4b26444a4f5c4aaf6feb90f2f736fda2604c0b1a3d5ec6"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment-admin-api.spec.ts",
+      "sha256": "f0d768472d53897ccbd994cb9453c24c9c5017bfd9439536e577e25e10c6c76d"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment-admin-ui.spec.ts",
+      "sha256": "33f28426efac3f63993dac6c6b41e50fa5d7a2fdc24bd28201d3a1fe5bd7269c"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment-expiration.spec.ts",
+      "sha256": "469a29ee77d4d85acdb9a1e0df0e2539bbc99a2db9704c098aaa6bc27c867be8"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment-harness.spec.ts",
+      "sha256": "48c86d7925cb003a1c88533d13912ced9b759d241779418bc11ac97470bc571b"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment-navigation-maintenance.spec.ts",
+      "sha256": "3bc0a4ff722fd1a5d1b2831d10c72852f0c231574521b3efac64ec345e5818b0"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment-payments.spec.ts",
+      "sha256": "24567780af8a658e918462276f21997986e1750e74da4dd2fd0b39fbb2152708"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment-reservation.spec.ts",
+      "sha256": "31d3b1f6e05ad7f2c1d092a97fab1237f82f4fabc20328e5b092d1c2f71542ba"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment-us1.spec.ts",
+      "sha256": "184b691fb08754ea832d02a008714f971e5360398e7fa255f6ad630f8bd9914e"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment-us4-checkpoint.spec.ts",
+      "sha256": "8eef1a8e5152566643e62d7aa9b60e6d556419954db89fd23dd2c96f284952ae"
+    },
+    {
+      "file": "apps/web/tests/e2e/enrollment.spec.ts",
+      "sha256": "8e15e0c4c17ce155a0951461b130e0ed988206d312e6de94764fe55f0cd81ecd"
+    },
+    {
+      "file": "apps/web/tests/e2e/first-admin-bootstrap.spec.ts",
+      "sha256": "45773e4d5f43318ae9e51c09fb904144289a32e09a729de11d38f394d05bd316"
+    },
+    {
+      "file": "apps/web/tests/e2e/first-admin.spec.ts",
+      "sha256": "de97cf182a4233cadac41ca4e3ae641fda4e9487ff4268ac6e062cba16335264"
+    },
+    {
+      "file": "apps/web/tests/e2e/foundations.spec.ts",
+      "sha256": "811a5df01091a7f301c1b3f83b03690ff508732b40823b9682fd15778d67b264"
+    },
+    {
+      "file": "apps/web/tests/e2e/harness.spec.ts",
+      "sha256": "1dfb0d02792709282ff764c7ab01fc4a095909219ab94355c84e100f03ede4de"
+    },
+    {
+      "file": "apps/web/tests/e2e/initial-password-ui.spec.ts",
+      "sha256": "005daa95fb16ccc4f1792c27ad8050e4ea4387fe0adf275b2d8c067b6a54c0c0"
+    },
+    {
+      "file": "apps/web/tests/e2e/login-timing.spec.ts",
+      "sha256": "3e91d13a7048ee32013d7476969d030ec529f25cb444f59af84d861a62cfd99e"
+    },
+    {
+      "file": "apps/web/tests/e2e/login.spec.ts",
+      "sha256": "76473786df9a8121686a868f2fca9507277161033823a8b06b2ba55ac72e5596"
+    },
+    {
+      "file": "apps/web/tests/e2e/materials-actions.spec.ts",
+      "sha256": "b64e0c8e517323dae9312f24f13f39f1e86b34811ff0290810f2661df8703b06"
+    },
+    {
+      "file": "apps/web/tests/e2e/materials-management.spec.ts",
+      "sha256": "713d7706b5e62e9a41bccd212d4b45ec6000e6ffdb31bfab62846c209feae8f9"
+    },
+    {
+      "file": "apps/web/tests/e2e/materials-student.spec.ts",
+      "sha256": "26309bca935880ef6c821a7ede5e72e4748d417a4b94ef79b5626a1fedd5a28b"
+    },
+    {
+      "file": "apps/web/tests/e2e/password-reset-bootstrap.spec.ts",
+      "sha256": "76ca623ba71d347cba536fcdc0026f3aa40f1df947df523db66ef66781a9bdf7"
+    },
+    {
+      "file": "apps/web/tests/e2e/password-reset-ui.spec.ts",
+      "sha256": "4308a943369ea830548919a83b043393c3f8fbae997cda66be3a6ff397e3a9f1"
+    },
+    {
+      "file": "apps/web/tests/e2e/password-reset.spec.ts",
+      "sha256": "21c6df8d07b8ff4f03cb6bc69a2321d43440678ecc8ff560993d310097af6aec"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-accessibility-reservation.spec.ts",
+      "sha256": "344a2d5263e6c8b21aec2efa1571a8a34c60dc7c39fece01ac6308020a465da6"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-accessibility.spec.ts",
+      "sha256": "35fe31b05ed70d202c100dcbe555557fda5cb847399733fd24860474dac8442c"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-contrast-layout.spec.ts",
+      "sha256": "aab18f76c432bc7fc616a96b52f43ac69663699fef25069fd9dd5f3b38fd0862"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-contrast-reservation.spec.ts",
+      "sha256": "0124ef205e34c0494adc19741910d85296f5ef0ee24295ad9ceb870e0abfcdec"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-contrast-states.spec.ts",
+      "sha256": "6a32be79f3e0149cc75eed2a8ec0a0b2d01bb6ff20f64d33db62cd787c42f719"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-contrast.spec.ts",
+      "sha256": "b989470a415ac9e252437f4e593c5357d303040270997123e1f2fb91085ae54a"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-enrollment.spec.ts",
+      "sha256": "653249da3f7caa39b789647431f85865386f5780b95e660063aa3e34860592b0"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-harness.spec.ts",
+      "sha256": "f859ad314b41087d5e8c90ac0102e4bd356c019fe17977d5f4b676cf1efc9387"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-navigation.spec.ts",
+      "sha256": "8f8b5f5bdb32d5bec5fba96daf59f8dee5924e1f84be4e78e7f0c64ec21ad042"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-panels.spec.ts",
+      "sha256": "dcea29e1dfca4821e06d0ecb1bc55d096fb4d90b891e8a8949137268e6e75e55"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-race-commands.spec.ts",
+      "sha256": "264555e2486d3b1262ff2fba1e30a7d45415a9e7aff6d3b8306723e9d38ab3d1"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-recovery.spec.ts",
+      "sha256": "91e1fbd63d4c04788ed4d6d4128b1f84f60393da0369185db0317cfb8f511930"
+    },
+    {
+      "file": "apps/web/tests/e2e/polish-session.spec.ts",
+      "sha256": "c02734721a8ac0e7a2dab917520fa954d7b8648b801adb11528155054cd7f4a6"
+    },
+    {
+      "file": "apps/web/tests/e2e/profile.spec.ts",
+      "sha256": "e64f3da6f76664eca31a2618dfcb67fa7d7731fbbf56356da46670f5dd674e07"
+    },
+    {
+      "file": "apps/web/tests/e2e/registration.spec.ts",
+      "sha256": "0429a5efe0c74f10e74c6e458748eba5e2747e8173a7a9534cd95f9749d973dd"
+    },
+    {
+      "file": "apps/web/tests/support/academic-offering-fixture.ts",
+      "sha256": "f94eee48c2d3ac1298c89bc72895251b962243e4f643c698d9767f48b7184798"
+    },
+    {
+      "file": "apps/web/tests/support/academic-us4-browser.ts",
+      "sha256": "7167743ce0b5608dd3c8c5f15212f265890a2b13b16cbbbc319df7c9a66610cc"
+    },
+    {
+      "file": "apps/web/tests/support/accessibility.ts",
+      "sha256": "93e33702018ba0c85f3a349d44f08385f29b3298aecd99f2a4ccf59a165e7e84"
+    },
+    {
+      "file": "apps/web/tests/support/classes-fixture.ts",
+      "sha256": "1f7897049f58ade5ebde543ab6102222873baac223600df4d10b8dea900a0d7d"
+    },
+    {
+      "file": "apps/web/tests/support/classes-vite.ts",
+      "sha256": "e4ef435d554a1d5fd96bf3a68c233ee7e79225344b170239f23065e0ba977af5"
+    },
+    {
+      "file": "apps/web/tests/support/enrollment-admin-fixture.ts",
+      "sha256": "5815f65453603534d2dbddf98a57b8d68ea0b945cf64aec8d9fc2781fa3f5690"
+    },
+    {
+      "file": "apps/web/tests/support/enrollment-clock.ts",
+      "sha256": "b91791c022bd1ce2ff98b5cad26f49ad7a6b3a13e44efdb4664cf363f808ddfe"
+    },
+    {
+      "file": "apps/web/tests/support/enrollment-expiration-fixture.ts",
+      "sha256": "6ee10ec68116602194d564473bb03161532e8b3c224edac5109b002468e29015"
+    },
+    {
+      "file": "apps/web/tests/support/enrollment-fixture.ts",
+      "sha256": "5fc1ce6622956f964a5bd11d6d65da3963b0e1d0ae10536d7477e4f3a36f98fe"
+    },
+    {
+      "file": "apps/web/tests/support/enrollment-payment-fixture.ts",
+      "sha256": "bd44c52d21a87b1a98de76b394811b80fbfae82474d38d2bf23de9a3fbb4ce4d"
+    },
+    {
+      "file": "apps/web/tests/support/enrollment-reservation-fixture.ts",
+      "sha256": "e1dd603bdd63e118ee4f612b5d44c66b29abd088357f2d2df9b2d16f0d0ba828"
+    },
+    {
+      "file": "apps/web/tests/support/login-timing-fixture.ts",
+      "sha256": "1b36f82e509cd54c3278f07545cf1f4d846d3aed6df1137e510a1f6c0ad4aea2"
+    },
+    {
+      "file": "apps/web/tests/support/materials-fixture.ts",
+      "sha256": "272f242a46572442018b9892cb2fb574f53e42bd33f147ca2802e6b11ec663c4"
+    },
+    {
+      "file": "apps/web/tests/support/polish-accessibility.ts",
+      "sha256": "483b2f544b5c771d1a78b7ef43c86631a90a105883a5831f5d1dab15fbee062d"
+    },
+    {
+      "file": "apps/web/tests/support/polish-contrast.ts",
+      "sha256": "7389a3b737adab8ca583476d53dd3d04236a2b6521591970726b809ef99dcd3b"
+    },
+    {
+      "file": "apps/web/tests/support/polish-data.ts",
+      "sha256": "571cb47404e5eca88244dc744309f296c52540f22be26d16b88ad70304381fe6"
+    },
+    {
+      "file": "apps/web/tests/support/polish-fixture.ts",
+      "sha256": "d065258062e47ddb5ada7edd368dac27edacd26cf311c46608acb8a8f469027c"
+    },
+    {
+      "file": "apps/web/tests/support/polish-pages.ts",
+      "sha256": "95a7631ea02c2fb19d7a5dc5bb42d13a6797c00dd99f15cc7c734fd2b215476e"
+    },
+    {
+      "file": "apps/web/tests/support/polish-preview.setup.spec.ts",
+      "sha256": "232ab2f6e3fe8f90a3a17c81bf8b86ae1aa142a823cf7e548d2951d7619297a0"
+    },
+    {
+      "file": "apps/web/tests/support/polish-races.ts",
+      "sha256": "01af0ff2d25a8347f8b9109a90b4d032b41dfd15486ccf1afef91a39b66d8223"
+    },
+    {
+      "file": "apps/web/tests/support/polish-recovery.ts",
+      "sha256": "4bb3d2a0246bccc147cd6a31734aca52bd5bb06f28d974e07ad1282135321bc4"
+    },
+    {
+      "file": "apps/web/tests/support/polish-semantics.ts",
+      "sha256": "4606fa3ef430d7483137dc83f30b3677ca51fbf79b2fa06ec8ab787a08a5e7ce"
+    },
+    {
+      "file": "apps/web/tests/support/us1-fixture.ts",
+      "sha256": "be285cd4af84a06075bbbd08b07440a793a09ad9dcf57344bb1a1c4ebd79e3e6"
+    },
+    {
+      "file": "apps/web/tests/support/us2-fixture.ts",
+      "sha256": "258d717037c7a2118ae4a1583c5581cda0e599f8f1bc53046e2838747e2aae72"
+    },
+    {
+      "file": "apps/web/tests/support/us6-fixture.ts",
+      "sha256": "b62b881147d9c3c35630d68dbc687191cd1ad667c4ca61862abe77364f875470"
+    },
+    {
+      "file": "apps/web/tsconfig.classes.json",
+      "sha256": "560581a13ec6391aed41c4c7bd9ab25da344f8cfee3d61cb50ab3fbd8ce10555"
+    },
+    {
+      "file": "apps/web/tsconfig.enrollment.json",
+      "sha256": "7831bd9f185c1f911a85b990e405fe7c3056003eccc28e0112b52932ddcc2100"
+    },
+    {
+      "file": "apps/web/tsconfig.json",
+      "sha256": "0bcccb0c61ed384799b591d88ecebdbd31e5143222f25f241d0448165a5f10c0"
+    },
+    {
+      "file": "apps/web/tsconfig.materials.json",
+      "sha256": "2e0684ad669ff0ee37cfcc5ffc2c15b5ea77c5df41b4a45610d7b62640355a8a"
+    },
+    {
+      "file": "apps/web/tsconfig.polish.json",
+      "sha256": "b51ee5d2d829dbc785b9805772413ab7a579786e505358778eff6fcbd48e7457"
+    }
+  ],
+  "inventory": {
+    "patterns": 32,
+    "documentedVariants": 39,
+    "public": 7,
+    "STUDENT": 15,
+    "TEACHER": 9,
+    "ADMIN": 18,
+    "viewports": [
+      360,
+      768,
+      1280
+    ]
+  },
+  "limits": [
+    "T043 mobile pilot/final overlaps excluded from unique total; final full matrix is counted once.",
+    "No human screen reader or participant acceptance; T050/T051 remain pending.",
+    "YouTube provider simulated; no external playback or payment acceptance.",
+    "Selected domain regressions do not replace T047 complete gate and its 14 E2E groups.",
+    "Build retains existing JavaScript chunk warning >500 kB."
+  ],
+  "renderedContrast": [
+    {
+      "width": 360,
+      "scenes": 153,
+      "applicable": 10103,
+      "exempt": 150,
+      "belowThreshold": 0,
+      "minimumRatios": {
+        "text": 5.46239639205234,
+        "value": 15.501214531467646,
+        "boundary": 3.5045574848713525,
+        "check": 4.542224959605253,
+        "focus": 3.524275299271609,
+        "selection": 3.003392470615739,
+        "placeholder": 4.607518093747377
+      },
+      "sha256": "585ca0502c607e37463043501e11ba38a68e8e5de54ccacd8393a2b1dc412cb6"
+    },
+    {
+      "width": 768,
+      "scenes": 153,
+      "applicable": 9091,
+      "exempt": 150,
+      "belowThreshold": 0,
+      "minimumRatios": {
+        "text": 5.46239639205234,
+        "value": 15.501214531467646,
+        "boundary": 3.5045574848713525,
+        "check": 4.542224959605253,
+        "focus": 3.524275299271609,
+        "selection": 3.020328175414044,
+        "placeholder": 4.607518093747377
+      },
+      "sha256": "b8b7572d51906d41e7cc378814f4c80401cdf085c08fe20173dd5c0a81b1dc8a"
+    },
+    {
+      "width": 1280,
+      "scenes": 153,
+      "applicable": 11383,
+      "exempt": 150,
+      "belowThreshold": 0,
+      "minimumRatios": {
+        "text": 5.46239639205234,
+        "selection": 3.003392470615739,
+        "value": 15.501214531467646,
+        "boundary": 3.5045574848713525,
+        "check": 4.542224959605253,
+        "focus": 3.524275299271609,
+        "placeholder": 4.607518093747377
+      },
+      "sha256": "66eead7766e0dd150fbe0c57a010bc5c24961f3a6638f712f892e58bbae8bb16"
+    }
+  ],
+  "t043MatrixCases": 36
+}

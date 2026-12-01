@@ -1,9 +1,11 @@
 import { Fragment,useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
+import { PublicLayout } from '../shared/ui/public-layout';
+import { Page } from '../shared/ui/page';
 
-export type RouteAccess='authenticated'|'admin'|'student'|'teacher'|'enrollment'|'materials-manager';
+export type RouteAccess='authenticated'|'admin'|'student'|'teacher'|'enrollment'|'materials-manager'|'classes-manager';
 export function permitsRoute(role:'STUDENT'|'TEACHER'|'ADMIN',access:RouteAccess):boolean {
-  return access==='authenticated'||(access==='admin'&&role==='ADMIN')||(access==='student'&&(role==='STUDENT'||role==='ADMIN'))||(access==='teacher'&&role==='TEACHER')||(access==='enrollment'&&role==='STUDENT')||(access==='materials-manager'&&(role==='ADMIN'||role==='TEACHER'));
+  return access==='authenticated'||(access==='admin'&&role==='ADMIN')||(access==='student'&&(role==='STUDENT'||role==='ADMIN'))||(access==='teacher'&&role==='TEACHER')||(access==='enrollment'&&role==='STUDENT')||((access==='materials-manager'||access==='classes-manager')&&(role==='ADMIN'||role==='TEACHER'));
 }
 export interface AppRoute { readonly path:string; readonly access?:RouteAccess;readonly element?:ReactNode;readonly render?:(params:Readonly<Record<string,string>>)=>ReactNode }
 export function isProtectedPath(path:string):boolean {
@@ -12,6 +14,7 @@ export function isProtectedPath(path:string):boolean {
     ||path==='/oferta'||matchRoute('/oferta/cursos/:id',path)!==null||matchRoute('/oferta/cursos/:courseId/grupos/:id',path)!==null
     ||path==='/mis-grupos'||matchRoute('/mis-grupos/:id',path)!==null
     ||path==='/materiales'||matchRoute('/materiales/grupos/:groupId',path)!==null
+    ||path==='/clases'||matchRoute('/clases/grupos/:groupId',path)!==null||matchRoute('/clases/sesiones/:classId',path)!==null
     ||path==='/reservar'||path==='/mis-ordenes'||matchRoute('/mis-ordenes/:id',path)!==null
     ||path==='/mis-matriculas'||matchRoute('/mis-matriculas/:id',path)!==null
     ||path==='/admin/precios'||path==='/admin/compromisos'||matchRoute('/admin/incidencias/:id',path)!==null;
@@ -48,6 +51,6 @@ export function AppRouter({routes,protect}: {readonly routes:readonly AppRoute[]
   const revision=useSyncExternalStore(subscribeFragment,()=>fragmentRevision,()=>0);
   const route=routes.find(candidate=>matchRoute(candidate.path,location)!==null);
   const element=route?.render?route.render(matchRoute(route.path,location)!):route?.element;
-  return <Fragment key={`${location}:${revision}`}>{route?.access?protect(element,route.access):element??<main><h1>Página no disponible</h1><p>Revisa la dirección o vuelve al inicio.</p></main>}</Fragment>;
+  return <Fragment key={`${location}:${revision}`}>{route?.access?protect(element,route.access):<PublicLayout>{element??<Page title="Página no disponible"><p>Revisa la dirección o vuelve al inicio.</p><a href="/">Volver a la entrada</a></Page>}</PublicLayout>}</Fragment>;
 }
 export function useLocation():string {return useSyncExternalStore(subscribe,() => window.location.pathname,() => '/');}

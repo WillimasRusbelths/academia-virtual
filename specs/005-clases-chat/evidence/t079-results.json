@@ -1,0 +1,1046 @@
+{
+  "date": "2026-11-22",
+  "timezone": "America/Lima",
+  "status": "T079_LOCAL_APROBADO_T080_PARCIAL",
+  "baselineCommit": "0a22bd3574ba14123075b34dd4ebdd83aa996f8e",
+  "sourceCommit": "30da6e2ac8170ebe0364d58b084d8321f2dceca0",
+  "completedTasks": 77,
+  "totalTasks": 86,
+  "applicationCodeChanged": false,
+  "migrationsChanged": false,
+  "push": false,
+  "production": false,
+  "capacityAccepted": false,
+  "d13Completed": false,
+  "humanAcceptance": false,
+  "apiImageId": "sha256:2ae3236b3bf4b4fb7e8b7af1d66823eec4f57e27c33dd061cbe15c1a945101c3",
+  "lockfileSha256": "011c7c4d6f9114240c3fe1b24dcdcae96a8a63b6fc4722870d549883ac899aae",
+  "sourceManifestVerified": true,
+  "configurationPreserved": true,
+  "sourceManifestSha256": "94fb77d72416cc2b17620e64d38594c573cc122678bf4e62b1d6621eabee581d",
+  "reports": {
+    "resources": {
+      "sha256": "dbc8c2c0ef32344cb7fe24f624d9a8b9df3146799dceca0b178620edcff06d57",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "regression": {
+      "sha256": "fb9a18cb0c659faf73a2920ca1a94860791145789a6c2e15d7977b457a6a18e4",
+      "passed": 47,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "reportSha256": "71206ed9cd53a3760b3c27ee95417bdd90afe9d5032ce8aa12a1630740f95ec9",
+  "metrics": {
+    "corpusSize": 400,
+    "corpusMessageCodepoints": 1000,
+    "syntheticCorpusNotThroughput": true,
+    "actualNewMessages": 9,
+    "hideCommands": 31,
+    "maxAdmittedSockets": 5,
+    "actorsWithSockets": 2,
+    "perActorFifthDenied": true,
+    "releasedSlotReused": true,
+    "tcpPauseExercised": true,
+    "pausedReaderStillConnected": true,
+    "physicalBackpressureReached": false,
+    "forcedNonwritableExercised": true,
+    "missedAdvisoriesRepaired": true,
+    "recoveredChanges": 38,
+    "pages": 3,
+    "syncRequestsConcurrentMax": 1,
+    "ackMs": [
+      157.69283600000017,
+      159.61296199999924,
+      172.3837220000005,
+      233.12799900000027,
+      329.7590140000011,
+      461.1564360000011,
+      805.8074780000006,
+      636.7310859999998,
+      534.5259819999992
+    ],
+    "syncMs": [
+      185.64344900000287,
+      75.07840700000088,
+      58.116740999998
+    ],
+    "syncRecoveryMs": 452.6352770000012,
+    "reconnectMs": 125.26559800000177,
+    "advisoriesByConnection": [
+      24,
+      24,
+      21,
+      22,
+      0,
+      40,
+      1,
+      1
+    ],
+    "initial": {
+      "databaseBytes": "11148311",
+      "walLsn": "0/2A397E0",
+      "messages": "2",
+      "logicalTextBytes": "76",
+      "lastEventSeq": "2",
+      "relations": [
+        {
+          "relname": "ClassAuditEvent",
+          "dataBytes": "0",
+          "indexBytes": "16384",
+          "totalBytes": "16384"
+        },
+        {
+          "relname": "ClassChange",
+          "dataBytes": "8192",
+          "indexBytes": "16384",
+          "totalBytes": "24576"
+        },
+        {
+          "relname": "ClassCommand",
+          "dataBytes": "0",
+          "indexBytes": "16384",
+          "totalBytes": "24576"
+        },
+        {
+          "relname": "ClassMessage",
+          "dataBytes": "8192",
+          "indexBytes": "65536",
+          "totalBytes": "81920"
+        },
+        {
+          "relname": "ClassSession",
+          "dataBytes": "8192",
+          "indexBytes": "65536",
+          "totalBytes": "81920"
+        },
+        {
+          "relname": "ClassStudentRestriction",
+          "dataBytes": "0",
+          "indexBytes": "8192",
+          "totalBytes": "8192"
+        },
+        {
+          "relname": "ClassVideoReference",
+          "dataBytes": "0",
+          "indexBytes": "8192",
+          "totalBytes": "16384"
+        }
+      ]
+    },
+    "afterCorpus": {
+      "databaseBytes": "11811863",
+      "walLsn": "0/2AE7C30",
+      "messages": "402",
+      "logicalTextBytes": "400076",
+      "lastEventSeq": "402",
+      "relations": [
+        {
+          "relname": "ClassAuditEvent",
+          "dataBytes": "0",
+          "indexBytes": "16384",
+          "totalBytes": "16384"
+        },
+        {
+          "relname": "ClassChange",
+          "dataBytes": "40960",
+          "indexBytes": "32768",
+          "totalBytes": "98304"
+        },
+        {
+          "relname": "ClassCommand",
+          "dataBytes": "0",
+          "indexBytes": "16384",
+          "totalBytes": "24576"
+        },
+        {
+          "relname": "ClassMessage",
+          "dataBytes": "475136",
+          "indexBytes": "163840",
+          "totalBytes": "671744"
+        },
+        {
+          "relname": "ClassSession",
+          "dataBytes": "8192",
+          "indexBytes": "65536",
+          "totalBytes": "81920"
+        },
+        {
+          "relname": "ClassStudentRestriction",
+          "dataBytes": "0",
+          "indexBytes": "8192",
+          "totalBytes": "8192"
+        },
+        {
+          "relname": "ClassVideoReference",
+          "dataBytes": "0",
+          "indexBytes": "8192",
+          "totalBytes": "16384"
+        }
+      ]
+    },
+    "final": {
+      "databaseBytes": "11901975",
+      "walLsn": "0/2B0ADF0",
+      "messages": "411",
+      "logicalTextBytes": "400355",
+      "lastEventSeq": "442",
+      "relations": [
+        {
+          "relname": "ClassAuditEvent",
+          "dataBytes": "8192",
+          "indexBytes": "32768",
+          "totalBytes": "40960"
+        },
+        {
+          "relname": "ClassChange",
+          "dataBytes": "49152",
+          "indexBytes": "40960",
+          "totalBytes": "114688"
+        },
+        {
+          "relname": "ClassCommand",
+          "dataBytes": "8192",
+          "indexBytes": "32768",
+          "totalBytes": "49152"
+        },
+        {
+          "relname": "ClassMessage",
+          "dataBytes": "499712",
+          "indexBytes": "163840",
+          "totalBytes": "696320"
+        },
+        {
+          "relname": "ClassSession",
+          "dataBytes": "8192",
+          "indexBytes": "65536",
+          "totalBytes": "81920"
+        },
+        {
+          "relname": "ClassStudentRestriction",
+          "dataBytes": "0",
+          "indexBytes": "8192",
+          "totalBytes": "8192"
+        },
+        {
+          "relname": "ClassVideoReference",
+          "dataBytes": "0",
+          "indexBytes": "8192",
+          "totalBytes": "16384"
+        }
+      ]
+    },
+    "walBytes": "857616",
+    "initialSample": {
+      "current": {
+        "rss": 157888512,
+        "heapUsed": 49076616,
+        "external": 3952882,
+        "arrayBuffers": 98162
+      },
+      "queues": {
+        "admitted": 0,
+        "transports": 0,
+        "engineWriteBufferPackets": 0,
+        "websocketBufferedBytes": 0
+      },
+      "pool": {
+        "total": 1,
+        "idle": 1,
+        "waiting": 0
+      }
+    },
+    "finalSample": {
+      "current": {
+        "rss": 173223936,
+        "heapUsed": 62964840,
+        "external": 5149592,
+        "arrayBuffers": 1292624
+      },
+      "queues": {
+        "admitted": 0,
+        "transports": 0,
+        "engineWriteBufferPackets": 0,
+        "websocketBufferedBytes": 0
+      },
+      "pool": {
+        "total": 6,
+        "idle": 6,
+        "waiting": 0
+      }
+    },
+    "windows": {
+      "withoutSockets": {
+        "durationMs": 267.51192099999935,
+        "metrics": {
+          "baseline": {
+            "rss": 157888512,
+            "heapUsed": 49088976,
+            "external": 3952951,
+            "arrayBuffers": 98191
+          },
+          "peak": {
+            "rss": 159068160,
+            "heapUsed": 51067792,
+            "external": 4004148,
+            "arrayBuffers": 147340
+          },
+          "samples": 58,
+          "started": 1824.381008,
+          "cpuStarted": {
+            "user": 2077896,
+            "system": 368347
+          },
+          "queuePeak": {
+            "admitted": 0,
+            "transports": 0,
+            "engineWriteBufferPackets": 0,
+            "websocketBufferedBytes": 0
+          },
+          "poolPeak": {
+            "total": 1,
+            "waiting": 0
+          },
+          "advisories": 0,
+          "advisoryBytes": 0,
+          "sql": {
+            "calls": 47,
+            "active": 0,
+            "maxActive": 1,
+            "durationMs": 65.31601599999999,
+            "errors": 0
+          },
+          "current": {
+            "rss": 159068160,
+            "heapUsed": 51069456,
+            "external": 4004148,
+            "arrayBuffers": 147340
+          },
+          "queues": {
+            "admitted": 0,
+            "transports": 0,
+            "engineWriteBufferPackets": 0,
+            "websocketBufferedBytes": 0
+          },
+          "pool": {
+            "total": 1,
+            "idle": 1,
+            "waiting": 0
+          },
+          "durationMs": 261.77352199999973,
+          "cpuMicroseconds": {
+            "user": 85276,
+            "system": 10513
+          }
+        },
+        "before": {
+          "databaseBytes": "11811863",
+          "walLsn": "0/2AE7C30",
+          "messages": "402",
+          "logicalTextBytes": "400076",
+          "lastEventSeq": "402",
+          "relations": [
+            {
+              "relname": "ClassAuditEvent",
+              "dataBytes": "0",
+              "indexBytes": "16384",
+              "totalBytes": "16384"
+            },
+            {
+              "relname": "ClassChange",
+              "dataBytes": "40960",
+              "indexBytes": "32768",
+              "totalBytes": "98304"
+            },
+            {
+              "relname": "ClassCommand",
+              "dataBytes": "0",
+              "indexBytes": "16384",
+              "totalBytes": "24576"
+            },
+            {
+              "relname": "ClassMessage",
+              "dataBytes": "475136",
+              "indexBytes": "163840",
+              "totalBytes": "671744"
+            },
+            {
+              "relname": "ClassSession",
+              "dataBytes": "8192",
+              "indexBytes": "65536",
+              "totalBytes": "81920"
+            },
+            {
+              "relname": "ClassStudentRestriction",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "8192"
+            },
+            {
+              "relname": "ClassVideoReference",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "16384"
+            }
+          ]
+        },
+        "after": {
+          "databaseBytes": "11861015",
+          "walLsn": "0/2AE8600",
+          "messages": "403",
+          "logicalTextBytes": "400107",
+          "lastEventSeq": "403",
+          "relations": [
+            {
+              "relname": "ClassAuditEvent",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "40960"
+            },
+            {
+              "relname": "ClassChange",
+              "dataBytes": "40960",
+              "indexBytes": "32768",
+              "totalBytes": "98304"
+            },
+            {
+              "relname": "ClassCommand",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "49152"
+            },
+            {
+              "relname": "ClassMessage",
+              "dataBytes": "475136",
+              "indexBytes": "163840",
+              "totalBytes": "671744"
+            },
+            {
+              "relname": "ClassSession",
+              "dataBytes": "8192",
+              "indexBytes": "65536",
+              "totalBytes": "81920"
+            },
+            {
+              "relname": "ClassStudentRestriction",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "8192"
+            },
+            {
+              "relname": "ClassVideoReference",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "16384"
+            }
+          ]
+        },
+        "walBytes": "2512"
+      },
+      "pausedTcpReaderAndIgnoredAdvisories": {
+        "durationMs": 8675.156304000002,
+        "metrics": {
+          "baseline": {
+            "rss": 161165312,
+            "heapUsed": 48633944,
+            "external": 4238080,
+            "arrayBuffers": 381208
+          },
+          "peak": {
+            "rss": 172699648,
+            "heapUsed": 65749664,
+            "external": 5499830,
+            "arrayBuffers": 1642841
+          },
+          "samples": 5594,
+          "started": 2944.640384,
+          "cpuStarted": {
+            "user": 2541692,
+            "system": 440293
+          },
+          "queuePeak": {
+            "admitted": 5,
+            "transports": 5,
+            "engineWriteBufferPackets": 0,
+            "websocketBufferedBytes": 0
+          },
+          "poolPeak": {
+            "total": 6,
+            "waiting": 0
+          },
+          "advisories": 122,
+          "advisoryBytes": 488,
+          "sql": {
+            "calls": 5142,
+            "active": 0,
+            "maxActive": 6,
+            "durationMs": 29679.775725999876,
+            "errors": 0
+          },
+          "current": {
+            "rss": 172699648,
+            "heapUsed": 54331200,
+            "external": 4315598,
+            "arrayBuffers": 458630
+          },
+          "queues": {
+            "admitted": 5,
+            "transports": 5,
+            "engineWriteBufferPackets": 0,
+            "websocketBufferedBytes": 0
+          },
+          "pool": {
+            "total": 6,
+            "idle": 6,
+            "waiting": 0
+          },
+          "durationMs": 8666.636016,
+          "cpuMicroseconds": {
+            "user": 4323850,
+            "system": 1714883
+          }
+        },
+        "before": {
+          "databaseBytes": "11861015",
+          "walLsn": "0/2AE9CA8",
+          "messages": "403",
+          "logicalTextBytes": "400107",
+          "lastEventSeq": "403",
+          "relations": [
+            {
+              "relname": "ClassAuditEvent",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "40960"
+            },
+            {
+              "relname": "ClassChange",
+              "dataBytes": "40960",
+              "indexBytes": "32768",
+              "totalBytes": "98304"
+            },
+            {
+              "relname": "ClassCommand",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "49152"
+            },
+            {
+              "relname": "ClassMessage",
+              "dataBytes": "475136",
+              "indexBytes": "163840",
+              "totalBytes": "671744"
+            },
+            {
+              "relname": "ClassSession",
+              "dataBytes": "8192",
+              "indexBytes": "65536",
+              "totalBytes": "81920"
+            },
+            {
+              "relname": "ClassStudentRestriction",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "8192"
+            },
+            {
+              "relname": "ClassVideoReference",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "16384"
+            }
+          ]
+        },
+        "after": {
+          "databaseBytes": "11901975",
+          "walLsn": "0/2B08BB8",
+          "messages": "411",
+          "logicalTextBytes": "400355",
+          "lastEventSeq": "441",
+          "relations": [
+            {
+              "relname": "ClassAuditEvent",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "40960"
+            },
+            {
+              "relname": "ClassChange",
+              "dataBytes": "49152",
+              "indexBytes": "40960",
+              "totalBytes": "114688"
+            },
+            {
+              "relname": "ClassCommand",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "49152"
+            },
+            {
+              "relname": "ClassMessage",
+              "dataBytes": "499712",
+              "indexBytes": "163840",
+              "totalBytes": "696320"
+            },
+            {
+              "relname": "ClassSession",
+              "dataBytes": "8192",
+              "indexBytes": "65536",
+              "totalBytes": "81920"
+            },
+            {
+              "relname": "ClassStudentRestriction",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "8192"
+            },
+            {
+              "relname": "ClassVideoReference",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "16384"
+            }
+          ]
+        },
+        "walBytes": "126736"
+      },
+      "repairMissedNotices": {
+        "durationMs": 432.97083999999813,
+        "metrics": {
+          "baseline": {
+            "rss": 172699648,
+            "heapUsed": 54930608,
+            "external": 4384565,
+            "arrayBuffers": 527597
+          },
+          "peak": {
+            "rss": 172699648,
+            "heapUsed": 58432632,
+            "external": 4745126,
+            "arrayBuffers": 888158
+          },
+          "samples": 330,
+          "started": 11832.722159,
+          "cpuStarted": {
+            "user": 6874763,
+            "system": 2175919
+          },
+          "queuePeak": {
+            "admitted": 5,
+            "transports": 5,
+            "engineWriteBufferPackets": 0,
+            "websocketBufferedBytes": 0
+          },
+          "poolPeak": {
+            "total": 6,
+            "waiting": 0
+          },
+          "advisories": 0,
+          "advisoryBytes": 0,
+          "sql": {
+            "calls": 307,
+            "active": 0,
+            "maxActive": 3,
+            "durationMs": 346.9272869999859,
+            "errors": 0
+          },
+          "current": {
+            "rss": 172699648,
+            "heapUsed": 58434416,
+            "external": 4745126,
+            "arrayBuffers": 888158
+          },
+          "queues": {
+            "admitted": 5,
+            "transports": 5,
+            "engineWriteBufferPackets": 0,
+            "websocketBufferedBytes": 0
+          },
+          "pool": {
+            "total": 6,
+            "idle": 6,
+            "waiting": 0
+          },
+          "durationMs": 423.14722899999833,
+          "cpuMicroseconds": {
+            "user": 121817,
+            "system": 56395
+          }
+        },
+        "before": {
+          "databaseBytes": "11901975",
+          "walLsn": "0/2B08E50",
+          "messages": "411",
+          "logicalTextBytes": "400355",
+          "lastEventSeq": "441",
+          "relations": [
+            {
+              "relname": "ClassAuditEvent",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "40960"
+            },
+            {
+              "relname": "ClassChange",
+              "dataBytes": "49152",
+              "indexBytes": "40960",
+              "totalBytes": "114688"
+            },
+            {
+              "relname": "ClassCommand",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "49152"
+            },
+            {
+              "relname": "ClassMessage",
+              "dataBytes": "499712",
+              "indexBytes": "163840",
+              "totalBytes": "696320"
+            },
+            {
+              "relname": "ClassSession",
+              "dataBytes": "8192",
+              "indexBytes": "65536",
+              "totalBytes": "81920"
+            },
+            {
+              "relname": "ClassStudentRestriction",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "8192"
+            },
+            {
+              "relname": "ClassVideoReference",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "16384"
+            }
+          ]
+        },
+        "after": {
+          "databaseBytes": "11901975",
+          "walLsn": "0/2B09630",
+          "messages": "411",
+          "logicalTextBytes": "400355",
+          "lastEventSeq": "441",
+          "relations": [
+            {
+              "relname": "ClassAuditEvent",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "40960"
+            },
+            {
+              "relname": "ClassChange",
+              "dataBytes": "49152",
+              "indexBytes": "40960",
+              "totalBytes": "114688"
+            },
+            {
+              "relname": "ClassCommand",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "49152"
+            },
+            {
+              "relname": "ClassMessage",
+              "dataBytes": "499712",
+              "indexBytes": "163840",
+              "totalBytes": "696320"
+            },
+            {
+              "relname": "ClassSession",
+              "dataBytes": "8192",
+              "indexBytes": "65536",
+              "totalBytes": "81920"
+            },
+            {
+              "relname": "ClassStudentRestriction",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "8192"
+            },
+            {
+              "relname": "ClassVideoReference",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "16384"
+            }
+          ]
+        },
+        "walBytes": "2016"
+      },
+      "forcedNonwritableTransport": {
+        "durationMs": 2133.3096860000005,
+        "metrics": {
+          "baseline": {
+            "rss": 173092864,
+            "heapUsed": 59385288,
+            "external": 4836437,
+            "arrayBuffers": 979469
+          },
+          "peak": {
+            "rss": 173092864,
+            "heapUsed": 61576816,
+            "external": 5017405,
+            "arrayBuffers": 1160437
+          },
+          "samples": 276,
+          "started": 12709.927677,
+          "cpuStarted": {
+            "user": 7043635,
+            "system": 2265932
+          },
+          "queuePeak": {
+            "admitted": 5,
+            "transports": 5,
+            "engineWriteBufferPackets": 1,
+            "websocketBufferedBytes": 0
+          },
+          "poolPeak": {
+            "total": 6,
+            "waiting": 0
+          },
+          "advisories": 4,
+          "advisoryBytes": 16,
+          "sql": {
+            "calls": 185,
+            "active": 0,
+            "maxActive": 6,
+            "durationMs": 363.8026029999837,
+            "errors": 0
+          },
+          "current": {
+            "rss": 173092864,
+            "heapUsed": 61578632,
+            "external": 5017405,
+            "arrayBuffers": 1160437
+          },
+          "queues": {
+            "admitted": 4,
+            "transports": 4,
+            "engineWriteBufferPackets": 0,
+            "websocketBufferedBytes": 0
+          },
+          "pool": {
+            "total": 6,
+            "idle": 6,
+            "waiting": 0
+          },
+          "durationMs": 2107.643107,
+          "cpuMicroseconds": {
+            "user": 111144,
+            "system": 37670
+          }
+        },
+        "before": {
+          "databaseBytes": "11901975",
+          "walLsn": "0/2B09A08",
+          "messages": "411",
+          "logicalTextBytes": "400355",
+          "lastEventSeq": "441",
+          "relations": [
+            {
+              "relname": "ClassAuditEvent",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "40960"
+            },
+            {
+              "relname": "ClassChange",
+              "dataBytes": "49152",
+              "indexBytes": "40960",
+              "totalBytes": "114688"
+            },
+            {
+              "relname": "ClassCommand",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "49152"
+            },
+            {
+              "relname": "ClassMessage",
+              "dataBytes": "499712",
+              "indexBytes": "163840",
+              "totalBytes": "696320"
+            },
+            {
+              "relname": "ClassSession",
+              "dataBytes": "8192",
+              "indexBytes": "65536",
+              "totalBytes": "81920"
+            },
+            {
+              "relname": "ClassStudentRestriction",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "8192"
+            },
+            {
+              "relname": "ClassVideoReference",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "16384"
+            }
+          ]
+        },
+        "after": {
+          "databaseBytes": "11901975",
+          "walLsn": "0/2B0A7E8",
+          "messages": "411",
+          "logicalTextBytes": "400355",
+          "lastEventSeq": "442",
+          "relations": [
+            {
+              "relname": "ClassAuditEvent",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "40960"
+            },
+            {
+              "relname": "ClassChange",
+              "dataBytes": "49152",
+              "indexBytes": "40960",
+              "totalBytes": "114688"
+            },
+            {
+              "relname": "ClassCommand",
+              "dataBytes": "8192",
+              "indexBytes": "32768",
+              "totalBytes": "49152"
+            },
+            {
+              "relname": "ClassMessage",
+              "dataBytes": "499712",
+              "indexBytes": "163840",
+              "totalBytes": "696320"
+            },
+            {
+              "relname": "ClassSession",
+              "dataBytes": "8192",
+              "indexBytes": "65536",
+              "totalBytes": "81920"
+            },
+            {
+              "relname": "ClassStudentRestriction",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "8192"
+            },
+            {
+              "relname": "ClassVideoReference",
+              "dataBytes": "0",
+              "indexBytes": "8192",
+              "totalBytes": "16384"
+            }
+          ]
+        },
+        "walBytes": "3552"
+      }
+    },
+    "financesPreserved": true,
+    "allSocketsReleased": true,
+    "capacityAccepted": false,
+    "humanAcceptance": false
+  },
+  "database": {
+    "before": {
+      "postgres": {
+        "databaseBytes": 9411607,
+        "settings": {
+          "default_toast_compression": "pglz",
+          "full_page_writes": "on",
+          "max_connections": "100",
+          "server_version": "16.14 (Debian 16.14-1.pgdg12+1)",
+          "shared_buffers": "16384",
+          "wal_compression": "off",
+          "wal_level": "replica"
+        }
+      },
+      "clusterAllocatedKiB": 64904,
+      "walAllocatedKiB": 32776,
+      "containerSample": {
+        "CPUPerc": "2.99%",
+        "MemUsage": "20.02MiB / 6.74GiB",
+        "BlockIO": "0B / 28.7kB",
+        "NetIO": "1.11kB / 126B",
+        "PIDs": "6"
+      }
+    },
+    "after": {
+      "postgres": {
+        "databaseBytes": 11901975,
+        "settings": {
+          "default_toast_compression": "pglz",
+          "full_page_writes": "on",
+          "max_connections": "100",
+          "server_version": "16.14 (Debian 16.14-1.pgdg12+1)",
+          "shared_buffers": "16384",
+          "wal_compression": "off",
+          "wal_level": "replica"
+        }
+      },
+      "clusterAllocatedKiB": 67656,
+      "walAllocatedKiB": 32776,
+      "containerSample": {
+        "CPUPerc": "9.48%",
+        "MemUsage": "27.57MiB / 6.74GiB",
+        "BlockIO": "0B / 3.49MB",
+        "NetIO": "2.25MB / 1.77MB",
+        "PIDs": "6"
+      }
+    },
+    "afterBackup": {
+      "postgres": {
+        "databaseBytes": 11901975,
+        "settings": {
+          "default_toast_compression": "pglz",
+          "full_page_writes": "on",
+          "max_connections": "100",
+          "server_version": "16.14 (Debian 16.14-1.pgdg12+1)",
+          "shared_buffers": "16384",
+          "wal_compression": "off",
+          "wal_level": "replica"
+        }
+      },
+      "clusterAllocatedKiB": 67656,
+      "walAllocatedKiB": 32776,
+      "containerSample": {
+        "CPUPerc": "15.08%",
+        "MemUsage": "29.85MiB / 6.74GiB",
+        "BlockIO": "553kB / 3.77MB",
+        "NetIO": "2.25MB / 1.77MB",
+        "PIDs": "6"
+      }
+    }
+  },
+  "backup": {
+    "format": "ACADBKP1",
+    "postgresMajor": 16,
+    "revision": "0a22bd3574ba14123075b34dd4ebdd83aa996f8e",
+    "startedAt": "2026-11-22T13:04:36.9535560Z",
+    "completedAt": "2026-11-22T13:04:37.7100973Z",
+    "plainSha256": "44991c4512052a3df8e9af6e8f035ebc121de69878641aa075d21c3886c7f743",
+    "cipherSha256": "5eec8654521d3fc32055ac50f83debb7eaaf1c080bb0cdeecd6bebf4f84446c9",
+    "cipherBytes": 278430,
+    "restored": false,
+    "seconds": 0.7565413
+  },
+  "configuredLimits": {
+    "globalSockets": 3000,
+    "perActorSockets": 4,
+    "databasePoolMax": 10,
+    "postgresMaxConnections": 100
+  },
+  "limitations": [
+    "Generator and API share the laptop; not a capacity test",
+    "400 repetitive corpus messages inserted by SQL, not HTTP throughput",
+    "TCP reader paused but physical network backpressure not reached; separate injected nonwritable transport",
+    "SQL counts include authorization, transactions and socket revalidation; no extrapolation",
+    "Memory samples every 25 ms and on observer events; peaks may be missed",
+    "No real video, mobile observation, external backup or 2500 concurrent users"
+  ]
+}

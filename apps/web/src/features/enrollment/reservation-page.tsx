@@ -74,7 +74,7 @@ export function ReservationPage({state,actions}:{state:ReservationViewState;acti
       <button type="button" disabled={busy||!state.intentionId||!actions} onClick={actions?.refresh}>Consultar estado de la solicitud</button>
       {state.canReplay&&state.status==='UNCERTAIN'&&<button type="button" disabled={busy||!actions} onClick={actions?.replay}>Repetir manualmente la misma intención</button>}
       {(state.status==='REJECTED'||state.status==='CONFIRMED')&&<button type="button" disabled={busy||!actions} onClick={actions?.prepareNew}>Preparar nueva selección</button>}</div>
-    <form aria-label="Buscar grupos para reservar" onSubmit={event=>{event.preventDefault();actions?.load(1,search);}}><label htmlFor="reservation-search">Buscar curso o grupo</label>{' '}
+    <form className="enrollment-search" aria-label="Buscar grupos para reservar" onSubmit={event=>{event.preventDefault();actions?.load(1,search);}}><label htmlFor="reservation-search">Buscar curso o grupo</label>{' '}
       <input id="reservation-search" value={search} disabled={busy} onChange={event=>setSearch(event.target.value)}/><button type="submit" disabled={busy||!actions}>Buscar</button></form>
     {state.evaluatedAt&&<p>Inventario evaluado en <time dateTime={state.evaluatedAt}>{state.evaluatedAt}</time> (UTC).</p>}
     {!items.length&&state.status==='EMPTY'&&<p role="status">No hay grupos disponibles para esta consulta.</p>}
@@ -112,7 +112,7 @@ export function createReservationController(api:EnrollmentApi,options:{intention
   flow.subscribe(()=>{if(['AUTH_REQUIRED','FORBIDDEN'].includes(flow.snapshot().state))clearPrivate();emit();});
   const fail=(error:unknown)=>{status=failureStatus(error);clearDraft();if(['AUTH_REQUIRED','FORBIDDEN'].includes(status)){clearPrivate();flow.logout();}emit();};
   async function load(page=1,q=''){
-    const epoch=generation,version=++loadVersion,operation=new AbortController();pending.add(operation);loading=true;status='LOADING';emit();
+    const epoch=generation,version=++loadVersion,operation=new AbortController();pending.add(operation);loading=true;status='LOADING';catalog={...empty(),page,q};emit();
     try{const result=await api.offerings({page,pageSize:20,q},operation.signal);if(epoch===generation&&version===loadVersion){catalog={...result,q};status=result.items.length?'READY':'EMPTY';}}
     catch(error){if(epoch===generation&&version===loadVersion){catalog=empty();fail(error);}}
     finally{pending.delete(operation);if(epoch===generation&&version===loadVersion){loading=false;emit();}}

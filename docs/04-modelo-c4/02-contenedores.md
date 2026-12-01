@@ -1,5 +1,19 @@
 # Contenedores C2
 
+<!-- sprint2-current -->
+## Vista vigente · 2026-11-27
+
+APP01 es React (`apps/web`); APP02 es un backend NestJS (`apps/api`); AL01 es PostgreSQL. AL02 es almacenamiento lógico de materiales realizado actualmente en PostgreSQL, incluidos los bytes. Mailpit es infraestructura local de prueba. No hay Redis, almacén de objetos externo ni balanceo de réplicas implementados.
+
+Consultar el [diagrama de ejecución y dependencias vigente](../02-arquitectura-software/implementacion-sprint2.md)
+y el [catálogo actual de componentes](../02-arquitectura-software/componentes-arquitectonicos.md).
+La [matriz de validación](../sprint-2/matriz-validacion.md) distingue implementación,
+prueba local y validación externa. PNG/Draw.io y texto siguientes son referencias
+históricas; no representan automáticamente los estados actuales.
+
+<details>
+<summary>Referencia histórica de diseño y estados anteriores</summary>
+
 > Requisitos vigentes al 2026-10-23: ≥15 000 cuentas; objetivo 2500 activos sin demostrar;
 > reserva confirmada de 24 h. Véase [planificación vigente](../planificacion/reservas-capacidad.md).
 > Estados/figuras de implementaciones anteriores y el protocolo T103 de 1000 se conservan
@@ -56,3 +70,5 @@ La API local usa HTTP; R03 prevé HTTPS bajo un mismo origen para publicación. 
 - [Decisiones arquitectónicas](../01-analisis-de-sistema/07-decisiones-arquitectonicas.md) y [pendientes](../decisiones-pendientes.md).
 - [Plan de identidad](../../specs/001-identidad-acceso-roles/plan.md): contratos y ejecutor interno.
 - [Aplicación web](../../apps/web/package.json), [backend](../../apps/api/package.json), [proxy local](../../apps/web/vite.config.ts) y [configuración local](../../compose.yml).
+
+</details>

@@ -1,3 +1,4 @@
+import { Page } from '../../shared/ui/page';
 import type { ReactNode } from 'react';
 import { ApiFailure } from '../../shared/api-client';
 import type { UserView } from '../../shared/user-view';
@@ -13,7 +14,7 @@ export function adminFailure(error:unknown):ApiFailure {
   return new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','Servicio temporalmente no disponible. Puedes reintentar manualmente.');
 }
 export function AdminLayout({title,children}:{title:string;children:ReactNode}) {
-  return <main className="admin-page"><h1>{title}</h1><nav aria-label="Navegación administrativa"><a href="/inicio">Inicio</a> · <a href="/admin/cuentas">Cuentas</a></nav>{children}</main>;
+  return <Page className="admin-page" title={title}><nav aria-label="Navegación administrativa"><a href="/inicio">Inicio</a> · <a href="/admin/cuentas">Cuentas</a></nav>{children}</Page>;
 }
 export function AccountFacts({user}:{user:UserView}) {
   return <dl className="account-facts"><dt>Correo</dt><dd>{user.email}</dd><dt>Rol actual</dt><dd>{roleLabels[user.role]}</dd>

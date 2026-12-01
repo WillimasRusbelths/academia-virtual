@@ -47,7 +47,7 @@ Las rutas propias no aceptan studentId del navegador como autoridad.
 | GET /enrollment/orders | read-own; page/pageSize | Órdenes propias vigentes e históricas, con estado y resumen de incidencia, sin datos ajenos. |
 | GET /enrollment/orders/current | read-own | Orden con reservas vigentes o null; no la confunde con una orden histórica pagada. |
 | GET /enrollment/orders/:orderId | read-own | Detalle original, importes, inicio/vencimiento, serverNow y estado confirmado. Oferta oculta no impide consultar compromisos propios. |
-| POST /enrollment/orders/:orderId/payment-attempts | initiationId; pay-own | Replay autorizado recupera intento canónico antes de condiciones mutables. Nueva iniciación exige reservas vigentes y grupos visibles; incierto no autoriza otro cobro. Sin confirmación de matrícula; adaptador real sigue D02. |
+| POST /enrollment/orders/:orderId/payment-attempts | initiationId; pay-own | Replay autorizado recupera intento canónico antes de condiciones mutables. Nueva iniciación exige reservas vigentes y grupos visibles; incierto no autoriza otro cobro. Devuelve id/state y checkoutUrl opcional en PENDING para Mercado Pago sandbox. No confirma matrícula. Validación externa sigue D02. |
 | GET /enrollment/enrollments | read-own; page/pageSize | Matrículas propias, vigencia efectiva/historial y período original. No amplía acceso a materiales/clases. |
 | GET /enrollment/enrollments/:enrollmentId | read-own | Matrícula propia con curso/grupo/fechas/franjas originales, sin reactivación por editar oferta. |
 | GET /admin/enrollment/orders | read-all; page/pageSize, studentId opcional | Consulta administrativa de todos, con identificación mínima necesaria para investigar; sin secretos ni datos de tarjeta. |

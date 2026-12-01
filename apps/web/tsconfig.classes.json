@@ -1,0 +1,4 @@
+{
+  "extends":"./tsconfig.enrollment.json",
+  "include":["playwright.classes.config.ts","tests/support/classes*.ts","tests/e2e/classes*.spec.ts"]
+}

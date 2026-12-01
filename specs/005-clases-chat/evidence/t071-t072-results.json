@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-21",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "9d7d313",
+  "sourceCommit": "651a312b6b2fa6c6762ef6f454208f24cb23dde8",
+  "block": [
+    "T071",
+    "T072"
+  ],
+  "completedTasks": 70,
+  "totalTasks": 86,
+  "status": "CARRERAS_Y_RECORRIDOS_DE_MODERACION_VERIFICADOS",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "api-unit": {
+      "report": "t071-t072-api-unit.json",
+      "sha256": "1ff674f25433cb970f60c7fabedf5dfa623d667c922b4bcb50055fe8856b73b8",
+      "passed": 980,
+      "failed": 0,
+      "pending": 0
+    },
+    "store": {
+      "report": "t071-t072-store.json",
+      "sha256": "981f69b58d7c9be1ca18279432000c307ea3fcb49b2751712d5a051f6514e24c",
+      "passed": 27,
+      "failed": 0,
+      "pending": 0
+    },
+    "matrix": {
+      "report": "t071-t072-matrix.json",
+      "sha256": "7a8eed2185836be74ab408f09154ee6f2709a0ad70c7801f63608e5260751186",
+      "passed": 131,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t071-t072-privacy.json",
+      "sha256": "43e6c68834895dfdad9c645939f19feadc8a1e1b5ab003aa287cdd7e2d0a95a0",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "final-web-unit": {
+      "report": "t071-t072-final-web-unit.json",
+      "sha256": "df04b9addd035522519d4189afb783d2d43576463efa5449dc2995b3db66b161",
+      "passed": 884,
+      "failed": 0,
+      "pending": 0
+    },
+    "browser-new": {
+      "report": "t071-t072-browser-new.json",
+      "sha256": "a364d9c6ae521e8fcacd1276a75d8572d5441a3e20c372e89de8f2c4737649d2",
+      "passed": 10,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "browser-regression": {
+      "report": "t071-t072-browser-regression.json",
+      "sha256": "858800177949a109b7765f58ba95b8d21eb588a7ef142ebb6035bd7e2d59456c",
+      "passed": 22,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0
+    }
+  },
+  "initialBrowserAttempt": {
+    "report": "t071-t072-browser-initial.json",
+    "sha256": "20b4994dc74c8b21190fdd147bb73b244209cbc5a291a1bb18ee70c9bd6f63c6",
+    "passed": 4,
+    "failed": 6,
+    "correction": "Tab/Shift+Tab ciclan explícitamente entre los controles de confirmación; las aserciones de teclado se conservan. Se espera el tombstone confirmado antes de liberar la lectura controlada del caso de acuse tardío."
+  },
+  "buildLintTypes": {
+    "api": "PASS",
+    "web": "PASS"
+  },
+  "sourceHashes": {
+    "apps/api/tests/integration/classes-moderation-races.spec.ts": "01cd9da96c212c2edcb501aa6fe46ad51e1427f903fe22e2c3ba81903bafc410",
+    "apps/web/playwright.classes.config.ts": "b88d6ebc1ed827802614504f011ea6dd2be195c0ad28f3f7130742b499839ab6",
+    "apps/web/src/features/classes/moderation.tsx": "c9d9335b095515b109bf9ba54bdda8b6ad7f373fdc6224d39381d324be5930c2",
+    "apps/web/tests/e2e/classes-moderation.spec.ts": "7475225480a33630be403f23cde6c919f4c9d921c6d4e61d8495ae637756c3e2",
+    "apps/web/tsconfig.classes.json": "98e73d2eb81fac6c6a996161eb6431ed7d9fe349992789c5b1fb0103fc08dd59"
+  },
+  "limitations": [
+    "Carreras por composición/coordinador/stores reales con PostgreSQL y barreras observadas; cambio de asignación como hecho fixture en orden del propietario, no validación del comando académico.",
+    "Navegador con API/PG/Socket.IO reales y fallos de transporte controlados; cuentas y participantes sintéticos. Móvil emulado a 360 px, sin observación humana o móvil físico.",
+    "No se ejecuta CI global o toda la suite E2E del producto. T073 conserva atribución/privacidad ampliadas de auditoría y T074 el checkpoint de aceptación US4.",
+    "T039/T040, humanos, restore, D10/D13, capacidad/costo y aceptación global pendientes. 15.000 cuentas y 2.500 concurrentes siguen como metas no alcanzadas; Cloudflare fuera del MVP."
+  ]
+}

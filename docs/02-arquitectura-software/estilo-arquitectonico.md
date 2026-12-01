@@ -1,5 +1,25 @@
 # Estilo arquitectónico
 
+<!-- sprint2-current -->
+## Implementación vigente · 2026-11-27
+
+Se mantiene el **monolito por capas organizado en módulos**. Un backend NestJS
+(`apps/api`) compone nueve módulos: identity, users, authorization,
+academic-offering, enrollment, materials, classes, mail y audit. React
+(`apps/web`) implementa los recorridos y paneles de alumno, docente y administrador.
+PostgreSQL conserva datos y bytes de materiales. Docker Compose es el entorno
+local; sus contenedores no convierten el backend en microservicios.
+
+La [arquitectura implementada del Sprint 2](implementacion-sprint2.md) muestra estructura, ejecución, ejemplos de código y evidencia
+001–006. Existe una primera versión funcional local; Izipay sandbox, ensayo de
+video real, SMTP externo y capacidad objetivo conservan sus pendientes.
+
+El texto desplegable es una referencia histórica: sus estados “previsto” o
+“en preparación” no describen la versión actual.
+
+<details>
+<summary>Referencia histórica de diseño y estados anteriores</summary>
+
 ## 1. Estilo seleccionado
 
 Academia Virtual adopta un **monolito por capas, organizado internamente en módulos**, conforme a R01 de las [decisiones arquitectónicas](../01-analisis-de-sistema/07-decisiones-arquitectonicas.md). El backend NestJS constituye una sola aplicación: sus módulos se componen y ejecutan dentro del mismo proceso, con colaboración interna mediante interfaces públicas. Los módulos no son servicios desplegados de forma independiente.
@@ -151,3 +171,5 @@ La aplicación única reduce la complejidad de despliegue y coordinación para e
 El backend comparte proceso y recursos: un fallo o saturación puede afectar a varios módulos, y su despliegue se realiza como unidad. La modularidad requiere disciplina en los contratos y las dependencias; no surge únicamente de separar carpetas. Las reglas comerciales, las integraciones y las políticas de recuperación pendientes limitan lo que puede demostrarse actualmente.
 
 El rendimiento y la escalabilidad deben evaluarse con pruebas reproducibles. Los **1000 usuarios concurrentes siguen siendo un objetivo por demostrar**. Caché o escalamiento horizontal solo pueden considerarse posibilidades por validar a partir de mediciones, no capacidades implementadas. Docker Compose tiene validación local registrada y no demuestra disponibilidad, recuperación ni capacidad de producción.
+
+</details>

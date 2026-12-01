@@ -1,0 +1,45 @@
+name: Preparacion de Azure
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ops/azure/**
+      - apps/web/**
+      - package*.json
+      - .dockerignore
+      - .github/workflows/azure-package.yml
+      - .github/workflows/azure-deploy.yml
+      - .github/workflows/v00-linux.yml
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verificar configuracion privada y permisos Linux
+        run: sudo python3 -m unittest discover -s ops/azure -p test_prepare.py -v
+      - name: Verificar sintaxis del despliegue
+        run: |
+          bash -n ops/azure/deploy.sh
+          sh -n ops/azure/release.sh
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.23.1
+      - name: Verificar condiciones y comprobaciones del despliegue
+        run: node --test ops/azure/check-release.test.mjs ops/azure/check-deployment.test.mjs
+      - name: Verificar fallos del despliegue en un contenedor desechable
+        run: |
+          docker run --rm --network none -e MEDIX_DISPOSABLE_TEST_CONTAINER=true \
+            -v "$PWD/ops/azure:/checks:ro" node:22.23.1-bookworm-slim bash /checks/test-release.sh
+      - name: Construir web compilada para Azure
+        run: docker build --target azure -f apps/web/Dockerfile -t academiamedix-web:check .
+      - name: Validar HTTPS y proxy
+        run: |
+          docker run --rm -e MEDIX_HOST=medix.example.org -e ACME_EMAIL=admin@example.org \
+            academiamedix-web:check caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      # No inicia sesion en Azure, no crea recursos y no despliega por push.

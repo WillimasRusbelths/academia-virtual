@@ -1,0 +1,146 @@
+import type { Pool, PoolClient } from 'pg';
+import { AuthorizationFailure, permits } from '../../modules/authorization/public/session.js';
+import type { Permission, SessionActor } from '../../modules/authorization/public/session.js';
+import type { ClassesGroupAccess, ClassesGroupSnapshot } from '../../modules/academic-offering/public/classes-access.js';
+import type { ClassesEnrollmentAccess, ClassesEnrollmentScope, ClassesEnrollmentDiscovery } from '../../modules/enrollment/public/classes-access.js';
+import type { ClassAuthors } from '../../modules/users/public/class-authors.js';
+import type { ClassDecision } from '../../modules/classes/public/classes.js';
+import type { ClassesPermission, ClassesTarget, ClassesTopology } from '../../modules/classes/application/ports.js';
+import { ClassError } from '../../modules/classes/public/errors.js';
+import { isAccountId } from '../../modules/users/public/account.js';
+import { accountTransaction } from './account-transaction.js';
+import { canonicalLockIds, lockAccounts } from './account-locks.js';
+
+export interface ClassesTransactionContext {
+  readonly client: PoolClient;
+  readonly actor: SessionActor;
+  readonly groups: readonly ClassesGroupSnapshot[];
+  readonly classId: string | null;
+  readonly commandId?: string;
+  readonly targetStudentId?: string;
+  readonly mode: 'READ' | 'WRITE';
+  readonly decision: ClassDecision;
+  messageAuthors(ids: readonly string[]): Promise<Awaited<ReturnType<ClassAuthors['byIds']>>>;
+  assertActive(): void;
+  assertDecision(decision: { readonly at: bigint }): void;
+  use<T>(operation: () => Promise<T>): Promise<T>;
+}
+export interface ClassesTransactionDependencies {
+  revalidateInTransaction(client: PoolClient, actor: SessionActor, permission: Permission): Promise<void>;
+  offering(client: PoolClient): ClassesGroupAccess;
+  enrollment(client: PoolClient, scope: ClassesEnrollmentScope): ClassesEnrollmentAccess;
+  enrollmentDiscovery(client: PoolClient): ClassesEnrollmentDiscovery;
+  authors(client: PoolClient, assertActive: () => void, ids: readonly string[]): ClassAuthors;
+}
+export type ClassesTransaction = <T>(actor: SessionActor, permission: ClassesPermission, target: ClassesTarget,
+  mode: 'READ' | 'WRITE', apply: (context: ClassesTransactionContext) => Promise<T>) => Promise<T>;
+class TopologyChanged extends Error { readonly transactionAborted = true; }
+const keys = ['accountIds', 'courseIds', 'groupIds', 'classIds'] as const;
+async function discover(client: PoolClient, offering: ClassesGroupAccess, actor: SessionActor, target: ClassesTarget,
+  dependencies: ClassesTransactionDependencies): Promise<ClassesTopology & { readonly targetStudentId?: string }> {
+  // Discovery exposes references only, not a receipt or stored payload. Re-read
+  // after actor/resource locks before any result is projected.
+  const command = target.kind === 'COMMAND' ? (await client.query<{ classId: string; targetStudentId: string | null }>(
+    'SELECT "classId","targetStudentId" FROM "ClassCommand" WHERE "actorId"=$1 AND "commandId"=$2', [actor.userId, target.id])).rows[0] : undefined;
+  const classId = target.kind === 'CLASS' ? target.id : target.kind === 'STUDENT' ? target.classId : command?.classId ?? null;
+  const targetStudentId = target.kind === 'STUDENT' ? target.studentId : command?.targetStudentId ?? undefined;
+  const groupId = target.kind === 'GROUP' ? target.id :
+    (await client.query<{ groupId: string }>('SELECT "groupId" FROM "ClassSession" WHERE id=$1', [classId])).rows[0]?.groupId;
+  const groups = target.kind !== 'GROUPS' ? await offering.discover(groupId ? [groupId] : [])
+    : actor.role === 'STUDENT' ? await offering.discover((await dependencies.enrollmentDiscovery(client).references(actor.userId)).map(g => g.groupId))
+      : await offering.managedReferences(actor.userId, actor.role as 'ADMIN' | 'TEACHER');
+  return Object.freeze({
+    accountIds: canonicalLockIds([actor.userId, ...(actor.role === 'STUDENT' ? [] : groups.flatMap(g => g.teacherUserId ? [g.teacherUserId] : [])),
+      ...(targetStudentId ? [targetStudentId] : [])]),
+    courseIds: canonicalLockIds(groups.map(g => g.courseId)), groupIds: canonicalLockIds(groups.map(g => g.groupId)),
+    classIds: canonicalLockIds(classId && groups.length ? [classId] : []),
+    ...(targetStudentId ? { targetStudentId } : {}),
+  });
+}
+/** One accountTransaction budget. Discovery never authorizes. UUID accounts →
+ * session → course → group → class, then callback-owned subrows/ledger. No network
+ * waits or financial locks here. Readers SHARE, writers UPDATE from first lock.
+ */
+export function createClassesTransaction(pool: Pool, dependencies: ClassesTransactionDependencies): ClassesTransaction {
+  return async (actor, permission, input, mode, apply) => {
+    if (!permits(actor.role, permission) || !['classes:manage-all', 'classes:manage-own', 'classes:participate-enrolled'].includes(permission))
+      throw new AuthorizationFailure('FORBIDDEN');
+    if (!['READ', 'WRITE'].includes(mode) || !['GROUPS', 'GROUP', 'CLASS', 'STUDENT', 'COMMAND'].includes(input.kind)
+      || (input.kind === 'COMMAND' || input.kind === 'GROUPS') && mode !== 'READ') throw new ClassError('FORBIDDEN');
+    if (input.kind === 'STUDENT' && actor.role === 'STUDENT' || input.kind === 'GROUP' && actor.role === 'STUDENT' && mode === 'WRITE')
+      throw new ClassError('FORBIDDEN');
+    const ids = input.kind === 'GROUPS' ? [] : input.kind === 'STUDENT' ? [input.classId, input.studentId] : [input.id];
+    if (!ids.every(isAccountId)) throw new ClassError('NOT_FOUND');
+    const target: ClassesTarget = input.kind === 'GROUPS' ? Object.freeze({ kind: 'GROUPS' }) : input.kind === 'STUDENT' ? Object.freeze({ kind: 'STUDENT', classId: input.classId.toLowerCase(), studentId: input.studentId.toLowerCase() })
+      : Object.freeze({ kind: input.kind, id: input.id.toLowerCase() });
+    let callbackError: unknown;
+    return accountTransaction(pool, async client => {
+      await client.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+      const offering = dependencies.offering(client), found = await discover(client, offering, actor, target, dependencies);
+      await lockAccounts(client, found.accountIds);
+      await dependencies.revalidateInTransaction(client, actor, permission);
+      const suffix = mode === 'READ' ? 'SHARE' : 'UPDATE';
+      for (const [table, values] of [['AcademicCourse', found.courseIds], ['AcademicGroup', found.groupIds], ['ClassSession', found.classIds]] as const) {
+        if (!values.length) continue;
+        const result = await client.query(`SELECT id FROM "${table}" WHERE id=ANY($1::uuid[]) ORDER BY id FOR ${suffix}`, [values]);
+        if (result.rowCount !== values.length) throw new TopologyChanged();
+      }
+      const current = await discover(client, offering, actor, target, dependencies);
+      if (found.targetStudentId !== current.targetStudentId || !keys.every(key => found[key].length === current[key].length && found[key].every((id, i) => id === current[key][i]))) throw new TopologyChanged();
+      const at = (await client.query<{ at: string }>('SELECT (extract(epoch FROM clock_timestamp())*1000000)::numeric(30,0)::text AS at')).rows[0].at;
+      if (!/^-?\d+$/.test(at)) throw new ClassError('TEMPORARILY_UNAVAILABLE');
+      const decision = Object.freeze({ at: BigInt(at) }) as ClassDecision;
+      let active = true, pending = 0;
+      const assertActive = () => { if (!active) throw new ClassError('TEMPORARILY_UNAVAILABLE'); };
+      const scope = Object.freeze({ decision, assertActive,
+        assertDecision(token: { readonly at: bigint }) { assertActive(); if (token !== decision) throw new ClassError('TEMPORARILY_UNAVAILABLE'); },
+        async use<T>(operation: () => Promise<T>) {
+          assertActive(); pending++;
+          try { const value = await operation(); assertActive(); return value; } finally { pending--; }
+        },
+      });
+      try {
+        const enrollment = dependencies.enrollment(client, scope);
+        const rights = actor.role === 'STUDENT' ? new Set((await enrollment.groups(actor.userId, decision)).map(g => g.groupId)) : null;
+        const groups = (await offering.snapshots(found.groupIds, actor.role === 'STUDENT' ? 'STUDENT' : undefined))
+          .filter(g => actor.role === 'ADMIN' || (actor.role === 'TEACHER'
+            ? g.teacherUserId === actor.userId && g.teacherEligible && g.state !== 'CANCELLED'
+            : g.state !== 'CANCELLED' && rights!.has(g.groupId)));
+        if (target.kind !== 'GROUPS' && groups.length !== 1 && !(target.kind === 'COMMAND' && groups.length === 0 && found.classIds.length === 0)) throw new ClassError('NOT_FOUND');
+        const group = groups[0];
+        if (actor.role === 'STUDENT' && found.classIds.length && (await client.query<{ state: string }>(
+          'SELECT state FROM "ClassSession" WHERE id=$1', [found.classIds[0]])).rows[0]?.state === 'CANCELLED') throw new ClassError('NOT_FOUND');
+        if (current.targetStudentId) {
+          if (actor.role === 'STUDENT' || !group || !await dependencies.authors(client, assertActive, [current.targetStudentId]).isEligibleStudent(current.targetStudentId)
+            || !await enrollment.hasAccess(current.targetStudentId, group.groupId, decision)) throw new ClassError('NOT_FOUND');
+        }
+        const facts = (await client.query<{ at: string | null }>(`SELECT (extract(epoch FROM max(at))*1000000)::numeric(30,0)::text AS at FROM (
+          SELECT GREATEST("createdAt","updatedAt","startedAt","finishedAt","cancelledAt") AS at FROM "ClassSession" WHERE id=ANY($1::uuid[])
+          UNION ALL SELECT GREATEST("acceptedAt","hiddenAt") FROM "ClassMessage" WHERE "classId"=ANY($1::uuid[])
+          UNION ALL SELECT "updatedAt" FROM "ClassStudentRestriction" WHERE "classId"=ANY($1::uuid[])
+          UNION ALL SELECT "updatedAt" FROM "ClassVideoReference" WHERE "classId"=ANY($1::uuid[])
+          UNION ALL SELECT "occurredAt" FROM "ClassChange" WHERE "classId"=ANY($1::uuid[])) known`, [found.classIds])).rows[0].at;
+        if (facts !== null && (!/^-?\d+$/.test(facts) || BigInt(facts) > decision.at)) throw new ClassError('TEMPORARILY_UNAVAILABLE');
+        const context: ClassesTransactionContext = Object.freeze({ ...scope, client, actor, groups: Object.freeze(groups),
+          async messageAuthors(ids: readonly string[]) {
+            return scope.use(async () => {
+              if (!found.classIds.length || !ids.every(isAccountId)) throw new ClassError('NOT_FOUND');
+              const references = (await client.query<{ authorId: string }>(
+                'SELECT DISTINCT "authorId" FROM "ClassMessage" WHERE "classId"=$1 AND "authorId"=ANY($2::uuid[])',
+                [found.classIds[0], ids])).rows.map(row => row.authorId);
+              if (ids.some(id => !references.includes(id))) throw new ClassError('NOT_FOUND');
+              return dependencies.authors(client, assertActive, references).byIds(ids);
+            });
+          },
+          classId: found.classIds[0] ?? null, mode, ...(target.kind === 'COMMAND' ? { commandId: target.id } : {}),
+          ...(current.targetStudentId ? { targetStudentId: current.targetStudentId } : {}) });
+        let result: Awaited<ReturnType<typeof apply>>;
+        try { result = await apply(context); }
+        catch (error) { if (error instanceof Error && !('code' in error)) callbackError = error; throw error; }
+        if (pending) throw new ClassError('TEMPORARILY_UNAVAILABLE');
+        await dependencies.revalidateInTransaction(client, actor, permission);
+        return result;
+      } finally { active = false; }
+    }, () => new ClassError('TEMPORARILY_UNAVAILABLE'), error => error instanceof ClassError || error instanceof AuthorizationFailure || error !== undefined && error === callbackError);
+  };
+}

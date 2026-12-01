@@ -1,3 +1,4 @@
+import { Page } from '../../shared/ui/page';
 import { useRef,useState } from 'react';
 import type { FormEvent } from 'react';
 import { ApiFailure,RequestCancelled } from '../../shared/api-client';
@@ -30,8 +31,7 @@ export function ResetPasswordPage({api}:{readonly api:ApiClient}) {
       setFields(Object.fromEntries(safe.fields.filter(field=>field==='newPassword').map(field=>[field,'Revisa este campo.'])));
     }}finally{busy.current=false;setSending(false);}
   }
-  return <main style={{maxWidth:'32rem',margin:'2rem auto',padding:'0 1rem',overflowWrap:'anywhere'}}>
-    <h1>Restablecer contraseña</h1>
+  return <Page className="av-auth-page" eyebrow="TU ESPACIO DE APRENDIZAJE" title="Restablecer contraseña">
     {changed?<Feedback message="Contraseña restablecida. Las sesiones anteriores se han cerrado. Inicia sesión con tu nueva contraseña."/>
       :token?<form onSubmit={submit} noValidate aria-busy={sending}>
         <FormField id="reset-password" label="Nueva contraseña" type="password" autoComplete="off" value={password}
@@ -44,5 +44,5 @@ export function ResetPasswordPage({api}:{readonly api:ApiClient}) {
     <Feedback error={error}/>
     {wait.seconds>0&&<p role="status">Espera {wait.seconds} segundos antes de reintentar.</p>}
     <p>{!changed&&<><a href="/recuperar">Solicitar nuevo enlace de recuperación</a> · </>}<a href="/login">Iniciar sesión</a></p>
-  </main>;
+  </Page>;
 }

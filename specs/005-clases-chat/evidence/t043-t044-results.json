@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "442d5da",
+  "sourceCommit": "90a06bf08246bdcd1250fb60a6d96f86e4668032",
+  "block": [
+    "T043",
+    "T044"
+  ],
+  "completedTasks": 42,
+  "totalTasks": 86,
+  "status": "PRUEBAS_ESCRITAS_ROJO_ESPERADO_NO_ACEPTACION",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false,
+    "production": false
+  },
+  "checks": {
+    "apiLint": "PASS",
+    "apiBuild": "PASS",
+    "apiClassesTypes": "PASS",
+    "apiFullUnit": {
+      "report": "t043-t044-unit.json",
+      "sha256": "aa6a15b125d6ec3cc90fb6728fa52314d74308fc26b18456c437bb38454f1bd5",
+      "total": 931,
+      "passed": 895,
+      "failed": 36,
+      "pending": 0
+    },
+    "chatContracts": {
+      "report": "t043-t044-http.json",
+      "sha256": "3048cc1762d3c501da334ef121c7902d8c847f93e4076498918e220b24cd9d0f",
+      "total": 114,
+      "passed": 0,
+      "failed": 114,
+      "pending": 0
+    },
+    "contractsByFile": {
+      "classes-chat.spec.ts": 45,
+      "classes-socket.spec.ts": 27,
+      "classes-sync.spec.ts": 42
+    },
+    "selectedRegression": {
+      "report": "t043-t044-regression.json",
+      "sha256": "e3437f8ef3b8609bcff9e19a6779e531f2bc896ac672057a0555c2f2bc6386ae",
+      "total": 63,
+      "passed": 63,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t043-t044-privacy.json",
+      "sha256": "685ff438fd43cbe32dd63b93cfb9fde5c41ac2ab5eb6bb3bf9e464ce1a2c6726",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    }
+  },
+  "limits": [
+    "Solo se alcanzan las puertas positivas: GET messages y POST socket-tickets aún no registrados.",
+    "Ninguna admisión Socket.IO ni heartbeat, revocación de socket o sincronización funcional observados en este checkpoint.",
+    "Las 36 pruebas puras y 45 HTTP de T041/T042 conservan su rojo esperado; no se omiten.",
+    "No prueba de carga/3.000 sockets, proxy WebSocket, WSS, video real ni nuevos FR/SC aceptados."
+  ],
+  "sourceHashes": {
+    "apps/api/tests/integration/classes-sync.spec.ts": "98d8ea910b7689673c89e2c90ded5e09f465992e1a67131bc87980ddfd9434ff",
+    "apps/api/tests/integration/classes-socket.spec.ts": "b09234f10fb8ea2acb8e885f280af93a628eccb0b7395a4232dfe83a857dd89e",
+    "apps/api/tests/support/classes-chat-fixture.ts": "750bcb1e790931307bf89d6781120f84dafd4036d7a55cfcd2ed9660124120e6"
+  }
+}

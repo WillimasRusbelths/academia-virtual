@@ -1,5 +1,19 @@
 # Código C4: sesiones
 
+<!-- sprint2-current -->
+## Vista vigente · 2026-11-27
+
+El recorrido de login conecta LoginController, Login, reglas de dominio y PostgresSessionStore mediante composición. Aplicación/dominio no consumen la interfaz React. Los controles de capas/imports verifican fronteras; no prueban capacidad ni intercambiabilidad universal de proveedores.
+
+Consultar el [diagrama de ejecución y dependencias vigente](../02-arquitectura-software/implementacion-sprint2.md)
+y el [catálogo actual de componentes](../02-arquitectura-software/componentes-arquitectonicos.md).
+La [matriz de validación](../sprint-2/matriz-validacion.md) distingue implementación,
+prueba local y validación externa. PNG/Draw.io y texto siguientes son referencias
+históricas; no representan automáticamente los estados actuales.
+
+<details>
+<summary>Referencia histórica de diseño y estados anteriores</summary>
+
 ## Propósito y alcance
 
 La selección amplía **APP02 → C03 Identidad y acceso → sesiones**, según el catálogo y C3. Describe el adaptador persistido y sus reglas, con colaboradores indispensables de C05 Autorización y C09 Acceso compartido a datos.
@@ -47,3 +61,5 @@ Son fundamentos comprobados, no el ciclo completo de login/logout ni mutaciones 
 - [C3](03-componentes.md), [catálogo](../02-arquitectura-software/componentes-arquitectonicos.md) y [diseño interno](../03-diseno-de-software/diseno-interno/diseno-interno-de-modulos.md).
 - [Persistencia compartida](../../apps/api/src/infrastructure/database/database.ts) y [composición](../../apps/api/src/app.module.ts).
 - [Pruebas de sesiones](../../apps/api/tests/integration/session-store.spec.ts), [reglas](../../apps/api/src/modules/identity/domain/access.test.ts) y [resultados registrados](../../specs/001-identidad-acceso-roles/evidence/sesiones-autorizacion-http.md).
+
+</details>

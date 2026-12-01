@@ -1,0 +1,178 @@
+{
+  "date": "2026-11-23",
+  "timezone": "America/Lima",
+  "baseRevision": "5f49c31",
+  "direction": "A — Índigo editorial",
+  "syntheticDataOnly": true,
+  "scope": "Panel alumno /inicio; componentes compartidos; otros roles y pantallas pendientes",
+  "loadingAndError": "Inyección de transporte tras lectura positiva real",
+  "readyAndEmpty": "API y PostgreSQL reales con cuentas ficticias separadas",
+  "webUnit": {
+    "passed": 900,
+    "failed": 0
+  },
+  "polishE2E": {
+    "passed": 12,
+    "failed": 0,
+    "retries": 0
+  },
+  "selectiveRegression": {
+    "identity": 21,
+    "profile": 8,
+    "classes": 4
+  },
+  "overlappingKeyboardCheck": 3,
+  "fullSpecAccepted": false,
+  "captures": [
+    {
+      "path": "artifacts/spec006-indigo/carga-1280.png",
+      "width": 1280,
+      "height": 960,
+      "sha256": "b180e748aa3e18432c496681d87d91d880ba5b06dc9dd4a270a4344c27d81e80"
+    },
+    {
+      "path": "artifacts/spec006-indigo/carga-360.png",
+      "width": 360,
+      "height": 832,
+      "sha256": "f63d3e58eb32aea4b2d07de7fdbb0fd6975c9b82c160031fa6fc93b405c00b2d"
+    },
+    {
+      "path": "artifacts/spec006-indigo/carga-768.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "f9217d06aecb5cd063b1cf090ba3a58f549493b5ba03218ee98dad24ec915928"
+    },
+    {
+      "path": "artifacts/spec006-indigo/error-1280.png",
+      "width": 1280,
+      "height": 1743,
+      "sha256": "5c93c800eca2eabb1127b215e4002c4f744eaa62d0747d927e983391f4a71cd2"
+    },
+    {
+      "path": "artifacts/spec006-indigo/error-360.png",
+      "width": 360,
+      "height": 2342,
+      "sha256": "c624114e4b6c48e6ac52ced7a39f52250e3e2ee1e9416fadb202566f9bdb0b0d"
+    },
+    {
+      "path": "artifacts/spec006-indigo/error-768.png",
+      "width": 768,
+      "height": 1747,
+      "sha256": "7be481f1d28773ffc08e8e8e7ecc4979ccb52a608ea3811771699891b004d131"
+    },
+    {
+      "path": "artifacts/spec006-indigo/listo-1280.png",
+      "width": 1280,
+      "height": 2208,
+      "sha256": "404330812130b67f962b8f72a451406c495ad64d5bd0f82eb45421a8726d9c8c"
+    },
+    {
+      "path": "artifacts/spec006-indigo/listo-360.png",
+      "width": 360,
+      "height": 2994,
+      "sha256": "8dc157c3427825ba7a2adc0e4c695daf6c1a8d439bdf8eaf88366232a20a95e3"
+    },
+    {
+      "path": "artifacts/spec006-indigo/listo-768.png",
+      "width": 768,
+      "height": 2234,
+      "sha256": "88bc9f43a2cc1643a9b0e0182434480ef7e52bf3a8998c70963731f80de227ad"
+    },
+    {
+      "path": "artifacts/spec006-indigo/vacio-1280.png",
+      "width": 1280,
+      "height": 960,
+      "sha256": "33f64a8104e204f5da84d60ee2a66660ac9dd33d70e6096de278871b1cb9c100"
+    },
+    {
+      "path": "artifacts/spec006-indigo/vacio-360.png",
+      "width": 360,
+      "height": 1033,
+      "sha256": "252b57cc7b2d597ca12dc674c267be8db499551dad7b84043d84f38053eafe88"
+    },
+    {
+      "path": "artifacts/spec006-indigo/vacio-768.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "e62ffc35b402f3d16ed0b046e27385ff6d07f405e376365cc8feceeb42cdfef0"
+    }
+  ],
+  "sources": [
+    {
+      "path": "apps/web/src/app/App.tsx",
+      "sha256LF": "1f6de12c70e9eca427f39b7f08d6a71c76b89116049a2c73b52b0a9e79fdf3b0"
+    },
+    {
+      "path": "apps/web/src/app/app-frame.tsx",
+      "sha256LF": "fbc51ad1ef99364c8c7d443dcd8d04492c76d58835a21e16a2da5feca7b7289d"
+    },
+    {
+      "path": "apps/web/src/app/protected-route.tsx",
+      "sha256LF": "3ae7e9d2d37ef28032f5296c35fe4298c438f02404d02f62d205aecd2e5e3e3b"
+    },
+    {
+      "path": "apps/web/src/app/dashboard-sources.ts",
+      "sha256LF": "048ed672d695fa46895635e8fb35b0f06e5f287479872a5cb4e529940e307f1c"
+    },
+    {
+      "path": "apps/web/src/app/navigation.ts",
+      "sha256LF": "c8a6c62862b19880b357c5031c9059a191602f713fdeb7da22ece56f6fb88b86"
+    },
+    {
+      "path": "apps/web/src/features/dashboard/dashboard.tsx",
+      "sha256LF": "6ce3f1628b0cd840cdfb3bc569e94205bb4d3a8dc155da76ac106009a47d728a"
+    },
+    {
+      "path": "apps/web/src/features/dashboard/dashboard-state.ts",
+      "sha256LF": "0469f842cbc4e420d1b5466a5a2d011dd52c90c3f925eae9d1b1fa203f503b2f"
+    },
+    {
+      "path": "apps/web/src/features/dashboard/student-panel.tsx",
+      "sha256LF": "e3af84bc26f56120a79f7a2d4475d6bc369b648f3b06147002dcb03f45e86364"
+    },
+    {
+      "path": "apps/web/src/features/dashboard/types.ts",
+      "sha256LF": "944f9762624e057f04ecc8497cc53057be67c9764bb69b1810a954b1e05b4a86"
+    },
+    {
+      "path": "apps/web/src/features/dashboard/dashboard.css",
+      "sha256LF": "43451a2621a3c54c0537ce0c9fe4d0489053de3e73ee270e2b455afc83f0cc13"
+    },
+    {
+      "path": "apps/web/src/shared/ui/app-layout.tsx",
+      "sha256LF": "a9bcd8f9a5100b4fa06faa440e7b9d7d361cab9094a199fcf09d442e078d559f"
+    },
+    {
+      "path": "apps/web/src/shared/ui/page.tsx",
+      "sha256LF": "44fd26aedc4bf1963ccdf6766eaf0cc61218ebb84bf2634b0c25c25e00693108"
+    },
+    {
+      "path": "apps/web/src/shared/ui/icons.tsx",
+      "sha256LF": "f4b91da3d0a2862fc3b5c006bfd885e7e25e1769632b9a3650716702cbe623fe"
+    },
+    {
+      "path": "apps/web/src/shared/ui/tokens.css",
+      "sha256LF": "2f4984b0869924b056b38f9e03cc51bedf3cafe864cb7bed955999bede7ad301"
+    },
+    {
+      "path": "apps/web/src/shared/ui/layout.css",
+      "sha256LF": "cdd30fa14b7ca9f2cb41a39f78ea805a9b18511833e1199f4a40e4b674a6b2de"
+    },
+    {
+      "path": "apps/web/tests/support/polish-data.ts",
+      "sha256LF": "571cb47404e5eca88244dc744309f296c52540f22be26d16b88ad70304381fe6"
+    },
+    {
+      "path": "apps/web/tests/e2e/polish-panels.spec.ts",
+      "sha256LF": "19afce120594a7eabc793f9fbf35eb9929de12943af7cb589bd017bd0455bbe5"
+    },
+    {
+      "path": "apps/api/tests/support/enrollment-maintenance.ts",
+      "sha256LF": "498bba262122ce6fa177481c2fc9a18aaae2ac133319b7bd11d9050acf2eae63"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256LF": "1c7f5dc86e82ab36d1104853ba4496d0bfa54b01859e492faed5b305440cc2e8"
+    }
+  ]
+}

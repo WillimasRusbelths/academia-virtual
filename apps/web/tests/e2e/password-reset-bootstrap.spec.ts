@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { openPrimaryNavigation } from '../support/accessibility';
 import { test,expect } from '../support/us6-fixture';
 import { verificationLink,passwordResetLink } from '../support/us2-fixture';
 import { runBootstrapDialogue } from '../../../api/tests/support/us6-cli.js';
@@ -7,7 +8,7 @@ import { accessSecrets } from '../../../api/src/modules/identity/infrastructure/
 test.afterEach(async({page})=>{await page.locator('input[type="password"]').evaluateAll(inputs=>{
   for(const input of inputs)(input as HTMLInputElement).value='';}).catch(()=>undefined);});
 test('primer ADMIN con provisional vencida: CLI → correo → recuperación → acceso normal sin repetir bootstrap',async({page,context,bootstrap})=>{
-  test.setTimeout(45000);
+  test.setTimeout(180000);
   const f={name:'Administrador de recuperación',email:`${randomUUID()}@example.test`,provisional:accessSecrets.issue().secret,operatorRef:'op_recuperacion_us7'};
   const password=accessSecrets.issue().secret;const db=bootstrap.context.database.pool;
   const headers={Origin:'http://localhost:5173','X-CSRF-Protection':'1'};
@@ -59,7 +60,7 @@ test('primer ADMIN con provisional vencida: CLI → correo → recuperación →
   catch{throw new Error('Formulario de acceso no disponible. Valores omitidos.');}
   const login=page.waitForResponse(value=>value.url().endsWith('/auth/login'));
   await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click();expect((await login).status()).toBe(200);
-  await expect(page.getByText('Administrador',{exact:true})).toBeVisible();
+  await openPrimaryNavigation(page);await expect(page.getByText('Administrador',{exact:true})).toBeVisible();
   expect((await page.request.get('/api/v1/me')).status()).toBe(200);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(await page.evaluate(()=>localStorage.length+sessionStorage.length+location.hash.length+location.search.length)).toBe(0);

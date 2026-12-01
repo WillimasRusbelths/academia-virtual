@@ -1,0 +1,4 @@
+{
+  "extends":"./tsconfig.classes.json",
+  "include":["playwright.polish.config.ts","tests/support/polish*.ts","tests/e2e/polish*.spec.ts","tests/e2e/harness.spec.ts","tests/e2e/foundations.spec.ts","tests/e2e/login-timing.spec.ts","tests/e2e/accessibility.spec.ts"]
+}

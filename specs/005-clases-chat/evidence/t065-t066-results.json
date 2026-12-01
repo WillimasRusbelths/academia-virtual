@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "02af231",
+  "sourceCommit": "6e3fa3a8951217b559a37d50d4d69f836109cd51",
+  "block": [
+    "T065",
+    "T066"
+  ],
+  "completedTasks": 64,
+  "totalTasks": 86,
+  "status": "REGLAS_Y_OCULTACION_SCOPED_IMPLEMENTADAS_VERIFICADAS",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "api-unit": {
+      "report": "t065-t066-api-unit.json",
+      "sha256": "c4368e2bf9935862a4d9b51c6c14dcb674b8b30cd17becb394897798a3506429",
+      "passed": 980,
+      "failed": 0,
+      "pending": 0
+    },
+    "store": {
+      "report": "t065-t066-store.json",
+      "sha256": "f176bec84a26436fa624dd0b8b030d72d89785607f71cc292ac7f9f1a1af0e8d",
+      "passed": 16,
+      "failed": 0,
+      "pending": 0
+    },
+    "matrix": {
+      "report": "t065-t066-matrix.json",
+      "sha256": "e335ba47d7cc63af6c38ec8a5f83cb3d8d38477bfd91765ac6ef23be562cfcaf",
+      "passed": 116,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t065-t066-privacy.json",
+      "sha256": "0140ee9cc461ba3f9357a1f580078b2d0b527176dbdd44682dbafbafb458e165",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "http-red": {
+      "report": "t065-t066-http-red.json",
+      "sha256": "6ae48de429ffcdaabac57b81e4e4d4fd0c0e1c2534c93d1e89996e0e08ed6f9a",
+      "passed": 0,
+      "failed": 18,
+      "pending": 0
+    },
+    "build-lint-types": "PASS"
+  },
+  "sourceHashes": {
+    "apps/api/src/modules/classes/domain/moderation.ts": "559bbe115741579a0d71d30efc30cdeebd4e62f17fb2140e3ff1debb11619595",
+    "apps/api/src/modules/classes/domain/moderation.test.ts": "e7a19a2036f233d54014593b243f8ae7569111d8573385ce02b16d9c570427cb",
+    "apps/api/src/modules/classes/public/classes.ts": "c9b708c6d8b09862fef17f77a0e8175277d48c0b31462134ff540ee48b65826c",
+    "apps/api/src/modules/classes/infrastructure/moderation-store.ts": "5a863243a7002e1e8708a20267ec2280c670431620d4f81c31e961ba922ded9c",
+    "apps/api/tests/integration/classes-moderation-store.spec.ts": "60e52ea4c83de1710aecfa9750d294c1ae55e984e3fe06a796cad71c74043c1b"
+  },
+  "limitations": [
+    "Persistencia HIDE verificada con coordinador y PostgreSQL reales mediante callback scoped; aún no compuesta como capacidad de aplicación ni expuesta por HTTP/UI.",
+    "La consulta de ledger de HIDE se prueba por el store autorizado de recibos; GET commands para HIDE necesita proyección/enrutamiento en T068. Replay directo de HIDE y SEND, historial y delta actuales no devuelven originales.",
+    "MUTE/UNMUTE tienen reglas puras; no persistencia o acción funcional hasta T067–T070. No se emiten notificaciones desde el store; integración y aviso genérico post-COMMIT siguen T068.",
+    "18 contratos HTTP siguen rojos en puerta positiva de T069. Las aserciones posteriores no se alcanzan. Los 17 contratos UI del checkpoint previo siguen pendientes T070; no se repiten pruebas web/E2E porque no hay cambios web.",
+    "Una carrera de intenciones iguales valida idempotencia básica; no sustituye matriz concurrente T071 ni observación humana T072/T080.",
+    "US4/FR-016/017/SC-005 y aceptación global conservan pendientes; T039/T040, restore, D10/D13, humanos y metas 15.000 cuentas/2.500 concurrentes no alcanzadas."
+  ]
+}

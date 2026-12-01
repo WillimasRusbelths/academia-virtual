@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from '../support/us1-fixture';
 import type { FixtureAccount } from '../../../api/tests/support/identity-fixtures.js';
 import { restrictRead } from '../../../api/tests/support/us1-http.js';
+import { openPrimaryNavigation } from '../support/accessibility';
 
 test.afterEach(async({page})=>{
   await page.locator('input[type="password"]').evaluateAll(inputs=>{
@@ -17,7 +18,9 @@ async function login(page:Page,account:FixtureAccount,password=account.password)
   catch {throw new Error('No se pudieron completar los campos de acceso. Valores omitidos.');}
   const response=page.waitForResponse(value=>value.url().endsWith('/api/v1/auth/login')&&value.request().method()==='POST');
   await page.getByRole('button',{name:/iniciar sesión|acceder|entrar/i}).click();
-  return response;
+  const result=await response;
+  if(result.ok()){await expect(page).toHaveURL(/\/inicio$/);await openPrimaryNavigation(page);}
+  return result;
 }
 for(const variant of ['DISABLED','UNVERIFIED','PROVISIONAL'] as const)test(`cuenta ${variant} no concede sesión ni muestra identidad`,async({page,context,identity})=>{
   const account=identity.account('STUDENT',variant);expect((await login(page,account)).status()).toBe(401);
@@ -71,7 +74,7 @@ test('hidratación 503 oculta identidad y recupera /me solo por acción manual',
   }finally{await restrictRead(identity,'User',true);}
   const retry=page.waitForResponse(value=>value.url().endsWith('/api/v1/me'));
   await page.getByRole('button',{name:'Reintentar'}).click();expect((await retry).status()).toBe(200);
-  await expect(page.getByText(identity.account().name,{exact:true})).toBeVisible();await noPrivateStorage(page);
+  await openPrimaryNavigation(page);await expect(page.getByText(identity.account().name,{exact:true})).toBeVisible();await noPrivateStorage(page);
 });
 async function noPrivateStorage(page:Page) {
   expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
@@ -95,7 +98,7 @@ for(const size of [{width:360,height:800},{width:1366,height:768}]) {
       expect((await login(page,account)).status()).toBe(200);
       await expect(page).toHaveURL(/\/inicio$/);
       const profile=page.waitForResponse(response=>response.url().endsWith('/api/v1/me'));
-      await page.reload();expect((await profile).status()).toBe(200);
+      await page.reload();expect((await profile).status()).toBe(200);await openPrimaryNavigation(page);
       await expect(page.getByText(account.name,{exact:true})).toBeVisible();
       const roleLabel={STUDENT:/^(alumno|estudiante|student)$/i,TEACHER:/^(docente|teacher)$/i,ADMIN:/^(administrador|admin)$/i};
       await expect(page.getByText(roleLabel[role])).toBeVisible();

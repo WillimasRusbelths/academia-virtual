@@ -10,6 +10,7 @@ import type { EnrollmentTransactionContext, UserEnrollmentWork } from '../../src
 import type { EnrollmentTopology, TemporalDecision } from '../../src/modules/enrollment/application/ports.js';
 import { createEnrollmentFinancialParticipant, createEnrollmentParticipants, discoverEnrollmentTopology } from '../../src/modules/enrollment/infrastructure/enrollment-store.js';
 import { instantFromEpochText, postgresInstantParameter } from '../../src/modules/enrollment/infrastructure/temporal.js';
+import { withAccountConnection } from '../../src/infrastructure/database/account-connection.js';
 
 async function fixture() {
   const context = await preEnrollmentDatabase();
@@ -34,7 +35,32 @@ type Fixture = Awaited<ReturnType<typeof fixture>>;
 function foundation(name:string, operation:(f:Fixture)=>Promise<void>) {
   test(name,async()=>{ const f=await fixture(); try { await operation(f); } finally { await f.cleanup(); } },120000);
 }
+foundation('EF conexión de lote conserva commits separados, tokens nuevos y devuelve el cliente',async f=>{
+  const trace=instrumentPool(f.pool);
+  await withAccountConnection(trace.pool,async source=>{
+    const run=createSystemEnrollmentTransaction(trace.pool,source);
+    const work={discover:async()=>f.topology,recheck:async()=>f.topology,apply:async(context:EnrollmentTransactionContext)=>({
+      txid:(await context.client.query('SELECT txid_current()::text AS id')).rows[0].id as string,
+      decision:context.decision,
+    })};
+    const one=await run(work),two=await run(work);
+    expect(one.txid).not.toBe(two.txid);expect(one.decision).not.toBe(two.decision);
+    expect(trace.pids).toHaveLength(1);expect(trace.releases).toHaveLength(0);
+    expect(trace.statements.filter(s=>s.sql==='COMMIT')).toHaveLength(2);
+  });
+  expect(trace.releases).toEqual([false]);
+});
 async function price(f:Fixture) { return (await f.pool.query('SELECT "amountMinor"::text FROM "CoursePrice" WHERE "courseId"=$1',[f.courseId])).rows[0].amountMinor; }
+foundation('EF READ vacío reintenta si aparece una raíz antes del recheck final sin publicar resultado',async f=>{
+  const empty:EnrollmentTopology={accountIds:[],courseIds:[],groupIds:[],orderIds:[],attemptIds:[],receiptIds:[],paymentIds:[],enrollmentIds:[],incidentIds:[]};
+  const apply=vi.fn(),trace=instrumentPool(f.pool),before=await price(f);let checks=0;
+  await expect(createEnrollmentTransaction(trace.pool,f.authorization)({actor:f.actor,permission:'enrollment:price-manage',mode:'READ',
+    discover:async()=>empty,recheck:async()=>{checks++;return {...empty,courseIds:[f.courseId]};},apply,
+  })).rejects.toMatchObject({code:'TEMPORARILY_UNAVAILABLE'});
+  expect(apply).not.toHaveBeenCalled();expect(checks).toBe(3);
+  expect(trace.statements.filter(s=>s.sql==='ROLLBACK')).toHaveLength(3);
+  expect(await price(f)).toBe(before);
+});
 /** Escrituras de fixture para probar atomicidad; NO es el escritor de auditoría T015. */
 async function effect(f:Fixture,c:EnrollmentTransactionContext,commandId:string,fail?:'LEDGER'|'AUDIT') {
   const at=postgresInstantParameter(c.decision.at);

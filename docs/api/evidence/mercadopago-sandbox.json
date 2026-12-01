@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-30",
+  "scope": "Mercado Pago Checkout Pro Orders API, sandbox Per?",
+  "api": {
+    "total": 62,
+    "passed": 62,
+    "failed": 0
+  },
+  "web": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0
+  },
+  "postgres": {
+    "initialTotal": 158,
+    "initialPassed": 157,
+    "initialFailed": 1,
+    "focusedPassed": 2,
+    "unresolvedFailures": 0,
+    "note": "Se actualizó la expectativa PA22b para incluir providerReference persistida. Los dos casos de recuperación pasaron al repetir; no se repitió toda la suite."
+  },
+  "checks": {
+    "apiBuild": true,
+    "webBuild": true,
+    "apiLint": true,
+    "swaggerOperations": 89,
+    "testSellerVerified": true,
+    "sandboxOrderCreated": true,
+    "sameAttemptReplayed": true,
+    "academyBrowserLogin": true,
+    "academyBrowserCheckoutLink": true
+  },
+  "externalCheckout": {
+    "automatedBrowserHttp": 403,
+    "causeConfirmed": false,
+    "manualCheckoutOpened": true,
+    "testBuyerUsed": true,
+    "paymentApprovedVerified": true,
+    "paymentRejectedVerified": false,
+    "enrollmentFromProviderVerified": true,
+    "providerOrderState": "processed",
+    "providerPaymentState": "processed",
+    "providerPaymentDetail": "accredited",
+    "providerPaidAmountMinor": "12500",
+    "currency": "PEN",
+    "localAttemptState": "APPLIED",
+    "localOrderState": "ENROLLED",
+    "externalWebhookDeliveryVerified": false
+  },
+  "limits": [
+    "No hay cobros reales",
+    "No se acredita capacidad de concurrencia",
+    "Falta validar pago rechazado y entrega externa de webhooks en staging HTTPS"
+  ]
+}

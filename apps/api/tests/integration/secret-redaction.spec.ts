@@ -23,6 +23,7 @@ let data:Us2Dataset;let http:Us1Http;let directory:string;let logs:SecurityEvent
 let secrets:string[]=[];let personal:string[]=[];
 let consoleSpies:ReturnType<typeof vi.spyOn>[]=[];
 const rootLogs=path.join(repositoryRoot(),'apps/api/logs/security');
+let rootBaseline=new Map<string,string>();
 const uuid=/^[a-f0-9-]{36}$/;
 const auditFields=['id','actorKind','actorUserId','targetUserId','action','result','occurredAt','requestId','oldRole','newRole','oldStatus','newStatus'];
 const logFields=['eventId','correlationId','occurredAt','category','action','result','reasonCode','actorKind','actorUserId','operatorRef','targetKind','requestedTargetId','routeTemplate','counts'];
@@ -45,6 +46,19 @@ function records(location:string):Record<string,unknown>[] {
   return readdirSync(location).filter(file=>file.endsWith('.jsonl')).flatMap(file=>readFileSync(path.join(location,file),'utf8')
     .split('\n').filter(Boolean).map(line=>JSON.parse(line) as Record<string,unknown>));
 }
+function rootFiles():Map<string,string>{
+  return new Map(existsSync(rootLogs)?readdirSync(rootLogs).filter(file=>file.endsWith('.jsonl'))
+    .map(file=>[file,readFileSync(path.join(rootLogs,file),'utf8')] as const):[]);
+}
+// Other suites have their own closed log contracts. Inspect every byte appended
+// by this flow, including worker/CLI defaults, and reject a rewritten prefix.
+function rootRecords():Record<string,unknown>[] {
+  return [...rootFiles()].flatMap(([file,raw])=>{
+    const previous=rootBaseline.get(file)??'';
+    expect(raw.startsWith(previous)).toBe(true);
+    return raw.slice(previous.length).split('\n').filter(Boolean).map(line=>JSON.parse(line) as Record<string,unknown>);
+  });
+}
 function secret(value:string){secrets.push(value);return value;}
 function profile(){return {name:`Persona-${randomUUID()}`,email:`${randomUUID()}@example.test`,password:secret(accessSecrets.issue().secret)};}
 function audit(rows:Record<string,unknown>[]){
@@ -56,9 +70,16 @@ function audit(rows:Record<string,unknown>[]){
     expect([...secrets,...personal].every(value=>!JSON.stringify(row).includes(value))).toBe(true);
   }
 }
-beforeAll(async()=>{data=await us2Dataset('us5_secrets');},120000);
+beforeAll(async()=>{
+  data=await us2Dataset('us5_secrets');
+  // Regression: an earlier suite may leave a valid record from another family.
+  // Keep that prefix intact while every record produced by this suite is checked.
+  expect(new SecurityEvents(rootLogs).record({category:'SECURITY',action:'ACCESS_DENIED',result:'DENIED',
+    reasonCode:'AUTH_REQUIRED',actorKind:'ANONYMOUS',targetKind:'CLASS',requestedTargetId:randomUUID(),
+    routeTemplate:'/classes/sessions/:classId'},randomUUID())).toBe(true);
+},120000);
 beforeEach(async()=>{
-  await data.reset();directory=mkdtempSync(path.join(tmpdir(),'us5-private-'));logs=new SecurityEvents(directory);broken=false;
+  await data.reset();rootBaseline=rootFiles();directory=mkdtempSync(path.join(tmpdir(),'us5-private-'));logs=new SecurityEvents(directory);broken=false;
   secrets=[data.context.environment.mailPayloadKey.toString('base64'),data.context.environment.rateHmacKey.toString('base64'),data.context.environment.databaseUrl];
   personal=['127.0.0.1'];
   for(const f of data.manifest.accounts){secrets.push(f.password,...f.sessions.map(session=>session.secret));personal.push(f.email,f.name);}
@@ -76,7 +97,7 @@ afterEach(async()=>{
     for(const table of ['Session','ActionToken'])for(const row of (await data.context.database.pool.query(`SELECT "tokenHash" FROM "${table}"`)).rows)
       secrets.push(row.tokenHash.toString('hex'),row.tokenHash.toString('base64'));
     audit((await data.context.database.pool.query('SELECT * FROM "AuditEvent"')).rows);
-    const entries=[...records(directory),...records(rootLogs)];
+    const entries=[...records(directory),...rootRecords()];
     for(const entry of entries){
       const academic=['COURSE','GROUP'].includes(String(entry.targetKind))||Object.hasOwn(academicTargets,String(entry.routeTemplate));
       expect(Object.keys(entry).every(key=>(academic?academicLogFields:logFields).includes(key))).toBe(true);
@@ -211,7 +232,7 @@ test('expiración, cuotas y errores de transporte/BD: solo códigos permitidos, 
   await action(f.id,'RESET_PASSWORD');const pool=data.context.database.pool;
   const worker=new DeliverPending(new PostgresDeliveryStore(pool,new PostgresRateStore(pool,data.context.environment.rateHmacKey)),
     new PostgresDeliveryEligibility(pool),createPayloadCipher(data.context.environment),{async send(){throw new Error(password+secrets[0]);}});
-  await worker.tick();expect(records(rootLogs).some(row=>row.action==='MAIL_DELIVERY_FAILED'&&row.reasonCode==='SMTP_FAILURE')).toBe(true);
+  await worker.tick();expect(rootRecords().some(row=>row.action==='MAIL_DELIVERY_FAILED'&&row.reasonCode==='SMTP_FAILURE')).toBe(true);
   await restrictRead(data,'User',false);
   try{await response(await http.post('/auth/password/forgot',{email:data.account('TEACHER').email}),503);}
   finally{await restrictRead(data,'User',true);}
@@ -232,7 +253,7 @@ test('bootstrap real: operador local correlacionado, sin usuario ficticio ni sec
     expect(secrets.every(value=>!result.output.includes(value)&&!result.args.some(argument=>argument.includes(value)))).toBe(true);
     const events=(await cli.database.pool.query('SELECT * FROM "AuditEvent"')).rows;audit(events);
     expect(events.length===1&&events[0].actorKind==='SYSTEM_BOOTSTRAP'&&events[0].actorUserId===null&&events[0].targetUserId===user.id).toBe(true);
-    const output=records(rootLogs).filter(record=>record.operatorRef===input.operatorRef);
+    const output=rootRecords().filter(record=>record.operatorRef===input.operatorRef);
     expect(output.length===2&&output.every(record=>record.actorKind==='LOCAL_OPERATOR'&&record.targetKind==='IDENTITY_SCOPE'&&record.correlationId===events[0].requestId)).toBe(true);
     const retry=await runBootstrapDialogue(cli.environment,{...input,provisional:secret(accessSecrets.issue().secret)});
     expect(retry.code===0).toBe(false);expect(secrets.every(value=>!retry.output.includes(value))).toBe(true);

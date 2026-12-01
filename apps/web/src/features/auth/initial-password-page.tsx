@@ -1,3 +1,4 @@
+import { Page } from '../../shared/ui/page';
 import { useEffect,useRef,useState } from 'react';
 import type { FormEvent } from 'react';
 import { ApiFailure,RequestCancelled } from '../../shared/api-client';
@@ -30,8 +31,7 @@ export function InitialPasswordPage({api}:{readonly api:ApiClient}) {
       if(safe.status===429&&safe.retryAfterSeconds!==undefined)wait.start(safe.retryAfterSeconds);
     }}finally{busy.current=false;setSending(false);}
   }
-  return <main style={{maxWidth:'32rem',margin:'2rem auto',padding:'0 1rem',overflowWrap:'anywhere'}}>
-    <h1>Establecer contraseña propia</h1>
+  return <Page className="av-auth-page" eyebrow="TU ESPACIO DE APRENDIZAJE" title="Establecer contraseña propia">
     {changed?<Feedback message="Contraseña establecida. Para iniciar sesión también debes haber verificado tu correo."/>
       :<form onSubmit={submit} noValidate aria-busy={sending}>
         <FormField id="initial-email" label="Correo" type="email" autoComplete="email" value={email} error={fields.email}
@@ -46,5 +46,5 @@ export function InitialPasswordPage({api}:{readonly api:ApiClient}) {
     <Feedback error={error}/>
     {!changed&&<p>Si la credencial provisional ha vencido, verifica tu correo y solicita recuperar tu contraseña.</p>}
     <p><a href="/verificar-correo">Verificar correo</a> · <a href="/recuperar">Recuperar contraseña</a> · <a href="/login">Iniciar sesión</a></p>
-  </main>;
+  </Page>;
 }

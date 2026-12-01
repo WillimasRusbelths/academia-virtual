@@ -24,7 +24,9 @@ http('EH02 HTTP admite, recupera y confirma por despachador real; detalle y aisl
   expect((await (await f.http!.get('/enrollment/reservation-requests/'+input.intentionId,f.student.secret)).json()).data.state).toBe('ADMITTED');
   expect((await (await f.http!.get('/enrollment/reservation-requests',f.student.secret)).json()).data).toMatchObject({total:1,page:1,pageSize:20});
   await createReservationDispatcher(f.pool,f.authorization,createReservationOfferingParticipant).dispatchNext(randomUUID());
-  const confirmed=(await (await f.http!.get('/enrollment/reservation-requests/'+input.intentionId,f.student.secret)).json()).data;
+  const confirmedResponse=await f.http!.get('/enrollment/reservation-requests/'+input.intentionId,f.student.secret);
+  expect(confirmedResponse.status).toBe(200);
+  const confirmed=(await confirmedResponse.json()).data;
   expect(confirmed).toMatchObject({id:data.id,state:'CONFIRMED'});
   const path='/enrollment/orders/'+confirmed.orderId,detail=(await (await f.http!.get(path,f.student.secret)).json()).data;
   expect(detail).toMatchObject({id:confirmed.orderId,totalMinor:'25000',paymentAllowed:true});expect(detail.items).toHaveLength(2);

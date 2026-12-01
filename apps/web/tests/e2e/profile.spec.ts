@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { test,expect } from '../support/us1-fixture';
 import { restrictRead } from '../../../api/tests/support/us1-http.js';
 import type { FixtureAccount } from '../../../api/tests/support/identity-fixtures.js';
-import { activate,controlsAccessible,pageFits,typeField } from '../support/accessibility';
+import { activate,controlsAccessible,pageFits,typeField,openPrimaryNavigation } from '../support/accessibility';
 
 async function profile(page:Page,account:FixtureAccount){
   await page.goto('/login');
@@ -11,6 +11,7 @@ async function profile(page:Page,account:FixtureAccount){
   const login=page.waitForResponse(response=>response.url().endsWith('/api/v1/auth/login'));
   await activate(page,page.getByRole('button',{name:'Iniciar sesión',exact:true}));expect((await login).status()).toBe(200);
   await expect.poll(()=>page.evaluate(()=>location.pathname)).toBe('/inicio');
+  await openPrimaryNavigation(page);
   await activate(page,page.getByRole('link',{name:'Mi perfil',exact:true}));
   await expect(page.getByRole('heading',{name:'Mi perfil',exact:true})).toBeVisible();
 }
@@ -50,6 +51,7 @@ test('perfil: nombre de 100 caracteres, lectura semántica y cierre por teclado'
   await profile(page,account);expect((await page.locator('main dd').allTextContents())[0]===name).toBe(true);
   expect(await page.locator('main dt').allTextContents()).toEqual(['Nombre','Correo','Rol','Estado']);
   await controlsAccessible(page);
+  await openPrimaryNavigation(page);
   const response=page.waitForResponse(value=>value.url().endsWith('/api/v1/auth/logout'));
   await activate(page,page.getByRole('button',{name:'Cerrar sesión',exact:true}));expect((await response).status()).toBe(204);
   await expect.poll(()=>page.evaluate(()=>location.pathname)).toBe('/login');

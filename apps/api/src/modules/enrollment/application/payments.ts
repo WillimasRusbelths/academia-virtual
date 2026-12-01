@@ -16,7 +16,7 @@ export function decidePayment(facts:Omit<PaymentVerificationInput,'at'>,decision
 }
 
 export type PaymentAttemptState='SUBMITTING'|'PENDING'|'INITIATION_UNKNOWN'|'FAILED_NO_CHARGE'|'APPLIED'|'INCIDENT';
-export interface PaymentAttemptView {readonly id:string;readonly state:PaymentAttemptState}
+export interface PaymentAttemptView {readonly id:string;readonly state:PaymentAttemptState;readonly checkoutUrl?:string}
 export interface PaymentInitiationInput {readonly orderId:string;readonly initiationId:string}
 export interface PreparedPaymentAttempt {readonly view:PaymentAttemptView;readonly external:GatewayAttempt;readonly dispatch:boolean}
 export interface PaymentAttemptStore {
@@ -38,9 +38,16 @@ const terminal=(state:PaymentAttemptState)=>['APPLIED','INCIDENT','FAILED_NO_CHA
  * otra initiationId, reinicio o vencimiento de un lease vuelven a despacharlo. */
 export class Payments implements PaymentAttempts {
   constructor(private readonly store:PaymentAttemptStore,private readonly gateway:PaymentGateway){}
+  private async checkout(prepared:PreparedPaymentAttempt):Promise<PaymentAttemptView>{
+    if(prepared.view.state!=='PENDING'||!this.gateway.checkout)return prepared.view;
+    try{
+      const checkoutUrl=await this.gateway.checkout(prepared.external);
+      return checkoutUrl?{...prepared.view,checkoutUrl}:prepared.view;
+    }catch{return prepared.view;}
+  }
   async initiate(actor:SessionActor,input:PaymentInitiationInput,requestId:string):Promise<PaymentAttemptView>{
     const prepared=await this.store.prepare(actor,input,requestId);
-    if(!prepared.dispatch)return prepared.view;
+    if(!prepared.dispatch)return this.checkout(prepared);
     // Recheck posterior a posibles demoras del COMMIT, antes del envío evitable.
     const current=await this.store.authorizeDispatch(actor,input,prepared.view.id,requestId);
     if(!current.dispatch)return current.view;
@@ -51,7 +58,9 @@ export class Payments implements PaymentAttempts {
         ?{state:'PENDING',providerReference:received.providerReference}
         :received?.state==='FAILED_NO_CHARGE'?{state:'FAILED_NO_CHARGE'}:{state:'INITIATION_UNKNOWN'};
     }catch{result={state:'INITIATION_UNKNOWN'};}
-    return this.store.settle(current.view.id,result,requestId);
+    const view=await this.store.settle(current.view.id,result,requestId);
+    if(!this.gateway.checkout||view.state!=='PENDING')return view;
+    return this.checkout(await this.store.technical(view.id,requestId));
   }
   /** Consulta técnica puntual de la misma operación, sin nueva iniciación.
    * El barrido/reintento acotado y el finalizador se integran en T051/T052. */

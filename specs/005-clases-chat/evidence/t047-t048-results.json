@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "5480f3e",
+  "sourceCommit": "fd7c74ef43d8d43da78c9b7c80b2bd4478cd3192",
+  "block": [
+    "T047",
+    "T048"
+  ],
+  "completedTasks": 46,
+  "totalTasks": 86,
+  "status": "CHAT_HTTP_Y_SINCRONIZACION_API_VERIFICADOS_UI_Y_SOCKETS_PENDIENTES",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false,
+    "production": false
+  },
+  "checks": {
+    "apiLint": "PASS",
+    "apiBuild": "PASS",
+    "apiClassesTypes": "PASS",
+    "apiFullUnit": {
+      "report": "t047-t048-unit.json",
+      "sha256": "b5281434bfa52cf7d029a28bc2774eb7d11fa5ccefa2c2d53091c2f44c2eee20",
+      "total": 931,
+      "passed": 931,
+      "failed": 0,
+      "pending": 0
+    },
+    "chatHttpAndSync": {
+      "report": "t047-t048-chat.json",
+      "sha256": "a4fa6e2ab5609f69feac10174ac820af7c32b362f6c970b6f97821ad8fa9ae20",
+      "total": 92,
+      "passed": 92,
+      "failed": 0,
+      "pending": 0
+    },
+    "chatByFile": {
+      "classes-chat.spec.ts": 45,
+      "classes-sync.spec.ts": 47
+    },
+    "managementAndLedgerRegression": {
+      "report": "t047-t048-regression.json",
+      "sha256": "57b0ff306649777024775f7d926472e629632c4bddad41615e8255c8e52e7ce6",
+      "total": 63,
+      "passed": 63,
+      "failed": 0,
+      "pending": 0
+    },
+    "extendedRegression": {
+      "report": "t047-t048-extended.json",
+      "sha256": "05c581e7431332347da51dfcc7ab56eb615607c29a850af58d4377066f6ad6ea",
+      "total": 127,
+      "passed": 127,
+      "failed": 0,
+      "pending": 0
+    },
+    "extendedByFile": {
+      "classes-chat-store.spec.ts": 16,
+      "classes-http-errors.spec.ts": 16,
+      "classes-session-activity.spec.ts": 7,
+      "classes-video-access.spec.ts": 73,
+      "classes-video-disabled.spec.ts": 15
+    },
+    "privacy": {
+      "report": "t047-t048-privacy-final.json",
+      "sha256": "ea4e1df733230102fca22e58c2178799fc60860399cf87d0dca4c3bcbd68cfb0",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "pendingSocketContracts": {
+      "report": "t047-t048-socket.json",
+      "sha256": "c89f0c680553550eb27c42d40572ed9d195c208dab50528fe14d3ab09234a2f2",
+      "total": 27,
+      "passed": 0,
+      "failed": 27,
+      "pending": 0
+    }
+  },
+  "limits": [
+    "No cliente/reductor o interfaz de chat: T049/T050 siguientes.",
+    "Los 27 contratos socket fallan en la puerta positiva de tickets aún ausente: no se alcanzan sus aserciones de protocolo.",
+    "No se acreditan avisos Socket.IO, WSS, carga, video real, CI verde ni nuevos FR/SC completos.",
+    "T039/T040 siguen pendientes externos; 006/007 sin iniciar."
+  ],
+  "sourceHashes": {
+    "apps/api/src/modules/classes/application/chat.ts": "609c5a727c9440723eb9cf7d2a6038d3db95a50907415b5f1890c96ddfe4a6ad",
+    "apps/api/src/modules/classes/infrastructure/chat-queries.ts": "7eba2d7182b5b7b0ffa999fb124a9895ed15ea9e936ee3a7ec89e0e25a93cffd",
+    "apps/api/src/modules/classes/entrypoints/http/classes.controller.ts": "aa910a3d0ed64321180fdbde08384ce8ff4f317788c6a5ee433b276014116c2d",
+    "apps/api/src/modules/classes/classes.module.ts": "3343e2784d8e3bf9dcbe220344c195f49506fda47e08ad7b1e590d1887fd4413",
+    "apps/api/src/app.module.ts": "7c821139f118eb1d42d4eab5d1002870d9d4553448dd0cd1356bdaf44ccf11a4",
+    "apps/api/src/infrastructure/http/classes-contract.ts": "bbf720e14bb1869b43ed367ef9dc797477786065ad7cac28206ae38bb8ed0a9f",
+    "apps/api/src/http/error.filter.ts": "aa3927d07ba701ec5612980862544aff32b9a98dc43cd02d61f1c987e7c7b861",
+    "apps/api/tests/architecture/endpoint-policies.spec.ts": "e50431f5c97cf8826dff3047bf3e9cbab24ff4a5e757f54dec97a5ec139267d4",
+    "apps/api/tests/integration/classes-command-store.spec.ts": "a0e88c13612c795661c01d656ac8e72e3575533d8ce5ff805ff16c755b73e93e",
+    "apps/api/tests/integration/classes-sync.spec.ts": "589535ff4687198c6ef3990a7ee0ab4993e07b6c0c18f4158f035ff85ee5e0d9"
+  }
+}

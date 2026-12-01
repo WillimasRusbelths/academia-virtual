@@ -3,6 +3,7 @@ import type { Permission, SessionActor } from '../../modules/authorization/publi
 import { AuthorizationFailure, permits } from '../../modules/authorization/public/session.js';
 import type { EnrollmentAuditActor, EnrollmentPermission, EnrollmentTopology, TemporalDecision } from '../../modules/enrollment/application/ports.js';
 import { accountTransaction } from './account-transaction.js';
+import type { AccountConnectionSource } from './account-connection.js';
 import { canonicalLockIds, lockAccounts } from './account-locks.js';
 
 export class EnrollmentTransactionUnavailable extends Error {
@@ -93,7 +94,7 @@ async function lockResources(client:PoolClient,t:EnrollmentTopology,mode:'WRITE'
 /** Una sola llamada al presupuesto compartido. Descubrimiento/recheck se repiten
  * desde cero después de rollback; no se conservan conexiones, tokens o snapshots.
  */
-function transaction<T>(pool:Pool,work:EnrollmentWork<T>,authorization?:EnrollmentTransactionDependencies,actor?:SessionActor,permission?:EnrollmentPermission):Promise<T> {
+function transaction<T>(pool:Pool,work:EnrollmentWork<T>,authorization?:EnrollmentTransactionDependencies,actor?:SessionActor,permission?:EnrollmentPermission,connection?:AccountConnectionSource):Promise<T> {
   return accountTransaction(pool,async client=>{
     const mode=work.mode??'WRITE';if(mode!=='WRITE'&&mode!=='READ')throw new TypeError('Modo interno inválido.');
     await client.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
@@ -105,7 +106,7 @@ function transaction<T>(pool:Pool,work:EnrollmentWork<T>,authorization?:Enrollme
       await authorization!.revalidateInTransaction(client,actor,permission);
     }
     await work.beforeDiscover?.(client);
-    const locked=snapshot(await work.discover(client),actor);
+    let locked=snapshot(await work.discover(client),actor);
     if(mode==='READ' && (!actor || locked.accountIds.some(id=>id!==actor.userId.toLowerCase())))throw new TypeError('Lectura con cuentas ajenas.');
     if(mode==='WRITE')await lockAccounts(client,locked.accountIds);
     if(actor&&mode==='WRITE'){
@@ -113,6 +114,16 @@ function transaction<T>(pool:Pool,work:EnrollmentWork<T>,authorization?:Enrollme
       await authorization!.revalidateInTransaction(client,actor,permission);
     }
     await work.authorize?.(client);
+    if(mode==='READ'){
+      // Los escritores toman oferta antes de crear/modificar compromisos. Una
+      // reserva nueva al esperar esos locks no exige abortar si sus raíces siguen
+      // cubiertas: redescubrir ANTES de tomar los locks financieros, no después.
+      const roots:EnrollmentTopology={...locked,orderIds:[],attemptIds:[],receiptIds:[],paymentIds:[],enrollmentIds:[],incidentIds:[]};
+      await lockResources(client,roots,mode);
+      const refreshed=snapshot(await work.recheck(client,locked),actor);
+      if(!same(roots,{...refreshed,orderIds:[],attemptIds:[],receiptIds:[],paymentIds:[],enrollmentIds:[],incidentIds:[]}))throw new TopologyChanged();
+      locked=refreshed;
+    }
     await lockResources(client,locked,mode);
     const checked=snapshot(await work.recheck(client,locked),actor);
     if(!same(locked,checked))throw new TopologyChanged();
@@ -135,13 +146,13 @@ function transaction<T>(pool:Pool,work:EnrollmentWork<T>,authorization?:Enrollme
       if(pending!==0)throw new EnrollmentTransactionUnavailable();
       return result;
     }finally{active=false;}
-  },()=>new EnrollmentTransactionUnavailable(),error=>error instanceof AuthorizationFailure || Boolean(authorization?.preserve?.(error)));
+  },()=>new EnrollmentTransactionUnavailable(),error=>error instanceof AuthorizationFailure || Boolean(authorization?.preserve?.(error)),connection);
 }
 /** Composición de usuario: sesión/cuenta reales, sin SYSTEM aceptado desde HTTP. */
 export function createEnrollmentTransaction(pool: Pool, authorization: EnrollmentTransactionDependencies): EnrollmentTransaction {
   return work=>transaction(pool,work,authorization,work.actor,work.permission);
 }
 /** Solo composición técnica de infraestructura; no fabrica cuenta/sesión administrativa. */
-export function createSystemEnrollmentTransaction(pool: Pool): SystemEnrollmentTransaction {
-  return work=>transaction(pool,work);
+export function createSystemEnrollmentTransaction(pool: Pool, connection?:AccountConnectionSource): SystemEnrollmentTransaction {
+  return work=>transaction(pool,work,undefined,undefined,undefined,connection);
 }

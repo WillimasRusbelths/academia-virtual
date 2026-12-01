@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "874e4c0",
+  "sourceCommit": "3c36af9920ca00f4cb4d1b3eb5fba4ec2e325920",
+  "block": [
+    "T041",
+    "T042"
+  ],
+  "completedTasks": 40,
+  "totalTasks": 86,
+  "status": "PRUEBAS_ESCRITAS_ROJO_ESPERADO_NO_ACEPTACION",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false,
+    "production": false
+  },
+  "checks": {
+    "apiLint": "PASS",
+    "apiBuild": "PASS",
+    "apiClassesTypes": "PASS",
+    "apiFullUnit": {
+      "report": "t041-t042-unit.json",
+      "sha256": "2c108be7a887af7b8b44d5aac913fe94489892bc90c78db5501b407d0371df60",
+      "total": 931,
+      "passed": 895,
+      "failed": 36,
+      "pending": 0
+    },
+    "newChatHttp": {
+      "report": "t041-t042-http.json",
+      "sha256": "af25bcbd40b7e1df47f2f355c4ea7e98fc80d25d7edb8abae779c3b1bdd84541",
+      "total": 45,
+      "passed": 0,
+      "failed": 45,
+      "pending": 0
+    },
+    "selectedRegression": {
+      "report": "t041-t042-regression.json",
+      "sha256": "8ad1e70e5ba1ae9a397f4f85a51d2f66dbfcd51c6e3ab6a50ada95275bdc39b2",
+      "total": 63,
+      "passed": 63,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t041-t042-privacy.json",
+      "sha256": "2d922ac3ad8bba21720786770e5149448f4cca2d9c2c934d6b515a28ab28f288",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    }
+  },
+  "expectedFailureCauses": {
+    "domain": "Funciones de T045 ausentes; resolución fuera de las aserciones negativas.",
+    "http": "GET messages no registrado; la puerta positiva impide validar denegaciones con el 404 de una ruta ausente."
+  },
+  "limits": [
+    "Las aserciones posteriores a las puertas no se alcanzan; no prueban aún envío, cuota, replay, atomicidad o permisos de chat.",
+    "Web sin cambios; no se repiten sus pruebas ni E2E en este bloque.",
+    "T039/T040 siguen pendientes: el responsable confirmó que aún no dispone de los medios del ensayo real y autorizó continuar el chat.",
+    "Chat funcional, sockets y aceptación de US3/SC-004/005 pendientes de tareas posteriores."
+  ],
+  "sourceHashes": {
+    "apps/api/src/modules/classes/domain/message.test.ts": "30f2714497d16b795658660466c09464b36353d37fac5090d733b1ee1d92563f",
+    "apps/api/tests/integration/classes-chat.spec.ts": "1c72ad9dce609b2e26a36916d5d718dfe184277bd3ff4384b79bb0bc41172568"
+  }
+}

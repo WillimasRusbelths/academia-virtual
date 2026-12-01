@@ -1,3 +1,4 @@
+import { Page } from '../../shared/ui/page';
 import { useRef,useState } from 'react';
 import type { FormEvent } from 'react';
 import { ApiFailure,RequestCancelled } from '../../shared/api-client';
@@ -32,8 +33,7 @@ export function VerifyEmailPage({api}:{readonly api:ApiClient}) {
       if(safe.status===429){setMessage(mailInstructions);wait.start(safe.retryAfterSeconds??60);}
     }}finally{busy.current=false;setSending(false);}
   }
-  return <main style={{maxWidth:'32rem',margin:'2rem auto',padding:'0 1rem',overflowWrap:'anywhere'}}>
-    <h1>Verificar correo</h1>
+  return <Page className="av-auth-page" eyebrow="TU ESPACIO DE APRENDIZAJE" title="Verificar correo">
     {verified?<><Feedback message="Correo verificado. Si recibiste una credencial provisional, establece tu contraseña propia antes de iniciar sesión."/>
       <p><a href="/login">Iniciar sesión</a> · <a href="/establecer-contrasena">Establecer contraseña propia</a></p></>
       :token?<><p>Confirma para verificar tu correo. Abrir esta página no completa la acción.</p>
@@ -45,5 +45,5 @@ export function VerifyEmailPage({api}:{readonly api:ApiClient}) {
           <button type="submit" disabled={sending||wait.seconds>0}>{sending?'Solicitando…':'Solicitar nuevo envío'}</button>
         </form>{wait.seconds>0&&<p role="status">Espera {wait.seconds} segundos antes de solicitar otro envío.</p>}</>}
     <Feedback error={error}/><Feedback message={message}/>
-  </main>;
+  </Page>;
 }

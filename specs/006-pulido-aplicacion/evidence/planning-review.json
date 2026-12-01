@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-23",
+  "timezone": "America/Lima",
+  "status": "PLANIFICACION_COMPLETA_NO_IMPLEMENTADO",
+  "baselineCommit": "e2b5840c3f5cbe0954e24c5cbcadac8e0f462a8e",
+  "branch": "feat/006-pulido-aplicacion",
+  "featureDirectory": "specs/006-pulido-aplicacion",
+  "researchDecisions": 7,
+  "validationCases": 12,
+  "stories": 4,
+  "scenarios": 20,
+  "functionalRequirements": 20,
+  "successCriteria": 8,
+  "checklistChecked": 16,
+  "checklistModified": false,
+  "localLinksChecked": 64,
+  "brokenLocalLinks": 0,
+  "newDependencies": false,
+  "newEndpoints": false,
+  "newQueries": false,
+  "migrationsChanged": false,
+  "applicationCodeChanged": false,
+  "productTestsRun": false,
+  "tasksCreated": false,
+  "spec007Created": false,
+  "push": false,
+  "production": false,
+  "reviewMethod": "Revision directa de fuentes locales; no revision delegada completada",
+  "constitutionPreDesign": "COMPATIBLE_PARA_ALCANCE_LOCAL",
+  "constitutionPostDesign": "COMPATIBLE_PENDIENTE_EVIDENCIA_DE_PRODUCTO",
+  "pending005": [
+    "T039",
+    "T040",
+    "T081",
+    "T082",
+    "T083",
+    "T086"
+  ],
+  "versions": {
+    "react": "19.3.0",
+    "vite": "8.3.1",
+    "typescript": "6.0.3",
+    "vitest": "5.0.2",
+    "@playwright/test": "1.63.0"
+  },
+  "documents": [
+    {
+      "path": "specs/006-pulido-aplicacion/spec.md",
+      "sha256": "69f3d81acb543154bf25a71c5c9cd7c0bb1d6a278411632d33b876539e87e921"
+    },
+    {
+      "path": "specs/006-pulido-aplicacion/plan.md",
+      "sha256": "4fff8a84cb8271e918c7f4d7c072d0ac004e8aa31c8dc08327d56506a8c30ab8"
+    },
+    {
+      "path": "specs/006-pulido-aplicacion/research.md",
+      "sha256": "bd75fbf577e1badd99d39061ca462572623e01fc95c3b5170cb2e42ad233c7c8"
+    },
+    {
+      "path": "specs/006-pulido-aplicacion/data-model.md",
+      "sha256": "cba450ff0a53e75c73937ddebcea6f82c3f1c49c94ef30f69a931bfc157acac2"
+    },
+    {
+      "path": "specs/006-pulido-aplicacion/contracts/ui.md",
+      "sha256": "76f9e0e134af5274c3cc4761ee7fb4ba1678b1c5cd2c5c511812cd06bf8f3be7"
+    },
+    {
+      "path": "specs/006-pulido-aplicacion/contracts/integration.md",
+      "sha256": "704f01bdbd5d1fd577702fe43cfc586873179445a44aac492a099a3b0fc6e261"
+    },
+    {
+      "path": "specs/006-pulido-aplicacion/quickstart.md",
+      "sha256": "6a212d64bbcfdbfc8c447778cf07726593ed7e75dbfcb71cdcce500fd2bf0fdc"
+    },
+    {
+      "path": "specs/006-pulido-aplicacion/evidence/planning-review.md",
+      "sha256": "688842e43654db6d4d099511443810976f389bb79d2bbd75a76fe628cf2a76a3"
+    },
+    {
+      "path": "docs/planificacion/hoja-ruta-005-007.md",
+      "sha256": "fe6ad46d8f67c2f49f4c77581e08a285a5bdfdc843dfde21387a1967f4fb384d"
+    }
+  ]
+}

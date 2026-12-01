@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
 import type { Pool, PoolClient } from 'pg';
 import { createSystemEnrollmentTransaction, EnrollmentTransactionUnavailable } from '../../../infrastructure/database/enrollment-transaction.js';
 import type { EnrollmentTransactionDependencies } from '../../../infrastructure/database/enrollment-transaction.js';
+import { withAccountConnection } from '../../../infrastructure/database/account-connection.js';
+import type { SystemEnrollmentTransaction } from '../../../infrastructure/database/enrollment-transaction.js';
 import type { ReservationOfferingAccess } from '../../academic-offering/public/reservation-boundary.js';
 import { AuthorizationFailure } from '../../authorization/public/session.js';
 import type { SessionActor } from '../../authorization/public/session.js';
@@ -31,7 +34,7 @@ const empty=():EnrollmentTopology=>({accountIds:[],courseIds:[],groupIds:[],orde
 export function createReservationDispatcher(pool:Pool,authorization:EnrollmentTransactionDependencies,offeringFactory:(client:PoolClient)=>ReservationOfferingAccess):ReservationDispatcher {
   const run=createSystemEnrollmentTransaction(pool),operations=new Set<Promise<DispatchResult>>();
   let timer:ReturnType<typeof setTimeout>|undefined,running=false,closed=false;
-  async function dispatch(requestId:string):Promise<DispatchResult>{
+  async function dispatch(requestId:string,transaction:SystemEnrollmentTransaction=run):Promise<DispatchResult>{
     enrollmentUuid(requestId);if(closed)throw new EnrollmentTransactionUnavailable();
     let head:Head|undefined,denial:string|undefined;
     const discover=async(client:PoolClient):Promise<EnrollmentTopology>=>{
@@ -40,7 +43,7 @@ export function createReservationDispatcher(pool:Pool,authorization:EnrollmentTr
       return {...past,accountIds:[...past.accountIds,...selected.flatMap(s=>s.teacherUserId?[s.teacherUserId]:[])],
         courseIds:[...past.courseIds,...selected.map(s=>s.courseId)],groupIds:[...past.groupIds,...selected.map(s=>s.groupId)]};
     };
-    return run({
+    return transaction({
       async beforeDiscover(client){
         head=undefined;denial=undefined;
         if((await client.query('SELECT id FROM "DispatchState" WHERE id=1 FOR UPDATE')).rowCount!==1)throw new EnrollmentTransactionUnavailable();
@@ -85,17 +88,35 @@ export function createReservationDispatcher(pool:Pool,authorization:EnrollmentTr
       },
     });
   }
-  const dispatchNext=(requestId:string)=>{
-    const operation=dispatch(requestId);operations.add(operation);
+  const track=(requestId:string,transaction:SystemEnrollmentTransaction=run)=>{
+    const operation=dispatch(requestId,transaction);operations.add(operation);
     void operation.then(()=>operations.delete(operation),()=>operations.delete(operation));return operation;
   };
+  const dispatchNext=(requestId:string)=>track(requestId);
+  let batch:Promise<void>|undefined;
   const schedule=(delay:number)=>{timer=setTimeout(()=>{timer=undefined;void tick();},delay);timer.unref();};
   const tick=async()=>{
     if(!running)return;
-    try{await dispatchNext(randomUUID());}catch{/* Estado durable intacto; próximo sondeo, sin otro presupuesto inmediato. */}
-    if(running)schedule(250);
+    let delay=250;
+    try{
+      batch=withAccountConnection(pool,async connection=>{
+        const transaction=createSystemEnrollmentTransaction(pool,connection),started=performance.now();
+        // Una sola conexión de las diez existentes, hasta ocho decisiones o
+        // 250 ms entre transacciones. No se deja una transacción abierta al ceder.
+        for(let count=0;running&&count<8;count++){
+          const result=await track(randomUUID(),transaction);
+          if(result.state==='IDLE'){delay=250;break;}
+          delay=0;
+          if(!running||performance.now()-started>=250)break;
+          await new Promise<void>(resolve=>setImmediate(resolve));
+        }
+      });
+      await batch;
+    }catch{delay=250;/* Estado durable intacto; próximo sondeo, sin otro presupuesto inmediato. */}
+    finally{batch=undefined;}
+    if(running)schedule(delay);
   };
   const start=()=>{if(closed)throw new EnrollmentTransactionUnavailable();if(running)return;running=true;schedule(0);};
-  const stop=async()=>{running=false;closed=true;if(timer)clearTimeout(timer);timer=undefined;await Promise.allSettled([...operations]);};
+  const stop=async()=>{running=false;closed=true;if(timer)clearTimeout(timer);timer=undefined;await Promise.allSettled([...operations,...(batch?[batch]:[])]);};
   return {dispatchNext,start,stop,onModuleInit:start,onApplicationShutdown:stop};
 }

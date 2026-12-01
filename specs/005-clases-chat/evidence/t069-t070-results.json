@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-21",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "a120359",
+  "sourceCommit": "405d3e6e878a9bba81d4b2112360638af047f04c",
+  "block": [
+    "T069",
+    "T070"
+  ],
+  "completedTasks": 68,
+  "totalTasks": 86,
+  "status": "RUTAS_Y_CONTROLES_DE_MODERACION_VERIFICADOS",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "production": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false
+  },
+  "checks": {
+    "api-unit": {
+      "report": "t069-t070-api-unit.json",
+      "sha256": "eb797e8b6a12e7b832443a442b50cba3dbba4126d14aa23b3919cfe59af5c869",
+      "passed": 980,
+      "failed": 0,
+      "pending": 0
+    },
+    "store": {
+      "report": "t069-t070-store.json",
+      "sha256": "0c5a9c8f0fb06823af0ae9172dda3a65e945ea08f9de1c010f2b5289b03aec7c",
+      "passed": 18,
+      "failed": 0,
+      "pending": 0
+    },
+    "matrix": {
+      "report": "t069-t070-matrix.json",
+      "sha256": "73c719e1519b9a674bc3807c9e1d7963c29bfff1f8e9a47233f74c12d4fd6603",
+      "passed": 193,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t069-t070-privacy.json",
+      "sha256": "f81a341fe5c15954d639f9b2fe4904a236c9b99ef86a94378f614c951129de7b",
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "final-web-unit": {
+      "report": "t069-t070-final-web-unit.json",
+      "sha256": "015883eb8cd176f76b5e58b656eda1abcc1785da59795869b9d00fdf9f8b4a85",
+      "passed": 884,
+      "failed": 0,
+      "pending": 0
+    },
+    "browser-new": {
+      "report": "t069-t070-browser-new.json",
+      "sha256": "f15fdd24ab9cffd72fd04d436184ff2d10cfb5ad1231acbcb1dd46e71db2e0ff",
+      "passed": 4,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "browser-regression": {
+      "report": "t069-t070-browser-regression.json",
+      "sha256": "6788a4afa1fc38d7a5671defdd2ea06525e6288d8fe0117884fe374cffd7c358",
+      "passed": 18,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0
+    }
+  },
+  "buildLintTypes": {
+    "api": "PASS",
+    "web": "PASS"
+  },
+  "initialBrowserAttempt": {
+    "report": "t069-t070-browser-initial.json",
+    "sha256": "6e37fb72393c0d6aa55bfdb1b1fbae3a105b71e26394e3e4eb4eddce62a1352e",
+    "passed": 0,
+    "failed": 4,
+    "correction": "El contrato de transporte web rechazaba las nuevas rutas antes de contactar la API; se añaden las tres rutas y tres regresiones en app, sin debilitar asserts."
+  },
+  "sourceHashes": {
+    "apps/api/src/app.module.ts": "c8381fc6c41885dbfd310076e4f58e4d3cce385776e155746dfe64f366a14261",
+    "apps/api/src/modules/classes/classes.module.ts": "2fefc384de05f862180fe1f9e75e0e0298d392402cd6dbecffd56af1eea168a3",
+    "apps/api/src/modules/classes/entrypoints/http/classes.controller.ts": "bc6d345621e554b3986ce6d8205522084acbaa5d3de067472fd01f332ff99837",
+    "apps/api/tests/architecture/endpoint-policies.spec.ts": "00762b611d04282b6bb1d7161befe278e55b86eb5901b2550d60a078328c4e8b",
+    "apps/web/playwright.classes.config.ts": "b7b5338d7eadd1172be7db0e785b8e25495be96b068fe71ef04ebe9715a505cd",
+    "apps/web/src/app/http-moderation.test.ts": "aa3399c9deeb9b75398a8387d88c5e014f05478c7ab4bff78421f7c701bd55ef",
+    "apps/web/src/app/http.ts": "81a052885be6a5c0c8555b28a101c2a3994a5c59915067df9e7dbc00a49059c9",
+    "apps/web/src/features/classes/chat-api.ts": "335488f52e06abd6b69906b30de96325e5c31e297d813282429cb8afa9574372",
+    "apps/web/src/features/classes/chat-state.ts": "1df58277a404af6515ec0405b07b26e771a6943ea40dc642cf1c2a5711021e0b",
+    "apps/web/src/features/classes/chat.css": "091b80802fbfa4fbedcfc5e5f8de943b05bdc9261244ec392e46c6ef421ea384",
+    "apps/web/src/features/classes/chat.test.tsx": "89ccb564ccf19dfe10a028b80d1f68204073cb90bbe99831747df5a160f7bdc0",
+    "apps/web/src/features/classes/chat.tsx": "410280b1739fc371c481590bc879f11c0ee2fc4190bb2f372d566beaeb0f3ebe",
+    "apps/web/src/features/classes/moderation-api.test.ts": "b7737914953770218e8a2287ed7299ffa2916d60de843bf382899277042dc30e",
+    "apps/web/src/features/classes/moderation.test.tsx": "81d93366c48f43b22ce7ca2884950c568796c8e1032959f2f7f9f78fa24cd8cc",
+    "apps/web/src/features/classes/moderation.tsx": "48a2d92d896382914e68be9a7ae1688717f864ef2f717999be3d2c6c4caa4e3d",
+    "apps/web/tests/e2e/classes-moderation-controls.spec.ts": "de425ecb8d97a53d50f97a26f3a3ce08c37957223f2a6479630676e1d4119871",
+    "apps/web/tsconfig.classes.json": "cab632325905b7beac614e89ca7c91e75b488b235b41f809b36fd413df6996b7"
+  },
+  "limitations": [
+    "No se ejecuta CI global ni toda la suite E2E del producto: 4 casos nuevos y 18 de regresión afectados. API/PG/HTTP/Socket.IO son reales; cuentas, datos y participantes son sintéticos.",
+    "T071 conserva matriz completa de carreras y T072 la moderación E2E ampliada. No se amplía aceptación US4, FR-016/017 o SC-005 todavía.",
+    "T039/T040, humanos, restore, D10/D13, capacidad/costo y aceptación global pendientes. 15.000 cuentas y 2.500 concurrentes son metas no alcanzadas; Cloudflare fuera del MVP."
+  ]
+}

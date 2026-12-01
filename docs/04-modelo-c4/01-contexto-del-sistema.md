@@ -1,5 +1,19 @@
 # Contexto del sistema
 
+<!-- sprint2-current -->
+## Vista vigente · 2026-11-27
+
+Personas: alumno, docente y administrador. El sistema local ofrece identidad, oferta, matrícula, materiales, clases/chat y paneles. Izipay, SMTP externo y YouTube/OBS son dependencias externas con validación pendiente; Mailpit captura correo localmente.
+
+Consultar el [diagrama de ejecución y dependencias vigente](../02-arquitectura-software/implementacion-sprint2.md)
+y el [catálogo actual de componentes](../02-arquitectura-software/componentes-arquitectonicos.md).
+La [matriz de validación](../sprint-2/matriz-validacion.md) distingue implementación,
+prueba local y validación externa. PNG/Draw.io y texto siguientes son referencias
+históricas; no representan automáticamente los estados actuales.
+
+<details>
+<summary>Referencia histórica de diseño y estados anteriores</summary>
+
 > Requisitos vigentes al 2026-10-23: ≥15 000 cuentas; objetivo 2500 activos sin demostrar;
 > reserva confirmada de 24 h. Véase [planificación vigente](../planificacion/reservas-capacidad.md).
 > Estados/figuras de implementaciones anteriores y el protocolo T103 de 1000 se conservan
@@ -53,3 +67,5 @@ Las responsabilidades son previstas. Alumno, docente y administrador comparten a
 - [Decisiones arquitectónicas](../01-analisis-de-sistema/07-decisiones-arquitectonicas.md) y [pendientes](../decisiones-pendientes.md).
 - [Arquitectura](../02-arquitectura-software/arquitectura-inicial.md) y [catálogo de componentes](../02-arquitectura-software/componentes-arquitectonicos.md).
 - [Especificación de identidad](../../specs/001-identidad-acceso-roles/spec.md) y [plan](../../specs/001-identidad-acceso-roles/plan.md): contratos, tareas y evidencia detallada.
+
+</details>

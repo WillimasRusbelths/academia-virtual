@@ -1,11 +1,31 @@
-# academia-virtual
+# AcademiaMedix
+
+La [guía de publicación en GitHub](docs/publicacion-github.md) describe la versión
+de entrega, sus verificaciones y el alcance pendiente del despliegue en Azure.
+
+<!-- capacity-targets-20261127 -->
+> **Aclaración vigente del responsable, 2026-11-27:** objetivo de **2500 usuarios
+> concurrentes en matrícula y 500 en clases**, ambos sin acreditar. Prevalece sobre
+> la interpretación anterior de 2500 activos agregados. La coincidencia de ambas
+> cargas requiere un ensayo conjunto; no se presume aprobada. Los históricos no
+> cambian. [Protocolo inicial de matrícula](load-tests/enrollment/README.md).
+
+[Carga inicial de reservas: resultados y límites](docs/sprint-2/evidence/matricula-linea-base.md).
+
+[Entrega del Sprint 2: arquitectura vigente, matriz de calidad y análisis BD/caché](docs/sprint-2/README.md).
+
+API REST: [OpenAPI, Swagger UI y guía de demostración](docs/api/README.md).
+En el entorno local actualizado: `http://localhost:5173/api/docs/`.
+
+Pruebas: [reporte de cobertura y guía para presentarlo](docs/testing/README.md).
+Generar con `npm run test:coverage`; abrir con `npm run coverage:serve`.
 
 Proyecto de academia virtual para un trabajo final de curso, con desarrollo local
 mediante Spec-Driven Development con GitHub Spec Kit.
 
 **Estado al 2026-11-15:** React/NestJS y PostgreSQL, monolito modular y Docker Compose local.
-Requisitos confirmados: **al menos 15 000 cuentas registradas**, objetivo de **2500
-usuarios concurrentes activos todavía sin demostrar**, y reserva de cupo previa al pago
+Requisitos confirmados: **al menos 15 000 cuentas registradas**, objetivos de **2500
+usuarios concurrentes en matrícula y 500 en clases, todavía sin demostrar**, y reserva de cupo previa al pago
 por **24 horas exactas desde confirmación del servidor**. Pago verificado confirma
 matrícula; vencimiento sin pago libera cupo mediante conciliación implementada y
 verificada localmente en 003. La integración real del proveedor sigue pendiente.
@@ -132,7 +152,7 @@ se reutilizan en US1 y US2.
 Las [sesiones, autorización y protecciones HTTP](specs/001-identidad-acceso-roles/evidence/sesiones-autorizacion-http.md)
 respaldan los flujos implementados; T104/T108 conservan pendientes la observación humana
 y la aceptación integral de identidad. La regresión técnica posterior está en T068.
-El objetivo vigente de 2500 usuarios concurrentes activos está pendiente de validación.
+Los objetivos de 2500 usuarios concurrentes en matrícula y 500 en clases están pendientes de validación.
 Las pruebas históricas de 1000 se conservan completas, con sus fallos y límites.
 
 El presupuesto de infraestructura y servicios es **S/300 en total**, destinado a despliegue
@@ -272,10 +292,12 @@ elegido; reserva de varios cursos toda junta o ninguna y 24 horas exactas.
 La prioridad registrada por servidor, unicidad vigente por curso, matriz financiera
 y vigencia de matrícula también están confirmadas. El alcance funcional está aclarado o delimitado; integración,
 resolución económica antes de cobros reales, capacidad y operación siguen sus puertas.
-La implementación y su verificación local se describen arriba. **Izipay es la pasarela elegida para el MVP** desde el
-2026-09-23 y sustituye a Culqi, que figuraba como candidata inicial. La integración no está
-implementada; siguen pendientes tarifas finales, límites, acceso al entorno de pruebas y
-habilitación de Yape para la modalidad contratada. No se asume capacidad ilimitada.
+La implementación y su verificación local se describen arriba. **Mercado Pago Checkout
+Pro / Orders API es la pasarela del sandbox**, autorizada el 2026-11-30 para las dos
+presentaciones. Sustituye la elección de Izipay para esta integración. El adaptador está
+implementado; la validación de pagos externos y notificaciones sigue pendiente en D02.
+La [guía del sandbox](docs/api/mercadopago-sandbox.md) explica cómo iniciar la demo.
+No se habilitan cobros reales ni se asume capacidad ilimitada.
 La integración del proveedor debe permanecer separada de las reglas de órdenes y matrículas
 para permitir cambiar de pasarela posteriormente.
 

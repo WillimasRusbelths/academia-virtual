@@ -1,0 +1,35 @@
+{
+  email {$ACME_EMAIL}
+  admin off
+}
+
+{$MEDIX_HOST} {
+  encode zstd gzip
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy no-referrer
+    -Server
+  }
+  route {
+    @invalidUpgrade {
+      header Upgrade *
+      not {
+        path /api/v1/classes/socket.io /api/v1/classes/socket.io/
+        query transport=websocket
+      }
+    }
+    respond @invalidUpgrade 404
+    @polling {
+      path /api/v1/classes/socket.io /api/v1/classes/socket.io/
+      query transport=polling
+    }
+    respond @polling 400
+    @backend path /api /api/* /health /health/*
+    reverse_proxy @backend api:3000
+    root * /srv
+    # HTML y rutas de SPA siempre se revalidan al publicar una version.
+    header Cache-Control "no-cache"
+    try_files {path} /index.html
+    file_server
+  }
+}

@@ -82,6 +82,8 @@ describe('configuración insegura rechazada sin mostrar valores', () => {
     ['MAIL_MODE', 'smtp'], ['SMTP_HOST', 'smtp.remoto.test'], ['SMTP_PORT', '25'],
     ['SMTP_USER', 'usuario-privado'], ['MAIL_FROM', 'real@example.com'],
     ['TRUSTED_PROXY', '*'], ['TRUSTED_PROXY', 'true'], ['MAIL_KEY_ID', '../key'],
+    ['CLASSES_SOCKET_LIMIT','3001'],['CLASSES_SOCKET_LIMIT','0'],['CLASSES_ACTOR_SOCKET_LIMIT','5'],
+    ['CLASSES_SOCKET_SWEEP_MS','5001'],['CLASSES_SOCKET_SWEEP_MS','0'],
     ['MAIL_PAYLOAD_KEY', 'privado'], ['RATE_HMAC_KEY', randomBytes(31).toString('base64')],
     ['DATABASE_URL', 'postgresql://user:clave-privada@remoto:5432/academia_dev'],
     ['DATABASE_URL', 'postgresql://user:clave-privada@db:5432/academia_dev?sslmode=disable'],

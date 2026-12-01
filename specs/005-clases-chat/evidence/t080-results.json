@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-22",
+  "timezone": "America/Lima",
+  "task": "T080",
+  "status": "OBSERVACION_REAL_CON_GUIA_Y_LIMITES",
+  "completedTasks": 78,
+  "totalTasks": 86,
+  "recordedAtCommit": "5688cf69d2e5c3ad21d038d78f7194a06dfc405a",
+  "applicationBaseline": "0a22bd3574ba14123075b34dd4ebdd83aa996f8e",
+  "consent": "Especifico para 005 comunicado por responsable",
+  "device": "Laptop compartida",
+  "browser": "Google Chrome",
+  "os": "Windows 11",
+  "assistance": "Guia del agente: acceso, guion, inicio/chat/moderacion y acciones finales H07/H10",
+  "finalHumanReport": "listo ahora si funciontodo correcnto",
+  "newFailuresReported": false,
+  "aggregates": {
+    "states": {
+      "FINISHED": 1,
+      "CANCELLED": 1
+    },
+    "commands": {
+      "CREATE": 2,
+      "EDIT": 1,
+      "START": 1,
+      "FINISH": 1,
+      "CANCEL": 1,
+      "SEND": 4,
+      "HIDE": 1,
+      "MUTE": 1,
+      "UNMUTE": 1
+    },
+    "messages": 4,
+    "hidden": 1
+  },
+  "unaccredited": [
+    "Keyboard-only repetition",
+    "Physical mobile",
+    "Specific H04/H06/H11 results",
+    "Second LIVE conflict in H03",
+    "Teacher also responsible for moderation"
+  ],
+  "sc007": "PARCIAL",
+  "allH01H12Passed": false,
+  "autonomousExecutionAccepted": false,
+  "realVideo": false,
+  "productChanged": false,
+  "migrationsChanged": false,
+  "push": false,
+  "privacy": "Solo agregados; sin textos, identidades, credenciales, capturas o grabaciones",
+  "laboratoryStopped": true,
+  "volumeAndPrivateEvidenceRetained": true
+}

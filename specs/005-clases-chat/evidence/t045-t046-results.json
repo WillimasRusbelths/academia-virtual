@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Lima",
+  "branch": "feat/005-clases-chat",
+  "baselineCommit": "267228a",
+  "sourceCommit": "9ffd6fc45abc24e85c6c4ffce82a5b4282834d66",
+  "block": [
+    "T045",
+    "T046"
+  ],
+  "completedTasks": 44,
+  "totalTasks": 86,
+  "status": "DOMINIO_Y_SEND_SCOPED_VERIFICADOS_HTTP_Y_SOCKETS_PENDIENTES",
+  "delivery": {
+    "localOnly": true,
+    "push": false,
+    "ciExecuted": false,
+    "productReadyForMerge": false,
+    "production": false
+  },
+  "checks": {
+    "apiLint": "PASS",
+    "apiBuild": "PASS",
+    "apiClassesTypes": "PASS",
+    "apiFullUnit": {
+      "report": "t045-t046-unit.json",
+      "sha256": "dba3b5fafc89e3e301a6cff1adcd5a477abd492d30cf280eb1cb0f38e7c74e98",
+      "total": 931,
+      "passed": 931,
+      "failed": 0,
+      "pending": 0
+    },
+    "sendStoreFinal": {
+      "report": "t045-t046-store-final.json",
+      "sha256": "27ee0d413761c18a5c3faf81b997dc1ab1a211feef3744619156e7732f13f026",
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "pending": 0
+    },
+    "storeAndAuthorityCheckpoint": {
+      "report": "t045-t046-store.json",
+      "sha256": "9fbfd848d272df986953e2c02b6b78c29b41ffbe5cdc36b589a7c95968d40ea9",
+      "total": 115,
+      "passed": 115,
+      "failed": 0,
+      "pending": 0
+    },
+    "storeCheckpointNote": "115 casos antes de añadir el caso adicional de secuencias >2^53; incluye 15 casos SEND. La suite final SEND pasa 16. No sumar reportes solapados.",
+    "selectedRegression": {
+      "report": "t045-t046-regression.json",
+      "sha256": "8cda530bf39d954173c3bcb3b083bbe3ff34e76623723acc8042999fa67059b4",
+      "total": 63,
+      "passed": 63,
+      "failed": 0,
+      "pending": 0
+    },
+    "privacy": {
+      "report": "t045-t046-privacy.json",
+      "sha256": "8b6b22e101261841b557729514c211c321d4631e876edb0694ec02277326d088",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "pendingHttpContracts": {
+      "report": "t045-t046-http.json",
+      "sha256": "013e1e71f2cbfbcb70f0948ca4565d2a843dab277d55cb362c62dcfe25dda3c2",
+      "total": 114,
+      "passed": 0,
+      "failed": 114,
+      "pending": 0
+    }
+  },
+  "limits": [
+    "Historial/snapshot/delta y HTTP SEND pendientes de T047/T048; no se declara chat web funcional.",
+    "114 contratos HTTP/sync/socket fallan solo en sus puertas positivas ausentes; ninguna aserción posterior o conexión Socket.IO acreditada.",
+    "No hay avisos ni transporte conectados. No se acredita carga, WSS, video real, CI verde o nuevos FR/SC completos.",
+    "T039/T040 conservan su pendiente externo por decisión del responsable; 006/007 no iniciados."
+  ],
+  "sourceHashes": {
+    "apps/api/src/modules/classes/domain/message.ts": "4b411479dfd417c6da11cd0f85160c6931a8353f5b3bbdcfda80afa01c3579ed",
+    "apps/api/src/modules/classes/domain/message-limits.ts": "4ca1eaf8244d81ddf63c07b71f3163df119c94646a6e13d565b48315d6557b6a",
+    "apps/api/src/modules/classes/infrastructure/chat-store.ts": "53cfe69ab07ae6c3ea8c17f0d5207090833dbd0ff4e79d23110da72748874a86",
+    "apps/api/src/modules/classes/infrastructure/change-store.ts": "3550e560e55f118ca0f8d3ea15818a3620f99f60e57d81ec1efff9e4a3714732",
+    "apps/api/src/infrastructure/database/classes-transaction.ts": "7df7e5289e9a2177d19b9a9cc501cf6509b309c5451ac7969c52df013583ff92",
+    "apps/api/src/modules/classes/infrastructure/class-store.ts": "7e9464eb8934cb60027a248480a9b8d030318039fac3ace3962d72f0e01fb858",
+    "apps/api/src/modules/classes/public/classes.ts": "c88b8e5b74f08f70d9a9222682b9cc330b75e55bf262c3fdf4b406ae348916c2",
+    "apps/api/src/app.module.ts": "aa2c8da0e5d58742a7fa4f87763bfd60b5fe662310058baf7bebaa734fe52626",
+    "apps/api/tests/integration/classes-chat-store.spec.ts": "50e192b3ed515ced8b9b52d4fbce59ee6b13ae479f8d1e24ebd9eb5dff21a30c"
+  }
+}

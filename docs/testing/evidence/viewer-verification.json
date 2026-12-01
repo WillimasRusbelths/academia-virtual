@@ -1,0 +1,9 @@
+{
+  "recordedAtUtc": "2026-11-27T12:55:54.495Z",
+  "browser": "Chrome headless",
+  "apiReport": 200,
+  "webReport": 200,
+  "assets": 200,
+  "outOfScopePaths": 404,
+  "javascriptErrors": []
+}

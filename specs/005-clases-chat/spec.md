@@ -1,13 +1,78 @@
 # Especificación: clases en vivo y chat por grupo — 005
 
-**Feature Branch**: trabajo en `feat/003-reservas-ordenes-matricula`; no se crea
-ni cambia de rama. El directorio 005 identifica este incremento.
+<!-- capacity-targets-20261127 -->
+> **Aclaración vigente del responsable, 2026-11-27:** objetivo de **2500 usuarios
+> concurrentes en matrícula y 500 en clases**, ambos sin acreditar. Prevalece sobre
+> la interpretación anterior de 2500 activos agregados. La coincidencia de ambas
+> cargas requiere un ensayo conjunto; no se presume aprobada. Los históricos no
+> cambian. [Protocolo inicial de matrícula](../../load-tests/enrollment/README.md).
+
+## Estado vigente — revisión T084/T085, 2026-11-22
+
+**80/86 tareas registradas:** T001–T038, T041–T080 y T084–T085.
+**Aceptación integral pendiente**: T039, T040, T081, T082, T083 y T086.
+[Revisión preliminar de 23 FR, ocho SC y 24 escenarios](evidence/final-acceptance.md).
+Gestión, chat y moderación propios implementados y probados con API/PG/Socket.IO
+reales; reproductor probado con proveedor simulado. Regresión transversal T076,
+upgrade/restore locales T077/T078 y recursos T079 aprobados. T080 realizado con
+guía en Chrome/Windows 11; teclado, móvil y pasos sin desglose no acreditados.
+
+YouTube/OBS real y G-V005, operación externa D13 y capacidad/rúbrica D10 siguen
+pendientes. 15.000 cuentas y 2.500 usuarios concurrentes son metas no demostradas;
+no se acredita costo total S/300. V04/V05 y constitución 2.0.0 conservan el ensayo
+YouTube con enlace compartible y Cloudflare fuera de 005/006/007. Validación
+académica pendiente si cambia criterios. No se inicia 006/007 ni se publica.
+Los avances fechados que siguen son checkpoints históricos, no el estado actual.
+
+
+**Feature Branch**: `feat/005-clases-chat`, creada desde `origin/main` después del
+merge del PR #5. La especificación inicial se redactó en
+`feat/003-reservas-ordenes-matricula`; se conserva su evidencia histórica.
 
 **Created**: 2026-11-17, America/Lima.
 
-**Status**: Especificado y aclarado en tres decisiones de alcance; pendiente de
-plan, tareas, implementación y verificación. Viabilidad del video protegido
-D07/D08 pendiente; esta especificación no acredita reproducción o protección.
+**Status**: Alcance del ensayo MVP aprobado por el responsable el 2026-11-17,
+constitución 2.0.0. T001–T023 completadas: fundamentos y gestión manual en API
+([evidencia T020–T023](evidence/t020-t023.md)); las 44 pruebas puras y 55 HTTP de
+T018–T019 ya pasan, conservando su [checkpoint anterior](evidence/t018-t019.md).
+T030–T031 añade [lecturas autorizadas de grupos y clases](evidence/t030-t031.md).
+T024–T026 añade [cliente y gestión web por rol](evidence/t024-t026.md), probada con API simulada.
+T027–T029 verifica [gestión con API real, E2E y carreras](evidence/us1-checkpoint.md).
+T032–T033 añade [aula mínima del alumno y consulta de video deshabilitado](evidence/us2-access.md).
+T034–T035 verifica [aprobación V05 y contrato/modelo de video](evidence/t034-t035.md), sin reproducción real.
+T036 prepara [pruebas previas y protocolo](evidence/t036.md): 68 casos API y 42 del player en el checkpoint rojo histórico.
+T037–T038 implementa y verifica [referencia y reproductor](evidence/t037-t038.md) con API/PG reales y proveedor simulado.
+T041–T042 añade [pruebas previas de chat](evidence/t041-t042.md): 36 de dominio y 45 HTTP con rojo esperado en ese checkpoint; aceptación de chat pendiente.
+T043–T044 añade [contratos previos de sincronización y sockets](evidence/t043-t044.md): 42 y 27 casos en rojo esperado; sin sincronización o admisión real observada.
+T045–T046 implementa [reglas y envío scoped](evidence/t045-t046.md): 36 contratos puros ahora verdes y 16 casos finales de persistencia real. HTTP/historial/sockets y aceptación global quedaban pendientes en ese checkpoint.
+T047–T048 verifica [envío, historial y sincronización HTTP](evidence/t047-t048.md): 92 contratos API/PG verdes. La interfaz de chat y Socket.IO quedaban pendientes en ese checkpoint.
+T049–T050 implementa y verifica [cliente y chat web con actualización manual](evidence/t049-t050.md), con confirmación/recuperación e historial por rol. Transporte y moderación seguían pendientes en ese checkpoint.
+T051–T052 verifica [tickets HTTP y proxy exacto](evidence/t051-t052.md); la conexión Socket.IO real y actualización automática seguían pendientes en ese checkpoint.
+T053–T054 verifica [adaptador y cliente de conexión por separado](evidence/t053-t054.md); en ese checkpoint faltaba admisión/composición de T055/T056 y el aula continuaba manual.
+T055–T056 verifica [admisión y chat automático integrados](evidence/t055-t056.md); siguiente matriz ampliada y UI de T057/T058.
+T057–T058 verifica [sesión y respuestas tardías](evidence/t057-t058.md); preservación de tombstones/cursor corregida. En ese checkpoint seguían E2E ampliados y carreras T059/T060.
+T059–T060 verifica [recorridos de chat y carreras con barreras](evidence/t059-t060.md); seis E2E nuevos y 25 carreras, sin ampliar funciones de producto. En ese checkpoint seguía historial/reinicio y checkpoint US3 T061/T062.
+T061–T062 acredita [US3.1–6 y chat/historial con reinicio](evidence/us3-checkpoint.md), FR-010/011/012/015 y SC-004. Moderación, restore, reproducción real y capacidad conservan pendientes.
+T073–T074 acredita [US4.1–5, FR-016/017/020 y SC-005](evidence/us4-checkpoint.md) en automatización propia; el resto conserva sus pendientes.
+T075–T076 verifica [configuración CI y regresión transversal local](evidence/automated.md). T077–T078 verifica [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md); T079 verifica [recursos locales](evidence/local-resources.md); T080 registra ensayo con guía y límites de observación.
+Índice: 80/86 (T001–T038, T041–T080 y T084–T085; T039/T040 pendientes). US1.1–3/5/6, FR-001–FR-003 y SC-001 probados; US1.4 queda consolidada para controles propios; la historia
+US2 y aceptación integral siguen parciales. El aula, el reproductor y el chat automático están disponibles; la regresión transversal local está aprobada.
+Recuperación y recursos locales aprobados; SC-007 parcial, D13 externo, aceptación completa y ensayo de reproducción real permanecen pendientes. Cambios locales; sin push hasta terminar 005.
+Validación académica pendiente si afecta evaluación.
+
+**Aprobación V05**: «entoces la apruebo», sobre la propuesta concreta de YouTube
+como ensayo con referencia compartible y Cloudflare fuera del MVP. El
+[registro de adopción](evidence/video-scope-adoption.md) conserva texto aprobado,
+impacto y límites. Se mantienen cuatro historias, 24 escenarios, 23 FR y ocho SC.
+
+[Plan](plan.md), [contrato audiovisual](contracts/video.md) y [tareas](tasks.md)
+describen el trabajo y su progreso. [G-V005](video-gate.md) exige prueba real del ensayo;
+la protección multimedia completa pertenece a un incremento posterior.
+Los checkpoints anteriores describen su revisión histórica y no se reescriben.
+
+Secuencia posterior: [005 → 006 → 007](../../docs/planificacion/hoja-ruta-005-007.md),
+con [revisión de paneles](../../docs/planificacion/revision-paneles-006.md).
+Cloudflare queda fuera de esos tres specs; no se crean ramas de 006/007.
 
 **Input**: el responsable aceptó iniciar el siguiente spec de clases en vivo y
 chat por grupo y confirmó V01–V03 en esta conversación.
@@ -15,7 +80,7 @@ chat por grupo y confirmó V01–V03 en esta conversación.
 Fuentes: [alcance MVP](../../docs/alcance-mvp.md), HU15/HU16 de
 [historias](../../docs/01-analisis-de-sistema/02-historias-del-usuario.md), RF08/RF16/RF17/RF19 de
 [requisitos](../../docs/01-analisis-de-sistema/03-requisitos-funcionales.md),
-[constitución 1.2.1](../../.specify/memory/constitution.md),
+[constitución 2.0.0](../../.specify/memory/constitution.md),
 [DEC01](../../docs/01-analisis-de-sistema/07-decisiones-arquitectonicas.md),
 [D07–D10/D13](../../docs/decisiones-pendientes.md) y specs
 [001](../001-identidad-acceso-roles/spec.md), [002](../002-oferta-academica/spec.md),
@@ -61,40 +126,41 @@ mismo grupo. Entrega el control de sesiones aun con reproducción no habilitada.
 
 ### User Story 2 - Entrar y seguir una clase autorizada (Priority: P1)
 
-Como alumno con matrícula vigente del grupo, quiero encontrar sus sesiones y
-seguir la clase en curso, para recibir la explicación del docente sin acceder
-a clases ajenas. Mi participación audiovisual no forma parte de este incremento.
+Como alumno con matrícula vigente quiero encontrar mis sesiones y reproducir
+la emisión YouTube de prueba dentro del aula. La aplicación controla sus propios
+recursos; el enlace externo puede compartirse y no se anuncia como video protegido.
 
-**Why this priority**: entrega el contenido de la clase y mantiene el acceso
-académico adquirido, también ante referencias compartidas o permisos vencidos.
+**Why this priority**: permite demostrar la clase con el proveedor elegido y
+comprobar acceso vigente al aula sin atribuir controles externos inexistentes.
 
-**Independent Test**: con una sesión ficticia y una emisión autorizada de prueba,
-probar un alumno vigente, uno de otro grupo, uno sin matrícula y uno al finalizar
-su vigencia. La reproducción real y las solicitudes directas requieren la prueba
-de viabilidad; una pantalla simulada no satisface esta historia completa.
+**Independent Test**: con cuentas/contenido autorizados, reproducir YouTube
+realmente; comprobar referencias nuevas y chat propios permitidos/denegados al
+instante exacto. Ensayar referencia compartida aparte y registrar la limitación.
+Un iframe creado o una simulación no acredita reproducción real.
 
 **Acceptance Scenarios**:
 
-1. **Given** alumno activo con matrícula vigente propia, **When** consulta su grupo,
-   **Then** ve las sesiones preparadas, en curso y finalizadas autorizadas, con
-   títulos/estados; las preparadas no reproducen y las finalizadas no ofrecen grabación.
-2. **Given** clase en curso con emisión disponible y permiso actual, **When** el
-   alumno inicia la reproducción, **Then** recibe video autorizado y distingue
-   reproducción de espera por emisión, desconexión o indisponibilidad del servicio.
-3. **Given** visitante, alumno sin matrícula o matriculado en otro grupo, **When**
-   solicita la clase o directamente una referencia de video previamente obtenida,
-   **Then** no recibe contenido ni datos privados de la clase.
-4. **Given** matrícula que alcanza su fin original, **When** se solicita contenido
-   nuevo en ese instante o después, **Then** se deniega aun con la página abierta;
-   inmediatamente antes se permite si cumple las demás condiciones.
-5. **Given** oferta retirada o cambio de docente, **When** el alumno conserva una
-   matrícula vigente y la clase sigue en curso, **Then** esos cambios no revocan por
-   sí mismos su derecho académico; los permisos de emisión del docente se revalidan.
-6. **Given** cierre/revocación de sesión o deshabilitación de cuenta, **When** la
-   conexión ya estaba abierta o llega una respuesta tardía, **Then** se dejan de
-   entregar contenidos nuevos y la interfaz descarta datos de la sesión anterior.
-7. **Given** finalización de clase, **When** se solicita más video mediante una
-   referencia conocida, **Then** se deniega; no se promete borrar contenido ya recibido.
+1. **Given** alumno con matrícula vigente, **When** consulta su grupo, **Then** ve
+   sesiones autorizadas preparadas/en curso/finalizadas; preparadas no reproducen
+   y finalizadas no ofrecen grabación.
+2. **Given** LIVE con referencia configurada y permiso, **When** inicia reproducción,
+   **Then** reproduce YouTube realmente, distingue espera/error/estado y conoce
+   el límite del enlace compartible.
+3. **Given** visitante/sin matrícula/otro grupo, **When** solicita datos o referencia
+   desde Academia, **Then** se deniega; una referencia YouTube ya compartida se
+   ensaya aparte sin prometer denegación por parte del proveedor.
+4. **Given** fin original de matrícula, **When** consulta en ese instante o después,
+   **Then** API/chat/reconexión/referencia nueva se deniegan; la UI retira el player
+   al detectar pérdida. No se acredita revocar el enlace YouTube conocido.
+5. **Given** oferta retirada o cambio docente, **When** mantiene matrícula vigente,
+   **Then** conserva su derecho; la gestión de referencia exige responsable actual.
+   Continuación/revocación de la emisión YouTube se opera y registra manualmente.
+6. **Given** cierre/revocación/deshabilitación, **When** había aula/conexión abierta,
+   **Then** se deniegan entregas propias nuevas y se descartan respuestas y player
+   de la sesión anterior; reproducción externa no se presenta como controlada.
+7. **Given** finalización de clase, **When** pide nueva referencia desde Academia,
+   **Then** se deniega y el player se retira al detectar el cierre; el responsable
+   detiene YouTube manualmente y registra resultado, sin prometer revocar el enlace.
 
 ---
 
@@ -168,11 +234,11 @@ historial visible, permisos y registro de las decisiones.
   en curso se finaliza. Una clase finalizada/cancelada no se reabre ni cambia de grupo.
 - Iniciar no garantiza señal de video. Una interrupción o reinicio no finaliza,
   reinicia ni publica clases automáticamente; la UI muestra indisponibilidad real.
-- Permiso de docente revocado durante emisión o moderación: nuevas acciones y
-  nuevas entregas de su emisión deben quedar denegadas; conservar atribución original
-  y permitir que el responsable actual recupere el control sin heredar secretos.
+- Permiso docente revocado: denegar nuevas acciones de gestión/moderación propias.
+  La emisión YouTube abierta requiere operación manual del titular; no se promete
+  cortarla desde Academia. Responsable actual gestiona referencia sin heredar secretos.
 - Grupo retirado de oferta conserva acceso de alumnos con matrícula vigente;
-  grupo cancelado no permite iniciar sesiones ni entregar contenido nuevo.
+  grupo cancelado no permite iniciar sesiones ni entregar contenido propio nuevo.
 - Vencimiento, revocación, finalización, ocultación o silenciamiento que compiten
   con un envío se resuelven con un orden autoritativo y sin contenido nuevo indebido.
 - Ocultar no permite recuperar texto original por una respuesta tardía, búsqueda
@@ -200,24 +266,32 @@ historial visible, permisos y registro de las decisiones.
 - **FR-004**: Crear o iniciar una sesión NO DEBE equivaler a confirmar emisión
   disponible. El usuario distingue estado de clase, señal disponible, espera y error;
   no se inicia ni reabre una clase automáticamente por horario, señal o reinicio.
-- **FR-005**: El alumno DEBE consultar exclusivamente sesiones no canceladas de sus
-  grupos con matrícula propia vigente. Reserva, pago pendiente, autoría, curso igual
-  u oferta visible no sustituyen la matrícula. Reproducción exige clase en curso.
-- **FR-006**: El permiso DEBE revalidarse en cada operación nueva y durante conexiones
-  persistentes: sesión/cuenta activas, rol actual, grupo, estado de clase y matrícula
-  o asignación/habilitación docente aplicables. Revocación/vencimiento impiden nuevas
-  entregas autorizadas; una conexión establecida no mantiene un derecho anterior.
+- **FR-005**: El alumno DEBE consultar exclusivamente sesiones no canceladas
+  de sus grupos con matrícula propia vigente. Reserva, pago pendiente, autoría, curso
+  igual u oferta visible no sustituyen la matrícula. Entregar desde Academia Virtual
+  la referencia de reproducción del ensayo exige clase en curso; la referencia
+  externa compartida no demuestra autorización por matrícula en YouTube.
+- **FR-006**: El permiso DEBE revalidarse en cada operación y entrega nueva
+  de recursos gestionados por Academia Virtual y durante sus conexiones persistentes:
+  sesión/cuenta activas, rol actual, grupo, estado de clase y matrícula o asignación/
+  habilitación docente aplicables. Revocación/vencimiento impiden nuevas entregas
+  propias. La interfaz descarta respuestas anteriores y retira el reproductor al
+  detectar pérdida de permiso; esto no acredita cortar reproducción externa de YouTube.
 - **FR-007**: La vigencia del alumno DEBE reutilizar inicio/fin originales confirmados
   por 003, con exclusión del instante exacto final. No se extienden fechas, crean
   matrículas ni alteran cupos/órdenes/pagos. Retirar oferta o cambiar docente no revoca
   por sí mismo la matrícula ni convierte al docente anterior en responsable actual.
-- **FR-008**: El video DEBE exigir autorización vigente de la clase incluso en solicitudes
-  directas de manifiestos y segmentos. Proteger la página u ocultar un enlace no basta.
-  No se habilita como video protegido una integración que no demuestre esas condiciones.
-- **FR-009**: Solo el responsable actual autorizado DEBE poder aportar la emisión.
-  Credenciales de emisión no se entregan al alumno ni aparecen en registros públicos;
-  ante cambio/revocación docente se bloquea el uso anterior y se revisa la continuación
-  autorizada. No se promete retirar bytes ya recibidos ni impedir capturas de pantalla.
+- **FR-008**: El ensayo del MVP DEBE usar YouTube Live con OBS, comprobar el
+  acceso autorizado a la referencia que entrega la aplicación y realizar reproducción
+  real. DEBE advertir y registrar que el enlace puede compartirse y que no se acredita
+  autorizar manifiestos/segmentos del proveedor por matrícula o impedir reproducción
+  directa tras vencimiento. La integración NO DEBE anunciarse como video protegido.
+- **FR-009**: Solo el responsable actual autorizado DEBE poder asociar o
+  cambiar la referencia de emisión de una clase dentro de Academia Virtual. Secretos
+  de OBS/YouTube no se entregan al alumno ni se registran en la aplicación. La pérdida
+  de permiso bloquea nuevas acciones propias. Iniciar/detener o revocar una emisión
+  en YouTube requiere la operación del responsable de la cuenta emisora, registrada
+  en el ensayo; no se presume control automático de esa cuenta o de un emisor anterior.
 - **FR-010**: Alumno con matrícula vigente, docente actual habilitado y administrador
   DEBEN leer y enviar texto únicamente en el chat de la sesión en curso autorizada.
   La participación del alumno excluye audio, cámara y transmisión de pantalla.
@@ -256,17 +330,21 @@ historial visible, permisos y registro de las decisiones.
 - **FR-020**: Inicio/finalización/cancelación, moderación y rechazos relevantes DEBEN
   ser atribuibles con actor/fecha/acción/resultado, sin registrar credenciales o cuerpos
   privados en logs generales. El historial interno no se ofrece como una exportación nueva.
-- **FR-021**: La interfaz DEBE distinguir vacío, espera de emisión, cargando, enviado,
-  incierto, desconectado, acceso perdido y fallo recuperable; permitir teclado y uso
-  en computador/móvil, con foco y estados accesibles. Logout/cambio de cuenta descarta
-  mensajes, borradores, conexiones y respuestas tardías de la sesión previa.
+- **FR-021**: La interfaz DEBE distinguir vacío, cargando, emisión no
+  configurada, espera/señal observada, enviado, incierto, desconectado, acceso perdido
+  y fallo recuperable, con teclado, computador/móvil, foco y estados accesibles. DEBE
+  informar que la reproducción YouTube corresponde al ensayo y su enlace puede
+  compartirse. Logout/cambio de cuenta descarta mensajes, borradores, conexiones,
+  reproductor y respuestas tardías de la sesión previa.
 - **FR-022**: Pruebas y recuperación DEBEN conservar sesiones, mensajes, orden y
   moderación confirmados, sin reaperturas, reenvíos o emisión automática. Restore
   exige invalidar accesos restaurados y revisar decisiones posteriores perdidas antes
   de reabrir; no restaura señales audiovisuales ni aprueba D13 por sí solo.
-- **FR-023**: La aceptación DEBE separar gestión/chat locales, emisión y reproducción
-  reales, permisos directos/vencidos, observación humana y capacidad medida. No
-  presenta 2500 activos como logrado ni habilita persistencia/publicación sin D13.
+- **FR-023**: La aceptación DEBE separar gestión/chat, controles propios de
+  Academia Virtual, reproducción YouTube real, limitaciones de acceso externo,
+  observación humana y capacidad medida. NO DEBE presentar el ensayo como protección
+  multimedia por matrícula ni 2.500 activos como logrados. D10/D13 conservan sus
+  puertas; no habilitar persistencia/publicación sin D13. Cloudflare queda fuera del MVP.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -291,12 +369,17 @@ historial visible, permisos y registro de las decisiones.
 - **SC-001**: En todos los escenarios de gestión, responsables permitidos completan
   preparar/iniciar/finalizar; ante dos inicios simultáneos del mismo grupo queda
   exactamente una sesión en curso, sin efectos duplicados por repetición.
-- **SC-002**: En el 100% de la matriz definida por visitante/alumno/docente/admin,
+- **SC-002**: En el 100% de la matriz de visitante/alumno/docente/admin,
   grupo propio/ajeno, sesión activa/revocada y matrícula antes/en/después del fin,
-  el acceso nuevo coincide con FR-005–009/010/015, incluida conexión ya establecida.
-- **SC-003**: Una emisión de prueba autorizada se reproduce realmente y las solicitudes
-  directas sin permiso o vencidas no reciben manifiestos/segmentos nuevos. Registrar
-  calidad, duración y fallos observados; una simulación no cumple este resultado.
+  el acceso a recursos propios coincide con FR-005–009/010/015, incluidas conexiones
+  ya establecidas. Las referencias externas YouTube se observan y reportan como
+  limitación separada; no se cuentan como control propio aprobado.
+- **SC-003**: Una emisión de prueba autorizada YouTube se reproduce realmente
+  en navegador desde una clase en curso. La API deniega obtener referencias nuevas
+  sin permiso, vencido o después de finalizar; la UI retira el reproductor al detectar
+  pérdida de acceso. Registrar duración, calidad, fallos y pruebas con referencia
+  externa compartida, sin presentar estas últimas como acceso protegido o revocado.
+  Una simulación no acredita reproducción real ni control de YouTube.
 - **SC-004**: En cada escenario de intercambio/reconexión, los participantes autorizados
   de una clase reciben exactamente una representación de cada mensaje confirmado,
   en orden, y cero mensajes de otra clase; se rechazan límites y texto inválido.
@@ -306,10 +389,11 @@ historial visible, permisos y registro de las decisiones.
 - **SC-006**: Reinicio y restauración aislados conservan estados/mensajes/moderación
   del punto respaldado; sesiones antiguas denegadas y decisiones posteriores perdidas
   identificadas/revisadas. Verificar que no se duplican envíos ni se reabren clases.
-- **SC-007**: Con consentimiento, un docente y un alumno reales realizan entrar a
-  clase, seguir emisión y participar/consultar chat; un responsable realiza moderación
-  y finalización. Registrar resultado, dificultad y ayuda por dispositivo y teclado,
-  identificando expresamente modalidades no observadas y dependencias de emisión.
+- **SC-007**: Con consentimiento, un docente y un alumno reales realizan
+  entrar a clase, seguir emisión YouTube de prueba y participar/consultar chat; un
+  responsable realiza moderación, finalización y detención manual de emisión en el
+  proveedor. Registrar resultado/dificultad/ayuda por dispositivo/modalidad y
+  limitaciones externas; modalidades no observadas permanecen identificadas.
 - **SC-008**: Cada evaluación de capacidad informa población, activos, conexiones,
   mensajes, reproducciones reales, duración, errores, latencia, recursos y costo
   observados. El objetivo combinado solo se acepta con mezcla/rúbrica D10 acordadas;
@@ -343,6 +427,12 @@ qué verificar; no registra pruebas ejecutadas ni reemplaza la futura matriz té
 | V01 | Organización e inicio de sesiones | «Sesiones manuales; una en vivo por grupo» | Gestión por docente propio/admin, sin creación automática por horario; una sola en curso por grupo |
 | V02 | Chat al finalizar | «Conservar historial de solo lectura mientras la matrícula siga vigente» | Finalizar bloquea envío, permite lectura vigente; no aprueba retención interna infinita |
 | V03 | Moderación inicial | «Docente/admin pueden ocultar mensajes y silenciar a un alumno durante esa clase» | Moderación por responsabilidad actual y restricción acotada a la sesión |
+| V04 | Proveedor de prueba del MVP y evolución posterior | YouTube se usará como prueba del MVP; Cloudflare se prevé después y no entra en este MVP | Mantener YouTube Live + OBS para el ensayo; Cloudflare queda fuera de 005/006/007 y no bloquea por falta de contratación o implementación. La aclaración no acredita protección de video ni modifica por sí sola FR-008/009 o la constitución. |
+
+| V05 | Aprobación del alcance concreto del ensayo | «entoces la apruebo» | Aprueba la propuesta revisable y enmienda 2.0.0: YouTube de prueba con límite externo; Cloudflare posterior. Validación del profesor pendiente si afecta criterios de evaluación. |
+
+V04 fija proveedores; V05 aprueba el ajuste explícito del alcance. No hay nueva
+aprobación de reproducción, capacidad o publicación por modificar documentos.
 
 ### Supuestos delimitados para este incremento
 
@@ -375,22 +465,80 @@ temporal de 003. Materiales 004 mantiene sus archivos y tareas pendientes T065,
 T066 y T068; no se le atribuye cierre por iniciar 005. No se modifican reglas
 financieras, obligaciones de recuperación ni evidencia de los specs anteriores.
 
-La elección vigente de emisión consta en DEC01; la obligación de acceso protegido
-consta en principio VIII/RF16. La [revisión documental inicial de viabilidad](video-feasibility.md)
-identifica una limitación de la modalidad de enlace oculto y la diferencia entre
-elección de proveedor y cumplimiento demostrado. No se cambia proveedor ni se
-rebaja la protección por iniciar este spec.
+La elección vigente es YouTube Live + OBS para el ensayo aprobado en V05 y
+constitución 2.0.0. [Contrato audiovisual](contracts/video.md) y
+[G-V005](video-gate.md) separan controles propios, reproducción real y límites
+externos. Debe ejecutarse una prueba autorizada antes de aceptar reproducción;
+un doble de tests no la acredita. D07/D08 quedan pendientes de evidencia del ensayo,
+D10 de capacidad combinada y D13 antes de demo persistente o publicación.
+La aprobación del responsable no acredita validación del profesor si afecta evaluación.
+No se contrata infraestructura o emite señal por actualizar el spec.
 
-Antes de comprometer la implementación de reproducción se DEBE ejecutar una prueba
-autorizada de emisión/reproducción y acceso directo permitido/denegado/vencido,
-registrando recursos, tráfico y costo. Si no cumple, mantener esa parte pendiente
-y presentar alternativas verificables; cambiar una obligación constitucional exige
-su proceso de aprobación y, si afecta evaluación, validación con el profesor.
-Gestión y chat pueden planificarse con límites claros sin simular aceptación de video.
+### Frontera con los siguientes incrementos
 
-D07/D08, configuración/cuenta emisora autorizada y conexión del docente son
-dependencias de video; D10 lo es de capacidad combinada y D13 de demo persistente
-o publicación. No se contrata VPS, se inicia emisión pública ni se opera con
-cuentas personales mediante esta especificación. El siguiente paso es el plan
-técnico con la investigación/prueba temprana, seguido de tareas y análisis previo
-a implementar. No quedan preguntas de alcance sin respuesta en V01–V03.
+005 entrega sesiones, acceso a clase, chat e historial y moderación de sus cuatro
+historias, con recuperación y comprobaciones propias. No incorpora un rediseño
+global de pantallas, paneles agregados de todos los módulos ni despliegue del MVP.
+005 verifica el ensayo YouTube y sus controles propios con límites explícitos.
+La protección multimedia completa y Cloudflare quedan fuera del MVP y requieren
+un incremento posterior; 007 no podrá anunciar el ensayo como video protegido.
+
+006 será **Pulido de la aplicación**: navegación por rol, presentación coherente,
+escritorio/móvil, accesibilidad y estados en pantallas anteriores y las de 005
+que estén implementadas. Antes de fijar sus paneles debe contrastar datos,
+operaciones y permisos con código y pruebas. Puede ordenar/enlazar lo existente
+y evaluar consultas pequeñas explícitas bajo permisos actuales, con sus pruebas.
+Funciones sustanciales o permisos nuevos se documentan y derivan al spec dueño;
+no bloquean el pulido independiente de pantallas ya operativas.
+
+007 será un spec separado de **Despliegue y validación del MVP**: entorno de
+pruebas, configuración, HTTPS, secretos, migración, copia/recuperación, costo y
+recorridos reales por rol. Su aceptación de volumen/carga usará al menos 15.000
+cuentas registradas y meta de 2.500 usuarios concurrentes activos, con escenarios
+y límites definidos en la hoja de ruta y contrastados con la rúbrica D10 antes
+de aceptación. El tráfico de la academia se mide separado del video externo.
+Nada de ello se presenta como alcanzado por cerrar este documento ni modifica
+retroactivamente especificaciones o resultados anteriores.
+
+
+T063–T064 (2026-11-20): [pruebas previas de moderación](evidence/t063-t064.md), **62/86**. 23 reglas puras, 18 casos HTTP/PG y 17 UI escritos en rojo esperado por funciones/rutas/vista ausentes. Regresión previa: 948 unitarias API, 846 web, 116 integraciones y seis de privacidad; lint/build/tipos aprobados. No se acredita US4 ni se cambia la aceptación FR/SC. Sin E2E o CI nuevo; los comandos unitarios normales incluyen los contratos rojos. Siguiente bloque: **T065–T066**, reglas y ocultación transaccional. T039/T040, humanos, restore, D10/D13 y aceptación global conservan pendientes.
+
+
+T065–T066 (2026-11-20): [reglas y ocultación transaccional](evidence/t065-t066.md), **64/86**. 32 reglas puras y 16 casos de persistencia HIDE con coordinador/PG reales; 980 unitarias API, 116 integraciones de regresión y seis de privacidad aprobadas; lint/build/tipos verdes. Sin aplicación/rutas/UI de moderación: 18 contratos HTTP siguen en rojo esperado, 17 UI previos pendientes. No se amplía aceptación US4/FR/SC ni se repiten web/E2E/CI. Siguiente **T067–T068**, persistencia de silencio/rehabilitación y composición de moderación/proyecciones. Pendientes externos y aceptación global conservados.
+
+
+T067–T068 (2026-11-20): [restricciones y composición](evidence/t067-t068.md), **66/86**. Silencio/rehabilitación scoped y aplicación HIDE/MUTE/UNMUTE integrados; replay/GET commands, proyecciones actuales y avisos vacíos tras COMMIT. Pasan 980 unitarias API, 25 integraciones nuevas, 215 casos de regresión consolidados y seis de privacidad; lint/build/tipos aprobados. Rutas POST y UI pendientes: 18 contratos HTTP en rojo esperado y 17 UI previos sin repetir. No se amplía aceptación US4/FR/SC ni se repiten web/E2E/CI. Siguiente **T069–T070**, rutas y controles web. Pendientes externos y aceptación global conservados.
+
+
+T069–T070 (2026-11-21): [rutas y controles de moderación](evidence/t069-t070.md), **68/86**. HIDE/MUTE/UNMUTE con confirmación, recuperación incierta, foco y alcance por clase. Pasan 980 unitarias API, 18 HTTP de moderación, 193 integraciones de regresión, seis de privacidad, 884 unitarias web y 22 E2E afectados (4 nuevos + 18 de regresión); lint/build/tipos aprobados. Transporte web corregido tras el fallo inicial 0/4. No se amplía aceptación US4/FR/SC ni se ejecuta CI global. Siguiente **T071–T072**, carreras y moderación E2E ampliada. Pendientes externos y aceptación global conservados.
+
+
+T071–T072 (2026-11-21): [carreras y recorridos de moderación](evidence/t071-t072.md), **70/86**. Pasan 27 carreras nuevas con bloqueos PostgreSQL observados, 131 integraciones de regresión y seis de privacidad; 980 unitarias API, 884 web y 32 E2E afectados (10 nuevos + 22 previos). Lint/build/tipos aprobados. Móvil emulado y cuentas sintéticas; sin CI global o aceptación humana/video/capacidad. No se amplían todavía las filas US4/FR/SC: siguen T073–T074, auditoría y checkpoint de moderación. Pendientes externos y aceptación global conservados.
+
+
+T073–T074 (2026-11-21): [auditoría y checkpoint de US4](evidence/us4-checkpoint.md), **72/86**. 35 casos HTTP/PG de auditoría, 166 integraciones de clases y 119 de auditorías compartidas aprobados; seis casos de privacidad repetidos tras ambas matrices. Pasan 983 unitarias API, 884 web y 14 E2E de moderación; lint/build/tipos verdes. Se corrige atribución privada de denegaciones por rol ya autenticado, sin conceder permisos ni serializar sesiones. Se acreditan US4.1–5, FR-016/017/020 y SC-005 en automatización propia; resto de filas conserva su estado. No CI global o aceptación humana/video/restore/capacidad. Siguiente **T075–T076**, configuración CI y regresión transversal local. Pendientes externos y aceptación global conservados.
+
+
+T077–T078 (2026-11-22): [upgrade/reinicio](evidence/upgrade-restart.md) y [restore cifrado aislado](evidence/recovery.md) aprobados; **76/86**. Cinco fases integrales, once regresiones de historial/privacidad, siete pruebas de cifrado y cinco guardas; tipos/lint/build aprobados. Datos/catálogo/ACL y recibos conservados; accesos restaurados invalidados y cinco decisiones perdidas revisadas en el laboratorio. Sin cambios de aplicación/migraciones, sin push o tráfico público. D13 externo y aceptación integral pendientes. Siguiente **T079**, recursos locales; T080 requiere participantes/consentimiento propios de 005.
+
+T079–T080 (2026-11-22): [recursos locales](evidence/local-resources.md) aprobados,
+**77/86**. Corpus de 400 mensajes sintéticos, cinco sockets reales, nueve SEND,
+31 ocultaciones; 38 cambios recuperados en tres páginas, plaza liberada y
+reutilizada, replay sin duplicado y respaldo cifrado local. Lint/tipos/build y
+regresión focalizada registrados; sin cambios de producto o migraciones, sin push.
+No acredita 2.500 usuarios, video real ni D13 externo. [T080](evidence/human-acceptance.md)
+tiene consentimiento específico, Chrome/Windows 11 y laptop con ratón/teclado;
+constan inicio, mensajes, silencio y rehabilitación. Faltan ocultación/finalización
+y resultados humanos por paso/modalidad. Acceso conservado y tarea
+sin marcar. Sigue completar ese recorrido; T084–T085 pueden avanzar de forma
+independiente, registrando T039/T040 y T081–T083/T086 pendientes de evidencia.
+
+Cierre T080 (2026-11-22): **78/86**. [Ensayo consentido de gestión/chat/moderación](evidence/human-acceptance.md)
+realizado con guía en laptop, Chrome/Windows 11. El responsable comunica resultado
+correcto; agregados finales corroboran cuatro mensajes, una ocultación y una clase
+finalizada, además de silencio/rehabilitación. Sin fallos nuevos comunicados.
+No se acredita ejecución autónoma, repetición solo con teclado, móvil físico o
+pasos sin reporte específico; permanecen explícitos para revisión T085/T086.
+SC-007 sigue parcial y T039/T040, T081–T083/T086 pendientes de evidencia externa
+o integral. Siguiente bloque independiente: **T084–T085**, sincronización y revisión
+preliminar de aceptación. Sin push ni cambios de aplicación o migraciones.

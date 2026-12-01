@@ -1,0 +1,245 @@
+{
+  "date": "2026-11-23",
+  "base": "52ed047",
+  "method": "Último resultado por proyecto, archivo y título; sin sumar repeticiones. No es el gate integral T047.",
+  "diagnostics": [
+    {
+      "scope": "Primer barrido exhaustivo de teclado",
+      "passed": 1,
+      "failed": 2,
+      "interrupted": 1,
+      "didNotRun": 8,
+      "reason": "Criterio imposible de encaje vertical completo para enlaces altos al 200%; se conserva encaje horizontal y se exige foco pintado y porción operable visible. Repetición completa posterior."
+    },
+    {
+      "scope": "Reanudación con servicios detenidos",
+      "reason": "Intentos con EAI_AGAIN db excluidos; PostgreSQL/Mailpit se restauraron saludables antes de repetir."
+    }
+  ],
+  "groups": {
+    "login": {
+      "unique": 21,
+      "passed": 21,
+      "failed": [],
+      "files": [
+        "apps/web/tests/e2e/login.spec.ts"
+      ],
+      "runs": [
+        {
+          "log": "login-session.log",
+          "observedRows": 21,
+          "summary": "20 passed (3.7m)"
+        },
+        {
+          "log": "login-corrected.log",
+          "observedRows": 1,
+          "summary": "1 passed (1.2m)"
+        }
+      ]
+    },
+    "recovery": {
+      "unique": 36,
+      "passed": 36,
+      "failed": [],
+      "files": [
+        "apps/web/tests/e2e/password-reset-bootstrap.spec.ts",
+        "apps/web/tests/e2e/password-reset-ui.spec.ts",
+        "apps/web/tests/e2e/password-reset.spec.ts"
+      ],
+      "runs": [
+        {
+          "log": "recovery-session.log",
+          "observedRows": 36,
+          "summary": "32 passed (9.3m)"
+        },
+        {
+          "log": "recovery-corrected.log",
+          "observedRows": 6,
+          "summary": "5 passed (4.3m)"
+        },
+        {
+          "log": "recovery-final.log",
+          "observedRows": 1,
+          "summary": "1 passed (41.3s)"
+        }
+      ]
+    },
+    "profile": {
+      "unique": 8,
+      "passed": 8,
+      "failed": [],
+      "files": [
+        "apps/web/tests/e2e/profile.spec.ts"
+      ],
+      "runs": [
+        {
+          "log": "profile-session.log",
+          "observedRows": 8,
+          "summary": "7 passed (3.4m)"
+        },
+        {
+          "log": "profile-corrected.log",
+          "observedRows": 2,
+          "summary": "2 passed (1.0m)"
+        }
+      ]
+    },
+    "accounts": {
+      "unique": 20,
+      "passed": 20,
+      "failed": [],
+      "files": [
+        "apps/web/tests/e2e/admin-users-ui.spec.ts",
+        "apps/web/tests/e2e/admin-users.spec.ts"
+      ],
+      "runs": [
+        {
+          "log": "accounts-session.log",
+          "observedRows": 20,
+          "summary": "16 passed (7.8m)"
+        },
+        {
+          "log": "accounts-corrected.log",
+          "observedRows": 6,
+          "summary": "5 passed (1.7m)"
+        },
+        {
+          "log": "accounts-final.log",
+          "observedRows": 2,
+          "summary": "2 passed (51.5s)"
+        }
+      ]
+    },
+    "enrollment": {
+      "unique": 60,
+      "passed": 60,
+      "failed": [],
+      "files": [
+        "apps/web/tests/e2e/enrollment-admin-ui.spec.ts",
+        "apps/web/tests/e2e/enrollment-navigation-maintenance.spec.ts",
+        "apps/web/tests/e2e/enrollment-payments.spec.ts",
+        "apps/web/tests/e2e/enrollment-reservation.spec.ts"
+      ],
+      "runs": [
+        {
+          "log": "enrollment-session.log",
+          "observedRows": 60,
+          "summary": "46 passed (34.6m)"
+        },
+        {
+          "log": "enrollment-corrected.log",
+          "observedRows": 20,
+          "summary": "20 passed (6.6m)"
+        }
+      ]
+    },
+    "materials": {
+      "unique": 42,
+      "passed": 42,
+      "failed": [],
+      "files": [
+        "apps/web/tests/e2e/materials-actions.spec.ts",
+        "apps/web/tests/e2e/materials-management.spec.ts",
+        "apps/web/tests/e2e/materials-student.spec.ts"
+      ],
+      "runs": [
+        {
+          "log": "materials-session.log",
+          "observedRows": 42,
+          "summary": "37 passed (22.9m)"
+        },
+        {
+          "log": "materials-corrected.log",
+          "observedRows": 6,
+          "summary": "6 passed (1.8m)"
+        }
+      ]
+    },
+    "classes": {
+      "unique": 58,
+      "passed": 58,
+      "failed": [],
+      "files": [
+        "apps/web/tests/e2e/classes-chat-ui.spec.ts",
+        "apps/web/tests/e2e/classes-management.spec.ts",
+        "apps/web/tests/e2e/classes-moderation-controls.spec.ts",
+        "apps/web/tests/e2e/classes-student.spec.ts",
+        "apps/web/tests/e2e/classes-video.spec.ts"
+      ],
+      "runs": [
+        {
+          "log": "classes-session.log",
+          "observedRows": 58,
+          "summary": "55 passed (31.0m)"
+        },
+        {
+          "log": "classes-corrected.log",
+          "observedRows": 4,
+          "summary": "2 passed (4.6m)"
+        },
+        {
+          "log": "classes-final.log",
+          "observedRows": 2,
+          "summary": "2 passed (1.3m)"
+        }
+      ]
+    },
+    "offering": {
+      "unique": 22,
+      "passed": 22,
+      "failed": [],
+      "files": [
+        "apps/web/tests/e2e/academic-offering-publication-ui.spec.ts",
+        "apps/web/tests/e2e/academic-offering-teaching.spec.ts",
+        "apps/web/tests/e2e/academic-offering-ui.spec.ts"
+      ],
+      "runs": [
+        {
+          "log": "offering-final.log",
+          "observedRows": 22,
+          "summary": "22 passed (8.1m)"
+        }
+      ]
+    },
+    "polish": {
+      "unique": 48,
+      "passed": 48,
+      "failed": [],
+      "files": [
+        "apps/web/tests/e2e/polish-enrollment.spec.ts",
+        "apps/web/tests/e2e/polish-harness.spec.ts",
+        "apps/web/tests/e2e/polish-navigation.spec.ts",
+        "apps/web/tests/e2e/polish-panels.spec.ts",
+        "apps/web/tests/e2e/polish-recovery.spec.ts",
+        "apps/web/tests/e2e/polish-session.spec.ts"
+      ],
+      "runs": [
+        {
+          "log": "polish-final-session.log",
+          "observedRows": 48,
+          "summary": "48 passed (28.9m)"
+        },
+        {
+          "log": "teacher-final.log",
+          "observedRows": 3,
+          "summary": null
+        },
+        {
+          "log": "teacher-corrected.log",
+          "observedRows": 3,
+          "summary": "3 passed (1.3m)"
+        },
+        {
+          "log": "admin-final.log",
+          "observedRows": 3,
+          "summary": "3 passed (1.4m)"
+        },
+        {
+          "log": "keyboard-final.log",
+          "observedRows": 12,
+          "summary": "12 passed (18.1m)"
+        }
+      ]
+    }
+  }
+}
