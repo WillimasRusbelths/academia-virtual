@@ -16,11 +16,19 @@ concurrency:
 
 jobs:
   validate:
-    name: Entorno local Linux
+    name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+    strategy:
+      # Cada grupo conserva un entorno aislado y muestra su propio resultado.
+      fail-fast: false
+      matrix:
+        include:
+          - {group: quality, name: Calidad del código}
+          - {group: unit, name: Pruebas unitarias y arquitectura}
+          - {group: integration, name: Pruebas de integración y compatibilidad}
     env:
-      COMPOSE_PROJECT_NAME: academia-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      COMPOSE_PROJECT_NAME: academia-ci-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.group }}
       COMPOSE_FILE: compose.yml:ops/docker/compose.regression.yml:ops/docker/compose.identity-tests.yml
     steps:
       - uses: actions/checkout@v7
@@ -57,17 +65,22 @@ jobs:
           docker compose ps
           docker compose logs --tail=100 db mailpit api web
       - name: Lint - API y web
+        if: matrix.group == 'quality'
         run: docker compose exec -T api npm run lint
       - name: Compilación - API y web
+        if: matrix.group == 'quality'
         run: docker compose exec -T api npm run build
       - name: Tipos - matrícula, soportes y configuración
+        if: matrix.group == 'quality'
         run: |
           docker compose exec -T api npm exec --workspace apps/api -- tsc -p tsconfig.enrollment.json
           docker compose exec -T api npm run typecheck:enrollment --workspace @academia/web
       - name: Unitarias y arquitectura
+        if: matrix.group == 'unit'
         # Budget for the full static architecture scan, not a product latency limit.
         run: docker compose exec -T api npm run test:unit --workspaces -- --maxWorkers=1 --testTimeout=120000 --coverage --reporter=default --reporter=json --outputFile=coverage/test-results.json
       - name: Resumen y reportes de cobertura
+        if: matrix.group == 'unit'
         run: |
           docker compose exec -T api npm run coverage:summary
           mkdir -p coverage/ci/api coverage/ci/web
@@ -75,6 +88,7 @@ jobs:
           docker compose cp api:/workspace/apps/web/coverage/. coverage/ci/web/
           docker compose cp api:/workspace/docs/testing/coverage-results.json coverage/ci/coverage-results.json
       - name: Conservar cobertura de API y web
+        if: matrix.group == 'unit'
         uses: actions/upload-artifact@v7
         with:
           name: cobertura-vitest-${{ github.run_id }}-${{ github.run_attempt }}
@@ -82,10 +96,12 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Tipos - materiales, soportes y configuración
+        if: matrix.group == 'quality'
         run: |
           docker compose exec -T api npm exec --workspace apps/api -- tsc -p tsconfig.materials.json
           docker compose exec -T api npm run typecheck:materials --workspace @academia/web
       - name: Integración - API y PostgreSQL
+        if: matrix.group == 'integration'
         # Incluye todas las suites classes-* (HTTP, carreras, Socket.IO y auditoría).
         # No sustituir por la suite enfocada: mantener la regresión 001–004.
         run: |
@@ -93,14 +109,18 @@ jobs:
           docker compose exec -T api npm run db:generate
           docker compose exec -T api npm run test:integration --workspace @academia/api -- --maxWorkers=1 --testTimeout=120000
       - name: Tipos - clases, soportes y configuración
+        if: matrix.group == 'quality'
         run: |
           docker compose exec -T api npm run typecheck:classes --workspace @academia/api
           docker compose exec -T api npm run typecheck:classes --workspace @academia/web
       - name: Compatibilidad - Argon2 y SMTP
+        if: matrix.group == 'integration'
         run: docker compose exec -T api npm run test:crypto-mail
       - name: Tipos - pulido, rutas, soportes y configuración
+        if: matrix.group == 'quality'
         run: docker compose exec -T api npm run typecheck:polish --workspace @academia/web
       - name: Auditar dependencias - informativo
+        if: matrix.group == 'quality'
         continue-on-error: true
         run: docker compose exec -T api npm audit --json
       - name: Logs de diagnóstico si falla
@@ -111,10 +131,12 @@ jobs:
       - name: Registrar plataforma
         shell: bash
         run: |
-          docker compose exec -T api node --version >> "$GITHUB_STEP_SUMMARY"
-          docker compose exec -T api npm --version >> "$GITHUB_STEP_SUMMARY"
-          uname -a >> "$GITHUB_STEP_SUMMARY"
-          sha256sum package-lock.json >> "$GITHUB_STEP_SUMMARY"
+          {
+            docker compose exec -T api node --version
+            docker compose exec -T api npm --version
+            uname -a
+            sha256sum package-lock.json
+          } >> "$GITHUB_STEP_SUMMARY"
           # BuildKit no tiene por qué cargar la etiqueta FROM en el almacén local.
           # Registrar las imágenes reales de los servicios, incluidas API/web construidas.
           for service in db mailpit api web; do
