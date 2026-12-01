@@ -17,7 +17,7 @@ test('ER01 selección por teclado, espera durable y orden original sin simular H
   const holder=await enrollment.context.database.pool.connect();
   try{
     await holder.query('BEGIN');await holder.query('SELECT id FROM "DispatchState" WHERE id=1 FOR UPDATE');
-    await page.goto('/reservar');await expect(page.getByRole('heading',{name:/reserv/i})).toBeVisible();
+    await page.goto('/reservar');await expect(page.getByRole('heading',{name:'Reservar cursos',level:1,exact:true})).toBeVisible();
     await page.getByRole('checkbox',{name:/Grupo ficticio visible/i}).focus();await page.keyboard.press('Space');
     await page.getByRole('button',{name:'Previsualizar selección'}).click();
     await expect(page.getByText('Total orientativo: PEN 125.00')).toBeVisible();await page.getByRole('checkbox',{name:/Confirmo el conjunto/i}).check();await page.getByRole('button',{name:'Confirmar solicitud de reserva'}).focus();await page.keyboard.press('Enter');
@@ -37,7 +37,7 @@ test('ER01 selección por teclado, espera durable y orden original sin simular H
   }finally{await holder.query('ROLLBACK');holder.release();}
 });
 test('ER02 oferta sin precio no promete gratuidad ni permite confirmar',async({page})=>{
-  await page.goto('/reservar');await expect(page.getByRole('heading',{name:/reserv/i})).toBeVisible();
+  await page.goto('/reservar');await expect(page.getByRole('heading',{name:'Reservar cursos',level:1,exact:true})).toBeVisible();
   await expect(page.getByText('Precio: Sin definir',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Previsualizar selección'})).toBeDisabled();
 });
 test('ER03 recarga y segunda sesión del titular recuperan ADMITTED sin nuevo POST',async({page,browser,enrollment,reservation})=>{
