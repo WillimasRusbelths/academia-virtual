@@ -29,7 +29,7 @@ En el recurso **IP publica → Configuracion → Etiqueta DNS**, elegir un nombr
 
 Conectarse desde PowerShell con `ssh -i RUTA_A_CLAVE azureuser@FQDN_DE_AZURE`. Dentro de Ubuntu, instalar Git, Python 3, OpenSSL y Docker Engine con su complemento Compose siguiendo [la instalacion oficial de Docker para Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Compose debe admitir `env_file.format: raw` (2.30 o posterior).
 
-Clonar el repositorio publico en `/opt/academiamedix` y seleccionar un commit revisado. Antes de desplegar, comprobar que el resultado de **Docker Compose - validacion** para ese commit en GitHub Actions sea satisfactorio. No usar una rama movil como prueba de lo que se desplego.
+Clonar el repositorio publico en `/opt/academiamedix` y seleccionar un commit revisado. Antes de desplegar, comprobar que el resultado de **Validación automática** para ese commit en GitHub Actions sea satisfactorio. No usar una rama movil como prueba de lo que se desplego.
 
 ```bash
 sudo git clone --branch release/academiamedix-sprint2 https://github.com/WillimasRusbelths/academia-virtual.git /opt/academiamedix

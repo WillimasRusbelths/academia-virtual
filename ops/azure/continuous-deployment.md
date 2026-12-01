@@ -5,7 +5,7 @@ El workflow [azure-deploy.yml](../../.github/workflows/azure-deploy.yml) esta pr
 El flujo es:
 
 1. Los cambios llegan a `main` mediante el PR revisado.
-2. `Docker Compose - validacion` y `Preparacion de Azure` validan ese commit. Los PR siguen usando entornos aislados; no acceden a la VM.
+2. `Validación automática` y `Preparacion de Azure` validan ese commit. Los PR siguen usando entornos aislados; no acceden a la VM.
 3. Cuando ambos workflows pasan, se comprueba que el commit siga siendo la version actual de `main`. Un PR, fork, SHA antiguo, workflow incorrecto o intento fallido posterior no autoriza desplegar.
 4. GitHub obtiene una identidad temporal de Azure mediante OIDC, limitada a la VM de demostracion. No utiliza claves SSH ni una contrasena Azure almacenada.
 5. Azure Run Command obtiene el commit exacto del repositorio publico. Construye las imagenes en la VM, respalda PostgreSQL, valida el respaldo, aplica migraciones y actualiza los contenedores. Conserva los datos y nunca ejecuta fixtures ni crea administradores.

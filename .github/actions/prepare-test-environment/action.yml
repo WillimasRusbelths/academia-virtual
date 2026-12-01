@@ -1,0 +1,43 @@
+name: Preparar entorno de pruebas
+description: Crea servicios y credenciales temporales aislados para un trabajo de CI.
+runs:
+  using: composite
+  steps:
+    - name: Revisar archivos para publicación
+      shell: bash
+      # El guard se ejecuta antes de generar cualquier credencial efímera.
+      # El contenido privado de una coincidencia nunca se escribe en el log.
+      run: |
+        node --test ops/release/check-publication.test.mjs
+        node ops/release/check-publication.mjs --tracked-only
+    - name: Generar configuración efímera
+      shell: bash
+      run: node ops/docker/configure.mjs
+    - name: Validar Compose
+      shell: bash
+      run: |
+        docker version
+        docker compose version
+        docker compose config --quiet
+    - name: Construir
+      shell: bash
+      run: docker compose build
+    - name: Iniciar PostgreSQL y Mailpit
+      shell: bash
+      run: docker compose up -d --wait db mailpit
+    - name: Migraciones y permisos de compatibilidad
+      shell: bash
+      run: |
+        docker compose run --rm --no-deps api npm run probe:migrate
+        docker compose run --rm --no-deps api npm run probe:check
+    - name: Migrar la BD de prueba antes de iniciar la API
+      shell: bash
+      run: docker compose run --rm --no-deps api npm run db:migrate:deploy
+    - name: Iniciar API y web
+      shell: bash
+      run: docker compose up -d --wait api web
+    - name: Estado y logs
+      shell: bash
+      run: |
+        docker compose ps
+        docker compose logs --tail=100 db mailpit api web
