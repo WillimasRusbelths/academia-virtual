@@ -87,6 +87,6 @@ Antes de cada actualizacion, respaldar PostgreSQL con `pg_dump -Fc` ejecutado de
 
 Registrar commit de `/etc/academiamedix/deployed-sha`, region, tamano de VM, disco, version PostgreSQL, tiempo de prueba y resultados. Ejecutar la carga desde otra maquina con fixtures de carga separados de la demostracion, pagos simulados y video simulado. Seguir `load-tests/` y los escenarios del Sprint 1; no dirigir carga contra Mercado Pago ni YouTube. Medir latencias p95/p99, errores, CPU/RAM, conexiones/consultas de PostgreSQL y recursos del generador. Escalar o introducir cache/balanceador solo tras identificar el cuello de botella.
 
-Actions actualmente valida el codigo; este despliegue inicial es manual por SSH. No hay despliegue automatico ni credenciales Azure en GitHub. Una automatizacion posterior puede usar OIDC y un entorno protegido una vez creada y validada la VM.
+Actions valida el codigo. El [despliegue automatico con OIDC](continuous-deployment.md) esta preparado y desactivado hasta configurar la VM y su identidad. Despues de activarlo, actualiza solo el commit de `main` con ambas validaciones aprobadas y comprueba HTTPS. Las credenciales de pagos y SMTP permanecen en la VM. El primer administrador sigue creandose por SSH.
 
 Al terminar la demostracion, detener y **desasignar** la VM desde Azure. Discos e IP pueden seguir consumiendo credito; revisar todos los recursos. Borrar el grupo elimina tambien datos: hacerlo solo cuando ya no se necesiten y existan respaldos.

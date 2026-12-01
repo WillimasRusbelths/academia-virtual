@@ -16,6 +16,14 @@
     "databasePlaintextTcpRejected": "passed",
     "newDatabaseRows": {"User": 0, "AcademicCourse": 0, "PaymentAttempt": 0}
   },
+  "continuousDeployment": {
+    "status": "preparado; sin activar ni ejecutar contra Azure",
+    "releaseGateAndSmokeTests": {"passed": 6, "failed": 0},
+    "linuxReleaseFailureAndLockChecks": "passed in disposable container with command doubles",
+    "realPostgresBackupAndCatalogValidation": "passed in isolated local database",
+    "newWorkflowsActionlint": "passed",
+    "pending": ["VM e identidad OIDC", "configuracion GitHub azure-demo", "primer despliegue Azure y comprobacion HTTPS real"]
+  },
   "limits": [
     "La prueba local uso HTTP en localhost; falta verificar certificado HTTPS publico con DNS real en Azure.",
     "La API de la prueba aislada uso la imagen local existente de Mercado Pago; falta construir la imagen exacta del commit a desplegar.",
