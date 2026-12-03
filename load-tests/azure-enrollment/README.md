@@ -36,7 +36,7 @@ marcar el campo de mantenimiento. Usa las mismas seis variables de `azure-load`
 y la identidad OIDC existente, con permiso de ejecución de comandos en esa VM.
 No requiere compartir contraseñas de administrador ni claves SMTP.
 
-Se exige VM encendida, Docker, Git, systemd, configuración existente de la demo,
+Se exige VM encendida, Docker, Git, Python 3, systemd, configuración existente de la demo,
 hostname coincidente, certificado y al menos 4 vCPU/12 GiB. La VM actual tiene
 4 vCPU/16 GiB. Se construye la imagen antes de interrumpir el sitio. Después se
 registran y detienen únicamente los contenedores demo que estaban ejecutándose,
@@ -57,6 +57,14 @@ sudo bash /opt/academiamedix-load/releases/<SHA>/load-tests/azure-enrollment/vm.
 Los scripts solo aceptan identificadores cerrados; nunca seleccionar otra ruta o
 eliminar bases para repetir un ensayo. Una repetición de GitHub genera otro intento.
 La VM permanece encendida al terminar: desasignarla desde Azure si no se usará.
+
+El checkout público se crea con `umask 077`. Antes de construir la imagen y
+montar los scripts, se habilita su lectura para los procesos Docker sin privilegios:
+solo archivos versionados de un checkout limpio del SHA esperado. `.git`, claves,
+fixtures y configuración privada conservan sus permisos restrictivos. Los archivos
+del monitor pertenecen al UID 1000 para que el recolector pueda leerlos.
+Si la preparación falla, el resumen indica una fase y el resultado de recuperación;
+no publica la respuesta completa del comando remoto, que puede incluir datos privados.
 
 ## Cómo lanzarlo
 

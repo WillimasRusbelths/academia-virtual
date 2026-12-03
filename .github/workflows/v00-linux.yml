@@ -30,9 +30,11 @@ jobs:
       - name: Preparar entorno aislado
         uses: ./.github/actions/prepare-test-environment
       - name: Verificar consultas sandbox y guardas de despliegue
-        run: node --test ops/payments/check-sandbox.test.mjs ops/ci/k6-subnet.test.mjs ops/azure/check-release.test.mjs ops/azure/check-deployment.test.mjs ops/azure/check-load-preflight.test.mjs ops/azure/check-public-load.test.mjs load-tests/azure-enrollment/contract.test.mjs load-tests/azure-enrollment/finish.test.mjs
+        run: node --test ops/payments/check-sandbox.test.mjs ops/ci/k6-subnet.test.mjs ops/azure/check-release.test.mjs ops/azure/check-deployment.test.mjs ops/azure/check-load-preflight.test.mjs ops/azure/check-public-load.test.mjs load-tests/azure-enrollment/contract.test.mjs load-tests/azure-enrollment/finish.test.mjs load-tests/azure-enrollment/command-status.test.mjs
       - name: Verificar sintaxis del diagnostico k6
         run: bash -n ops/ci/run-k6.sh
+      - name: Verificar lectura de fuentes publicas y privacidad de configuracion
+        run: sudo python3 -m unittest discover -s load-tests/azure-enrollment -p test_public_source.py -v
       - name: Verificar recuperacion de mantenimiento sin Docker real
         run: |
           image=$(docker compose images -q api)

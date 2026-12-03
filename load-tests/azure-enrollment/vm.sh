@@ -14,6 +14,10 @@ mkdir -p "$root/runs"
 exec 9>"$root/operation.lock"
 if [[ "$action" != watch ]]; then flock -w 30 9; fi
 active() { [[ -f "$root/active" && $(cat "$root/active") == "$run" ]]; }
+record_vm_stop() {
+  printf '{"reason":"%s"}\n' "$1" > "$private/vm-stop.json"
+  chown 1000:1000 "$private/vm-stop.json"
+}
 restore() {
   active || return 0
   systemctl stop "medix-load-monitor-$run.service" >/dev/null 2>&1 || true
@@ -36,6 +40,24 @@ restore() {
   systemctl stop "medix-load-expiry-$run.timer" >/dev/null 2>&1 || true
   rm -- "$root/active"
 }
+phase=preflight
+recover=0
+failed() {
+  code=$?
+  trap - EXIT
+  if [[ "$code" != 0 && "$action" == prepare ]]; then
+    recovery=not_required
+    if [[ "$recover" == 1 ]]; then
+      recovery=failed
+      if restore; then recovery=succeeded; fi
+    fi
+    printf '{"prepared":false,"phase":"%s","recovery":"%s"}\n' "$phase" "$recovery"
+  elif [[ "$code" != 0 && "$action" == restore ]]; then
+    echo '{"restored":false,"phase":"restore"}'
+  fi
+  exit "$code"
+}
+trap failed EXIT
 case "$action" in
   restore)
     restore
@@ -55,7 +77,7 @@ case "$action" in
         docker stats --no-stream --format '{"service":"'"$service"'","cpu":"{{.CPUPerc}}","memory":"{{.MemUsage}}"}' "$id" >> "$private/resources.jsonl" || reason=MONITOR_UNAVAILABLE
       done
       if [[ -n "$reason" ]]; then
-        printf '{"reason":"%s"}\n' "$reason" > "$private/vm-stop.json"
+        record_vm_stop "$reason"
         "${dc[@]}" stop --timeout 10 api >/dev/null 2>&1 || true
         exit 1
       fi
@@ -65,7 +87,7 @@ case "$action" in
   collect)
     active || { echo 'Ensayo activo no coincide.' >&2; exit 1; }
     if ! systemctl is-active --quiet "medix-load-monitor-$run.service" && [[ ! -f "$private/vm-stop.json" ]]; then
-      echo '{"reason":"MONITOR_UNAVAILABLE"}' > "$private/vm-stop.json"
+      record_vm_stop MONITOR_UNAVAILABLE
     fi
     systemctl stop "medix-load-monitor-$run.service" >/dev/null 2>&1 || true
     "${dc[@]}" stop --timeout 20 api > "$private/stop.log" 2>&1
@@ -87,22 +109,30 @@ case "$action" in
     command -v systemd-run >/dev/null
     [[ $(docker info --format '{{.NCPU}}') -ge 4 && $(docker info --format '{{.MemTotal}}') -ge 12884901888 ]] || { echo 'Se exige VM de 4 vCPU y al menos 12 GiB.' >&2; exit 1; }
     # Construir antes de interrumpir la presentacion. No cambiar su checkout.
+    phase=build
     mkdir -p "$private"
     docker build -f "$source_root/apps/api/Dockerfile" -t "academiamedix-load:$sha" "$source_root" > "$private/build.log" 2>&1
+    phase=subnet
     mapfile -t network_ids < <(docker network ls -q)
     if [[ ${#network_ids[@]} -gt 0 ]]; then docker network inspect "${network_ids[@]}" > "$private/networks.json"; else echo '[]' > "$private/networks.json"; fi
     cp /proc/net/route "$private/routes.txt"
     subnet=$(docker run --rm --network none --user root -v "$source_root:/workspace:ro" -v "$private:/load-private:ro" "academiamedix-load:$sha" node load-tests/azure-enrollment/subnet.mjs)
+    phase=configuration
     docker run --rm --network none --user root -v "$source_root:/workspace:ro" -v "$root:$root" -v /etc/academiamedix/compose.env:/etc/academiamedix/compose.env:ro "academiamedix-load:$sha" \
       node load-tests/azure-enrollment/vm-config.mjs "$private" "$run" "$users" "$origin" "$seed" "$sha" "$subnet"
     chown -R 1000:1000 "$private"
+    # El monitor corre como root; el recolector de Node debe poder leer sus datos.
+    touch "$private/resources.jsonl"
+    chown 1000:1000 "$private/resources.jsonl"
+    phase=compose
     "${dc[@]}" config --quiet
     printf '%s\n' "$run" > "$root/active"
-    failed() { code=$?; trap - EXIT; if [[ "$code" != 0 ]]; then restore || true; fi; exit "$code"; }
-    trap failed EXIT
+    recover=1
+    phase=timer
     # Restauracion de emergencia aun si GitHub cancela o pierde conexion.
     systemd-run --quiet --unit "medix-load-expiry-$run" --on-active=65m /bin/bash "$source_root/load-tests/azure-enrollment/vm.sh" restore "$run"
     : > "$private/demo-containers"
+    phase=snapshot
     for service in db api web; do
       id=$(docker ps --no-trunc -q --filter label=com.docker.compose.project=academiamedix-demo --filter "label=com.docker.compose.service=$service")
       if [[ -n "$id" ]]; then
@@ -111,13 +141,19 @@ case "$action" in
       fi
     done
     # La lista ya contiene todos los contenedores para recuperarse de un fallo intermedio.
+    phase=maintenance
     while IFS= read -r id; do docker stop --time 20 "$id" >> "$private/maintenance.log" 2>&1; done < "$private/demo-containers"
     # Reservar primero la IP fija de la pasarela, antes de asignaciones dinamicas.
+    phase=gateway
     "${dc[@]}" up -d web > "$private/web.log" 2>&1
+    phase=database
     "${dc[@]}" up -d --wait db mailpit > "$private/start.log" 2>&1
     "${dc[@]}" exec -T db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "COMMENT ON DATABASE academia_v00_test IS 'enrollment-load-external:$run'" > "$private/marker.log" 2>&1
+    phase=fixtures
     "${dc[@]}" run -T --rm --no-deps runner -c 'npm run db:migrate:deploy --workspace apps/api && node load-tests/enrollment/prepare.mjs' > "$private/prepare.log" 2>&1
+    phase=api
     "${dc[@]}" up -d --wait api > "$private/api.log" 2>&1
+    phase=monitor
     systemd-run --quiet --unit "medix-load-monitor-$run" /bin/bash "$source_root/load-tests/azure-enrollment/vm.sh" watch "$run"
     trap - EXIT
     echo '{"prepared":true}'
