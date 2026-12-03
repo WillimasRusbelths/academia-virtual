@@ -1,0 +1,38 @@
+{
+  email {$ACME_EMAIL}
+  admin off
+}
+{$LOAD_HOST} {
+  header {
+    Cache-Control no-store
+    Referrer-Policy no-referrer
+    -Server
+  }
+  @marker {
+    path /health/load
+    header X-Load-Token {$LOAD_GATE_TOKEN}
+  }
+  handle @marker {
+    root * /load-private
+    rewrite * /marker.json
+    file_server
+  }
+  @api {
+    path /api/v1/* /health/ready
+    header X-Load-Token {$LOAD_GATE_TOKEN}
+    header_regexp client X-Load-Client ^198\.18\.[0-9]{1,2}\.[0-9]{1,3}$
+  }
+  handle @api {
+    reverse_proxy api:3000 {
+      # El backend de ensayo conserva su guarda localhost/capture. El transporte
+      # HTTPS y las IP sinteticas se terminan en esta pasarela de prueba.
+      header_up Origin http://localhost:5173
+      header_up X-Forwarded-For {http.request.header.X-Load-Client}
+      header_up -X-Load-Token
+      header_up -X-Load-Client
+    }
+  }
+  handle {
+    respond "Ensayo de carga en curso. Presentacion temporalmente no disponible." 503
+  }
+}

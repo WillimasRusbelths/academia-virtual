@@ -1,0 +1,80 @@
+name: ${LOAD_RUN_ID:?}
+x-app: &app
+  image: academiamedix-load:${LOAD_SOURCE_SHA:?}
+  init: true
+  working_dir: /workspace
+  env_file: ['${LOAD_ENV_FILE:?}']
+  environment:
+    APP_ENV: test
+    APP_ORIGIN: http://localhost:5173
+    MAIL_MODE: capture
+    MAIL_FROM: academia@example.test
+    MAIL_KEY_ID: load-v1
+    SMTP_HOST: mailpit
+    SMTP_PORT: '1025'
+    TRUSTED_PROXY: ${LOAD_PROXY_IP:?}
+    TEST_DATABASE_URL: postgresql://academia_v00_runtime:${PROBE_RUNTIME_PASSWORD:?}@db:5432/academia_v00_test?schema=t_load_enrollment
+    TEST_MIGRATION_DATABASE_URL: postgresql://academia_v00_owner:${PROBE_OWNER_PASSWORD:?}@db:5432/academia_v00_test?schema=t_load_enrollment
+    DB_POOL_MAX: '10'
+    API_HOST: 0.0.0.0
+    LOAD_PROFILE: external-reservations-v1
+  volumes:
+    - ..:/workspace/load-tests:ro
+    - ${LOAD_PRIVATE:?}:/load-private
+  networks: [load]
+services:
+  db:
+    image: postgres:16.14-bookworm
+    cpus: 2
+    mem_limit: 4g
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      PROBE_OWNER_PASSWORD: ${PROBE_OWNER_PASSWORD:?}
+      PROBE_RUNTIME_PASSWORD: ${PROBE_RUNTIME_PASSWORD:?}
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ../enrollment/init.sql:/docker-entrypoint-initdb.d/01-load.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d academia_v00_test']
+      interval: 2s
+      timeout: 3s
+      retries: 40
+    networks: [load]
+  mailpit:
+    image: axllent/mailpit:v1.31.3
+    mem_limit: 128m
+    command: [--disable-version-check, --smtp-disable-rdns, '--smtp-allowed-recipients=@example[.]test$$', --quiet]
+    networks: [load]
+  runner:
+    <<: *app
+    profiles: [tools]
+    entrypoint: sh
+  api:
+    <<: *app
+    cpus: 2
+    mem_limit: 6g
+    command: [node, --experimental-strip-types, load-tests/enrollment/serve.mjs]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  web:
+    image: caddy:2.11.9-alpine
+    mem_limit: 256m
+    env_file: ['${LOAD_ENV_FILE}']
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?}
+    ports: ['80:80','443:443']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${LOAD_PRIVATE}:/load-private:ro
+      - certificates:/data
+    networks:
+      load: {ipv4_address: '${LOAD_PROXY_IP}'}
+volumes:
+  database: {}
+  certificates: {external: true, name: academiamedix-demo_caddy_data}
+networks:
+  load:
+    ipam: {config: [{subnet: '${LOAD_SUBNET:?}'}]}

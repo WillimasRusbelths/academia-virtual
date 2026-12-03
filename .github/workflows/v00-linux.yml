@@ -30,9 +30,15 @@ jobs:
       - name: Preparar entorno aislado
         uses: ./.github/actions/prepare-test-environment
       - name: Verificar consultas sandbox y guardas de despliegue
-        run: node --test ops/payments/check-sandbox.test.mjs ops/ci/k6-subnet.test.mjs ops/azure/check-release.test.mjs ops/azure/check-deployment.test.mjs ops/azure/check-load-preflight.test.mjs ops/azure/check-public-load.test.mjs
+        run: node --test ops/payments/check-sandbox.test.mjs ops/ci/k6-subnet.test.mjs ops/azure/check-release.test.mjs ops/azure/check-deployment.test.mjs ops/azure/check-load-preflight.test.mjs ops/azure/check-public-load.test.mjs load-tests/azure-enrollment/contract.test.mjs load-tests/azure-enrollment/finish.test.mjs
       - name: Verificar sintaxis del diagnostico k6
         run: bash -n ops/ci/run-k6.sh
+      - name: Verificar recuperacion de mantenimiento sin Docker real
+        run: |
+          image=$(docker compose images -q api)
+          docker run --rm --network none --user root --tmpfs /opt \
+            -v "$PWD:/review:ro" --entrypoint node "$image" \
+            /review/load-tests/azure-enrollment/lifecycle.test.mjs
       - name: Lint - API y web
         run: docker compose exec -T api npm run lint
       - name: Compilación - API y web

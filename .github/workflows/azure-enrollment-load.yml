@@ -1,0 +1,140 @@
+name: Reservas externas - hasta 2500
+on:
+  workflow_dispatch:
+    inputs:
+      users:
+        description: Objetivo de la rampa (reservas sin pagos, hasta 2500)
+        required: true
+        type: choice
+        options: ['2','50','100','250','500','1000','1500','2000','2500']
+        default: '2'
+      maintenance:
+        description: La presentacion estara fuera de servicio temporalmente; restaurar al terminar
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: academiamedix-azure-demo
+  cancel-in-progress: false
+jobs:
+  reservations:
+    if: github.ref == 'refs/heads/main'
+    environment: azure-load
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_VM_NAME: ${{ vars.AZURE_VM_NAME }}
+      APP_ORIGIN: ${{ vars.APP_ORIGIN }}
+      LOAD_USERS: ${{ inputs.users }}
+      LOAD_RUN_ID: load-${{ github.run_id }}-${{ github.run_attempt }}
+      AZURE_CORE_OUTPUT: none
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v7
+        with: {node-version: 22.23.1}
+      - name: Preparar poblacion privada y validar destino
+        env:
+          MAINTENANCE: ${{ inputs.maintenance }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$MAINTENANCE" == true ]] || { echo 'Seleccionar mantenimiento: el sitio estara temporalmente fuera de servicio.' >&2; exit 1; }
+          seed=$(openssl rand -hex 32)
+          echo "::add-mask::$seed"
+          echo "LOAD_SEED=$seed" >> "$GITHUB_ENV"
+          export LOAD_SEED="$seed"
+          node load-tests/azure-enrollment/fixtures.mjs
+          node load-tests/azure-enrollment/remote-script.mjs prepare
+          node load-tests/azure-enrollment/remote-script.mjs collect
+          node load-tests/azure-enrollment/remote-script.mjs restore
+      - name: Autenticarse en Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          audience: api://AzureADTokenExchange
+      - name: Exigir VM encendida
+        run: |
+          az vm get-instance-view -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_VM_NAME" --only-show-errors --output json > .cache/azure-enrollment/private/vm.json
+          node --input-type=module -e "import{readFileSync}from'node:fs';import{connection,runningVm}from'./ops/azure/check-public-load.mjs';runningVm(JSON.parse(readFileSync('.cache/azure-enrollment/private/vm.json')),connection(process.env));"
+      - name: Preparar servidor aislado y activar mantenimiento
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          az vm run-command invoke -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_VM_NAME" --command-id RunShellScript \
+            --scripts @.cache/azure-enrollment/private/prepare.sh --only-show-errors --output json > .cache/azure-enrollment/private/prepare-response.json
+          node --input-type=module -e "import{readFileSync}from'node:fs';const r=JSON.parse(readFileSync('.cache/azure-enrollment/private/prepare-response.json'));if(!r.value?.some(v=>String(v.message).includes('{\"prepared\":true}')))throw Error('Servidor aislado no preparado.');"
+      - name: Ejecutar k6 externo con rampa y parada ante fallos
+        id: k6
+        shell: bash
+        run: |
+          set -euo pipefail
+          container="medix-enrollment-$LOAD_RUN_ID"
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          docker run --rm grafana/k6:1.6.0 version > .cache/azure-enrollment/public/generator-version.txt
+          docker run -d --name "$container" --cpus 2 --memory 4g --user "$(id -u):$(id -g)" \
+            -e K6_NO_USAGE_REPORT=true \
+            -v "$PWD/load-tests:/scripts:ro" \
+            -v "$PWD/.cache/azure-enrollment/private:/load-private:ro" \
+            -v "$PWD/.cache/azure-enrollment/public:/results" \
+            grafana/k6:1.6.0 run /scripts/azure-enrollment/scenario.js
+          monitor() {
+            while [[ $(docker inspect -f '{{.State.Running}}' "$container") == true ]]; do
+              docker stats --no-stream --format '{"cpu":"{{.CPUPerc}}","memory":"{{.MemUsage}}"}' "$container"
+              sleep 2
+            done
+          }
+          monitor > .cache/azure-enrollment/public/generator-resources.jsonl &
+          monitor_pid=$!
+          docker wait "$container" > .cache/azure-enrollment/private/k6-exit.txt
+          wait "$monitor_pid"
+          docker logs "$container"
+          code=$(cat .cache/azure-enrollment/private/k6-exit.txt)
+          echo "K6_EXIT=$code" >> "$GITHUB_ENV"
+          exit "$code"
+      - name: Recoger invariantes y actividad aunque falle k6
+        if: always() && steps.prepare.outcome == 'success'
+        run: |
+          az vm run-command invoke -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_VM_NAME" --command-id RunShellScript \
+            --scripts @.cache/azure-enrollment/private/collect.sh --only-show-errors --output json > .cache/azure-enrollment/private/collect-response.json
+          node load-tests/azure-enrollment/finish.mjs
+      - name: Restaurar presentacion incluso si el ensayo falla
+        if: always() && steps.prepare.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          az vm run-command invoke -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_VM_NAME" --command-id RunShellScript \
+            --scripts @.cache/azure-enrollment/private/restore.sh --only-show-errors --output json > .cache/azure-enrollment/private/restore-response.json
+          node --input-type=module -e "import{readFileSync}from'node:fs';const r=JSON.parse(readFileSync('.cache/azure-enrollment/private/restore-response.json'));if(!r.value?.some(v=>String(v.message).includes('{\"restored\":true}')))throw Error('Revisar restauracion de presentacion.');"
+      - name: Conservar solo resultados agregados
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reservas-externas-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .cache/azure-enrollment/public/target.json
+            .cache/azure-enrollment/public/k6-summary.json
+            .cache/azure-enrollment/public/server-summary.json
+            .cache/azure-enrollment/public/result.json
+            .cache/azure-enrollment/public/generator-version.txt
+            .cache/azure-enrollment/public/generator-resources.jsonl
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Explicar alcance
+        if: always()
+        run: |
+          echo 'Reservas con datos ficticios y generador separado. Referencias provisionales, sin pagos ni clases.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Configurar 2500 no demuestra alcanzar ni sostener 2500 alumnos activos. Revisar actividad, SQL y generador.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'VM permanece encendida: desasignar desde Azure al terminar. Si falla restauracion, no usar para presentar.' >> "$GITHUB_STEP_SUMMARY"

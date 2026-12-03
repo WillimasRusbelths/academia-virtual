@@ -45,7 +45,10 @@ async function sample() {
   const activity = await databaseActivity(database.pool);
   const blockers = await enrollmentBlockers(database.pool);
   const counts = (await database.pool.query(`SELECT
-    (SELECT count(DISTINCT "userId")::int FROM "Session" WHERE "revokedAt" IS NULL AND "lastAcceptedAt">clock_timestamp()-interval '15 seconds') AS "recentUsers",
+    (SELECT count(DISTINCT s."userId")::int FROM "Session" s JOIN "User" u ON u.id=s."userId"
+      WHERE s."revokedAt" IS NULL AND s."absoluteExpiresAt">clock_timestamp()
+      AND s."lastAcceptedAt">clock_timestamp()-interval '15 seconds' AND s."authVersion"=u."authVersion"
+      AND u.status='ACTIVE' AND u."emailVerifiedAt" IS NOT NULL AND NOT u."mustSetPassword") AS "recentUsers",
     (SELECT count(*)::int FROM "ReservationRequest" WHERE state='ADMITTED') AS queued,
     (SELECT count(*)::int FROM "ReservationRequest" WHERE state='CONFIRMED') AS confirmed,
     (SELECT count(*)::int FROM "ReservationRequest" WHERE state='REJECTED') AS rejected`)).rows[0];
