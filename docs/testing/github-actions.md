@@ -34,6 +34,26 @@ compilación y proxy) y **Despliegue de AcademiaMedix** (publicación condiciona
 ambas validaciones de `main` y a la activación explícita de Azure). Renombrar la
 validación automática actualiza su disparador de despliegue; no activa Azure.
 
+## Comprobar conexión con Azure antes de la carga
+
+Antes del ensayo externo existe **Conexion con Azure para carga**
+(`azure-load-preflight.yml`), de ejecución manual y solo desde `main`. Utiliza el
+entorno `azure-load`, OIDC y las variables `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`,
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZURE_VM_NAME` y `APP_ORIGIN`.
+La identidad requiere lectura de la VM y de su estado, con alcance sobre ese
+recurso. La comprobación puede ejecutarse con la VM desasignada: consulta sus
+metadatos y estado, sin encenderla, desplegar ni ejecutar scripts dentro de ella.
+No ejecuta k6 ni valida HTTPS, SMTP, permisos de Run Command o capacidad.
+
+La credencial federada debe coincidir con el sujeto OIDC del repositorio y el
+entorno `azure-load`. En repositorios que usan sujetos inmutables, el formato es
+`repo:PROPIETARIO@ID_PROPIETARIO/REPOSITORIO@ID_REPOSITORIO:environment:azure-load`.
+Consultar la [referencia de OIDC de GitHub](https://docs.github.com/en/actions/reference/security/oidc)
+antes de configurar el sujeto; no asumir el formato anterior sin identificadores.
+No se necesitan secretos SMTP, Mercado Pago, cuentas de administrador o claves SSH
+en este workflow. Un resultado verde solo confirma autenticación y acceso de lectura;
+el entorno aislado y los escenarios externos de matrícula/clases siguen pendientes.
+
 ## Validación automática
 
 Abrir **Actions → Validación automática → ejecución del commit**. Seleccionar el
