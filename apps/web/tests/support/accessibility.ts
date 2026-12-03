@@ -4,6 +4,12 @@ import { expect } from '@playwright/test';
 /** Todas las acciones de producto se realizan con Tab/teclado; sin focus(), click() ni hover(). */
 export async function keyboardTo(page:Page,target:Locator){
   await expect(target).toBeVisible();await expect(target).toBeEnabled();
+  // La restauracion del navegador o un foco por puntero puede dejar este control
+  // activo sin :focus-visible. Volver a entrar con Tab antes de medir el foco de
+  // teclado; no sustituirlo por focus(), click() ni relajar el indicador exigido.
+  if(await target.evaluate(element=>element===document.activeElement&&!element.matches(':focus-visible'))){
+    await page.keyboard.press('Shift+Tab');
+  }
   for(let i=0;i<80;i++){
     if(await target.evaluate(element=>element===document.activeElement)){
       const focus=await target.evaluate(element=>{
