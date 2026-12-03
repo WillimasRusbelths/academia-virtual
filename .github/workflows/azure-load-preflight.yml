@@ -63,16 +63,22 @@ jobs:
             --query '{id:id,location:location,size:hardwareProfile.vmSize}' --output json \
             > "$RUNNER_TEMP/medix-load-vm.json"
           az vm get-instance-view --ids "$vm_id" --only-show-errors \
-            --query 'statuses[?starts_with(code, `PowerState/`)].code | [0]' --output tsv \
-            > "$RUNNER_TEMP/medix-load-power.txt"
+            --output json > "$RUNNER_TEMP/medix-load-instance.json"
           node --input-type=module <<'JS'
           import { readFileSync, appendFileSync } from 'node:fs';
           import path from 'node:path';
           const vm = JSON.parse(readFileSync(path.join(process.env.RUNNER_TEMP, 'medix-load-vm.json'), 'utf8'));
-          const state = readFileSync(path.join(process.env.RUNNER_TEMP, 'medix-load-power.txt'), 'utf8').trim();
+          const instance = JSON.parse(readFileSync(path.join(process.env.RUNNER_TEMP, 'medix-load-instance.json'), 'utf8'));
+          const statuses = instance.instanceView?.statuses;
+          const state = Array.isArray(statuses) ? statuses.find(status =>
+            typeof status?.code === 'string' && status.code.startsWith('PowerState/'))?.code : undefined;
           const expected = `/subscriptions/${process.env.AZURE_SUBSCRIPTION_ID}/resourceGroups/${process.env.AZURE_RESOURCE_GROUP}/providers/Microsoft.Compute/virtualMachines/${process.env.AZURE_VM_NAME}`;
-          if (typeof vm.id !== 'string' || vm.id.toLowerCase() !== expected.toLowerCase() ||
-              !/^PowerState\/[a-z]+$/.test(state)) throw new Error('No se pudo confirmar la VM y su estado.');
+          if (typeof vm.id !== 'string' || vm.id.toLowerCase() !== expected.toLowerCase()) {
+            throw new Error('La VM consultada no coincide con el destino configurado.');
+          }
+          if (typeof state !== 'string' || !/^PowerState\/[a-z]+$/.test(state)) {
+            throw new Error('Azure no devolvio un estado PowerState valido en instanceView.statuses.');
+          }
           appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
             'Autenticacion OIDC y lectura de la VM comprobadas.',
             `Estado consultado: ${state}.`,
