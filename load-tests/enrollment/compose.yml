@@ -29,6 +29,8 @@ x-runner: &runner
     - ../../apps/api/package.json:/workspace/apps/api/package.json:ro
     - ../../load-tests/identity:/workspace/load-tests/identity:ro
     - ../../load-tests/enrollment:/workspace/load-tests/enrollment:ro
+    - ../../load-tests/azure-enrollment:/workspace/load-tests/azure-enrollment:ro
+    - ../../load-tests/azure-public:/workspace/load-tests/azure-public:ro
     - ../../ops/recovery:/workspace/ops/recovery:ro
     - ../../ops/lint:/workspace/ops/lint:ro
     - ../../apps/api/eslint.config.js:/workspace/apps/api/eslint.config.js:ro

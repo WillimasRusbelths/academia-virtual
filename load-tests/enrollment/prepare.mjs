@@ -4,13 +4,15 @@ import { loadEnvironment } from '../../apps/api/dist/src/infrastructure/config/e
 import { createDatabase } from '../../apps/api/dist/src/infrastructure/database/database.js';
 import { assertFixtureEnvironment } from '../../apps/api/dist/src/infrastructure/testing/identity-fixtures.js';
 import { createPasswordCredentials, accessSecrets } from '../../apps/api/dist/src/modules/identity/infrastructure/credentials.js';
+import { fixtures as externalFixtures, population, profile, runId } from '../azure-enrollment/contract.mjs';
 
 export async function assertTarget(environment, pool) {
   assertFixtureEnvironment(environment);
   if (environment.databaseSchema !== 't_load_enrollment') throw new Error('Schema de carga no permitido.');
   const r = (await pool.query(`SELECT current_database() AS db,current_schema() AS schema,
     shobj_description(oid,'pg_database') AS marker FROM pg_database WHERE datname=current_database()`)).rows[0];
-  if (r.db !== 'academia_v00_test' || r.schema !== 't_load_enrollment' || r.marker !== 'enrollment-load-isolated')
+  const marker=process.env.LOAD_PROFILE===profile?'enrollment-load-external:'+runId(process.env.LOAD_RUN_ID):'enrollment-load-isolated';
+  if (r.db !== 'academia_v00_test' || r.schema !== 't_load_enrollment' || r.marker !== marker)
     throw new Error('Destino aislado no verificado.');
 }
 
@@ -22,16 +24,19 @@ async function prepare() {
   try {
     await assertTarget(environment, db.pool);
     const count = Number(process.env.LOAD_USERS);
-    if (![2, 50, 100].includes(count)) throw new Error('Población inicial no permitida.');
+    const external=process.env.LOAD_PROFILE===profile;
+    if (external)population(process.env.LOAD_USERS);
+    else if (![2, 50, 100].includes(count)) throw new Error('Población inicial no permitida.');
     const existing = (await db.pool.query('SELECT count(*)::int AS n FROM "User"')).rows[0].n;
     if (existing) throw new Error('La preparación exige una base aislada vacía.');
     const credentials = await createPasswordCredentials();
-    const runId = randomUUID(), courseId = randomUUID(), teacherId = randomUUID(), adminId = randomUUID();
-    const accounts = Array.from({ length: count }, (_, index) => ({ id: randomUUID(),
+    const derived=external?externalFixtures(process.env):null;
+    const runId = derived?.runId??randomUUID(), courseId = derived?.courseId??randomUUID(), teacherId = derived?.teacherId??randomUUID(), adminId = derived?.adminId??randomUUID();
+    const accounts = derived?.accounts??Array.from({ length: count }, (_, index) => ({ id: randomUUID(),
       email: `load-${runId}-${index}@example.test`, password: accessSecrets.issue().secret,
       intentionId: randomUUID(), groupId: null }));
-    const groups = Array.from({ length: Math.ceil(count / 10) }, () => ({ id: randomUUID(), capacity: 10 }));
-    accounts.forEach((a, i) => { a.groupId = groups[Math.floor(i / 10)].id; });
+    const groups = derived?.groups??Array.from({ length: Math.ceil(count / 10) }, () => ({ id: randomUUID(), capacity: 10 }));
+    if(!external)accounts.forEach((a, i) => { a.groupId = groups[Math.floor(i / 10)].id; });
     writeFileSync(manifestPath, JSON.stringify({ runId, count, courseId, teacherId, adminId, accounts, groups }), { mode: 0o600, flag: 'wx' });
     const client = await db.pool.connect();
     try {

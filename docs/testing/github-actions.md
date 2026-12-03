@@ -1,5 +1,11 @@
 # Mostrar y ejecutar las validaciones en GitHub Actions
 
+El nuevo flujo manual **Reservas externas - hasta 2500** prepara una rampa de
+reservas contra un entorno aislado en la VM, con mantenimiento temporal y
+restauración. Su primera prueba externa debe ser de dos alumnos. Consultar
+[requisitos, alcance y recuperación](../../load-tests/azure-enrollment/README.md).
+Preparar este flujo no demuestra capacidad de 2500 usuarios ni matrícula pagada.
+
 Un workflow es el proceso completo; contiene trabajos (jobs), y cada trabajo
 contiene pasos (steps). Una matriz genera trabajos similares, como los grupos E2E.
 
