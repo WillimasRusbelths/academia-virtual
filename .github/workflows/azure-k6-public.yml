@@ -1,0 +1,100 @@
+name: k6 externo - comprobacion publica
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# No coincidir con un despliegue automatico de la misma demostracion.
+concurrency:
+  group: academiamedix-azure-demo
+  cancel-in-progress: false
+
+jobs:
+  public-smoke:
+    name: HTTPS desde GitHub - 2 usuarios
+    if: github.ref == 'refs/heads/main'
+    environment: azure-load
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_VM_NAME: ${{ vars.AZURE_VM_NAME }}
+      APP_ORIGIN: ${{ vars.APP_ORIGIN }}
+      AZURE_CORE_OUTPUT: none
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.23.1
+      - name: Validar destino configurado
+        run: node ops/azure/check-public-load.mjs
+      - name: Autenticarse en Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          audience: api://AzureADTokenExchange
+      - name: Exigir VM encendida sin cambiar su estado
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/azure-k6-public
+          vm_id="/subscriptions/$AZURE_SUBSCRIPTION_ID/resourceGroups/$AZURE_RESOURCE_GROUP/providers/Microsoft.Compute/virtualMachines/$AZURE_VM_NAME"
+          az vm get-instance-view --ids "$vm_id" --only-show-errors --output json > "$RUNNER_TEMP/public-load-vm.json"
+          node ops/azure/check-public-load.mjs "$RUNNER_TEMP/public-load-vm.json" .cache/azure-k6-public/target.json
+      - name: Ejecutar solo k6 en GitHub contra HTTPS de Azure
+        shell: bash
+        run: |
+          set -euo pipefail
+          container="medix-k6-public-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cleanup() { docker rm -f "$container" >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          docker run --rm grafana/k6:1.6.0 version > .cache/azure-k6-public/generator-version.txt
+          docker run -d --name "$container" --user "$(id -u):$(id -g)" \
+            -e APP_ORIGIN -e K6_NO_USAGE_REPORT=true \
+            -v "$PWD/load-tests/azure-public:/scripts:ro" \
+            -v "$PWD/.cache/azure-k6-public:/results" \
+            grafana/k6:1.6.0 run /scripts/scenario.js
+          monitor() {
+            while [[ $(docker inspect -f '{{.State.Running}}' "$container") == true ]]; do
+              docker stats --no-stream --format '{"cpu":"{{.CPUPerc}}","memory":"{{.MemUsage}}"}' "$container"
+              sleep 2
+            done
+          }
+          monitor > .cache/azure-k6-public/generator-resources.jsonl &
+          monitor_pid=$!
+          docker wait "$container" > "$RUNNER_TEMP/public-k6-exit.txt"
+          wait "$monitor_pid"
+          docker logs "$container"
+          exit "$(cat "$RUNNER_TEMP/public-k6-exit.txt")"
+      - name: Guardar resultados agregados
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: azure-k6-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .cache/azure-k6-public/target.json
+            .cache/azure-k6-public/summary.json
+            .cache/azure-k6-public/generator-version.txt
+            .cache/azure-k6-public/generator-resources.jsonl
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Explicar alcance
+        if: always()
+        shell: bash
+        run: |
+          echo 'Ensayo externo de 2 VU: GET /login y GET /health/ready por HTTPS.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'No ejecuta login, reservas, pagos, clases ni envios de correo. No acredita 2500/500 usuarios.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'La VM no se enciende ni se desasigna automaticamente. Al terminar la sesion, detenerla desde Azure.' >> "$GITHUB_STEP_SUMMARY"
