@@ -36,7 +36,13 @@ type DisplayOrder=Order&{readonly offeringUnavailable?:boolean;readonly incident
 interface OrderViewState extends Omit<OrdersState,'order'> {readonly order?:DisplayOrder;readonly message?:string;readonly uncertain?:boolean}
 interface Actions {refresh:()=>void;list:(page?:number,requestPage?:number)=>void;open:(id:string)=>void;inspect:(intentionId:string)=>void}
 export function OrderPage({state,actions,payment}:{state:OrderViewState;actions?:Actions;payment?:ReactNode}){
-  const notice=useRef<HTMLDivElement>(null);useEffect(()=>notice.current?.querySelector<HTMLElement>('[role]')?.focus(),[state.status,state.order?.id]);
+  const notice=useRef<HTMLDivElement>(null);useEffect(()=>{
+    const container=notice.current,active=document.activeElement;
+    // Una respuesta tardía se anuncia por role=status/alert sin quitarle el foco
+    // al enlace o control que el usuario ya eligió mientras esperaba la consulta.
+    if(container?.closest('main')?.contains(active)&&!container.contains(active))return;
+    container?.querySelector<HTMLElement>('[role]')?.focus();
+  },[state.status,state.order?.id]);
   const order=state.order,busy=Boolean(state.busy),ready=Boolean(order?.id)&&!['LOADING','ERROR','UNCERTAIN','AUTH_REQUIRED','FORBIDDEN'].includes(state.status);
   return <EnrollmentLayout title="Mis órdenes y solicitudes"><div ref={notice}><Notice status={state.status} message={state.message}/></div>
     <div className="enrollment-actions"><button type="button" disabled={busy||!actions} onClick={actions?.refresh}>Consultar estado actualizado</button><button type="button" disabled={busy||!actions} onClick={()=>actions?.list()}>Recuperar mis órdenes y solicitudes</button></div>

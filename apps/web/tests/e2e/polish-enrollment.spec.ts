@@ -1,6 +1,25 @@
 import { test,expect } from '../support/enrollment-reservation-fixture';
 import type { Page } from '@playwright/test';
 async function fits(page:Page){expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
+test('la respuesta de órdenes conserva el enlace elegido con teclado durante la carga',async({page,context,enrollment:f})=>{
+  await context.addCookies([{name:'av_session_dev',value:f.actors.owner.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
+  let release!:()=>void;
+  const held=new Promise<void>(resolve=>{release=resolve;});
+  await page.route('**/api/v1/enrollment/orders/current',async route=>{await held;await route.continue();});
+  try{
+    await page.goto('/mis-ordenes');
+    await expect(page.getByText('Consultando información…',{exact:true})).toBeVisible();
+    const link=page.locator('main').getByRole('link',{name:'Mis matrículas',exact:true});
+    for(let i=0;i<20&&!await link.evaluate(element=>element===document.activeElement);i++)await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    release();
+    await expect(page.getByText('No hay órdenes en esta página.',{exact:true})).toBeVisible();
+    await expect(link).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading',{name:'Mis matrículas',exact:true})).toBeVisible();
+    await expect(page.getByText('No hay matrículas en esta página.',{exact:true})).toBeVisible();
+  }finally{release();await page.unrouteAll({behavior:'wait'});}
+});
 test('prioridad alumno: login → inicio → cupos/reserva → órdenes → matrículas; búsqueda vacía',async({page,enrollment:f,reservation})=>{
   await reservation.seed('PRICED');
   const account=f.account('STUDENT');

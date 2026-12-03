@@ -54,6 +54,25 @@ No se necesitan secretos SMTP, Mercado Pago, cuentas de administrador o claves S
 en este workflow. Un resultado verde solo confirma autenticación y acceso de lectura;
 el entorno aislado y los escenarios externos de matrícula/clases siguen pendientes.
 
+## Primera comprobación HTTPS externa con k6
+
+El workflow manual **k6 externo - comprobacion publica** usa `azure-load` y exige
+que la VM configurada esté en ejecución. GitHub ejecuta solamente k6 contra
+`APP_ORIGIN`; no levanta API ni PostgreSQL en el runner. La primera rampa está
+fijada en dos usuarios: 5 s de subida, 30 s de meseta y 5 s de bajada, más el
+margen de finalización. Solo consulta `/login` y `/health/ready`, comprueba el
+contenido y verifica TLS sin seguir redirecciones. No modifica datos ni utiliza
+cuentas, SMTP, Mercado Pago o video. Umbrales provisionales de esta comprobación:
+cero errores HTTP/checks fallidos, al menos una iteración y p95 inferior a 2 s
+para cada lectura. Un resultado verde no acredita reservas, matrícula ni clases.
+
+Los artefactos `azure-k6-public-RUN-INTENTO` conservan métricas agregadas p95/p99,
+versión y muestras de recursos del generador, origen y estado de la VM. El SHA
+registrado identifica el código del runner; no se presenta como SHA comprobado
+del producto desplegado. El workflow no inicia ni desasigna la VM: encenderla
+antes del ensayo y detenerla desde Azure al terminar la sesión. La preparación
+del entorno aislado y los recorridos autenticados de 2500/500 siguen pendientes.
+
 ## Validación automática
 
 Abrir **Actions → Validación automática → ejecución del commit**. Seleccionar el
