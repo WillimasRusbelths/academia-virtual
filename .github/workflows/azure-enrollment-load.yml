@@ -91,8 +91,13 @@ jobs:
             -v "$PWD/.cache/azure-enrollment/public:/results" \
             grafana/k6:1.6.0 run /scripts/azure-enrollment/scenario.js
           monitor() {
+            local sample
             while [[ $(docker inspect -f '{{.State.Running}}' "$container") == true ]]; do
-              docker stats --no-stream --format '{"cpu":"{{.CPUPerc}}","memory":"{{.MemUsage}}"}' "$container"
+              sample=$(docker stats --no-stream --format '{"cpu":"{{.CPUPerc}}","memory":"{{.MemUsage}}"}' "$container")
+              # Puede detenerse durante stats: Docker devuelve entonces 0B / 0B.
+              # Conservar solo muestras tomadas mientras sigue ejecutandose.
+              if [[ $(docker inspect -f '{{.State.Running}}' "$container") != true ]]; then break; fi
+              printf '%s\n' "$sample"
               sleep 2
             done
           }
