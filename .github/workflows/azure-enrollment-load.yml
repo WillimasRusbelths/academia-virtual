@@ -75,7 +75,7 @@ jobs:
           set -euo pipefail
           az vm run-command invoke -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_VM_NAME" --command-id RunShellScript \
             --scripts @.cache/azure-enrollment/private/prepare.sh --only-show-errors --output json > .cache/azure-enrollment/private/prepare-response.json
-          node --input-type=module -e "import{readFileSync}from'node:fs';const r=JSON.parse(readFileSync('.cache/azure-enrollment/private/prepare-response.json'));if(!r.value?.some(v=>String(v.message).includes('{\"prepared\":true}')))throw Error('Servidor aislado no preparado.');"
+          node load-tests/azure-enrollment/command-status.mjs prepare .cache/azure-enrollment/private/prepare-response.json
       - name: Ejecutar k6 externo con rampa y parada ante fallos
         id: k6
         shell: bash
@@ -116,7 +116,7 @@ jobs:
           set -euo pipefail
           az vm run-command invoke -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_VM_NAME" --command-id RunShellScript \
             --scripts @.cache/azure-enrollment/private/restore.sh --only-show-errors --output json > .cache/azure-enrollment/private/restore-response.json
-          node --input-type=module -e "import{readFileSync}from'node:fs';const r=JSON.parse(readFileSync('.cache/azure-enrollment/private/restore-response.json'));if(!r.value?.some(v=>String(v.message).includes('{\"restored\":true}')))throw Error('Revisar restauracion de presentacion.');"
+          node load-tests/azure-enrollment/command-status.mjs restore .cache/azure-enrollment/private/restore-response.json
       - name: Conservar solo resultados agregados
         if: always()
         uses: actions/upload-artifact@v7

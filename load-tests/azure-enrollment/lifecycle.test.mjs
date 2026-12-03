@@ -1,7 +1,7 @@
 // Ejecutar en contenedor root, sin socket Docker, --network none y /opt temporal.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdirSync,writeFileSync,readFileSync,existsSync,chmodSync} from 'node:fs';
+import {mkdirSync,writeFileSync,readFileSync,existsSync,chmodSync,statSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 assert.equal(process.getuid(),0,'El harness requiere contenedor root aislado.');
@@ -29,6 +29,8 @@ test('mantenimiento restaura exactamente los contenedores registrados y espera s
 for(const [n,phase] of ['api','seed'].entries())test('fallo en '+phase+' recupera la presentacion sin declarar preparacion exitosa',()=>{
   empty();const result=run('prepare',`load-${n+10}-1`,phase);
   assert.notEqual(result.status,0);assert.equal(result.stdout.includes('{"prepared":true}'),false);
+  const diagnostic=JSON.parse(result.stdout.trim());
+  assert.equal(diagnostic.phase,phase==='seed'?'fixtures':'api');assert.equal(diagnostic.recovery,'succeeded');
   assert.deepEqual(state().stopped,ids);assert.deepEqual(state().started,ids);
   assert.equal(existsSync('/opt/academiamedix-load/active'),false);
 });
@@ -45,4 +47,14 @@ test('restauracion rechaza contenedores de otro proyecto y rutas no permitidas',
   empty();assert.equal(run('prepare','load-40-1').status,0);assert.notEqual(run('restore','load-40-1','label').status,0);
   assert.deepEqual(state().started,[]);assert.equal(run('restore','load-40-1').status,0);
   assert.notEqual(run('prepare','../escape').status,0);
+});
+test('los archivos del monitor root siguen siendo legibles para el recolector UID 1000',()=>{
+  empty();assert.equal(run('prepare','load-50-1').status,0);
+  const directory='/opt/academiamedix-load/runs/load-50-1';
+  assert.equal(statSync(directory+'/resources.jsonl').uid,1000);
+  assert.notEqual(run('watch','load-50-1').status,0);
+  assert.equal(JSON.parse(readFileSync(directory+'/vm-stop.json','utf8')).reason,'MONITOR_UNAVAILABLE');
+  assert.equal(statSync(directory+'/vm-stop.json').uid,1000);
+  assert.equal(statSync(directory+'/vm-stop.json').mode&0o777,0o600);
+  assert.equal(run('restore','load-50-1').status,0);
 });
