@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { targetOrigin } from '../azure-public/checks.mjs';
 export { publicMetrics } from './metrics.mjs';
+export { scenarios, scenarioName, schedule } from './arrival.mjs';
 
 export const profile = 'external-reservations-v1';
 export const levels = [2, 50, 100, 250, 500, 1000, 1500, 2000, 2500];
@@ -35,7 +36,9 @@ export function externalTarget(input) {
 export function plateau(samples, users) {
   let start = null, last = null, maxMs = 0, peak = 0;
   for (const sample of samples) {
-    const at = Date.parse(sample.at), recent = sample.counts?.recentUsers;
+    // activeUsers: peticiones correctas en la ventana ACTIVE_WINDOW_MS (servidor); recentUsers queda
+    // como respaldo de muestras antiguas basadas en la actividad de sesión.
+    const at = Date.parse(sample.at), recent = sample.counts?.activeUsers ?? sample.counts?.recentUsers;
     if (!Number.isFinite(at) || !Number.isInteger(recent)) throw new Error('Muestra de actividad invalida.');
     peak = Math.max(peak, recent);
     if (recent === users && (last === null || at > last && at - last <= 2500)) {

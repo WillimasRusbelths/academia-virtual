@@ -19,8 +19,13 @@ const fixture = manifest(), diagnostics = new Diagnostics('enrollment', event =>
 }, { route: enrollmentRoute, queryClass: enrollmentQueryClass, leaseClass: enrollmentLeaseClass });
 diagnostics.install(database.pool);
 const app = await NestFactory.create(AppModule.forRoot(environment, database), { logger: false, bodyParser: false });
+// Actividad real por alumno sintético (IP que Caddy pone en X-Forwarded-For): último 2xx en /api/v1.
+// Solo en memoria y sin identificadores en disco; cuenta activos dentro de ACTIVE_WINDOW_MS.
+const ACTIVE_WINDOW_MS = 75_000, lastSeen = new Map();
 app.use((req, res, next) => {
   res.once('finish', () => {
+    const client = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim();
+    if (client && res.statusCode >= 200 && res.statusCode < 300 && req.path.startsWith('/api/v1/')) lastSeen.set(client, Date.now());
     if (res.statusCode >= 400) appendFileSync('/load-private/failures.jsonl', JSON.stringify({
       at: new Date().toISOString(), status: res.statusCode,
       operation: req.path === '/api/v1/enrollment/offerings' ? 'offerings' : 'other',
@@ -53,6 +58,10 @@ async function sample() {
     (SELECT count(*)::int FROM "ReservationRequest" WHERE state='ADMITTED') AS queued,
     (SELECT count(*)::int FROM "ReservationRequest" WHERE state='CONFIRMED') AS confirmed,
     (SELECT count(*)::int FROM "ReservationRequest" WHERE state='REJECTED') AS rejected`)).rows[0];
+  if (lastSeen.size > 0) {
+    const since = Date.now() - ACTIVE_WINDOW_MS;
+    counts.activeUsers = [...lastSeen.values()].filter(at => at >= since).length;
+  }
   const memoryCurrent = Number(readFileSync('/sys/fs/cgroup/memory.current', 'utf8'));
   const memoryLimit = Number(readFileSync('/sys/fs/cgroup/memory.max', 'utf8'));
   const hash = credentialMetrics();
