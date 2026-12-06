@@ -42,16 +42,36 @@ restore() {
 }
 phase=preflight
 recover=0
+# Diagnostico agregado del host al fallar la preparacion: sin rutas, nombres, logs ni secretos.
+# Se toma antes de restaurar porque "down" elimina el contenedor de base de datos.
+host_diagnostics() {
+  local docker_root='' avail='' used='' db_id='' db_state=absent db_health=none volumes=''
+  docker_root=$(docker info --format '{{.DockerRootDir}}' 2>/dev/null) || docker_root=/var/lib/docker
+  read -r avail used < <(df -P -m "$docker_root" 2>/dev/null | awk 'NR==2 {gsub("%","",$5); print $4, $5}') || true
+  [[ "$avail" =~ ^[0-9]+$ ]] || avail=-1
+  [[ "$used" =~ ^[0-9]+$ ]] || used=-1
+  db_id=$("${dc[@]}" ps -a -q db 2>/dev/null | head -n1) || db_id=''
+  if [[ "$db_id" =~ ^[a-f0-9]{12,64}$ ]]; then
+    db_state=$(docker inspect -f '{{.State.Status}}' "$db_id" 2>/dev/null) || db_state=unknown
+    db_health=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$db_id" 2>/dev/null) || db_health=unknown
+  fi
+  [[ "$db_state" =~ ^(absent|created|running|restarting|exited|dead|paused|removing|unknown)$ ]] || db_state=unknown
+  [[ "$db_health" =~ ^(none|starting|healthy|unhealthy|unknown)$ ]] || db_health=unknown
+  volumes=$(docker volume ls -q --filter label=com.docker.compose.volume=database 2>/dev/null | wc -l) || volumes=-1
+  printf '{"diskFreeMb":%s,"diskUsedPct":%s,"dbState":"%s","dbHealth":"%s","loadVolumes":%s}' "$avail" "$used" "$db_state" "$db_health" "$volumes"
+}
 failed() {
   code=$?
   trap - EXIT
   if [[ "$code" != 0 && "$action" == prepare ]]; then
+    host=$(host_diagnostics 2>/dev/null) || host='null'
+    [[ -n "$host" ]] || host='null'
     recovery=not_required
     if [[ "$recover" == 1 ]]; then
       recovery=failed
       if restore; then recovery=succeeded; fi
     fi
-    printf '{"prepared":false,"phase":"%s","recovery":"%s"}\n' "$phase" "$recovery"
+    printf '{"prepared":false,"phase":"%s","recovery":"%s","host":%s}\n' "$phase" "$recovery" "$host"
   elif [[ "$code" != 0 && "$action" == restore ]]; then
     echo '{"restored":false,"phase":"restore"}'
   fi
