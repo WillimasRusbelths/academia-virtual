@@ -18,7 +18,9 @@ export const test=enrollmentTest.extend<{reservation:{seed:(kind:'PRICED'|'ADMIT
       if(kind==='PRICED')return {intentionId,orderId};
       const session=(await pool.query('SELECT id FROM "Session" WHERE "userId"=$1 ORDER BY id LIMIT 1',[f.actors.owner.id])).rows[0].id;
       const expired=kind==='EXPIRED',at=expired?'2020-01-01T00:00:00.123456Z':(await pool.query(`SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS at`)).rows[0].at;
-      await insertEnrollmentRow(pool,'ReservationRequest',{id:requestId,studentId:f.actors.owner.id,intentionId,selectionDigest:randomBytes(32),groupIds:[f.offer.groupId],admittedAt:at,admissionSequence:'1',actorSessionReference:session,authVersion:'0',state:expired?'CONFIRMED':'ADMITTED',decisionCode:expired?'RESERVATION_CONFIRMED':null,decidedAt:expired?at:null});
+      // Número de la secuencia real: una reserva posterior del mismo ensayo no lo repite.
+      const sequence=(await pool.query(`SELECT nextval('"ReservationRequest_admissionSequence_seq"')::text AS n`)).rows[0].n as string;
+      await insertEnrollmentRow(pool,'ReservationRequest',{id:requestId,studentId:f.actors.owner.id,intentionId,selectionDigest:randomBytes(32),groupIds:[f.offer.groupId],admittedAt:at,admissionSequence:sequence,actorSessionReference:session,authVersion:'0',state:expired?'CONFIRMED':'ADMITTED',decisionCode:expired?'RESERVATION_CONFIRMED':null,decidedAt:expired?at:null});
       await pool.query('UPDATE "AdmissionSequence" SET "nextSequence"=2 WHERE id=1');
       if(expired){
         await insertEnrollmentRow(pool,'EnrollmentOrder',{id:orderId,studentId:f.actors.owner.id,requestId,currency:'PEN',totalMinor:'12500',state:'EXPIRED',revision:'1',confirmedAt:at,expiresAt:'2020-01-02T00:00:00.123456Z',expirationProcessedAt:'2020-01-02T00:00:00.123456Z'});

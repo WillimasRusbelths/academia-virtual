@@ -52,10 +52,9 @@ export async function queueRequest(f:ReservationAdmissionFixture,groupIds:readon
   const client=await f.pool.connect(),id=randomUUID(),intentionId=randomUUID();
   try{
     await client.query('BEGIN');
-    const sequence=(await client.query('SELECT "nextSequence"::text AS n FROM "AdmissionSequence" WHERE id=1 FOR UPDATE')).rows[0].n;
+    const sequence=(await client.query(`SELECT nextval('"ReservationRequest_admissionSequence_seq"')::text AS n`)).rows[0].n;
     await client.query(`INSERT INTO "ReservationRequest" (id,"studentId","intentionId","selectionDigest","groupIds","admittedAt","admissionSequence","actorSessionReference","authVersion",state)
       VALUES ($1,$2,$3,$4,$5,clock_timestamp(),$6,$7,0,'ADMITTED')`,[id,student.userId,intentionId,randomBytes(32),[...groupIds].sort(),sequence,student.sessionId]);
-    await client.query('UPDATE "AdmissionSequence" SET "nextSequence"="nextSequence"+1 WHERE id=1');
     await client.query('COMMIT');return {id,intentionId,sequence};
   }catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
 }

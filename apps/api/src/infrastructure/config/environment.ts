@@ -32,6 +32,8 @@ export interface Environment {
   readonly trustedProxy: string | false;
   readonly materials?: Readonly<{ transferLimit: number; actorTransferLimit: number; uploadTimeoutMs: number }>;
   readonly classes?: Readonly<{socketLimit:number;actorSocketLimit:number;sweepMs:number}>;
+  /** Vida de la cache compartida del catálogo de matrícula; 0 la desactiva. */
+  readonly enrollmentCatalogCacheMs?: number;
 }
 
 export function repositoryRoot(start = process.cwd()): string {
@@ -158,7 +160,10 @@ export function loadEnvironment(input: NodeJS.ProcessEnv = process.env, root = r
   const mercadoPagoSandbox=loadMercadoPagoSandbox(mode,values,root);
   return Object.freeze({ appEnv: mode, appOrigin, databaseUrl: database.toString(), migrationUrl: migration.toString(),
     databaseSchema: database.searchParams.get('schema') ?? 'public', databaseTls: !local,
-    poolMax: integer(values.DB_POOL_MAX ?? '10', 'DB_POOL_MAX', 1, 100), mailMode: mailMode as 'capture' | 'smtp',
+    poolMax: integer(values.DB_POOL_MAX ?? '10', 'DB_POOL_MAX', 1, 100),
+    // Las pruebas observan el catálogo sin cache salvo que la activen explícitamente.
+    enrollmentCatalogCacheMs: integer(values.ENROLLMENT_CATALOG_CACHE_MS ?? (mode === 'test' ? '0' : '2000'), 'ENROLLMENT_CATALOG_CACHE_MS', 0, 10000),
+    mailMode: mailMode as 'capture' | 'smtp',
     smtp: Object.freeze({ host, port, secure, requireTls, user: values.SMTP_USER || undefined,
       password: values.SMTP_PASSWORD || undefined, from }), mailPayloadKey, rateHmacKey, mailKeyId,
     trustedProxy: proxy || false,

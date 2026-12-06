@@ -41,7 +41,7 @@ Las rutas propias no aceptan studentId del navegador como autoridad.
 | PUT /admin/enrollment/courses/:courseId/price | commandId, expectedRevision o null para alta, amountMinor, currency=PEN; price-manage | Precio y revisión resultante. Actualizar no cambia orden confirmada. commandId repetido idéntico recupera resultado tras reautorizar; payload distinto, conflicto. |
 | GET /enrollment/offerings | reserve-own; page/pageSize, q opcional | Proyección reservable paginada de grupos visibles con curso, período/franjas/docente por nombre, precio definido o sin definir, capacidad/retenciones/ocupación/disponibilidad reales y evaluatedAt. No reserva ni garantiza cupo. |
 | POST /enrollment/selection-preview | groupIds; reserve-own | Resumen/desglose/total calculados por servidor con evaluatedAt; consulta no vinculante, sin intención admitida, prioridad, precio congelado ni plaza retenida. |
-| POST /enrollment/reservation-requests | intentionId, groupIds; reserve-own | 200 con solicitud ADMITTED o resultado existente. Espera no confirma reserva ni inicia plazo. La misma intención nunca obtiene nueva secuencia. |
+| POST /enrollment/reservation-requests | intentionId, groupIds; reserve-own | 200 con la decisión de la misma petición: CONFIRMED (orden y plazo de 24 h) o REJECTED con motivo seguro; o el resultado existente de esa intención. Solo una solicitud heredada puede seguir ADMITTED hasta que el despachador la decida. La misma intención nunca obtiene nueva secuencia. |
 | GET /enrollment/reservation-requests | read-own; page/pageSize | Solicitudes propias pendientes e históricas, con intención y estado. Recuperación tras recarga/logout sin necesitar conservar el ID en el dispositivo ni crear otra admisión. |
 | GET /enrollment/reservation-requests/:intentionId | read-own | ADMITTED, REJECTED con motivo seguro o CONFIRMED con referencia de orden. Recuperación autorizada incluso tras respuesta perdida. |
 | GET /enrollment/orders | read-own; page/pageSize | Órdenes propias vigentes e históricas, con estado y resumen de incidencia, sin datos ajenos. |
@@ -50,6 +50,7 @@ Las rutas propias no aceptan studentId del navegador como autoridad.
 | POST /enrollment/orders/:orderId/payment-attempts | initiationId; pay-own | Replay autorizado recupera intento canónico antes de condiciones mutables. Nueva iniciación exige reservas vigentes y grupos visibles; incierto no autoriza otro cobro. Devuelve id/state y checkoutUrl opcional en PENDING para Mercado Pago sandbox. No confirma matrícula. Validación externa sigue D02. |
 | GET /enrollment/enrollments | read-own; page/pageSize | Matrículas propias, vigencia efectiva/historial y período original. No amplía acceso a materiales/clases. |
 | GET /enrollment/enrollments/:enrollmentId | read-own | Matrícula propia con curso/grupo/fechas/franjas originales, sin reactivación por editar oferta. |
+| GET /admin/enrollment/summary | read-all; sin query | Resumen operativo del panel (2026-12-06): reservas vigentes y que vencen en 10 min, matrículas activas, incidencias sin seguimiento y cupos de los primeros 50 grupos publicados. Conteos sin bloqueos en una sola sentencia; cache compartida de pocos segundos (`ENROLLMENT_CATALOG_CACHE_MS`), declarada por `evaluatedAt`. Nunca decide cupo. |
 | GET /admin/enrollment/orders | read-all; page/pageSize, studentId opcional | Consulta administrativa de todos, con identificación mínima necesaria para investigar; sin secretos ni datos de tarjeta. |
 | GET /admin/enrollment/orders/:orderId | read-all | Compromisos y antecedentes necesarios, sin facultad implícita de modificarlos. |
 | GET /admin/enrollment/incidents | read-all; page/pageSize | Incidencias abiertas e historial de seguimiento. No indicador de resolución económica por una anotación. |
@@ -76,8 +77,9 @@ admissionSequence o matrícula como instrucciones del cliente.
 Solicitud: id propio, intentionId, estado, admittedAt y resultado seguro. La secuencia
 de prioridad se conserva para auditoría administrativa necesaria; no mostrar lista o
 posición de terceros. CONFIRMED referencia orden; REJECTED nunca referencia compromisos
-de otro alumno. 200 con ADMITTED requiere UI explícita de espera; el cliente actual
-descarta cuerpos 202, por eso esta ruta no usa 202 con ticket oculto.
+de otro alumno. Desde el 2026-12-06 la solicitud nueva se decide en la misma
+transacción y no queda ADMITTED; la UI de espera se conserva para solicitudes
+heredadas. El cliente actual descarta cuerpos 202, por eso esta ruta no usa 202.
 
 Orden: id, estado de compromiso, revisión, detalle curso/grupo/precio/moneda, total,
 confirmedAt/expiresAt/serverNow, resumen de pago y resumen seguro de incidencia.
@@ -135,8 +137,9 @@ Errores se allowlistean por familia/ruta y audiencia en backend y cliente.
 
 REJECTED de una solicitud consultada se representa como estado del DTO con motivo
 seguro, no como un nuevo fallo HTTP de GET. Errores de entrada no crean solicitud
-admitida. Un fallo temporal durante despacho deja la cabeza pendiente, sin rechazo
-terminal para vaciar cola. No hay redespacho ciego del navegador.
+admitida. Un fallo temporal durante la decisión revierte también la solicitud (503
+sin efectos); repetir con la misma intención es seguro. El despachador solo drena
+solicitudes ADMITTED heredadas. No hay redespacho ciego del navegador.
 
 Allowlists de fields: precio(commandId,expectedRevision,amountMinor,currency);
 reserva(intentionId,groupIds); pago(initiationId); seguimiento(commandId,content);

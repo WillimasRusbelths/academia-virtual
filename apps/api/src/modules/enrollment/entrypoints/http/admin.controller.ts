@@ -21,6 +21,10 @@ export class EnrollmentAdminController {
   constructor(@Inject(ENROLLMENT_PRICES) private readonly prices:EnrollmentPrices,
     @Inject(ENROLLMENT_QUERIES) private readonly queries:EnrollmentQueries,
     @Inject(ENROLLMENT_FOLLOW_UPS) private readonly followUps:EnrollmentFollowUps){}
+  /** Resumen operativo de matrícula. Puede tener unos segundos de antigüedad (evaluatedAt). */
+  @Get('summary')
+  @SetMetadata(ACCESS_POLICY,'enrollment:read-all')
+  async summary(@Req() request:Request,@Query() query:unknown){read(request);strictDto(query,{});return {data:await this.queries.adminSummary(request.actor)};}
   @Get('orders')
   @SetMetadata(ACCESS_POLICY,'enrollment:read-all')
   async orders(@Req() request:Request,@Query() query:unknown){

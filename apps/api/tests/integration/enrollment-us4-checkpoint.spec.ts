@@ -7,8 +7,6 @@ import { instrumentPool,latch } from '../support/academic-foundation-contract.js
 import { waitForBlockedBy } from '../support/locks.js';
 import { accessChanger } from '../support/academic-us4.js';
 import { PostgresSessionStore } from '../../src/modules/identity/infrastructure/session-store.js';
-import { createReservationDispatcher } from '../../src/modules/enrollment/infrastructure/dispatch.js';
-import { createReservationOfferingParticipant } from '../../src/modules/academic-offering/infrastructure/reservation-participant.js';
 
 /** Dos escritores reales, barrera antes del COMMIT y bloqueo observado en PG.
  * El orden no depende de sleeps ni de insertar una reserva/matrícula exitosa. */
@@ -19,10 +17,9 @@ for(const operation of ['RESERVATION','PAYMENT'] as const)for(const first of ['E
   let pending:ReturnType<typeof observe<unknown>>|undefined,second:ReturnType<typeof observe<unknown>>|undefined;
   try{
     const selection=operation==='RESERVATION'?f.selection([f.groupId,f.otherGroupId]):undefined;
-    if(selection)expect((await f.target(f.pool).admit(f.actor,selection,randomUUID())).state).toBe('ADMITTED');
     const actor={userId:f.admin.userId,sessionId:f.admin.sessionId,authVersion:0n,role:'ADMIN' as const};
     const change=(pool:Pool)=>accessChanger(pool,new PostgresSessionStore(pool)).execute(actor,{id:f.teacher.userId,kind:'status',value:'DISABLED',requestId:randomUUID()});
-    const commit=(pool:Pool):Promise<unknown>=>payment?payment.processor(pool).finalize(payment.first):createReservationDispatcher(pool,f.authorization,createReservationOfferingParticipant).dispatchNext(randomUUID());
+    const commit=(pool:Pool):Promise<unknown>=>payment?payment.processor(pool).finalize(payment.first):f.target(pool).admit(f.actor,selection!,randomUUID());
     pending=observe(first==='ELIGIBILITY'?change(trace.pool):commit(trace.pool));await milestone(reached.promise,pending);
     second=observe(first==='ELIGIBILITY'?commit(f.pool):change(f.pool));await waitForBlockedBy(f.pool,trace.pids[0]);release.release();const firstResult=await unwrap(pending),secondResult=await unwrap(second);
     expect((await f.pool.query('SELECT status FROM "User" WHERE id=$1',[f.teacher.userId])).rows[0].status).toBe('DISABLED');

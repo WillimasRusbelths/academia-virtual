@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { io, type Socket } from 'socket.io-client';
 import { classesChatFixture, type ClassesChatFixture } from '../support/classes-chat-fixture.js';
-import { attachClassSocket, type ClassSocketLease } from '../../src/modules/classes/entrypoints/realtime/class-socket.js';
+import { attachClassSocket, CLASS_NOTICE_WINDOW_MS, type ClassSocketLease } from '../../src/modules/classes/entrypoints/realtime/class-socket.js';
 import type { createClassesFoundation } from '../../src/app.module.js';
 import { SessionCookie } from '../../src/http/session-cookie.js';
 import { PostgresSessionStore } from '../../src/modules/identity/infrastructure/session-store.js';
@@ -86,3 +86,17 @@ test('revalidation failure closes before delivering any notice',async()=>{
   await f.f.pool.query('UPDATE "Session" SET "revokedAt"=clock_timestamp() WHERE id=$1',[f.f.student.sessionId]);
   const closed=next(socket,'disconnect');gateway.changed(f.f.live.id);await closed;expect(notices).toEqual([]);
 });
+test('a burst of changes in one class becomes one immediate notice plus one at the end of the window',async()=>{
+  const secret=f.f.secondStudent.secret,socket=client(await ticket(secret),{secret}),first=next(socket,'sync.required');
+  expect(await outcome(socket)).toBe('CONNECTED');await first;
+  // Cierra cualquier ventana abierta por pruebas anteriores de la misma aula.
+  await new Promise(resolve=>setTimeout(resolve,CLASS_NOTICE_WINDOW_MS+200));
+  const notices:unknown[]=[];socket.on('sync.required',value=>notices.push(value));
+  for(let i=0;i<10;i++)gateway.changed(f.f.live.id);
+  await new Promise(resolve=>setTimeout(resolve,300));expect(notices).toEqual([{}]);
+  await new Promise(resolve=>setTimeout(resolve,CLASS_NOTICE_WINDOW_MS+300));expect(notices).toEqual([{},{}]);
+  // Sin cambios nuevos la ventana se cierra y el siguiente cambio vuelve a avisar al instante.
+  await new Promise(resolve=>setTimeout(resolve,CLASS_NOTICE_WINDOW_MS+200));expect(notices).toHaveLength(2);
+  const immediate=next(socket,'sync.required');gateway.changed(f.f.live.id);expect(await immediate).toEqual({});
+  socket.disconnect();
+},20000);

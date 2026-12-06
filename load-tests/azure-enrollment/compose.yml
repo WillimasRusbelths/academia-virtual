@@ -6,6 +6,8 @@ x-app: &app
   env_file: ['${LOAD_ENV_FILE:?}']
   environment:
     APP_ENV: test
+    # Igual que producción: catálogo compartido 2 s (APP_ENV=test lo apaga por defecto).
+    ENROLLMENT_CATALOG_CACHE_MS: '2000'
     APP_ORIGIN: http://localhost:5173
     MAIL_MODE: capture
     MAIL_FROM: academia@example.test

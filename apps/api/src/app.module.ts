@@ -44,6 +44,7 @@ import { EnrollmentFollowUps } from './modules/enrollment/application/follow-up.
 import { createEnrollmentPriceStore,createPaymentAttempts,createIncidentFollowUpStore } from './modules/enrollment/infrastructure/enrollment-store.js';
 import { createCourseReferenceParticipant, createReservationOfferingParticipant } from './modules/academic-offering/infrastructure/reservation-participant.js';
 import { createEnrollmentQueries } from './modules/enrollment/infrastructure/queries.js';
+import { withCatalogCache } from './modules/enrollment/infrastructure/catalog-cache.js';
 import { createReservationAdmission } from './modules/enrollment/infrastructure/admission.js';
 import { createReservationDispatcher } from './modules/enrollment/infrastructure/dispatch.js';
 import { createMaterialsTransaction } from './infrastructure/database/materials-transaction.js';
@@ -188,7 +189,7 @@ export class AppModule {
         ClassesModule.forRoot(classes.management, classes.queries, classes.video, classes.chat, classes.tickets, classes.moderation, classes.socketRuntime),
         MaterialsModule.forRoot(materials, materials.receiveContent, materials.readContent),
         EnrollmentModule.forRoot(new EnrollmentPrices(createEnrollmentPriceStore(database.pool,academicAuthorization,createCourseReferenceParticipant)),
-          createEnrollmentQueries(database.pool,academicAuthorization,createReservationOfferingParticipant),createReservationAdmission(database.pool,academicAuthorization),
+          withCatalogCache(createEnrollmentQueries(database.pool,academicAuthorization,createReservationOfferingParticipant),environment.enrollmentCatalogCacheMs??0),createReservationAdmission(database.pool,academicAuthorization,createReservationOfferingParticipant),
           new EnrollmentFollowUps(createIncidentFollowUpStore(database.pool,academicAuthorization,createReservationOfferingParticipant)),
           (gateway,configuration)=>createPaymentAttempts(database.pool,academicAuthorization,createReservationOfferingParticipant,gateway,configuration),
           createReservationExpiration(database.pool,createReservationOfferingParticipant),mercadoPago),

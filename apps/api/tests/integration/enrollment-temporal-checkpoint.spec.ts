@@ -1,19 +1,18 @@
 import { randomUUID } from 'node:crypto';
 import { expect,test } from 'vitest';
-import { processingFixture,processingClock,dispatchTarget } from '../support/reservation-processing.js';
+import { processingFixture,processingClock } from '../support/reservation-processing.js';
 import { paymentFixture } from '../support/enrollment-payment.js';
 import { financialFingerprint } from '../support/enrollment-maintenance.js';
 import { us1Http } from '../support/us1-http.js';
 import { createEnrollmentQueries } from '../../src/modules/enrollment/infrastructure/queries.js';
 import { createReservationOfferingParticipant } from '../../src/modules/academic-offering/infrastructure/reservation-participant.js';
 
-for(const delta of [-1,0,1])test('TC01 TV04 admisión anterior no evita corte Lima '+delta+'µs',async()=>{
+for(const delta of [-1,0,1])test('TC01 TV04 la decisión usa el reloj de la petición en el corte Lima '+delta+'µs',async()=>{
   const f=await processingFixture();
   try{
-    const clock=await processingClock(f),admitted=await f.target(clock.pool).admit(f.actor,f.selection([f.groupId]),randomUUID());
-    expect(admitted.state).toBe('ADMITTED');
+    const clock=await processingClock(f);
     await f.pool.query(`UPDATE "DispatchTestClock" SET instant='2090-01-02T05:00:00.000000Z'::timestamptz+($1*interval '1 microsecond')`,[delta]);
-    const result=await dispatchTarget(f,clock.pool).dispatchNext(randomUUID());expect(result.state).toBe(delta<0?'CONFIRMED':'REJECTED');
+    const result=await f.target(clock.pool).admit(f.actor,f.selection([f.groupId]),randomUUID());expect(result.state).toBe(delta<0?'CONFIRMED':'REJECTED');
     const request=(await f.pool.query('SELECT state,"decisionCode" FROM "ReservationRequest"')).rows;
     expect(request).toEqual([{state:delta<0?'CONFIRMED':'REJECTED',decisionCode:delta<0?'RESERVATION_CONFIRMED':'OFFERING_NOT_RESERVABLE'}]);
     const counts=(await f.pool.query(`SELECT (SELECT count(*)::int FROM "EnrollmentOrder") AS orders,

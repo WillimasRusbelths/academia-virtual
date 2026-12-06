@@ -51,3 +51,11 @@ test('AC12 US4.07 logout descarta respuesta administrativa tardía',async()=>{
 test('AC13 US4.06 replay de precio permite proyección más reciente sin repetir escritura',async()=>{
   const f=fixture({resource:{...price,revision:'4',amountMinor:'15000'},command:{...receipt,replayed:true,resultingRevision:'2'}});expect((await f.api.setPrice(ids.group,{commandId:ids.intention,expectedRevision:'1',amountMinor:'12500',currency:'PEN'})).resource.amountMinor).toBe('15000');expect(f.transport).toHaveBeenCalledTimes(1);
 });
+const summary={evaluatedAt:at,groupsTotal:1,groups:[{groupId:ids.group,courseName:'Curso ficticio',groupName:'Grupo ficticio',capacity:30,reserved:3,occupied:2,available:25}],
+  reservations:{active:3,expiringSoon:1,expiringWindowMinutes:10},enrollments:{active:2},incidents:{total:1,withoutFollowUp:1}};
+test('AC20 resumen administrativo valida forma exacta y usa la ruta de admin',async()=>{
+  const f=fixture(summary);expect(await f.api.summary()).toEqual(summary);expect(f.transport.mock.calls[0][0]).toBe('/api/v1/admin/enrollment/summary');
+  for(const broken of [{...summary,extra:true},{...summary,groupsTotal:0},{...summary,reservations:{...summary.reservations,active:-1}},
+    {...summary,groups:[{...summary.groups[0],capacity:1.5}]},{...summary,evaluatedAt:'2026-12-06'},{...summary,incidents:{total:1}}])
+    await expect(fixture(broken).api.summary()).rejects.toMatchObject({code:'TEMPORARILY_UNAVAILABLE'});
+});

@@ -1,14 +1,13 @@
 import { expect, test } from 'vitest';
-import { randomUUID } from 'node:crypto';
-import { processingFixture } from '../support/reservation-processing.js';
+import { processingFixture, queueRequest } from '../support/reservation-processing.js';
 import { us1Http } from '../support/us1-http.js';
 
-test('EC01 arranque procesa admisión durable y cierre espera al despachador antes del pool',async()=>{
+test('EC01 arranque drena una solicitud ADMITTED heredada y cierre espera al despachador antes del pool',async()=>{
   const f=await processingFixture();
   let http:Awaited<ReturnType<typeof us1Http>>|undefined;
   try{
-    const input=f.selection([f.groupId,f.otherGroupId]);
-    await f.target().admit(f.actor,input,randomUUID());
+    // Solicitud anterior a la reserva directa: solo el despachador la decide.
+    const input=await queueRequest(f,[f.groupId,f.otherGroupId]);
     expect((await f.row(input.intentionId)).state).toBe('ADMITTED');
     http=await us1Http({context:f,reservationWorker:true});
     await expect.poll(async()=>(await f.row(input.intentionId)).state,{timeout:10000}).toBe('CONFIRMED');

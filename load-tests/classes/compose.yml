@@ -1,0 +1,87 @@
+# Arnés aislado de carga de clases en vivo (chat). Mismo modelo que enrollment/:
+# red interna sin salida, secretos efímeros y schema t_load_classes marcado.
+x-runner: &runner
+  image: academia-openapi-api:local
+  working_dir: /workspace
+  environment: &environment
+    APP_ENV: test
+    APP_ORIGIN: http://localhost:5173
+    MAIL_MODE: capture
+    SMTP_HOST: mailpit
+    SMTP_PORT: '1025'
+    MAIL_FROM: academia@example.test
+    MAIL_KEY_ID: load-v1
+    TEST_MAIL_PAYLOAD_KEY: ${TEST_MAIL_PAYLOAD_KEY:?}
+    TEST_RATE_HMAC_KEY: ${TEST_RATE_HMAC_KEY:?}
+    # run.ps1 compone ambas URLs en el env-file privado y efímero; aquí no hay credenciales.
+    TEST_DATABASE_URL: ${LOAD_DATABASE_URL:?}
+    TEST_MIGRATION_DATABASE_URL: ${LOAD_MIGRATION_DATABASE_URL:?}
+    DB_POOL_MAX: '10'
+    API_HOST: 0.0.0.0
+    TRUSTED_PROXY: ''
+    LOAD_USERS: ${LOAD_USERS:?}
+    LOAD_SENDERS: ${LOAD_SENDERS:?}
+  volumes:
+    - ../../package.json:/workspace/package.json:ro
+    - ../../apps/api/tsconfig.json:/workspace/apps/api/tsconfig.json:ro
+    - ../../apps/api/src:/workspace/apps/api/src:ro
+    - ../../apps/api/prisma:/workspace/apps/api/prisma:ro
+    - ../../apps/api/package.json:/workspace/apps/api/package.json:ro
+    - ../../load-tests/classes:/workspace/load-tests/classes:ro
+    - private:/load-private
+services:
+  db:
+    image: postgres:16.14-bookworm
+    cpus: 1
+    mem_limit: 512m
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      PROBE_OWNER_PASSWORD: ${PROBE_OWNER_PASSWORD:?}
+      PROBE_RUNTIME_PASSWORD: ${PROBE_RUNTIME_PASSWORD:?}
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-load.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d academia_v00_test']
+      interval: 1s
+      timeout: 3s
+      retries: 40
+  mailpit:
+    image: axllent/mailpit:v1.31.3
+    command: [--disable-version-check, --smtp-disable-rdns, '--smtp-allowed-recipients=@example[.]test$$', --quiet]
+  runner:
+    <<: *runner
+    entrypoint: sh
+  api:
+    <<: *runner
+    cpus: 2
+    mem_limit: 1g
+    command: [sh, -c, 'npm run build --workspace apps/api && exec node load-tests/classes/serve.mjs']
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+      start_period: 180s
+  generator:
+    image: grafana/k6:1.6.0
+    user: '1000:1000'
+    cpus: 1
+    mem_limit: 768m
+    environment:
+      K6_NO_USAGE_REPORT: 'true'
+      LOAD_USERS: ${LOAD_USERS:?}
+      LOAD_SENDERS: ${LOAD_SENDERS:?}
+    volumes:
+      - ../../load-tests/classes:/scripts:ro
+      - private:/load-private
+    command: [version]
+volumes:
+  database:
+  private:
+networks:
+  default:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${LOAD_SUBNET:?}

@@ -8,16 +8,20 @@ export function permitsRoute(role:'STUDENT'|'TEACHER'|'ADMIN',access:RouteAccess
   return access==='authenticated'||(access==='admin'&&role==='ADMIN')||(access==='student'&&(role==='STUDENT'||role==='ADMIN'))||(access==='teacher'&&role==='TEACHER')||(access==='enrollment'&&role==='STUDENT')||((access==='materials-manager'||access==='classes-manager')&&(role==='ADMIN'||role==='TEACHER'));
 }
 export interface AppRoute { readonly path:string; readonly access?:RouteAccess;readonly element?:ReactNode;readonly render?:(params:Readonly<Record<string,string>>)=>ReactNode }
+/** Patrones que muestran «consultando sesión» desde la primera pintura. Es solo una
+ * optimización: ProtectedRoute pide la sesión por sí misma si falta una entrada. */
+export const protectedRoutePatterns:readonly string[]=Object.freeze([
+  '/inicio','/perfil',
+  '/admin/cuentas','/admin/cuentas/:id','/admin/oferta','/admin/oferta/cursos/:id','/admin/oferta/grupos/:id',
+  '/admin/precios','/admin/compromisos','/admin/incidencias/:id',
+  '/oferta','/oferta/cursos/:id','/oferta/cursos/:courseId/grupos/:id',
+  '/mis-grupos','/mis-grupos/:id',
+  '/materiales','/materiales/grupos/:groupId',
+  '/clases','/clases/grupos/:groupId','/clases/sesiones/:classId',
+  '/reservar','/mis-ordenes','/mis-ordenes/:id','/mis-matriculas','/mis-matriculas/:id',
+]);
 export function isProtectedPath(path:string):boolean {
-  return path==='/inicio'||path==='/perfil'||path==='/admin/cuentas'||matchRoute('/admin/cuentas/:id',path)!==null
-    ||path==='/admin/oferta'||matchRoute('/admin/oferta/cursos/:id',path)!==null||matchRoute('/admin/oferta/grupos/:id',path)!==null
-    ||path==='/oferta'||matchRoute('/oferta/cursos/:id',path)!==null||matchRoute('/oferta/cursos/:courseId/grupos/:id',path)!==null
-    ||path==='/mis-grupos'||matchRoute('/mis-grupos/:id',path)!==null
-    ||path==='/materiales'||matchRoute('/materiales/grupos/:groupId',path)!==null
-    ||path==='/clases'||matchRoute('/clases/grupos/:groupId',path)!==null||matchRoute('/clases/sesiones/:classId',path)!==null
-    ||path==='/reservar'||path==='/mis-ordenes'||matchRoute('/mis-ordenes/:id',path)!==null
-    ||path==='/mis-matriculas'||matchRoute('/mis-matriculas/:id',path)!==null
-    ||path==='/admin/precios'||path==='/admin/compromisos'||matchRoute('/admin/incidencias/:id',path)!==null;
+  return protectedRoutePatterns.some(pattern=>matchRoute(pattern,path)!==null);
 }
 export function matchRoute(pattern:string,path:string):Readonly<Record<string,string>>|null {
   const parts=pattern.split('/');const actual=path.split('/');const parameters:Record<string,string>={};

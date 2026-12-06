@@ -4,8 +4,6 @@ import { expirationFixture,assertExpired } from '../support/reservation-expirati
 import type { ExpirationFixture } from '../support/reservation-expiration.js';
 import { us1Http } from '../support/us1-http.js';
 import { financialFingerprint } from '../support/enrollment-maintenance.js';
-import { createReservationDispatcher } from '../../src/modules/enrollment/infrastructure/dispatch.js';
-import { createReservationOfferingParticipant } from '../../src/modules/academic-offering/infrastructure/reservation-participant.js';
 
 type Http=Awaited<ReturnType<typeof us1Http>>;
 async function open(f:ExpirationFixture){const h=await us1Http({context:f,clock:{configure(pool){pool.options.options=`-c search_path=${f.isolated.schema},pg_catalog -c timezone=UTC`;}}});let closed=false;return {...h,async close(){if(closed)return;closed=true;await h.close();}};}
@@ -31,8 +29,7 @@ http('HX04 TV13/TV22 logout niega lectura pero SYSTEM normaliza sin sesión viva
 });
 http('HX05 TV17 nueva intención tras abandono sin sanción y replay anterior no renueva',async(f,h)=>{
   await f.boundary(0);await f.refreshSessions();const intentionId=randomUUID();
-  const response=await h.post('/enrollment/reservation-requests',{intentionId,groupIds:[f.groupId]},f.student.secret);expect(response.status).toBe(200);expect((await response.json()).data.state).toBe('ADMITTED');
-  expect((await createReservationDispatcher(f.pool,f.authorization,createReservationOfferingParticipant).dispatchNext(randomUUID())).state).toBe('CONFIRMED');await assertExpired(f);
+  const response=await h.post('/enrollment/reservation-requests',{intentionId,groupIds:[f.groupId]},f.student.secret);expect(response.status).toBe(200);expect((await response.json()).data.state).toBe('CONFIRMED');await assertExpired(f);
   const result=(await (await h.get('/enrollment/reservation-requests/'+intentionId,f.student.secret)).json()).data;expect(result.state).toBe('CONFIRMED');expect(result.orderId).not.toBe(f.original.id);
   const older=(await (await h.get('/enrollment/orders/'+f.original.id,f.student.secret)).json()).data;expect(older).toMatchObject({state:'EXPIRED',confirmedAt:f.original.confirmedAt,expiresAt:f.original.expiresAt});
 });

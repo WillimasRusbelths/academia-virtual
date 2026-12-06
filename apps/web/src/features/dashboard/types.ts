@@ -8,3 +8,10 @@ export interface StudentSources {studies(scope:ViewScope):Promise<PagePreview<St
 export interface TeachingPreview {readonly id:string;readonly courseName:string;readonly name:string;readonly state:string;readonly periodStart:string|null;readonly periodEnd:string|null;readonly capacity:number|null;readonly schedule:readonly {dayOfWeek:number;startTime:string;endTime:string}[];readonly href:string;readonly materialsHref:string;readonly classesHref:string}
 export interface TeacherSources {groups(scope:ViewScope):Promise<PagePreview<TeachingPreview>>}
 export interface AdminDestination {readonly label:string;readonly href:string;readonly description:string}
+/** Forma que consume el panel; la aporta el cliente de matrícula desde App. */
+export interface AdminSummaryGroup {readonly groupId:string;readonly courseName:string;readonly groupName:string;readonly capacity:number;readonly reserved:number;readonly occupied:number;readonly available:number}
+export interface AdminEnrollmentSummary {
+  readonly evaluatedAt:string;readonly groupsTotal:number;readonly groups:readonly AdminSummaryGroup[];
+  readonly reservations:{readonly active:number;readonly expiringSoon:number;readonly expiringWindowMinutes:number};
+  readonly enrollments:{readonly active:number};readonly incidents:{readonly total:number;readonly withoutFollowUp:number};
+}

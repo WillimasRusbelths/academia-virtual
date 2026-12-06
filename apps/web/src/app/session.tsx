@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createApiClient } from './http';
 import { isProtectedPath, navigate, useLocation } from './router';
@@ -13,6 +13,8 @@ interface Session {
   api:ApiClient;
   user:UserView|null;loading:boolean;error:ApiFailure|undefined;notice:string|undefined;
   login(email:string,password:string):Promise<void>;logout():Promise<void>;refresh():Promise<void>;
+  /** Pide la sesión una vez por ruta si nadie la pidió (rutas fuera de la tabla de precarga). */
+  ensure():void;
 }
 const SessionContext=createContext<Session|null>(null);
 function safeFailure(error:unknown):ApiFailure {
@@ -52,11 +54,16 @@ export function SessionProvider({children}:{readonly children:ReactNode}) {
     catch(failure){if(started===generation.current){setLoading(false);setError(safeFailure(failure));}}
   }
   const refreshRef=useRef(refresh);refreshRef.current=refresh;
+  const ensured=useRef<string|null>(null);const pathRef=useRef(path);pathRef.current=path;
+  const ensure=useCallback(()=>{
+    if(current.current!==null||ensured.current===pathRef.current)return;
+    ensured.current=pathRef.current;void refreshRef.current();
+  },[]);
   useEffect(()=>{
-    if(isProtectedPath(path)&&current.current===null)void refreshRef.current();
+    if(isProtectedPath(path)&&current.current===null){ensured.current=path;void refreshRef.current();}
     // La hidratación se inicia por navegación, no por cambios de error ni reintentos automáticos.
   },[path]);
-  return <SessionContext.Provider value={{api,user,loading,error,notice,login,logout,refresh,generation:generation.current,signal:generationScope.current.signal}}>{children}</SessionContext.Provider>;
+  return <SessionContext.Provider value={{api,user,loading,error,notice,login,logout,refresh,ensure,generation:generation.current,signal:generationScope.current.signal}}>{children}</SessionContext.Provider>;
 }
 export function useSession():Session {
   const session=useContext(SessionContext);if(!session)throw new Error('Sesión de aplicación no disponible.');return session;

@@ -4,7 +4,7 @@ import { AuthorizationFailure, permits } from '../../modules/authorization/publi
 import type { EnrollmentAuditActor, EnrollmentPermission, EnrollmentTopology, TemporalDecision } from '../../modules/enrollment/application/ports.js';
 import { accountTransaction } from './account-transaction.js';
 import type { AccountConnectionSource } from './account-connection.js';
-import { canonicalLockIds, lockAccounts } from './account-locks.js';
+import { canonicalLockIds, lockAccounts, lockAccountsSharing } from './account-locks.js';
 
 export class EnrollmentTransactionUnavailable extends Error {
   readonly code = 'TEMPORARILY_UNAVAILABLE';
@@ -27,6 +27,10 @@ export interface EnrollmentTransactionContext {
 }
 export interface EnrollmentWork<T> {
   readonly mode?: 'WRITE' | 'READ';
+  /** Solo reserva directa en WRITE: la cuenta indicada se bloquea en exclusiva y el
+   * resto de cuentas (docentes) y los cursos se bloquean compartidos. Los grupos,
+   * órdenes y demás recursos siguen en exclusiva: el cupo se serializa por grupo. */
+  readonly sharedParents?: { readonly exclusiveAccountId: string };
   /** Tramos previos exclusivos del despachador; mismo cliente y presupuesto. */
   beforeDiscover?(client:PoolClient):Promise<void>;
   authorize?(client:PoolClient):Promise<void>;
@@ -53,15 +57,16 @@ function covered(ids: readonly string[], value:string|null):void {
 /** Recursos existentes, no coordinadoras. Admisión/despacho añaden su tramo anterior
  * en sus tareas; nunca se toma una coordinadora desde esta familia de escritores.
  */
-async function lockResources(client:PoolClient,t:EnrollmentTopology,mode:'WRITE'|'READ'):Promise<void> {
+async function lockResources(client:PoolClient,t:EnrollmentTopology,mode:'WRITE'|'READ',sharedParents=false):Promise<void> {
   const suffix=mode==='READ'?'SHARE':'UPDATE';
-  async function rows(table:string,ids:readonly string[],columns:string) {
+  async function rows(table:string,ids:readonly string[],columns:string,lock=suffix) {
     if(!ids.length)return [];
-    const result=await client.query<Record<string,string|null>>(`SELECT id,${columns} FROM "${table}" WHERE id=ANY($1::uuid[]) ORDER BY id FOR ${suffix}`,[ids]);
+    const result=await client.query<Record<string,string|null>>(`SELECT id,${columns} FROM "${table}" WHERE id=ANY($1::uuid[]) ORDER BY id FOR ${lock}`,[ids]);
     if(result.rows.length!==ids.length)throw new TopologyChanged();
     return result.rows;
   }
-  const courses=await rows('AcademicCourse',t.courseIds,'revision::text');void courses;
+  // La reserva solo lee curso y docente: compartirlos evita una fila única por curso.
+  const courses=await rows('AcademicCourse',t.courseIds,'revision::text',sharedParents?'SHARE':suffix);void courses;
   for(const row of await rows('AcademicGroup',t.groupIds,'"courseId","teacherUserId"')){
     covered(t.courseIds,row.courseId);if(mode==='WRITE')covered(t.accountIds,row.teacherUserId);
   }
@@ -94,9 +99,11 @@ async function lockResources(client:PoolClient,t:EnrollmentTopology,mode:'WRITE'
 /** Una sola llamada al presupuesto compartido. Descubrimiento/recheck se repiten
  * desde cero después de rollback; no se conservan conexiones, tokens o snapshots.
  */
-function transaction<T>(pool:Pool,work:EnrollmentWork<T>,authorization?:EnrollmentTransactionDependencies,actor?:SessionActor,permission?:EnrollmentPermission,connection?:AccountConnectionSource):Promise<T> {
+function transaction<T>(pool:Pool,work:EnrollmentWork<T>,authorization?:EnrollmentTransactionDependencies,actor?:SessionActor,permission?:EnrollmentPermission,connection?:AccountConnectionSource,preserve?:(error:unknown)=>boolean):Promise<T> {
   return accountTransaction(pool,async client=>{
     const mode=work.mode??'WRITE';if(mode!=='WRITE'&&mode!=='READ')throw new TypeError('Modo interno inválido.');
+    const shared=work.sharedParents;
+    if(shared&&mode!=='WRITE')throw new TypeError('Bloqueo compartido solo en escritura.');
     await client.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
     // P06: la sesión del actor se revalida antes de descubrir datos financieros.
     if(mode==='READ'){
@@ -108,7 +115,13 @@ function transaction<T>(pool:Pool,work:EnrollmentWork<T>,authorization?:Enrollme
     await work.beforeDiscover?.(client);
     let locked=snapshot(await work.discover(client),actor);
     if(mode==='READ' && (!actor || locked.accountIds.some(id=>id!==actor.userId.toLowerCase())))throw new TypeError('Lectura con cuentas ajenas.');
-    if(mode==='WRITE')await lockAccounts(client,locked.accountIds);
+    if(mode==='WRITE'){
+      if(shared){
+        const exclusive=canonicalLockIds([shared.exclusiveAccountId])[0];
+        if(!locked.accountIds.includes(exclusive))throw new TypeError('Cuenta exclusiva sin cobertura.');
+        await lockAccountsSharing(client,locked.accountIds,[exclusive]);
+      }else await lockAccounts(client,locked.accountIds);
+    }
     if(actor&&mode==='WRITE'){
       if(!permission || !permission.startsWith('enrollment:') || !permits(actor.role,permission))throw new AuthorizationFailure('FORBIDDEN');
       await authorization!.revalidateInTransaction(client,actor,permission);
@@ -124,7 +137,7 @@ function transaction<T>(pool:Pool,work:EnrollmentWork<T>,authorization?:Enrollme
       if(!same(roots,{...refreshed,orderIds:[],attemptIds:[],receiptIds:[],paymentIds:[],enrollmentIds:[],incidentIds:[]}))throw new TopologyChanged();
       locked=refreshed;
     }
-    await lockResources(client,locked,mode);
+    await lockResources(client,locked,mode,Boolean(shared));
     const checked=snapshot(await work.recheck(client,locked),actor);
     if(!same(locked,checked))throw new TopologyChanged();
     await work.validate?.(client,locked);
@@ -146,13 +159,13 @@ function transaction<T>(pool:Pool,work:EnrollmentWork<T>,authorization?:Enrollme
       if(pending!==0)throw new EnrollmentTransactionUnavailable();
       return result;
     }finally{active=false;}
-  },()=>new EnrollmentTransactionUnavailable(),error=>error instanceof AuthorizationFailure || Boolean(authorization?.preserve?.(error)),connection);
+  },()=>new EnrollmentTransactionUnavailable(),error=>error instanceof AuthorizationFailure || Boolean(authorization?.preserve?.(error)) || Boolean(preserve?.(error)),connection);
 }
 /** Composición de usuario: sesión/cuenta reales, sin SYSTEM aceptado desde HTTP. */
 export function createEnrollmentTransaction(pool: Pool, authorization: EnrollmentTransactionDependencies): EnrollmentTransaction {
   return work=>transaction(pool,work,authorization,work.actor,work.permission);
 }
 /** Solo composición técnica de infraestructura; no fabrica cuenta/sesión administrativa. */
-export function createSystemEnrollmentTransaction(pool: Pool, connection?:AccountConnectionSource): SystemEnrollmentTransaction {
-  return work=>transaction(pool,work,undefined,undefined,undefined,connection);
+export function createSystemEnrollmentTransaction(pool: Pool, connection?:AccountConnectionSource, preserve?:(error:unknown)=>boolean): SystemEnrollmentTransaction {
+  return work=>transaction(pool,work,undefined,undefined,undefined,connection,preserve);
 }

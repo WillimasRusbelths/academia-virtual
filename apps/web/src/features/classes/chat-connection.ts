@@ -11,6 +11,9 @@ export interface ChatSignalSocket {
 }
 export const classSocketOptions = Object.freeze({path:'/api/v1/classes/socket.io',transports:['websocket'],
   withCredentials:true,forceNew:true,multiplex:false,reconnection:false,autoConnect:false,upgrade:false,retries:0,timeout:5000});
+/** Sondeo pasivo: cada 5 s sin socket; con socket conectado los avisos guían la
+ * lectura y el sondeo queda como red de seguridad cada 30 s (enmienda 2026-12-06). */
+export const CHAT_POLL_MS=5000,CHAT_CONNECTED_POLL_MS=30000;
 const socketFactory=(auth:{classId:string;ticket:string}):ChatSignalSocket=>io('/classes',{...classSocketOptions,transports:['websocket'],auth});
 
 /** One instance per mounted session/class generation. Read ports must adopt
@@ -50,7 +53,7 @@ export function createChatConnection(options:{
   function halt(){epoch++;clearTimeout(poll);clearTimeout(reconnect);poll=undefined;reconnect=undefined;
     ticketRequest?.abort();ticketRequest=undefined;readRequest?.abort();readRequest=undefined;closeSocket();pending=false;}
   function deny(){if(denied||disposed)return;denied=true;halt();update('STOPPED');options.onDenied();}
-  function planRead(wait=5000){clearTimeout(poll);if(active())poll=setTimeout(()=>{poll=undefined;void read();},Math.max(wait,readAfter-Date.now()));}
+  function planRead(wait=connected?CHAT_CONNECTED_POLL_MS:CHAT_POLL_MS){clearTimeout(poll);if(active())poll=setTimeout(()=>{poll=undefined;void read();},Math.max(wait,readAfter-Date.now()));}
   function retryConnection(wait:number){clearTimeout(reconnect);if(active())reconnect=setTimeout(()=>{reconnect=undefined;void connect();},wait);}
   async function read(){
     if(!active())return;
@@ -85,7 +88,7 @@ export function createChatConnection(options:{
         if(!valid())return;
         const code=error&&typeof error==='object'&&'data'in error&&error.data&&typeof error.data==='object'&&'code'in error.data?error.data.code:undefined;
         if(code==='AUTH_REQUIRED'||code==='NOT_FOUND'){deny();return;}
-        closeSocket();update('DEGRADED');retryConnection(delay(undefined,connectFailures++));
+        closeSocket();update('DEGRADED');planRead();retryConnection(delay(undefined,connectFailures++));
       };
       current.on('connect',()=>{if(valid()){connected=true;connectFailures=0;update('CONNECTED');void read();}});
       current.on('sync.required',body=>{

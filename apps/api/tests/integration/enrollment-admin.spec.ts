@@ -82,3 +82,20 @@ admin('DP05 US4.06 escritor PG revierte nota y ledger al fallar auditoría',asyn
   const store=followUpStore(f);await f.isolated.ownerQuery(`CREATE FUNCTION reject_direct_follow_up_audit() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'fixture audit failure' USING ERRCODE='23514'; END $$; CREATE TRIGGER reject_direct_follow_up_audit BEFORE INSERT ON "EnrollmentAuditEvent" FOR EACH ROW EXECUTE FUNCTION reject_direct_follow_up_audit();`);
   const before=await financialFingerprint(f.pool);await expect(store.append(f.adminActor,f.incidentId,f.command(),randomUUID())).rejects.toBeDefined();expect(await f.counts()).toEqual({notes:0,commands:0,audits:0});expect(await financialFingerprint(f.pool)).toBe(before);
 });
+admin('AU20 resumen administrativo cuenta reservas, matrículas e incidencias sin escribir',async f=>{
+  const first=await success(await f.request('GET','/admin/enrollment/summary'));
+  expect(first).toMatchObject({evaluatedAt:expect.stringMatching(/\.\d{6}Z$/),reservations:{expiringWindowMinutes:10},incidents:{total:1,withoutFollowUp:1}});
+  for(const g of first.groups){expect(g.available).toBe(Math.max(0,g.capacity-g.reserved-g.occupied));expect(Object.keys(g).sort()).toEqual(['available','capacity','courseName','groupId','groupName','occupied','reserved']);}
+  expect(first.groupsTotal).toBeGreaterThanOrEqual(first.groups.length);privateFields(first);
+  await seedCommitment({...f,student:f.other},'RESERVED',f.pool,'2');
+  await success(await f.follow(f.command()));
+  const before=await financialFingerprint(f.pool),second=await success(await f.request('GET','/admin/enrollment/summary'));
+  // Pruebas sin cache (APP_ENV=test): cada lectura refleja el estado confirmado.
+  expect(second.reservations.active).toBe(first.reservations.active+1);expect(second.reservations.expiringSoon).toBe(first.reservations.expiringSoon);
+  expect(second.incidents).toEqual({total:1,withoutFollowUp:0});expect(await financialFingerprint(f.pool)).toBe(before);
+});
+admin('AU21 resumen administrativo: alumno 403, sin sesión 401 y query extra 400',async f=>{
+  const student=await f.http.get('/admin/enrollment/summary',f.student.secret);expect(student.status).toBe(403);
+  expect((await f.http.get('/admin/enrollment/summary')).status).toBe(401);
+  const extra=await f.request('GET','/admin/enrollment/summary?page=1');expect(extra.status).toBe(400);expect((await extra.json()).error.code).toBe('VALIDATION_ERROR');
+});

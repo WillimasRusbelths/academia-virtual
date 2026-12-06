@@ -16,6 +16,8 @@ x-runner: &runner
     PROBE_DATABASE_URL: postgresql://academia_v00_runtime:${PROBE_RUNTIME_PASSWORD:?}@db:5432/academia_v00_test
     PROBE_MIGRATION_URL: postgresql://academia_v00_owner:${PROBE_OWNER_PASSWORD:?}@db:5432/academia_v00_test
     DB_POOL_MAX: '10'
+    # Igual que producción: catálogo compartido 2 s (APP_ENV=test lo apaga por defecto).
+    ENROLLMENT_CATALOG_CACHE_MS: '2000'
     API_HOST: 0.0.0.0
     TRUSTED_PROXY: ''
     LOAD_USERS: ${LOAD_USERS:?}
@@ -25,6 +27,8 @@ x-runner: &runner
     - ../../package.json:/workspace/package.json:ro
     - ../../apps/api/tsconfig.json:/workspace/apps/api/tsconfig.json:ro
     - ../../apps/api/src:/workspace/apps/api/src:ro
+    # Migraciones del árbol de trabajo: la imagen puede ser anterior a la última.
+    - ../../apps/api/prisma:/workspace/apps/api/prisma:ro
     - ../../apps/api/tests:/workspace/apps/api/tests:ro
     - ../../apps/api/package.json:/workspace/apps/api/package.json:ro
     - ../../load-tests/identity:/workspace/load-tests/identity:ro

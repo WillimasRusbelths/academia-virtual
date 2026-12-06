@@ -6,6 +6,7 @@ import {io,type Socket} from 'socket.io-client';
 import {classesChatFixture,type ClassesChatFixture} from '../support/classes-chat-fixture.js';
 import {classesProcess,type ClassProcessSample} from '../support/classes-process.js';
 import {postgresInstantParameter} from '../../src/modules/enrollment/infrastructure/temporal.js';
+import { CLASS_NOTICE_WINDOW_MS } from '../../src/modules/classes/entrypoints/realtime/class-socket.js';
 
 let fixture:ClassesChatFixture,classId:string;
 const sockets:Socket[]=[],waiters=new Set<()=>void>();
@@ -74,6 +75,8 @@ test('CH61B finalized history requires current group rights even for direct URLs
 
 test('CH61C replay at a full quota and after finish preserves one effect and emits no additional notice',async()=>{
   const values=Array.from({length:10},()=>command());for(const value of values)await data(await send(value),201);
+  // Deja cerrar la ventana de agrupación: el aviso diferido de esos 10 envíos no es del replay.
+  await new Promise(resolve=>setTimeout(resolve,CLASS_NOTICE_WINDOW_MS+300));
   const probe=await connect(fixture.http,fixture.f.student.secret),before=await fingerprint(),notices=probe.notices.length;
   await denied(await send(),429,'RATE_LIMITED');
   expect((await data(await send(values[0]))).command.replayed).toBe(true);expect(await fingerprint()).toBe(before);

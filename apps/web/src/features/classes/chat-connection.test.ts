@@ -105,3 +105,12 @@ test('an already retired generation never starts a snapshot, ticket or socket',a
   const retirement=new AbortController();retirement.abort();const f=setup(retirement.signal);f.c.start();await flush();
   expect(f.snapshot).not.toHaveBeenCalled();expect(f.request).not.toHaveBeenCalled();expect(f.factory).not.toHaveBeenCalled();
 });
+test('with the socket connected the passive poll waits 30 s; after a disconnect it returns to 5 s',async()=>{
+  const f=setup();f.c.start();await flush();f.sockets[0].fire('connect');await flush();
+  const afterConnect=f.delta.mock.calls.length;
+  await vi.advanceTimersByTimeAsync(29999);expect(f.delta).toHaveBeenCalledTimes(afterConnect);
+  await vi.advanceTimersByTimeAsync(1);expect(f.delta).toHaveBeenCalledTimes(afterConnect+1);
+  f.sockets[0].fire('disconnect');expect(f.c.snapshot()).toBe('DEGRADED');
+  const afterDrop=f.delta.mock.calls.length;
+  await vi.advanceTimersByTimeAsync(5000);expect(f.delta.mock.calls.length).toBeGreaterThan(afterDrop);
+});

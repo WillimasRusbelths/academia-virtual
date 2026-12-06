@@ -102,6 +102,14 @@ for (const [path, entity, id] of [['orders', 'Order', 'orderId'], ['incidents', 
     query: [...pagination, ...(path === 'orders' ? [parameter('studentId', uuid)] : [])] });
   add('GET', `${adminEnrollment}/${path}/{${id}}`, `Consultar ${path === 'orders' ? 'orden' : 'incidencia'} administrativa`, administration, ref(entity));
 }
+const count = { type: 'integer' as const, minimum: 0 };
+add('GET', `${adminEnrollment}/summary`, 'Resumen operativo de matrícula', administration, object({
+  evaluatedAt: string, groupsTotal: count,
+  groups: array(object({ groupId: uuid, courseName: string, groupName: string, capacity: count, reserved: count, occupied: count, available: count })),
+  reservations: object({ active: count, expiringSoon: count, expiringWindowMinutes: count }),
+  enrollments: object({ active: count }),
+  incidents: object({ total: count, withoutFollowUp: count }),
+}), { description: 'Conteos sin bloqueos para el panel. Puede tener unos segundos de antigüedad (evaluatedAt) y nunca decide cupo.' });
 add('POST', `${adminEnrollment}/incidents/{incidentId}/follow-ups`, 'Añadir seguimiento de incidencia', administration, commandResponse('FollowUp'), { body: commandInput({ content: { ...string, minLength: 1 } }) });
 add('GET', `${adminEnrollment}/courses/{courseId}/price`, 'Consultar precio del curso', administration, ref('Price'));
 add('PUT', `${adminEnrollment}/courses/{courseId}/price`, 'Definir precio del curso en céntimos PEN', administration, commandResponse('Price'), {
