@@ -6,8 +6,6 @@ import { counts,assertApplied,assertIncident } from '../support/enrollment-payme
 import { financialFingerprint } from '../support/enrollment-maintenance.js';
 import { seedCommitment } from '../support/enrollment-maintenance.js';
 import { sessionFixture } from '../support/session-fixture.js';
-import { createReservationDispatcher } from '../../src/modules/enrollment/infrastructure/dispatch.js';
-import { createReservationOfferingParticipant } from '../../src/modules/academic-offering/infrastructure/reservation-participant.js';
 import { instrumentPool,latch } from '../support/academic-foundation-contract.js';
 import { observe,milestone,unwrap,queriesTarget } from '../support/reservation-processing.js';
 import { waitForBlockedBy } from '../support/locks.js';
@@ -17,7 +15,7 @@ async function nextSelection(f:ExpirationFixture){
   const groupId=randomUUID();
   await f.pool.query(`INSERT INTO "AcademicGroup" (id,"courseId",name,state,capacity,"periodStart","periodEnd","teacherUserId","publishedTeacherUserId","publishedTeacherEligibilityVersion") SELECT $1,"courseId",'Nueva selección ficticia','PUBLISHED',1,"periodStart","periodEnd","teacherUserId","publishedTeacherUserId","publishedTeacherEligibilityVersion" FROM "AcademicGroup" WHERE id=$2`,[groupId,f.groupId]);
   await f.pool.query('INSERT INTO "AcademicSlot" ("groupId","dayOfWeek","startMinute","endMinute") VALUES ($1,3,1080,1140)',[groupId]);
-  await f.refreshSessions();const input=f.selection([groupId]);await f.target(f.pool).admit(f.actor,input,randomUUID());return input;
+  await f.refreshSessions();return f.selection([groupId]);
 }
 pg('EX00a control: US1 confirma24h reales, dos reservas y recibo pendiente sin pago',async f=>{
   expect(await counts(f)).toEqual({payments:0,enrollments:0,incidents:0,reserved:2,converted:0,expired:0});
@@ -82,7 +80,7 @@ for(const phase of ['before','after'] as const)pg('EX10 TV11 COMMIT ambiguo '+ph
 });
 pg('EX17 TV17/TV18 selección disjunta normaliza anterior con el mismo token de la nueva',async f=>{
   await f.boundary(0);const input=await nextSelection(f),trace=instrumentPool(f.pool);
-  expect((await createReservationDispatcher(trace.pool,f.authorization,createReservationOfferingParticipant).dispatchNext(randomUUID())).state).toBe('CONFIRMED');await assertExpired(f);
+  expect((await f.target(trace.pool).admit(f.actor,input,randomUUID())).state).toBe('CONFIRMED');await assertExpired(f);
   const newer=(await f.row(input.intentionId)).orderId;
   expect((await f.pool.query('SELECT a."expirationProcessedAt"=b."confirmedAt" AS same FROM "EnrollmentOrder" a,"EnrollmentOrder" b WHERE a.id=$1 AND b.id=$2',[f.original.id,newer])).rows[0].same).toBe(true);
   expect(trace.statements.filter(s=>/extract\(epoch FROM clock_timestamp\(\)/.test(s.sql))).toHaveLength(1);
@@ -124,7 +122,7 @@ pg('EX27 TV18 worker y normalización oportuna comparten identidad de efecto',as
   await f.boundary(0);const input=await nextSelection(f),entered=latch(),release=latch();let pid=0;
   const trace=instrumentPool(f.pool,{after:async(sql,backend)=>{if(/UPDATE "EnrollmentOrder"/.test(sql)){pid=backend;entered.release();await release.promise;}}}),worker=f.worker(undefined,trace.pool);
   const expiring=observe(worker.tick());let dispatch:ReturnType<typeof observe>|undefined;
-  try{await milestone(entered.promise,expiring);dispatch=observe(createReservationDispatcher(f.pool,f.authorization,createReservationOfferingParticipant).dispatchNext(randomUUID()));await waitForBlockedBy(f.pool,pid);release.release();await unwrap(expiring);expect(await unwrap(dispatch)).toMatchObject({state:'CONFIRMED'});await assertExpired(f);expect((await f.row(input.intentionId)).state).toBe('CONFIRMED');}finally{release.release();await expiring;await dispatch;await worker.beforeApplicationShutdown();}
+  try{await milestone(entered.promise,expiring);dispatch=observe(f.target(f.pool).admit(f.actor,input,randomUUID()));await waitForBlockedBy(f.pool,pid);release.release();await unwrap(expiring);expect(await unwrap(dispatch)).toMatchObject({state:'CONFIRMED'});await assertExpired(f);expect((await f.row(input.intentionId)).state).toBe('CONFIRMED');}finally{release.release();await expiring;await dispatch;await worker.beforeApplicationShutdown();}
 });
 pg('EX28 TV20 horizonte finito y cursor por examinada revisitan fallida ante entradas nuevas',async f=>{
   const worker=f.worker({batchSize:1});

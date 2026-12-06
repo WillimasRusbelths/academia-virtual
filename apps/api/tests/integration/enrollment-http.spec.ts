@@ -2,8 +2,6 @@ import { randomUUID } from 'node:crypto';
 import { expect, test } from 'vitest';
 import { processingFixture } from '../support/reservation-processing.js';
 import type { ReservationAdmissionFixture } from '../support/reservation-admission.js';
-import { createReservationDispatcher } from '../../src/modules/enrollment/infrastructure/dispatch.js';
-import { createReservationOfferingParticipant } from '../../src/modules/academic-offering/infrastructure/reservation-participant.js';
 import { financialFingerprint } from '../support/enrollment-maintenance.js';
 import { sessionFixture } from '../support/session-fixture.js';
 
@@ -18,16 +16,15 @@ http('EH01 ocho rutas propias deniegan visitante, administrador y docente',async
   }
   expect(await financialFingerprint(f.pool)).toBe(before);
 });
-http('EH02 HTTP admite, recupera y confirma por despachador real; detalle y aislamiento',async f=>{
+http('EH02 HTTP confirma en la misma petición; recupera detalle y aislamiento',async f=>{
   const input=f.selection([f.groupId,f.otherGroupId]),admitted=await f.http!.post('/enrollment/reservation-requests',input,f.student.secret);
   expect(admitted.status).toBe(200);const data=(await admitted.json()).data;
-  expect((await (await f.http!.get('/enrollment/reservation-requests/'+input.intentionId,f.student.secret)).json()).data.state).toBe('ADMITTED');
+  expect(data).toMatchObject({intentionId:input.intentionId,state:'CONFIRMED',orderId:expect.any(String)});
   expect((await (await f.http!.get('/enrollment/reservation-requests',f.student.secret)).json()).data).toMatchObject({total:1,page:1,pageSize:20});
-  await createReservationDispatcher(f.pool,f.authorization,createReservationOfferingParticipant).dispatchNext(randomUUID());
   const confirmedResponse=await f.http!.get('/enrollment/reservation-requests/'+input.intentionId,f.student.secret);
   expect(confirmedResponse.status).toBe(200);
   const confirmed=(await confirmedResponse.json()).data;
-  expect(confirmed).toMatchObject({id:data.id,state:'CONFIRMED'});
+  expect(confirmed).toMatchObject({id:data.id,state:'CONFIRMED',orderId:data.orderId});
   const path='/enrollment/orders/'+confirmed.orderId,detail=(await (await f.http!.get(path,f.student.secret)).json()).data;
   expect(detail).toMatchObject({id:confirmed.orderId,totalMinor:'25000',paymentAllowed:true});expect(detail.items).toHaveLength(2);
   expect((await (await f.http!.get('/enrollment/orders/current',f.student.secret)).json()).data.id).toBe(confirmed.orderId);

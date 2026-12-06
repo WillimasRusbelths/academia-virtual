@@ -27,9 +27,22 @@
     @backend path /api /api/* /health /health/*
     reverse_proxy @backend api:3000
     root * /srv
+    # Vite nombra /assets/* con el hash de su contenido: una version nueva usa
+    # otro nombre, asi que el navegador (y un CDN) puede guardarlos un ano sin
+    # revalidar. Solo si el archivo existe; si no, cae al SPA sin cache larga.
+    @hashedAsset {
+      path /assets/*
+      file {path}
+    }
+    handle @hashedAsset {
+      header Cache-Control "public, max-age=31536000, immutable"
+      file_server
+    }
     # HTML y rutas de SPA siempre se revalidan al publicar una version.
-    header Cache-Control "no-cache"
-    try_files {path} /index.html
-    file_server
+    handle {
+      header Cache-Control "no-cache"
+      try_files {path} /index.html
+      file_server
+    }
   }
 }

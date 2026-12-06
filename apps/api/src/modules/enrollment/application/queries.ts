@@ -41,7 +41,23 @@ export interface IncidentView {
   readonly affectedGroupIds:readonly string[];readonly followUps:readonly FollowUpView[];
   readonly payment:{readonly amountUnits:string;readonly amountScale:number;readonly currency:string;readonly verifiedAt:string};
 }
+/** Foto operativa para administración: conteos sin bloqueos, nunca decide cupo. */
+export interface EnrollmentSummaryGroup {
+  readonly groupId:string;readonly courseName:string;readonly groupName:string;
+  readonly capacity:number;readonly reserved:number;readonly occupied:number;readonly available:number;
+}
+export interface EnrollmentSummary {
+  readonly evaluatedAt:string;
+  /** Primeros grupos del catálogo publicado (máximo 50) y total publicado. */
+  readonly groups:readonly EnrollmentSummaryGroup[];readonly groupsTotal:number;
+  /** Órdenes RESERVED vigentes y cuántas vencen en la ventana indicada. */
+  readonly reservations:{readonly active:number;readonly expiringSoon:number;readonly expiringWindowMinutes:number};
+  readonly enrollments:{readonly active:number};
+  /** Incidencias de pago registradas y las que aún no tienen ningún seguimiento. */
+  readonly incidents:{readonly total:number;readonly withoutFollowUp:number};
+}
 export interface EnrollmentQueries {
+  adminSummary(actor:SessionActor):Promise<EnrollmentSummary>;
   adminOrders(actor:SessionActor,input:AdministrativeOrderPage):Promise<PageResult<AdministrativeOrderView>>;
   adminOrder(actor:SessionActor,id:string):Promise<AdministrativeOrderView|null>;
   incidents(actor:SessionActor,input:EnrollmentPage):Promise<PageResult<IncidentView>>;

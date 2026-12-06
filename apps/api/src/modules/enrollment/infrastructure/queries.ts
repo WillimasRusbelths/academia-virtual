@@ -10,13 +10,15 @@ import { formatInstant } from '../domain/instant.js';
 import { createEnrollmentFinancialParticipant } from './enrollment-store.js';
 import { postgresInstantParameter } from './temporal.js';
 import { ENROLLMENT_ERROR_MESSAGES } from '../public/errors.js';
-import type { AdministrativeOrderPage,AdministrativeOrderView,IncidentView } from '../application/queries.js';
+import type { AdministrativeOrderPage,AdministrativeOrderView,EnrollmentSummary,IncidentView } from '../application/queries.js';
 import type { FollowUpView } from '../application/follow-up.js';
 import { administrativeTopology } from './admin-topology.js';
 import type { AdministrativeSelection } from './admin-topology.js';
 
 const empty=():EnrollmentTopology=>({accountIds:[],courseIds:[],groupIds:[],orderIds:[],attemptIds:[],receiptIds:[],paymentIds:[],enrollmentIds:[],incidentIds:[]});
 const invalid=()=>new EnrollmentError({code:'VALIDATION_ERROR'});
+/** Ventana de "vence pronto" del resumen administrativo. */
+const EXPIRING_WINDOW_MINUTES=10;
 class ReadTopologyChanged extends Error {readonly transactionAborted=true;}
 function page(input:EnrollmentPage,withQuery=false):EnrollmentPage {
   if(!input||Object.keys(input).some(key=>!['page','pageSize',...(withQuery?['q']:[])].includes(key))
@@ -193,7 +195,43 @@ export function createEnrollmentQueries(pool:Pool,authorization:EnrollmentTransa
         schedule:row.schedule.map(s=>({dayOfWeek:s.dayOfWeek,startTime:s.startTime,endTime:s.endTime})),confirmedAt:formatInstant(BigInt(row.start)),validUntil:formatInstant(BigInt(row.end))};
     });
   }
+  /** Sin topología: no bloquea grupos ni órdenes, así nunca espera a una reserva.
+   * Los conteos salen de una sola sentencia (una foto MVCC) con el reloj del motor. */
+  function adminSummary(actor:SessionActor):Promise<EnrollmentSummary>{
+    return run({actor,permission:'enrollment:read-all',mode:'READ',discover:async()=>empty(),recheck:async()=>empty(),async apply(context){
+      const offering=offeringFactory(context.client);
+      const listed=await offering.page({page:1,pageSize:50});
+      const visible=(await offering.snapshots(listed.groupIds)).filter(s=>s.studentVisible&&s.capacity!==null);
+      const at=postgresInstantParameter(context.decision.at);
+      type Row={groups:{groupId:string;reserved:number;occupied:number}[];active:number;expiring:number;enrolled:number;incidents:number;unattended:number};
+      const row=(await context.client.query<Row>(`SELECT
+          COALESCE((SELECT json_agg(json_build_object('groupId',g.id,
+            'reserved',(SELECT count(*)::int FROM "SeatReservation" r JOIN "EnrollmentOrderItem" i ON i.id=r."orderItemId" JOIN "EnrollmentOrder" o ON o.id=i."orderId"
+              WHERE i."groupId"=g.id AND r.state='CONFIRMED' AND o.state='RESERVED' AND o."confirmedAt"<=$2::timestamptz AND $2::timestamptz<o."expiresAt"),
+            'occupied',(SELECT count(*)::int FROM "Enrollment" e WHERE e."groupId"=g.id AND e."confirmedAt"<=$2::timestamptz AND $2::timestamptz<e."validUntil")))
+            FROM unnest($1::uuid[]) AS g(id)),'[]') AS groups,
+          (SELECT count(*)::int FROM "EnrollmentOrder" WHERE state='RESERVED' AND "confirmedAt"<=$2::timestamptz AND $2::timestamptz<"expiresAt") AS active,
+          (SELECT count(*)::int FROM "EnrollmentOrder" WHERE state='RESERVED' AND "confirmedAt"<=$2::timestamptz AND $2::timestamptz<"expiresAt"
+            AND "expiresAt"<=$2::timestamptz+make_interval(mins=>$3)) AS expiring,
+          (SELECT count(*)::int FROM "Enrollment" WHERE "confirmedAt"<=$2::timestamptz AND $2::timestamptz<"validUntil") AS enrolled,
+          (SELECT count(*)::int FROM "PaymentIncident") AS incidents,
+          (SELECT count(*)::int FROM "PaymentIncident" p WHERE NOT EXISTS (SELECT 1 FROM "IncidentFollowUp" f WHERE f."incidentId"=p.id)) AS unattended`,
+      [visible.map(s=>s.groupId),at,EXPIRING_WINDOW_MINUTES])).rows[0];
+      const counts=new Map(row.groups.map(g=>[g.groupId,g]));
+      return {evaluatedAt:formatInstant(context.decision.at),groupsTotal:listed.total,
+        groups:visible.map(s=>{
+          const c=counts.get(s.groupId);if(!c)throw new EnrollmentTransactionUnavailable();
+          const capacity=s.capacity!;
+          return {groupId:s.groupId,courseName:s.courseName,groupName:s.groupName,capacity,reserved:c.reserved,occupied:c.occupied,
+            available:Math.max(0,capacity-c.reserved-c.occupied)};
+        }),
+        reservations:{active:row.active,expiringSoon:row.expiring,expiringWindowMinutes:EXPIRING_WINDOW_MINUTES},
+        enrollments:{active:row.enrolled},
+        incidents:{total:row.incidents,withoutFollowUp:row.unattended}};
+    }});
+  }
   return {
+    adminSummary,
     adminOrders(actor,input){const pagination=administrativePage(input,true);return administrativeRead(actor,client=>selectedPage(client,pagination,true),async(context,selection)=>{
       const items:AdministrativeOrderView[]=[];for(const id of selection.ids){const row=await administrativeOrder(context,id);if(!row)throw new ReadTopologyChanged();items.push(row);}
       return {page:pagination.page,pageSize:pagination.pageSize,total:selection.total,items};

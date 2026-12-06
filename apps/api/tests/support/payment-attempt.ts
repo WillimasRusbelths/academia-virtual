@@ -8,7 +8,6 @@ import { AppModule,RESERVATION_DISPATCH_LIFECYCLE } from '../../dist/src/app.mod
 import { configureTransport } from '../../dist/src/http/transport.js';
 import { createDatabase } from '../../dist/src/infrastructure/database/database.js';
 import { processingFixture,processingClock } from './reservation-processing.js';
-import { createReservationDispatcher } from '../../src/modules/enrollment/infrastructure/dispatch.js';
 import { createReservationOfferingParticipant } from '../../src/modules/academic-offering/infrastructure/reservation-participant.js';
 import type { GatewayAttempt,GatewayInitiation,GatewayObservation,PaymentGateway } from '../../src/modules/enrollment/public/payments.js';
 import { PAYMENT_CONFIGURATION } from '../../src/modules/enrollment/application/payments.js';
@@ -37,8 +36,8 @@ export async function attemptFixture(){
   try{
     const clock=await processingClock(f),pool=clock.pool;
     const input=f.selection([f.groupId,f.otherGroupId]);
-    await f.target(pool).admit(f.actor,input,randomUUID());
-    expect((await createReservationDispatcher(pool,f.authorization,createReservationOfferingParticipant).dispatchNext(randomUUID())).state).toBe('CONFIRMED');
+    // La reserva directa confirma en la propia petición; no hay cola que despachar.
+    expect((await f.target(pool).admit(f.actor,input,randomUUID())).state).toBe('CONFIRMED');
     const orderId=(await f.row(input.intentionId)).orderId as string;
     const gateway=controlledGateway();
     const original=(await pool.query(`SELECT "totalMinor"::text AS total,to_char("confirmedAt" AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS confirmed,to_char("expiresAt" AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS expires FROM "EnrollmentOrder" WHERE id=$1`,[orderId])).rows[0];

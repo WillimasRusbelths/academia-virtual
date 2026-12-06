@@ -65,3 +65,17 @@
 .av-admin-destinations > li { border: 1px solid var(--av-line); border-radius: var(--av-radius); background: var(--av-surface); padding: 1.5rem; min-width: 0; }
 .av-admin-destinations h2 { margin-top: 0; font-size: 1.2rem; }
 .av-admin-destinations p { color: var(--av-muted); }
+/* Resumen administrativo de matrícula */
+.av-metrics { list-style: none; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: .8rem; }
+.av-metric { display: flex; flex-direction: column; gap: .2rem; padding: 1rem 1.1rem; background: var(--av-surface); border: 1px solid var(--av-line); border-radius: var(--av-radius); }
+.av-metric-label { font-size: .75rem; font-weight: 600; color: var(--av-muted); }
+.av-metric-value { font-size: 1.7rem; line-height: 1.1; color: var(--av-ink); font-variant-numeric: tabular-nums; }
+.av-metric-detail { font-size: .7rem; color: var(--av-muted); }
+.av-metric-warning { border-color: var(--av-warning); background: var(--av-warning-bg); }
+.av-metric-warning .av-metric-value { color: var(--av-warning); }
+.av-table-scroll { overflow-x: auto; border: 1px solid var(--av-line); border-radius: var(--av-radius); background: var(--av-surface); }
+.av-summary-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.av-summary-table caption { text-align: left; padding: .8rem 1rem; font-weight: 650; color: var(--av-ink); }
+.av-summary-table th,.av-summary-table td { padding: .55rem 1rem; text-align: left; border-top: 1px solid var(--av-line); white-space: nowrap; }
+.av-summary-table thead th { font-size: .7rem; font-weight: 650; color: var(--av-muted); text-transform: uppercase; letter-spacing: .03em; }
+.av-summary-table td:nth-child(n+3) { font-variant-numeric: tabular-nums; }

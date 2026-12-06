@@ -11,30 +11,24 @@ test('ER00 auxiliar: precio, solicitud histórica y dueño son hechos PG reales'
   const legacy=await page.request.get(`/api/v1/academic/courses/${enrollment.offer.courseId}/groups/${enrollment.offer.groupId}`);
   expect(legacy.status()).toBe(200);expect((await legacy.json()).data.capacityStatus).toBe('NOT_CALCULATED');
 });
-test('ER01 selección por teclado, espera durable y orden original sin simular HTTP',async({page,enrollment,reservation})=>{
+test('ER01 selección por teclado, decisión en la misma petición y orden original sin simular HTTP',async({page,enrollment,reservation})=>{
   await reservation.seed('PRICED');
   expect((await page.request.get('/api/v1/enrollment/offerings')).status()).toBe(200);
-  const holder=await enrollment.context.database.pool.connect();
-  try{
-    await holder.query('BEGIN');await holder.query('SELECT id FROM "DispatchState" WHERE id=1 FOR UPDATE');
-    await page.goto('/reservar');await expect(page.getByRole('heading',{name:'Reservar cursos',level:1,exact:true})).toBeVisible();
-    await page.getByRole('checkbox',{name:/Grupo ficticio visible/i}).focus();await page.keyboard.press('Space');
-    await page.getByRole('button',{name:'Previsualizar selección'}).click();
-    await expect(page.getByText('Total orientativo: PEN 125.00')).toBeVisible();await page.getByRole('checkbox',{name:/Confirmo el conjunto/i}).check();await page.getByRole('button',{name:'Confirmar solicitud de reserva'}).focus();await page.keyboard.press('Enter');
-    await expect.poll(async()=>(await enrollment.context.database.pool.query('SELECT state FROM "ReservationRequest" WHERE "studentId"=$1',[enrollment.actors.owner.id])).rows[0]?.state).toBe('ADMITTED');
-    await expect(page.getByText('Solicitud admitida; todavía no tienes reserva. En espera de decisión.',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:/pagar/i})).toHaveCount(0);
-    await holder.query('COMMIT');
-    await expect.poll(async()=>(await enrollment.context.database.pool.query('SELECT state FROM "ReservationRequest" WHERE "studentId"=$1',[enrollment.actors.owner.id])).rows[0]?.state).toBe('CONFIRMED');
-    await page.getByRole('button',{name:'Consultar estado de la solicitud',exact:true}).click();await expect(page.getByText('Reserva confirmada por el servidor.',{exact:true})).toBeVisible();
-    const result=await page.request.get('/api/v1/enrollment/orders/current');expect(result.status()).toBe(200);const order=(await result.json()).data;
-    expect(order.totalMinor).toBe('12500');expect(order.expiresAt).toMatch(/\.\d{6}Z$/);
-    expect((await enrollment.context.database.pool.query(`SELECT (extract(epoch FROM ("expiresAt"-"confirmedAt"))*1000000)::bigint::text AS duration FROM "EnrollmentOrder"`)).rows).toEqual([{duration:'86400000000'}]);
-    await page.getByRole('link',{name:'Consultar orden confirmada',exact:true}).focus();await page.keyboard.press('Enter');
-    await expect(page.getByRole('heading',{name:'Detalle original de la orden',exact:true})).toBeVisible();
-    await expect(page.locator('time',{hasText:order.expiresAt})).toBeVisible();
-    expect((await enrollment.context.database.pool.query('SELECT count(*)::int AS n FROM "SeatReservation"')).rows[0].n).toBe(1);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  }finally{await holder.query('ROLLBACK');holder.release();}
+  await page.goto('/reservar');await expect(page.getByRole('heading',{name:'Reservar cursos',level:1,exact:true})).toBeVisible();
+  await page.getByRole('checkbox',{name:/Grupo ficticio visible/i}).focus();await page.keyboard.press('Space');
+  await page.getByRole('button',{name:'Previsualizar selección'}).click();
+  await expect(page.getByText('Total orientativo: PEN 125.00')).toBeVisible();await page.getByRole('checkbox',{name:/Confirmo el conjunto/i}).check();await page.getByRole('button',{name:'Confirmar solicitud de reserva'}).focus();await page.keyboard.press('Enter');
+  // La reserva directa responde ya decidida: no hay estado intermedio de espera.
+  await expect(page.getByText('Reserva confirmada por el servidor.',{exact:true})).toBeVisible();
+  expect((await enrollment.context.database.pool.query('SELECT state FROM "ReservationRequest" WHERE "studentId"=$1',[enrollment.actors.owner.id])).rows).toEqual([{state:'CONFIRMED'}]);
+  const result=await page.request.get('/api/v1/enrollment/orders/current');expect(result.status()).toBe(200);const order=(await result.json()).data;
+  expect(order.totalMinor).toBe('12500');expect(order.expiresAt).toMatch(/\.\d{6}Z$/);
+  expect((await enrollment.context.database.pool.query(`SELECT (extract(epoch FROM ("expiresAt"-"confirmedAt"))*1000000)::bigint::text AS duration FROM "EnrollmentOrder"`)).rows).toEqual([{duration:'86400000000'}]);
+  await page.getByRole('link',{name:'Consultar orden confirmada',exact:true}).focus();await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading',{name:'Detalle original de la orden',exact:true})).toBeVisible();
+  await expect(page.locator('time',{hasText:order.expiresAt})).toBeVisible();
+  expect((await enrollment.context.database.pool.query('SELECT count(*)::int AS n FROM "SeatReservation"')).rows[0].n).toBe(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 test('ER02 oferta sin precio no promete gratuidad ni permite confirmar',async({page})=>{
   await page.goto('/reservar');await expect(page.getByRole('heading',{name:'Reservar cursos',level:1,exact:true})).toBeVisible();

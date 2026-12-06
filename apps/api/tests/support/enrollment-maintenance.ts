@@ -7,7 +7,7 @@ import { postgresInstantParameter } from '../../src/modules/enrollment/infrastru
 export type CommitmentFixture='NONE'|'RESERVED'|'ENROLLED'|'INCIDENT'|'EXPIRED'|'FINISHED'|'DEADLINE_PASSED';
 /** Solo hechos ficticios. No ofrece un sustituto de confirmar/pagar/expirar. Puede
  * usar una conexión titular para dejar los hechos sin confirmar durante la carrera. */
-export async function seedCommitment(f:Pick<EnrollmentMigrationContext,'database'|'courseId'|'groupId'>&{student:Pick<EnrollmentMigrationContext['student'],'userId'|'sessionId'>},kind:CommitmentFixture,sql:Pick<PoolClient,'query'>=f.database.pool,sequence:string='1',labels?:{readonly courseName:string;readonly groupName:string}){
+export async function seedCommitment(f:Pick<EnrollmentMigrationContext,'database'|'courseId'|'groupId'>&{student:Pick<EnrollmentMigrationContext['student'],'userId'|'sessionId'>},kind:CommitmentFixture,sql:Pick<PoolClient,'query'>=f.database.pool,sequence?:string,labels?:{readonly courseName:string;readonly groupName:string}){
   if(kind==='NONE')return;
   const at=BigInt((await sql.query('SELECT (extract(epoch FROM clock_timestamp())*1000000)::numeric(30,0)::text AS at')).rows[0].at);
   const ended=['EXPIRED','INCIDENT','DEADLINE_PASSED'].includes(kind),finished=kind==='FINISHED';
@@ -23,6 +23,11 @@ export async function seedCommitment(f:Pick<EnrollmentMigrationContext,'database
     await sql.query(`INSERT INTO "${table}" (${columns.map(c=>'"'+c+'"').join(',')}) VALUES (${columns.map((_,i)=>'$'+(i+1)).join(',')})`,
       columns.map(c=>c==='scheduleSnapshot'?JSON.stringify(row[c]):row[c]));
   }
+  // Un número explícito de fixture se reserva en la secuencia para que una
+  // admisión posterior nunca lo repita.
+  // nextval solo necesita USAGE (runtime); setval exigiría UPDATE sobre la secuencia.
+  if(sequence)await sql.query(`SELECT count(nextval('"ReservationRequest_admissionSequence_seq"')) FROM generate_series(1,$1::int)`,[sequence]);
+  else sequence=(await sql.query<{n:string}>(`SELECT nextval('"ReservationRequest_admissionSequence_seq"')::text AS n`)).rows[0].n;
   await insert('ReservationRequest',{id:requestId,studentId:f.student.userId,intentionId:randomUUID(),selectionDigest:randomBytes(32),groupIds:[f.groupId],admittedAt:confirmedAt,admissionSequence:sequence,actorSessionReference:f.student.sessionId,authVersion:'0',state:'CONFIRMED',decisionCode:'RESERVATION_CONFIRMED',decidedAt:confirmedAt});
   const state=kind==='ENROLLED'||finished?'ENROLLED':ended&&kind!=='DEADLINE_PASSED'?'EXPIRED':'RESERVED';
   await insert('EnrollmentOrder',{id:orderId,studentId:f.student.userId,requestId,currency:'PEN',totalMinor:'12500',state,revision:'1',confirmedAt,expiresAt,expirationProcessedAt:state==='EXPIRED'?postgresInstantParameter(at):null});

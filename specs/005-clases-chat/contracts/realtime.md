@@ -50,6 +50,17 @@ está visible, con una sola lectura en vuelo y sin acumulación de trabajo. Si n
 socket, mostrar degradación y conservar lectura HTTP autorizada. Backoff acotado
 en fallos/429/503, detener al perder permiso; no sondear en bucle infinito inmediato.
 
+**Enmienda 2026-12-06 (carga de 500 alumnos en clases).** La prueba k6 local con 500
+alumnos en 10 aulas en vivo saturó el pool (281 esperas, 106/500 sockets) por el volumen
+de lecturas delta y revalidaciones. Se ajusta:
+
+- Agrupación por aula: el primer cambio avisa al instante; los cambios dentro de una
+  ventana de 1 s (`CLASS_NOTICE_WINDOW_MS`) producen un único aviso al cerrarla. Cada
+  aviso sigue revalidando la autoridad de cada socket antes de emitirse.
+- Sondeo del cliente: cada 5 s sin socket conectado; con socket conectado los avisos
+  guían la lectura y el sondeo pasivo queda como red de seguridad cada 30 s. Al caerse
+  el socket se vuelve de inmediato a 5 s. Lectura tras conectar y tras aviso sin cambios.
+
 ## Recuperación sin replay privado
 
 `connectionStateRecovery` deshabilitado; no restaurar rooms/paquetes como autoridad.

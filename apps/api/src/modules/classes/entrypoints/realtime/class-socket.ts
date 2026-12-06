@@ -27,8 +27,15 @@ function closeRejected(connection:{close():unknown;once(event:'close',listener:(
 }
 /** Attaches only when explicitly composed. No default admission, PG ownership,
  * business writes, room authority, payload replay or recovery cache. */
-export function attachClassSocket(server: HttpServer, origin: string, admission: ClassSocketAdmission) {
+/** Ventana de agrupación de avisos por aula. El primer cambio avisa al instante;
+ * los cambios dentro de la ventana producen un único aviso al cerrarla. */
+export const CLASS_NOTICE_WINDOW_MS = 1000;
+export function attachClassSocket(server: HttpServer, origin: string, admission: ClassSocketAdmission,
+  options: { readonly noticeWindowMs?: number } = {}) {
   let closing = false;
+  const windowMs = options.noticeWindowMs ?? CLASS_NOTICE_WINDOW_MS;
+  // Por aula: temporizador de ventana abierta y si llegó otro cambio mientras tanto.
+  const windows = new Map<string, { timer: ReturnType<typeof setTimeout>; dirty: boolean }>();
   const io = new Server(server, { path: CLASS_SOCKET_PATH, transports: ['websocket'], allowUpgrades: false,
     maxHttpBufferSize: 16 * 1024, connectTimeout: 5000, serveClient: false,
     allowRequest(request, done) {
@@ -105,9 +112,27 @@ export function attachClassSocket(server: HttpServer, origin: string, admission:
     setImmediate(() => member.notify());
   });
   return Object.freeze({
-    changed(classId: string) { for (const member of members) if (member.classId === classId) member.notify(); },
+    changed(classId: string) {
+      if (closing) return;
+      const notifyClass = () => { for (const member of members) if (member.classId === classId) member.notify(); };
+      if (windowMs <= 0) { notifyClass(); return; }
+      const open = windows.get(classId);
+      if (open) { open.dirty = true; return; }
+      notifyClass();
+      const tick = () => {
+        const current = windows.get(classId);
+        if (!current || closing) { windows.delete(classId); return; }
+        if (!current.dirty) { windows.delete(classId); return; }
+        current.dirty = false; notifyClass();
+        current.timer = setTimeout(tick, windowMs); current.timer.unref();
+      };
+      const timer = setTimeout(tick, windowMs); timer.unref();
+      windows.set(classId, { timer, dirty: false });
+    },
     async close() {
       if (closing) return; closing = true;
+      for (const { timer } of windows.values()) clearTimeout(timer);
+      windows.clear();
       for (const member of [...members]) member.close();
       await new Promise<void>(resolve => io.close(() => resolve()));
     },

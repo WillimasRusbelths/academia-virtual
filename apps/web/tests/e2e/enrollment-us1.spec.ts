@@ -69,27 +69,32 @@ test('EU02 US1.04 acuse perdido se consulta y replay conserva orden y plazo',asy
 });
 test.describe('prioridad con empate temporal en servidor',()=>{
 test.use({reservationClock:true});
-test('EU03 US1.05/10 último cupo respeta secuencia aunque la segunda respuesta llegue primero',async({page,browser,enrollment,reservation})=>{
+test('EU03 US1.05/10 último cupo: decide quien llega primero al lock del grupo aunque su respuesta llegue después',async({page,browser,enrollment,reservation})=>{
   await reservation.seed('PRICED');const pool=enrollment.context.database.pool;
-  await pool.query('UPDATE "AcademicGroup" SET state=\'WITHDRAWN\' WHERE id=$1',[enrollment.offer.groupId]);
+  await pool.query(`UPDATE "AcademicGroup" SET state='WITHDRAWN' WHERE id=$1`,[enrollment.offer.groupId]);
   await pool.query('UPDATE "AcademicGroup" SET capacity=1 WHERE id=$1',[enrollment.offer.groupId]);
-  await pool.query('UPDATE "AcademicGroup" SET state=\'PUBLISHED\' WHERE id=$1',[enrollment.offer.groupId]);
+  await pool.query(`UPDATE "AcademicGroup" SET state='PUBLISHED' WHERE id=$1`,[enrollment.offer.groupId]);
   const other=await browser.newContext();const holder=await pool.connect();
+  const waiting=async()=>Number((await pool.query(`SELECT count(*) AS n FROM pg_stat_activity WHERE datname=current_database() AND wait_event_type='Lock'`)).rows[0].n);
   let release=()=>{};
   try{
     await other.addCookies([{name:'av_session_dev',value:enrollment.actors.other.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
     const tab=await other.newPage();await tab.goto('http://localhost:5173/reservar');
-    await holder.query('BEGIN');await holder.query('SELECT id FROM "DispatchState" WHERE id=1 FOR UPDATE');
+    // Retener el grupo: ambas solicitudes esperan su lock en el orden de llegada.
+    await holder.query('BEGIN');await holder.query('SELECT id FROM "AcademicGroup" WHERE id=$1 FOR UPDATE',[enrollment.offer.groupId]);
     const delayed=new Promise<void>(r=>{release=r;});
     await page.route('**/api/v1/enrollment/reservation-requests',async route=>{const response=await route.fetch();await delayed;await route.fulfill({response});});
     await page.goto('/reservar');const intentionId=randomUUID();
     const first=page.evaluate(async input=>{const response=await fetch('/api/v1/enrollment/reservation-requests',{method:'POST',headers:{'content-type':'application/json','x-csrf-protection':'1'},body:JSON.stringify(input)});return {status:response.status};},{intentionId,groupIds:[enrollment.offer.groupId]});
-    await expect.poll(async()=>Number((await pool.query('SELECT count(*) FROM "ReservationRequest"')).rows[0].count)).toBe(1);
-    const second=await admit(tab,[enrollment.offer.groupId]);release();expect((await first).status).toBe(200);const original={intentionId};
-    expect((await pool.query('SELECT state FROM "ReservationRequest" ORDER BY "admissionSequence"')).rows).toEqual([{state:'ADMITTED'},{state:'ADMITTED'}]);expect(await finalCounts(enrollment)).toEqual({orders:0,items:0,seats:0});
-    const priority=(await pool.query(`SELECT "admissionSequence"::text AS sequence,(extract(epoch FROM "admittedAt")*1000000)::bigint::text AS at FROM "ReservationRequest" ORDER BY "admissionSequence"`)).rows;
-    expect(priority.map(r=>r.sequence)).toEqual(['1','2']);expect(priority[0].at).toBe(priority[1].at);
-    await holder.query('COMMIT');expect((await decided(enrollment,original.intentionId)).state).toBe('CONFIRMED');expect(await decided(enrollment,second.intentionId)).toMatchObject({state:'REJECTED',decisionCode:'CAPACITY_UNAVAILABLE'});
+    await expect.poll(waiting).toBe(1);
+    const secondIntention=randomUUID();
+    const second=tab.request.post('/api/v1/enrollment/reservation-requests',{headers,data:{intentionId:secondIntention,groupIds:[enrollment.offer.groupId]}});
+    await expect.poll(waiting).toBe(2);
+    expect(await finalCounts(enrollment)).toEqual({orders:0,items:0,seats:0});
+    await holder.query('COMMIT');
+    // La segunda respuesta llega primero al navegador; la prioridad no depende de ello.
+    expect((await second).status()).toBe(200);release();expect((await first).status).toBe(200);
+    expect((await decided(enrollment,intentionId)).state).toBe('CONFIRMED');expect(await decided(enrollment,secondIntention)).toMatchObject({state:'REJECTED',decisionCode:'CAPACITY_UNAVAILABLE'});
     await tab.reload();await tab.getByRole('navigation',{name:'Reservas y órdenes',exact:true}).getByRole('link',{name:'Mis órdenes',exact:true}).click();await tab.getByRole('button',{name:'Consultar resultado de la solicitud',exact:true}).click();await expect(tab.getByRole('alert').filter({hasText:'disponibilidad'})).toBeVisible();
     expect(await finalCounts(enrollment)).toEqual({orders:1,items:1,seats:1});
   }finally{release();await holder.query('ROLLBACK');holder.release();await other.close();}

@@ -4,6 +4,7 @@ import { preEnrollmentDatabase, insertEnrollmentRow } from './enrollment-migrati
 import type { EnrollmentTable } from './enrollment-migration.js';
 import { PostgresSessionStore } from '../../src/modules/identity/infrastructure/session-store.js';
 import { createReservationAdmission } from '../../src/modules/enrollment/infrastructure/admission.js';
+import { createReservationOfferingParticipant } from '../../src/modules/academic-offering/infrastructure/reservation-participant.js';
 import { us1Http } from './us1-http.js';
 
 /** Harness PG real. Ningún helper decide admisión, prioridad, reserva o respuesta HTTP. */
@@ -16,10 +17,10 @@ export async function reservationAdmissionFixture(withHttp=false){
     await pool.query('INSERT INTO "AcademicGroup" (id,"courseId",name) VALUES ($1,$2,$3)',[otherGroupId,f.otherCourseId,'Otro grupo ficticio']);
     if(withHttp)http=await us1Http({context:f});
     const selection=(groupIds:readonly string[]=[f.groupId])=>({intentionId:randomUUID(),groupIds});
-    const target=(selectedPool:Pool=pool)=>createReservationAdmission(selectedPool,authorization);
+    const target=(selectedPool:Pool=pool)=>createReservationAdmission(selectedPool,authorization,createReservationOfferingParticipant);
     const counts=async()=>(await pool.query(`SELECT (SELECT count(*)::int FROM "ReservationRequest") AS requests,
       (SELECT count(*)::int FROM "EnrollmentOrder") AS orders,(SELECT count(*)::int FROM "SeatReservation") AS seats,
-      (SELECT count(*)::int FROM "EnrollmentCommand") AS commands,(SELECT "nextSequence"::text FROM "AdmissionSequence" WHERE id=1) AS next`)).rows[0];
+      (SELECT count(*)::int FROM "EnrollmentCommand") AS commands,(SELECT CASE WHEN is_called THEN last_value+1 ELSE last_value END::text FROM "ReservationRequest_admissionSequence_seq") AS next`)).rows[0];
     const row=async(intentionId:string,studentId:string=f.student.userId)=>(await pool.query(`SELECT r.id,r."studentId",r."intentionId",r."groupIds",r.state,r."decisionCode",r."admissionSequence"::text AS sequence,
       to_char(r."admittedAt" AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "admittedAt",o.id AS "orderId"
       FROM "ReservationRequest" r LEFT JOIN "EnrollmentOrder" o ON o."requestId"=r.id WHERE r."intentionId"=$1 AND r."studentId"=$2`,[intentionId,studentId])).rows[0];
@@ -42,10 +43,9 @@ export async function expiredAdmissionFixture(f:ReservationAdmissionFixture,sour
   const id=randomUUID(),intentionId=randomUUID(),orderId=randomUUID(),itemId=randomUUID();
   try{
     await client.query('BEGIN');
-    const sequence=(await client.query('SELECT "nextSequence"::text AS value FROM "AdmissionSequence" WHERE id=1 FOR UPDATE')).rows[0].value;
+    const sequence=(await client.query(`SELECT nextval('"ReservationRequest_admissionSequence_seq"')::text AS n`)).rows[0].n;
     await client.query(`INSERT INTO "ReservationRequest" (id,"studentId","intentionId","selectionDigest","groupIds","admittedAt","admissionSequence","actorSessionReference","authVersion",state,"decisionCode","decidedAt")
       SELECT $1,"studentId",$2,"selectionDigest","groupIds",'2026-01-01T00:00:00.123456Z',$3,"actorSessionReference","authVersion",'CONFIRMED','RESERVATION_CONFIRMED','2026-01-01T00:00:00.123456Z' FROM "ReservationRequest" WHERE id=$4`,[id,intentionId,sequence,sourceRequestId]);
-    await client.query('UPDATE "AdmissionSequence" SET "nextSequence"="nextSequence"+1 WHERE id=1');
     await client.query(`INSERT INTO "EnrollmentOrder" (id,"studentId","requestId",currency,"totalMinor",state,revision,"confirmedAt","expiresAt","expirationProcessedAt")
       VALUES ($1,$2,$3,'PEN',12500,'EXPIRED',1,'2026-01-01T00:00:00.123456Z','2026-01-02T00:00:00.123456Z','2026-01-02T00:00:00.123456Z')`,[orderId,f.student.userId,id]);
     await client.query(`INSERT INTO "EnrollmentOrderItem" (id,"orderId","courseId","groupId","priceMinor","courseName","groupName","periodStart","periodEnd","timeZone","groupStartAt","enrollmentValidUntil","scheduleSnapshot")
@@ -57,10 +57,10 @@ export async function expiredAdmissionFixture(f:ReservationAdmissionFixture,sour
 /** Semilla independiente para verificar restricciones del helper histórico aun
  * cuando el objetivo de admisión todavía falla antes de escribir. */
 export async function seedAdmissionSource(f:ReservationAdmissionFixture){
-  const id=randomUUID(),intentionId=randomUUID();
+  const id=randomUUID(),intentionId=randomUUID(),sequence=(await f.pool.query(`SELECT nextval('"ReservationRequest_admissionSequence_seq"')::text AS n`)).rows[0].n;
   await insertEnrollmentRow(f.pool,'ReservationRequest',{id,studentId:f.student.userId,intentionId,selectionDigest:randomBytes(32),groupIds:[f.groupId],
-    admittedAt:'2026-01-01T00:00:00.123456Z',admissionSequence:'1',actorSessionReference:f.student.sessionId,authVersion:'0',state:'ADMITTED'});
-  await f.pool.query('UPDATE "AdmissionSequence" SET "nextSequence"=2 WHERE id=1');return {id,intentionId};
+    admittedAt:'2026-01-01T00:00:00.123456Z',admissionSequence:sequence,actorSessionReference:f.student.sessionId,authVersion:'0',state:'ADMITTED'});
+  return {id,intentionId,sequence};
 }
 export async function commitmentRows(pool:Pool){
   const result:Record<string,unknown>={};

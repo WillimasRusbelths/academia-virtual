@@ -20,3 +20,13 @@ export async function lockAccounts(client: PoolClient, ids: readonly string[]): 
   // Una cuenta ausente no revela información antes de reautorizar al actor.
   // La asignación/elegibilidad vigente se comprueba por la superficie de usuarios.
 }
+
+/** Igual que lockAccounts, pero solo las cuentas indicadas quedan en exclusiva; el
+ * resto se comparte. Se recorre el mismo orden canónico, una fila por vez, para
+ * que escritores exclusivos y compartidos nunca se crucen en orden distinto. */
+export async function lockAccountsSharing(client: PoolClient, ids: readonly string[], exclusive: readonly string[]): Promise<void> {
+  const ordered = canonicalLockIds(ids), owners = new Set(canonicalLockIds(exclusive));
+  for (const id of ordered) {
+    await client.query(`SELECT id FROM "User" WHERE id=$1 FOR ${owners.has(id) ? 'UPDATE' : 'SHARE'}`, [id]);
+  }
+}

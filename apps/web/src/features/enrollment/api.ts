@@ -41,6 +41,13 @@ export interface Incident {
   readonly payment:{readonly amountUnits:string;readonly amountScale:number;readonly currency:string;readonly verifiedAt:string};
 }
 export interface AdministrativeOrder extends Order {readonly studentId:string}
+export interface EnrollmentSummaryGroup {readonly groupId:string;readonly courseName:string;readonly groupName:string;readonly capacity:number;readonly reserved:number;readonly occupied:number;readonly available:number}
+/** Foto operativa: puede tener unos segundos de antigüedad (evaluatedAt) y nunca decide cupo. */
+export interface EnrollmentSummary {
+  readonly evaluatedAt:string;readonly groupsTotal:number;readonly groups:readonly EnrollmentSummaryGroup[];
+  readonly reservations:{readonly active:number;readonly expiringSoon:number;readonly expiringWindowMinutes:number};
+  readonly enrollments:{readonly active:number};readonly incidents:{readonly total:number;readonly withoutFollowUp:number};
+}
 export interface CommandReceipt {readonly id:string;readonly replayed:boolean;readonly outcomeCode:'APPLIED'|'NO_CHANGE';readonly resultingRevision:string;readonly appliedAt:string}
 export interface CommandResult<T> {readonly resource:T;readonly command:CommandReceipt}
 const unavailable=():never=>{throw new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','No se pudo confirmar el resultado. Consúltalo antes de reintentar manualmente.');};
@@ -205,10 +212,27 @@ function commandResult<T>(value:unknown,parse:(value:unknown)=>T,commandId:strin
   if(!uuid(c.id)||reference(c.id)!==reference(commandId)||typeof c.replayed!=='boolean'||!(c.outcomeCode==='APPLIED'||c.outcomeCode==='NO_CHANGE')||!revision(c.resultingRevision)||!instant(c.appliedAt))return unavailable();
   return Object.freeze({resource:parse(r.resource),command:Object.freeze({id:c.id,replayed:c.replayed,outcomeCode:c.outcomeCode,resultingRevision:c.resultingRevision,appliedAt:c.appliedAt})});
 }
+function counts<K extends string>(value:unknown,keys:readonly K[]):Record<K,number>{
+  const row=object(value,keys);if(keys.some(k=>!integer(row[k])))return unavailable();
+  return Object.freeze(Object.fromEntries(keys.map(k=>[k,row[k]]))) as Record<K,number>;
+}
+function enrollmentSummary(value:unknown):EnrollmentSummary{
+  const r=object(value,['evaluatedAt','groupsTotal','groups','reservations','enrollments','incidents']);
+  if(!instant(r.evaluatedAt)||!integer(r.groupsTotal)||!Array.isArray(r.groups)||r.groups.length>r.groupsTotal)return unavailable();
+  const groups=r.groups.map(value=>{
+    const g=object(value,['groupId','courseName','groupName','capacity','reserved','occupied','available']);
+    if(!uuid(g.groupId)||!text(g.courseName)||!text(g.groupName)||![g.capacity,g.reserved,g.occupied,g.available].every(integer))return unavailable();
+    return Object.freeze({groupId:g.groupId,courseName:g.courseName,groupName:g.groupName,capacity:g.capacity as number,reserved:g.reserved as number,occupied:g.occupied as number,available:g.available as number});
+  });
+  return Object.freeze({evaluatedAt:r.evaluatedAt,groupsTotal:r.groupsTotal,groups:Object.freeze(groups),
+    reservations:counts(r.reservations,['active','expiringSoon','expiringWindowMinutes']),
+    enrollments:counts(r.enrollments,['active']),incidents:counts(r.incidents,['total','withoutFollowUp'])});
+}
 /** Capacidad administrativa separada. Cada envío copia solo campos aprobados;
- * no crea UI, polling, caché, otra identidad o replay automático. */
+ * no crea polling, caché, otra identidad o replay automático. */
 export function createEnrollmentAdminApi(client:ApiClient){
   return {
+    async summary(signal?:AbortSignal){return enrollmentSummary(await client.request('/admin/enrollment/summary',{signal}));},
     async price(id:string,signal?:AbortSignal){const courseId=reference(id),r=coursePrice(await client.request('/admin/enrollment/courses/'+courseId+'/price',{signal}));if(reference(r.courseId)!==courseId)return unavailable();return r;},
     async setPrice(id:string,input:SetPrice,signal?:AbortSignal){
       const courseId=reference(id),commandId=reference(input.commandId);

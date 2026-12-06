@@ -67,13 +67,13 @@ execution('RX06 lifecycle inicia single-flight y shutdown impide nuevos trabajos
 for(const groupIds of [[],['bad'],['00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000001']])execution(`RX07 forma inválida directa ${JSON.stringify(groupIds)}`,async f=>{
   const before=await financialFingerprint(f.pool);await expect(f.target().admit(f.actor,f.selection(groupIds),randomUUID())).rejects.toMatchObject({code:'VALIDATION_ERROR'});expect(await financialFingerprint(f.pool)).toBe(before);
 });
-execution('RX08 admisión real → despacho → replay recupera orden original sin nueva secuencia',async f=>{
+execution('RX08 admisión real confirma en la petición; el despachador queda ocioso; replay recupera la orden',async f=>{
   const input=f.selection([f.groupId,f.otherGroupId]);
-  const admitted=await f.target().admit(f.actor,input,randomUUID());expect(admitted.state).toBe('ADMITTED');expect((await f.counts()).orders).toBe(0);
-  expect(await target(f).dispatchNext(randomUUID())).toMatchObject({state:'CONFIRMED',requestId:admitted.id});
+  const admitted=await f.target().admit(f.actor,input,randomUUID());expect(admitted.state).toBe('CONFIRMED');
+  expect(await target(f).dispatchNext(randomUUID())).toEqual({state:'IDLE'});
   const order=(await f.pool.query('SELECT id,"totalMinor"::text AS total FROM "EnrollmentOrder" WHERE "requestId"=$1',[admitted.id])).rows[0];
-  expect(order.total).toBe('25000');
+  expect(order.total).toBe('25000');expect(admitted).toEqual({id:admitted.id,intentionId:input.intentionId,state:'CONFIRMED',orderId:order.id});
   const before=await financialFingerprint(f.pool);
-  expect(await f.target().admit(f.actor,{...input,groupIds:[...input.groupIds].reverse()},randomUUID())).toEqual({id:admitted.id,intentionId:input.intentionId,state:'CONFIRMED',orderId:order.id});
-  expect(await financialFingerprint(f.pool)).toBe(before);expect((await f.counts()).next).toBe('2');
+  expect(await f.target().admit(f.actor,{...input,groupIds:[...input.groupIds].reverse()},randomUUID())).toEqual(admitted);
+  expect(await financialFingerprint(f.pool)).toBe(before);
 });

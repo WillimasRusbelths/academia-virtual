@@ -94,7 +94,7 @@ las diez respuestas anteriores y sus evidencias se conservan.
 | ID | Cuestión abierta y efecto | Requisitos/escenarios afectados |
 | --- | --- | --- |
 | RA-01 | Confirmadas la reserva de varios cursos todas juntas o ninguna y, en RP003, una orden desglosada con un pago total y una matrícula por cada curso incluido, vinculada al grupo elegido. PD-02 limita a un grupo por curso y rechaza nueva reserva con reserva/matrícula vigente del curso; vigencia confirmada en D03 y cancelaciones/cambios delimitados en RA-05. | US1/US2; FR-003/005/006/008/010/011; RE-01/02. |
-| RA-02 | Confirmada en la segunda ronda RP003: prioridad por orden de admisión en el servidor de solicitudes autenticadas y válidas; desempate por secuencia única del servidor. Clic, inicio de sesión y reloj del alumno no dan prioridad ni reservan cupo. La selección de varios cursos sigue siendo toda junta o ninguna. | US1; FR-010/012/023; RE-02. |
+| RA-02 | Confirmada en la segunda ronda RP003: prioridad por orden de admisión en el servidor de solicitudes autenticadas y válidas; desempate por secuencia única del servidor. Clic, inicio de sesión y reloj del alumno no dan prioridad ni reservan cupo. La selección de varios cursos sigue siendo toda junta o ninguna. **Ajuste 2026-12-06 (capacidad 2500):** la prioridad se aplica por grupo, no como cola global. Cada solicitud se decide en la propia petición; las que compiten por el mismo grupo se ordenan por el lock de ese grupo en el servidor, y las de grupos distintos no se esperan. La secuencia sigue siendo única y solo ordena el historial. | US1; FR-010/012/023; RE-02. |
 | RA-03 | Confirmada: referencia cuando el servidor termina de verificar el pago, estrictamente antes del vencimiento para confirmar matrícula. Exactamente al vencer o después se registra incidencia, sin matrícula ni reembolso automáticos ni extensión de las 24 horas. | US2/US3; FR-007/008/009/013; RE-05/08. |
 | RA-04 | Delimitada en la segunda ronda RP003: pago verificado al vencer o después, o sin plaza válida, queda como incidencia; alumno ve pago en conciliación sin matrícula y administrador registra seguimiento. Sin devoluciones, traslados ni asignaciones manuales en este incremento. Seguimiento no resuelve la incidencia. Política/procedimiento de resolución económica pendientes y obligatorios antes de cobros reales; no se da por aprobada una devolución ni su operación con Izipay. | US2/US4; FR-008/009/013/014/017/019/024; RE-07/08/09. |
 | RA-05 | Confirmada/delimitada: sin cancelación/modificación voluntaria de compromisos. Reservas vigentes, matrículas vigentes e incidencias de pago sin resolver impiden cancelar grupo o cambiar curso/período/horarios/capacidad. Permitir nombre/descripción/docente con retiro, revisión, validación y republicación 002. Sin bloqueantes, edición/cancelación terminal 002; historial finalizado no bloquea, no se reescribe ni reactiva y conserva condiciones/fechas originales. Economía fuera del incremento RA-04. | US4; FR-008/014/019/021; RE-09. |
@@ -492,10 +492,12 @@ RA-04/05; registrar seguimiento no resuelve una incidencia ni desbloquea la canc
   desde confirmación por pago hasta terminar la fecha final del grupo en America/Lima.
 - **FR-012**: Confirmaciones concurrentes DEBEN impedir comprometer más plazas que
   la capacidad aplicable; al convertir una reserva en matrícula no se consume otra
-  plaza adicional. La prioridad DEBE seguir el orden de admisión en el servidor de
-  solicitudes autenticadas y válidas, con desempate por una secuencia única del
-  servidor. Clic, inicio de sesión y reloj del alumno no dan prioridad ni reservan
-  cupo. Esta regla no altera la reserva conjunta de varios cursos, todos o ninguno.
+  plaza adicional. La prioridad DEBE seguir el orden en que el servidor procesa
+  solicitudes autenticadas y válidas que compiten por el mismo grupo (lock del
+  grupo hasta COMMIT); solicitudes de grupos distintos no se ordenan entre sí
+  (ajuste RA-02 del 2026-12-06). Clic, inicio de sesión y reloj del alumno no dan
+  prioridad ni reservan cupo. Esta regla no altera la reserva conjunta de varios
+  cursos, todos o ninguno.
 - **FR-013**: Pago, vencimiento, liberación y reasignación concurrentes DEBEN producir
   un resultado persistido conciliable, sin doble consumo, doble liberación ni matrícula
   incompatible con otro compromiso confirmado. Solo verificación terminada antes

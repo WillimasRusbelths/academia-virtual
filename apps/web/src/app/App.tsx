@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AppRouter,navigate } from './router';
 import { createApiClient, enrollmentApi,enrollmentAdminApi,materialsApi,classesApi,studentClassesApi,classVideoApi,classChatApi } from './http';
 import { classesRoutes,classesGroupHref,studentClassesRoutes } from './classes-routes';
@@ -11,7 +11,7 @@ import { ProtectedRoute } from './protected-route';
 import { AppFrame } from './app-frame';
 import { studentSources,teacherSources } from './dashboard-sources';
 import { StudentDashboard,TeacherDashboard } from '../features/dashboard/dashboard';
-import { AdminPanel } from '../features/dashboard/admin-panel';
+import { AdminDashboard } from '../features/dashboard/admin-panel';
 import { adminDestinations } from './admin-destinations';
 import type { ViewScope } from '../features/dashboard/types';
 import { LoginPage } from '../features/auth/login-page';
@@ -42,6 +42,7 @@ function SessionRoutes() {
   const teachingSources=useMemo(()=>teacherSources(academicOfferingApi(session.api)),[session.api]);
   const dashboardScope=useMemo<ViewScope>(()=>({accountId:session.user?.id??'',role:session.user?.role??'STUDENT',sessionGeneration:session.generation,requestGeneration:0,signal:session.signal}),[session.user?.id,session.user?.role,session.generation,session.signal]);
   const enrollmentAdmin=useMemo(()=>enrollmentAdminApi(session.api),[session.api]);
+  const loadSummary=useCallback((signal:AbortSignal)=>enrollmentAdmin.summary(signal),[enrollmentAdmin]);
   const materials=useMemo(()=>materialsApi(session.api),[session.api]);
   const classes=useMemo(()=>classesApi(session.api),[session.api]);
   const studentClasses=useMemo(()=>studentClassesApi(session.api),[session.api]);
@@ -58,7 +59,7 @@ function SessionRoutes() {
     {path:'/establecer-contrasena',element:<InitialPasswordPage api={publicApi}/>},
     {path:'/recuperar',element:<ForgotPasswordPage api={publicApi}/>},
     {path:'/restablecer',element:<ResetPasswordPage api={publicApi}/>},
-    {path:'/inicio',access:'authenticated',element:session.user?.role==='STUDENT'?<StudentDashboard key={`${session.user.id}:${session.generation}`} name={session.user.name} scope={dashboardScope} sources={dashboardSources}/>:session.user?.role==='TEACHER'?<TeacherDashboard key={`${session.user.id}:${session.generation}`} name={session.user.name} scope={dashboardScope} sources={teachingSources}/>:session.user?.role==='ADMIN'?<AdminPanel name={session.user.name} destinations={adminDestinations}/>:null},
+    {path:'/inicio',access:'authenticated',element:session.user?.role==='STUDENT'?<StudentDashboard key={`${session.user.id}:${session.generation}`} name={session.user.name} scope={dashboardScope} sources={dashboardSources}/>:session.user?.role==='TEACHER'?<TeacherDashboard key={`${session.user.id}:${session.generation}`} name={session.user.name} scope={dashboardScope} sources={teachingSources}/>:session.user?.role==='ADMIN'?<AdminDashboard key={`${session.user.id}:${session.generation}`} name={session.user.name} destinations={adminDestinations} load={loadSummary}/>:null},
     {path:'/perfil',access:'authenticated',element:<ProfilePage user={session.user} loading={session.loading} error={session.error}
       onLogout={session.logout} onRefresh={session.refresh}/>},
     {path:'/admin/cuentas',access:'admin',element:<AccountsPage api={session.api}/>},

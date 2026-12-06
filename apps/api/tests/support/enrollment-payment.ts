@@ -5,7 +5,6 @@ import { expect } from 'vitest';
 import type { Pool } from 'pg';
 import type { AuthenticPaymentEvidence, GatewayObservation } from '../../src/modules/enrollment/public/payments.js';
 import { processingFixture, processingClock } from './reservation-processing.js';
-import { createReservationDispatcher } from '../../src/modules/enrollment/infrastructure/dispatch.js';
 import { createReservationOfferingParticipant } from '../../src/modules/academic-offering/infrastructure/reservation-participant.js';
 import { createSystemEnrollmentTransaction } from '../../src/infrastructure/database/enrollment-transaction.js';
 import { discoverEnrollmentTopology } from '../../src/modules/enrollment/infrastructure/enrollment-store.js';
@@ -28,8 +27,8 @@ export async function paymentFixture(options:{readonly seedPaymentAttempt?:boole
       await f.pool.query('UPDATE "DispatchTestClock" SET instant=$1::timestamptz WHERE id=1',[options.reservedAt]);
       await f.pool.query(`UPDATE "Session" SET "createdAt"=(SELECT instant FROM "DispatchTestClock")-interval '1 minute',"lastAcceptedAt"=(SELECT instant FROM "DispatchTestClock")-interval '1 minute',"absoluteExpiresAt"=(SELECT instant FROM "DispatchTestClock")+interval '7 hours 59 minutes'`);
     }
-    const admitted=await f.target(pool).admit(f.actor,selection,randomUUID());expect(admitted.state).toBe('ADMITTED');
-    expect((await createReservationDispatcher(pool,f.authorization,createReservationOfferingParticipant).dispatchNext(randomUUID())).state).toBe('CONFIRMED');
+    // Reserva directa: la petición confirma y crea la orden en la misma transacción.
+    const admitted=await f.target(pool).admit(f.actor,selection,randomUUID());expect(admitted.state).toBe('CONFIRMED');
     const original=(await f.pool.query(`SELECT id,"totalMinor"::text AS total,revision::text,
       to_char("confirmedAt" AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "confirmedAt",
       to_char("expiresAt" AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "expiresAt"
@@ -56,8 +55,7 @@ export async function paymentFixture(options:{readonly seedPaymentAttempt?:boole
     async function reassign(){
       const other=await sessionFixture(f,'STUDENT');await refreshSessions();
       const actor={userId:other.userId,sessionId:other.sessionId,authVersion:0n,role:'STUDENT' as const},input=f.selection([f.groupId]);
-      await f.target(pool).admit(actor,input,randomUUID());
-      expect((await createReservationDispatcher(pool,f.authorization,createReservationOfferingParticipant).dispatchNext(randomUUID())).state).toBe('CONFIRMED');
+      expect((await f.target(pool).admit(actor,input,randomUUID())).state).toBe('CONFIRMED');
       return actor;
     }
     const cancelGroup=(selectedPool:Pool=pool)=>existingCommands(selectedPool,f.sessions).execute({userId:f.admin.userId,sessionId:f.admin.sessionId,authVersion:0n,role:'ADMIN'},

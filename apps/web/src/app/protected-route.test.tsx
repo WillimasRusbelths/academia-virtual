@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { ApiFailure } from '../shared/api-client';
 import type { UserView } from '../shared/user-view';
 import { ProtectedRoute } from './protected-route';
-const state=vi.hoisted(()=>({user:{role:'STUDENT'} as UserView|null,loading:false,error:undefined as ApiFailure|undefined,refresh:async()=>{},logout:async()=>{}}));
+const state=vi.hoisted(()=>({user:{role:'STUDENT'} as UserView|null,loading:false,error:undefined as ApiFailure|undefined,refresh:async()=>{},logout:async()=>{},ensure:()=>{}}));
 vi.mock('./session',()=>({useSession:()=>state}));
 test('suspende hijos cuando user sigue presente durante carga o error de sesión',()=>{
   for(const pending of [{loading:true,error:undefined},{loading:false,error:new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','No disponible')}]){
