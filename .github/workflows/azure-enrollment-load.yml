@@ -8,6 +8,12 @@ on:
         type: choice
         options: ['2','50','100','250','500','1000','1500','2000','2500']
         default: '2'
+      scenario:
+        description: 'estres = rampa y consulta en bucle (limite); realista = llegada 40/35/25 % en 10 min, pausas humanas y 10 min con todos activos'
+        required: true
+        type: choice
+        options: ['estres','realista']
+        default: 'estres'
       maintenance:
         description: La presentacion estara fuera de servicio temporalmente; restaurar al terminar
         required: true
@@ -23,7 +29,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment: azure-load
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: read
       id-token: write
@@ -35,6 +41,7 @@ jobs:
       AZURE_VM_NAME: ${{ vars.AZURE_VM_NAME }}
       APP_ORIGIN: ${{ vars.APP_ORIGIN }}
       LOAD_USERS: ${{ inputs.users }}
+      LOAD_SCENARIO: ${{ inputs.scenario }}
       LOAD_RUN_ID: load-${{ github.run_id }}-${{ github.run_attempt }}
       AZURE_CORE_OUTPUT: none
     steps:
