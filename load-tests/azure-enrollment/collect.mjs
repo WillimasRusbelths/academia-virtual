@@ -17,6 +17,6 @@ console.log(JSON.stringify({runId:expected.runId,users:expected.count,sourceSha:
     poolWaitingMax:max(s=>s.pool.waiting),lockWaitersMax:max(s=>s.activity.lockWaiters),
     queuedMax:max(s=>s.counts.queued),eventLoopP99MaxMs:max(s=>s.process.lag.p99Ms),
     containers:Object.fromEntries(['api','db','web'].map(service=>[service,resourcePeaks(usage.filter(s=>s.service===service))]))},
-  configuration:{node:settings.node,postgres:settings.postgres,pool:settings.pool,argon2:settings.argon2,
-    apiCpuLimit:2,apiMemoryGiB:6,dbCpuLimit:2,dbMemoryGiB:4,sourceSha256:settings.sourceSha256['apps/api/src/modules/enrollment/infrastructure/dispatch.ts']},
+  configuration:{node:settings.node,postgres:settings.postgres,pool:settings.pool,sessionActivityRefreshMs:settings.sessionActivityRefreshMs??0,argon2:settings.argon2,
+    apiCpuLimit:settings.cpus?.api??2,apiMemoryGiB:6,dbCpuLimit:settings.cpus?.db??2,dbMemoryGiB:4,sourceSha256:settings.sourceSha256['apps/api/src/modules/enrollment/infrastructure/dispatch.ts']},
   scope:'Reservas sin pagos, grupos de hasta 50 plazas; IP sintetica por alumno; pasarela de ensayo con backend localhost/capture. Referencias provisionales.'}));

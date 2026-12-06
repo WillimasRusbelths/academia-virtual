@@ -38,7 +38,8 @@ writeFileSync('/load-private/settings.json', JSON.stringify({ at: new Date().toI
     'load-tests/enrollment/serve.mjs'].map(file => [file, createHash('sha256').update(readFileSync('/workspace/' + file)).digest('hex')])),
   lockSha256: createHash('sha256').update(readFileSync('/workspace/package-lock.json')).digest('hex'),
   postgres: (await database.pool.query('SHOW server_version')).rows[0].server_version,
-  pool: environment.poolMax, argon2: ARGON2_PARAMETERS, users: fixture.count,
+  pool: environment.poolMax, sessionActivityRefreshMs: environment.sessionActivityRefreshMs ?? 0,
+  cpus: { api: Number(process.env.LOAD_API_CPUS) || null, db: Number(process.env.LOAD_DB_CPUS) || null }, argon2: ARGON2_PARAMETERS, users: fixture.count,
   instrumentation: 'Operaciones, transacciones y préstamos físicos por identidad/matrícula; monitor separado comparte pool; sin SQL/IDs' }), { mode: 0o600 });
 let pending = false, stopped = false;
 async function sample() {
