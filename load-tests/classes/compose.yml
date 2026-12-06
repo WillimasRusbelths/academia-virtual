@@ -13,8 +13,9 @@ x-runner: &runner
     MAIL_KEY_ID: load-v1
     TEST_MAIL_PAYLOAD_KEY: ${TEST_MAIL_PAYLOAD_KEY:?}
     TEST_RATE_HMAC_KEY: ${TEST_RATE_HMAC_KEY:?}
-    TEST_DATABASE_URL: postgresql://academia_v00_runtime:${PROBE_RUNTIME_PASSWORD:?}@db:5432/academia_v00_test?schema=t_load_classes
-    TEST_MIGRATION_DATABASE_URL: postgresql://academia_v00_owner:${PROBE_OWNER_PASSWORD:?}@db:5432/academia_v00_test?schema=t_load_classes
+    # run.ps1 compone ambas URLs en el env-file privado y efímero; aquí no hay credenciales.
+    TEST_DATABASE_URL: ${LOAD_DATABASE_URL:?}
+    TEST_MIGRATION_DATABASE_URL: ${LOAD_MIGRATION_DATABASE_URL:?}
     DB_POOL_MAX: '10'
     API_HOST: 0.0.0.0
     TRUSTED_PROXY: ''

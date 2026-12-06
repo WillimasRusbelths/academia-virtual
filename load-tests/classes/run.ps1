@@ -18,6 +18,10 @@ $lines=foreach($name in @('POSTGRES_PASSWORD','PROBE_OWNER_PASSWORD','PROBE_RUNT
   $value=& node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString(process.argv[1]))" $format
   if($LASTEXITCODE -ne 0){throw 'No se generaron secretos.'};$name+'='+$value
 }
+# URLs de conexión con las contraseñas efímeras recién generadas; solo viven en private.env.
+$secret=@{};foreach($line in $lines){$k,$v=$line.Split('=',2);$secret[$k]=$v}
+$lines+='LOAD_DATABASE_URL=postgresql://academia_v00_runtime:'+$secret['PROBE_RUNTIME_PASSWORD']+'@db:5432/academia_v00_test?schema=t_load_classes'
+$lines+='LOAD_MIGRATION_DATABASE_URL=postgresql://academia_v00_owner:'+$secret['PROBE_OWNER_PASSWORD']+'@db:5432/academia_v00_test?schema=t_load_classes'
 $lines+='LOAD_USERS='+$Users
 $lines+='LOAD_SENDERS='+$SendersPerClass
 $subnet=& node (Join-Path $PSScriptRoot '../enrollment/select-subnet.mjs')
