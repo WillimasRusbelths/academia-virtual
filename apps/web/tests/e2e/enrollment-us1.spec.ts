@@ -80,11 +80,14 @@ test('EU03 US1.05/10 último cupo: decide quien llega primero al lock del grupo 
   try{
     await other.addCookies([{name:'av_session_dev',value:enrollment.actors.other.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
     const tab=await other.newPage();await tab.goto('http://localhost:5173/reservar');
+    // Cargar /reservar antes de retener el grupo: sus lecturas toman FOR SHARE y quedarían en espera.
+    await page.goto('/reservar');await expect(page.getByRole('checkbox',{name:'Seleccionar Grupo ficticio visible',exact:true})).toBeVisible();
+    await expect(tab.getByRole('checkbox',{name:'Seleccionar Grupo ficticio visible',exact:true})).toBeVisible();
     // Retener el grupo: ambas solicitudes esperan su lock en el orden de llegada.
     await holder.query('BEGIN');await holder.query('SELECT id FROM "AcademicGroup" WHERE id=$1 FOR UPDATE',[enrollment.offer.groupId]);
     const delayed=new Promise<void>(r=>{release=r;});
     await page.route('**/api/v1/enrollment/reservation-requests',async route=>{const response=await route.fetch();await delayed;await route.fulfill({response});});
-    await page.goto('/reservar');const intentionId=randomUUID();
+    const intentionId=randomUUID();
     const first=page.evaluate(async input=>{const response=await fetch('/api/v1/enrollment/reservation-requests',{method:'POST',headers:{'content-type':'application/json','x-csrf-protection':'1'},body:JSON.stringify(input)});return {status:response.status};},{intentionId,groupIds:[enrollment.offer.groupId]});
     await expect.poll(waiting).toBe(1);
     const secondIntention=randomUUID();

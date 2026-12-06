@@ -74,7 +74,8 @@ test('CH59C aviso perdido y corte de socket real recuperan por delta con ticket 
   const publish=async(text:string)=>{const response=await page.request.post('/api/v1/classes/sessions/'+f.live.id+'/messages',{
     headers:{origin:'http://localhost:5173','x-csrf-protection':'1',cookie:`${f.cookieName}=${f.teacher.secret}`},data:{commandId:randomUUID(),text}});expect(response.status()).toBe(201);};
   drop=true;await publish('Mensaje recuperado sin recibir su aviso');
-  await expect(messages(page).getByText('Mensaje recuperado sin recibir su aviso',{exact:true})).toBeVisible({timeout:12000});
+  // Sin aviso, el sondeo de respaldo con socket conectado (CHAT_CONNECTED_POLL_MS=30 s) lo recupera.
+  await expect(messages(page).getByText('Mensaje recuperado sin recibir su aviso',{exact:true})).toBeVisible({timeout:35000});
   expect(lost).toBeGreaterThan(0);await expect(editor).toBeFocused();
   drop=false;const before=tickets;await links[0].close({code:1013,reason:'Corte controlado del ensayo'});
   await publish('Mensaje después del corte');await expect.poll(()=>links.length,{timeout:10000}).toBeGreaterThan(1);await connected(page);

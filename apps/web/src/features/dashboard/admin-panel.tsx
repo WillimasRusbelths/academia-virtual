@@ -4,7 +4,7 @@ import { Page } from '../../shared/ui/page';
 import type { AdminDestination, AdminEnrollmentSummary as EnrollmentSummary } from './types';
 import './dashboard.css';
 
-export type SummaryState={readonly status:'LOADING'}|{readonly status:'ERROR'}|{readonly status:'READY';readonly summary:EnrollmentSummary};
+export type SummaryState={readonly status:'IDLE'}|{readonly status:'LOADING'}|{readonly status:'ERROR'}|{readonly status:'READY';readonly summary:EnrollmentSummary};
 
 function Metric({label,value,detail,tone}:{label:string;value:number;detail?:string;tone?:'warning'}){
   return <li className={'av-metric'+(tone?' av-metric-'+tone:'')}><span className="av-metric-label">{label}</span><strong className="av-metric-value">{value}</strong>{detail&&<span className="av-metric-detail">{detail}</span>}</li>;
@@ -16,7 +16,8 @@ export function EnrollmentSummarySection({state,onRetry}:{state:SummaryState;onR
   return <section className="av-dashboard-section" aria-labelledby="summary-heading" aria-busy={state.status==='LOADING'}>
     <div className="av-section-heading"><h2 id="summary-heading">Matrícula en curso</h2>
       {state.status==='READY'&&<button className="av-button av-button-secondary" type="button" onClick={onRetry}>Actualizar resumen</button>}</div>
-    {state.status==='LOADING'?<div className="av-state-card"><p className="av-state-kicker" role="status">Cargando resumen de matrícula…</p><div className="av-skeleton" aria-hidden="true"/></div>:
+    {state.status==='IDLE'?<div className="av-state-card"><p>El resumen no se consulta al entrar: pídelo cuando lo necesites.</p><button className="av-button av-button-secondary" type="button" onClick={onRetry}>Consultar resumen</button></div>:
+      state.status==='LOADING'?<div className="av-state-card"><p className="av-state-kicker" role="status">Cargando resumen de matrícula…</p><div className="av-skeleton" aria-hidden="true"/></div>:
       state.status==='ERROR'?<div className="av-state-card av-state-error"><Icon name="alert"/><div><h3>No pudimos cargar el resumen</h3><p role="alert">Inténtalo de nuevo. Los accesos de gestión siguen disponibles.</p><button className="av-button av-button-secondary" type="button" onClick={onRetry}>Reintentar resumen</button></div></div>:
         <SummaryBody summary={state.summary}/>}
   </section>;
@@ -48,15 +49,15 @@ export function AdminPanel({name,destinations,summary,onSummaryRetry}:{name:stri
     <p className="av-preview-note">El seguimiento de incidencias conserva su revisión. No confirma una resolución económica.</p></Page>;
 }
 
-/** Carga el resumen una vez por montaje y bajo demanda; sin polling. */
+/** Resumen solo bajo demanda: el inicio admin no hace lecturas de dominio (spec 006); sin polling. */
 export function AdminDashboard({name,destinations,load}:{name:string;destinations:readonly AdminDestination[];load:(signal:AbortSignal)=>Promise<EnrollmentSummary>}){
-  const [state,setState]=useState<SummaryState>({status:'LOADING'});
+  const [state,setState]=useState<SummaryState>({status:'IDLE'});
   const current=useRef<AbortController|null>(null);
   const refresh=useCallback(()=>{
     current.current?.abort();const controller=new AbortController();current.current=controller;setState({status:'LOADING'});
     load(controller.signal).then(summary=>{if(!controller.signal.aborted)setState({status:'READY',summary});},
       ()=>{if(!controller.signal.aborted)setState({status:'ERROR'});});
   },[load]);
-  useEffect(()=>{refresh();return()=>current.current?.abort();},[refresh]);
+  useEffect(()=>()=>current.current?.abort(),[]);
   return <AdminPanel name={name} destinations={destinations} summary={state} onSummaryRetry={refresh}/>;
 }

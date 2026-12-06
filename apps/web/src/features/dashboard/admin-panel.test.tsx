@@ -1,6 +1,6 @@
 import { test,expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { AdminPanel } from './admin-panel';
+import { AdminDashboard, AdminPanel } from './admin-panel';
 test('panel admin presenta destinos recibidos sin crear indicadores o lecturas de dominio',()=>{
   const html=renderToStaticMarkup(<AdminPanel name="Admin" destinations={[{href:'/admin/cuentas',label:'Cuentas',description:'Gestionar acceso'}]}/>);
   expect(html).toContain('href="/admin/cuentas"');expect(html).toContain('No confirma una resolución económica');expect(html).not.toMatch(/ingresos|ocupación|incidencias resueltas/i);
@@ -20,6 +20,10 @@ test('resumen de matrícula: carga y error con reintento sin ocultar los destino
   expect(loading).toContain('Cargando resumen de matrícula');expect(loading).toContain('aria-busy="true"');
   const failed=renderToStaticMarkup(<AdminPanel name="Admin" destinations={destinations} summary={{status:'ERROR'}}/>);
   expect(failed).toContain('Reintentar resumen');expect(failed).toContain('href="/admin/cuentas"');
+});
+test('resumen de matrícula: al entrar no consulta nada; ofrece consultarlo bajo demanda',()=>{
+  let calls=0;const html=renderToStaticMarkup(<AdminDashboard name="Admin" destinations={destinations} load={()=>{calls++;return Promise.resolve(summary);}}/>);
+  expect(calls).toBe(0);expect(html).toContain('Consultar resumen');expect(html).not.toContain('Cargando resumen');expect(html).toContain('href="/admin/cuentas"');
 });
 test('sin grupos publicados lo dice en lugar de una tabla vacía',()=>{
   const html=renderToStaticMarkup(<AdminPanel name="Admin" destinations={destinations} summary={{status:'READY',summary:{...summary,groups:[],groupsTotal:0}}}/>);

@@ -186,6 +186,9 @@ test('admin: cero lecturas de dominio al inicio; alumno/docente denegados antes 
   await context.addCookies([{name:f.cookieName,value:f.admin.secret,url:'http://localhost:5173',httpOnly:true,sameSite:'Lax'}]);
   const reads:string[]=[];page.on('request',r=>{const path=new URL(r.url()).pathname;if(path.startsWith('/api/v1/')&&path!=='/api/v1/me')reads.push(path);});
   await page.goto('/inicio');await expect(page.getByRole('heading',{name:'Administración',exact:true})).toBeVisible();expect(reads).toEqual([]);
+  // El resumen de matrícula es la única lectura de dominio y solo ocurre bajo demanda.
+  await page.getByRole('button',{name:'Consultar resumen',exact:true}).click();await expect(page.getByRole('list',{name:'Indicadores de matrícula',exact:true})).toBeVisible();
+  expect(reads).toEqual(['/api/v1/admin/enrollment/summary']);
   const list=await page.request.get('/api/v1/admin/users?page=1&pageSize=5');expect(list.status()).toBe(200);
   const accounts=(await list.json()).data;expect(accounts.items).toHaveLength(5);expect(accounts.total).toBeGreaterThan(5);
   for(const actor of [f.student,f.teacher]){
