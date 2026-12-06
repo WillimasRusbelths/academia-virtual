@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { availableParallelism } from 'node:os';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
 import { fixtures, externalTarget, profile } from './contract.mjs';
@@ -13,8 +14,11 @@ if(!/^[a-zA-Z0-9._+%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email??''))throw new
 const parts=LOAD_SUBNET.split('/')[0].split('.').map(Number);
 if(parts.some(x=>x>255)||parts[3]%16)throw new Error('Subred invalida.');
 parts[3]+=2;
+// Reparto por núcleos: 4 vCPU = 2 API/2 BD (base medida); con más núcleos la BD, que
+// fue el cuello (pool en espera, CPU al tope), recibe la mayor parte y el pool crece con ella.
+const cores=availableParallelism(),apiCpus=cores>=8?Math.floor(cores*3/8):2,dbCpus=cores-apiCpus-(cores>=8?1:0);
 const values={...input,LOAD_SOURCE_SHA,LOAD_SUBNET,LOAD_PROFILE:profile,LOAD_HOST:APP_ORIGIN.slice(8),LOAD_GATE_TOKEN:data.token,
-  LOAD_PROXY_IP:parts.join('.'),LOAD_PRIVATE:directory,LOAD_ENV_FILE:directory+'/private.env',ACME_EMAIL:email,
+  LOAD_PROXY_IP:parts.join('.'),LOAD_API_CPUS:apiCpus,LOAD_DB_CPUS:dbCpus,LOAD_DB_POOL:dbCpus*5,LOAD_PRIVATE:directory,LOAD_ENV_FILE:directory+'/private.env',ACME_EMAIL:email,
   POSTGRES_PASSWORD:randomBytes(32).toString('hex'),PROBE_OWNER_PASSWORD:randomBytes(32).toString('hex'),PROBE_RUNTIME_PASSWORD:randomBytes(32).toString('hex'),
   TEST_MAIL_PAYLOAD_KEY:randomBytes(32).toString('base64'),TEST_RATE_HMAC_KEY:randomBytes(32).toString('base64')};
 mkdirSync(directory,{recursive:true,mode:0o700});

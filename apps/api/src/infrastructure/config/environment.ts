@@ -34,6 +34,8 @@ export interface Environment {
   readonly classes?: Readonly<{socketLimit:number;actorSocketLimit:number;sweepMs:number}>;
   /** Vida de la cache compartida del catálogo de matrícula; 0 la desactiva. */
   readonly enrollmentCatalogCacheMs?: number;
+  /** Ventana sin reescribir la actividad de sesión (ms); 0 = renovar en cada operación aceptada. */
+  readonly sessionActivityRefreshMs?: number;
 }
 
 export function repositoryRoot(start = process.cwd()): string {
@@ -163,6 +165,7 @@ export function loadEnvironment(input: NodeJS.ProcessEnv = process.env, root = r
     poolMax: integer(values.DB_POOL_MAX ?? '10', 'DB_POOL_MAX', 1, 100),
     // Las pruebas observan el catálogo sin cache salvo que la activen explícitamente.
     enrollmentCatalogCacheMs: integer(values.ENROLLMENT_CATALOG_CACHE_MS ?? (mode === 'test' ? '0' : '2000'), 'ENROLLMENT_CATALOG_CACHE_MS', 0, 10000),
+    sessionActivityRefreshMs: integer(values.SESSION_ACTIVITY_REFRESH_MS ?? (mode === 'test' ? '0' : '60000'), 'SESSION_ACTIVITY_REFRESH_MS', 0, 300000),
     mailMode: mailMode as 'capture' | 'smtp',
     smtp: Object.freeze({ host, port, secure, requireTls, user: values.SMTP_USER || undefined,
       password: values.SMTP_PASSWORD || undefined, from }), mailPayloadKey, rateHmacKey, mailKeyId,

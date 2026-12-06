@@ -18,6 +18,7 @@ x-runner: &runner
     DB_POOL_MAX: '10'
     # Igual que producción: catálogo compartido 2 s (APP_ENV=test lo apaga por defecto).
     ENROLLMENT_CATALOG_CACHE_MS: '2000'
+    SESSION_ACTIVITY_REFRESH_MS: '60000'
     API_HOST: 0.0.0.0
     TRUSTED_PROXY: ''
     LOAD_USERS: ${LOAD_USERS:?}

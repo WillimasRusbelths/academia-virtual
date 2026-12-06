@@ -168,6 +168,41 @@ test.each(['revoke','version','role','expiry'] as const)('accept revalida despu�
   }finally{await holder.query('ROLLBACK');holder.release();await pending?.catch(()=>undefined);}
 });
 
+test('ventana de actividad: no reescribe una actividad reciente y renueva al vencer la ventana', async () => {
+  const windowed = new PostgresSessionStore(context.database.pool, { activityRefreshMs: 60_000 });
+  const fixture = await sessionFixture(context);
+  const actor = (await windowed.lookup(fixture.secret))!;
+  await context.database.pool.query(`UPDATE "Session" SET "createdAt" = statement_timestamp() - interval '5 minutes', "absoluteExpiresAt" = statement_timestamp() - interval '5 minutes' + interval '8 hours', "lastAcceptedAt" = statement_timestamp() - interval '10 seconds' WHERE id = $1`, [fixture.sessionId]);
+  const recent = await activity(context, fixture.sessionId);
+  expect(await windowed.accept(actor)).toBe(true);
+  expect((await activity(context, fixture.sessionId)).lastAcceptedAt.getTime()).toBe(recent.lastAcceptedAt.getTime());
+  await context.database.pool.query(`UPDATE "Session" SET "lastAcceptedAt" = statement_timestamp() - interval '2 minutes' WHERE id = $1`, [fixture.sessionId]);
+  const stale = await activity(context, fixture.sessionId);
+  expect(await windowed.accept(actor)).toBe(true);
+  expect((await activity(context, fixture.sessionId)).lastAcceptedAt > stale.lastAcceptedAt).toBe(true);
+});
+
+test.each(['revocada', 'versión', 'rol', 'inactiva'] as const)('ventana de actividad: la vía rápida rechaza sesión %s sin renovar', async (change) => {
+  const windowed = new PostgresSessionStore(context.database.pool, { activityRefreshMs: 60_000 });
+  const fixture = await sessionFixture(context);
+  const actor = (await windowed.lookup(fixture.secret))!;
+  const statements = {
+    revocada: ['UPDATE "Session" SET "revokedAt" = statement_timestamp() WHERE id = $1', fixture.sessionId],
+    versión: ['UPDATE "User" SET "authVersion" = "authVersion" + 1 WHERE id = $1', fixture.userId],
+    rol: ['UPDATE "User" SET role = \'TEACHER\' WHERE id = $1', fixture.userId],
+    inactiva: [`UPDATE "Session" SET "createdAt" = statement_timestamp() - interval '31 minutes', "absoluteExpiresAt" = statement_timestamp() - interval '31 minutes' + interval '8 hours', "lastAcceptedAt" = statement_timestamp() - interval '30 minutes' WHERE id = $1`, fixture.sessionId],
+  } as const;
+  const [sql, id] = statements[change];
+  await context.database.pool.query(sql, [id]);
+  const before = await activity(context, fixture.sessionId);
+  expect(await windowed.accept(actor)).toBe(false);
+  expect((await activity(context, fixture.sessionId)).lastAcceptedAt.getTime()).toBe(before.lastAcceptedAt.getTime());
+});
+
+test('ventana de actividad: rechaza configuraciones inválidas', () => {
+  for (const value of [-1, 1.5, Number.NaN]) expect(() => new PostgresSessionStore(context.database.pool, { activityRefreshMs: value })).toThrow();
+});
+
 test('base no disponible deniega lookup, renovación y revocación con error seguro', async () => {
   const fixture = await sessionFixture(context);
   const actor = (await store.lookup(fixture.secret))!;

@@ -45,9 +45,19 @@ function eligible(row: Row | undefined): SessionActor | null {
     ? { ...row.actor, authVersion: BigInt(row.actor.authVersion) } : null;
 }
 
+export interface SessionStoreOptions {
+  /** Ventana en ms durante la que una actividad reciente no se reescribe. 0 = renovar siempre. */
+  readonly activityRefreshMs?: number;
+}
+
 /** Sin caché: cada operación consulta la base primaria y la cuenta vigente. */
 export class PostgresSessionStore implements SessionRepository {
-  constructor(private readonly pool: Pool) {}
+  private readonly activityRefreshMs: number;
+  constructor(private readonly pool: Pool, options: SessionStoreOptions = {}) {
+    const refresh = options.activityRefreshMs ?? 0;
+    if (!Number.isInteger(refresh) || refresh < 0) throw new Error('activityRefreshMs inválido.');
+    this.activityRefreshMs = refresh;
+  }
 
   private async transaction<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
     for (let attempt = 0; ; attempt++) {
@@ -106,7 +116,26 @@ export class PostgresSessionStore implements SessionRepository {
     return row!;
   }
 
+  /** Vía rápida sin bloqueos ni escritura: la sesión sigue válida con la misma versión y
+   * rol, y su actividad es más reciente que la ventana. La lectura es una sola sentencia
+   * confirmada; una revocación posterior equivale a una revocación tras aceptar.
+   * La inactividad puede vencer como mucho `activityRefreshMs` antes, nunca después. */
+  private async recentlyAccepted(actor: SessionActor): Promise<boolean | undefined> {
+    const result = await this.pool.query<Row>(`${snapshot} WHERE s.id = $1 AND u.id = $2`,
+      [actor.sessionId, actor.userId]);
+    const row = result.rows[0], current = eligible(row);
+    if (!current || current.authVersion !== actor.authVersion
+      || current.role !== actor.role || !permits(current.role, 'profile:read')) return false;
+    const age = new Date(row!.now).getTime() - new Date(row!.session.lastAcceptedAt).getTime();
+    return age >= 0 && age < this.activityRefreshMs ? true : undefined;
+  }
+
   async accept(actor: SessionActor): Promise<boolean> {
+    if (this.activityRefreshMs > 0) {
+      let recent: boolean | undefined;
+      try { recent = await this.recentlyAccepted(actor); } catch { throw new SessionStoreUnavailable(); }
+      if (recent !== undefined) return recent;
+    }
     try {
       await this.transaction(async (client) => {
         const row = await this.lockedSnapshot(client, actor, 'profile:read');

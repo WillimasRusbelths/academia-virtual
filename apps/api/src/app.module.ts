@@ -94,7 +94,7 @@ export const CLASSES_FOUNDATION = 'CLASSES_FOUNDATION';
 export function createClassesFoundation(_environment: Environment, pool: Parameters<typeof createClassesTransaction>[0]) {
   let gateway:ReturnType<typeof attachClassSocket>|undefined;
   const socketTickets = createClassSocketTickets();
-  const sessions = new PostgresSessionStore(pool);
+  const sessions = new PostgresSessionStore(pool,{activityRefreshMs:_environment.sessionActivityRefreshMs??0});
   const rawTransaction = createClassesTransaction(pool, {
     revalidateInTransaction: sessions.revalidateInTransaction.bind(sessions),
     offering: client => createClassesGroupParticipant(client, new PostgresTeachingDirectory(client)),
@@ -151,7 +151,7 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
 export const MATERIALS_FOUNDATION = 'MATERIALS_FOUNDATION';
 /** Real materials capabilities, shared by the HTTP module and infrastructure probes. */
 export function createMaterialsFoundation(environment: Environment, pool: Parameters<typeof createMaterialsTransaction>[0]) {
-  const sessions = new PostgresSessionStore(pool);
+  const sessions = new PostgresSessionStore(pool,{activityRefreshMs:environment.sessionActivityRefreshMs??0});
   const run = createMaterialsTransaction(pool, { revalidateInTransaction: sessions.revalidateInTransaction.bind(sessions) },
     client => createMaterialsGroupParticipant(client, new PostgresTeachingDirectory(client)),
     { discover: createMaterialsEnrollmentDiscovery, access: createMaterialsEnrollmentParticipant });
@@ -171,7 +171,7 @@ export const RESERVATION_DISPATCH_LIFECYCLE='RESERVATION_DISPATCH_LIFECYCLE';
 export class AppModule {
   static forRoot(environment: Environment, database: Pick<ReturnType<typeof createDatabase>, 'pool' | 'close'>): DynamicModule {
     const rates = new PostgresRateStore(database.pool, environment.rateHmacKey);
-    const sessions=new PostgresSessionStore(database.pool);const cookie=new SessionCookie(environment);
+    const sessions=new PostgresSessionStore(database.pool,{activityRefreshMs:environment.sessionActivityRefreshMs??0});const cookie=new SessionCookie(environment);
     const academicAuthorization = { revalidateInTransaction: sessions.revalidateInTransaction.bind(sessions) };
     const dispatcher=createReservationDispatcher(database.pool,academicAuthorization,createReservationOfferingParticipant);
     const academicWriter = createAcademicCommandWriter(database.pool, academicAuthorization, { commitments: createGroupCommitmentPolicy });

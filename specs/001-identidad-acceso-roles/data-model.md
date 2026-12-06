@@ -69,6 +69,13 @@ para que solicitudes concurrentes no la retrocedan; solo después de autorizar u
 que termine con éxito. Un 4xx/5xx, polling de salud o un intento público no la renueva.
 No se toca la expiración absoluta ni se reactiva una sesión expirada.
 
+**Enmienda 2026-12-06 (capacidad de matrícula).** `SESSION_ACTIVITY_REFRESH_MS` (60 s por
+defecto; 0 en `APP_ENV=test`) evita reescribir una actividad más reciente que esa ventana: la
+operación aceptada se valida con una lectura sin bloqueos (sesión no revocada, versión, rol y
+vigencia) y no escribe. Pasada la ventana se renueva como antes, con bloqueo y `GREATEST`. La
+inactividad puede vencer como mucho 60 s antes de los 30 min, nunca después; revocación, cambio
+de versión o de rol siguen denegando en la misma operación.
+
 ### ActionToken
 
 | Campo | Tipo y regla |
