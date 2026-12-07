@@ -16,7 +16,7 @@ else if(args[0]==='network')out=args[1]==='ls'?'test-network':'[]';
 else if(args[0]==='build'&&process.env.FAIL_PHASE==='build')code=1;
 else if(args[0]==='run'&&args.join(' ').includes('subnet.mjs'))out='10.252.210.0/28';
 else if(args[0]==='run'&&args.join(' ').includes('vm-config.mjs')){
-  const directory=args[args.indexOf('load-tests/azure-enrollment/vm-config.mjs')+1];
+  const directory=args[args.findIndex(a=>/^load-tests\/azure-(enrollment|classes)\/vm-config\.mjs$/.test(a))+1];
   mkdirSync(directory,{recursive:true});writeFileSync(directory+'/private.env','');
 }else if(args[0]==='compose'){
   if(args.includes('up')&&args.at(-1)==='api'&&process.env.FAIL_PHASE==='api')code=1;

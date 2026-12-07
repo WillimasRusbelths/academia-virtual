@@ -5,17 +5,22 @@ import { createDatabase } from '../../apps/api/dist/src/infrastructure/database/
 import { assertFixtureEnvironment } from '../../apps/api/dist/src/infrastructure/testing/identity-fixtures.js';
 import { createPasswordCredentials, accessSecrets } from '../../apps/api/dist/src/modules/identity/infrastructure/credentials.js';
 import { postgresInstantParameter } from '../../apps/api/dist/src/modules/enrollment/infrastructure/temporal.js';
+import { fixtures as externalFixtures, profile as externalProfile, runId as externalRunId } from '../azure-classes/contract.mjs';
 
 /** Un grupo admite como máximo 50 alumnos: N usuarios son ceil(N/50) clases LIVE simultáneas. */
 export const GROUP_SIZE = 50;
 export const ALLOWED_USERS = [10, 50, 100, 250, 500];
+
+/** Ensayo externo en la VM (Azure): población derivada de la semilla privada y marca por intento. */
+export const external = () => process.env.LOAD_PROFILE === externalProfile;
 
 export async function assertTarget(environment, pool) {
   assertFixtureEnvironment(environment);
   if (environment.databaseSchema !== 't_load_classes') throw new Error('Schema de carga no permitido.');
   const r = (await pool.query(`SELECT current_database() AS db,current_schema() AS schema,
     shobj_description(oid,'pg_database') AS marker FROM pg_database WHERE datname=current_database()`)).rows[0];
-  if (r.db !== 'academia_v00_test' || r.schema !== 't_load_classes' || r.marker !== 'classes-load-isolated')
+  const marker = external() ? 'classes-load-external:' + externalRunId(process.env.LOAD_RUN_ID) : 'classes-load-isolated';
+  if (r.db !== 'academia_v00_test' || r.schema !== 't_load_classes' || r.marker !== marker)
     throw new Error('Destino aislado no verificado.');
 }
 
@@ -57,10 +62,14 @@ async function prepare() {
     if (!ALLOWED_USERS.includes(count)) throw new Error('Población no permitida.');
     if ((await db.pool.query('SELECT count(*)::int AS n FROM "User"')).rows[0].n) throw new Error('La preparación exige una base aislada vacía.');
     const credentials = await createPasswordCredentials();
-    const runId = randomUUID(), courseId = randomUUID(), teacherId = randomUUID();
-    const groups = Array.from({ length: Math.ceil(count / GROUP_SIZE) }, (_, i) => ({ id: randomUUID(), classId: randomUUID(), name: `Grupo de clases ${i + 1}` }));
-    const accounts = Array.from({ length: count }, (_, index) => ({ id: randomUUID(), email: `classes-${runId}-${index}@example.test`,
-      password: accessSecrets.issue().secret, classId: groups[Math.floor(index / GROUP_SIZE)].classId }));
+    // Externo: mismas cuentas que calcula el generador de GitHub a partir de la semilla privada.
+    const derived = external() ? externalFixtures(process.env) : null;
+    if (derived && derived.count !== count) throw new Error('Población no coincide con la semilla.');
+    const runId = derived?.runId ?? randomUUID(), courseId = derived?.courseId ?? randomUUID(), teacherId = derived?.teacherId ?? randomUUID();
+    const groups = derived?.groups ?? Array.from({ length: Math.ceil(count / GROUP_SIZE) }, (_, i) => ({ id: randomUUID(), classId: randomUUID(), name: `Grupo de clases ${i + 1}` }));
+    const accounts = derived?.accounts.map(({ id, email, password, classId }) => ({ id, email, password, classId }))
+      ?? Array.from({ length: count }, (_, index) => ({ id: randomUUID(), email: `classes-${runId}-${index}@example.test`,
+        password: accessSecrets.issue().secret, classId: groups[Math.floor(index / GROUP_SIZE)].classId }));
     writeFileSync(manifestPath, JSON.stringify({ runId, count, courseId, teacherId, groups, accounts }), { mode: 0o600, flag: 'wx' });
     const client = await db.pool.connect();
     try {

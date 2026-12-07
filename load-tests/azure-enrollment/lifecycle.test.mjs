@@ -12,10 +12,11 @@ const fake=fileURLToPath(new URL('./test-support/docker.mjs',import.meta.url));
 writeFileSync(bin+'/docker',`#!/bin/sh\nexec node '${fake}' "$@"\n`);chmodSync(bin+'/docker',0o755);
 for(const command of ['systemctl','systemd-run']){writeFileSync(bin+'/'+command,'#!/bin/sh\nexit 0\n');chmodSync(bin+'/'+command,0o755);}
 const script=fileURLToPath(new URL('./vm.sh',import.meta.url));
+const classesScript=fileURLToPath(new URL('../azure-classes/vm.sh',import.meta.url));
 const empty=()=>{writeFileSync(file,JSON.stringify({stopped:[],started:[],running:{}}));};
 const state=()=>JSON.parse(readFileSync(file,'utf8'));
-function run(action,id,fail=''){
-  return spawnSync('bash',[script,action,id,...(action==='prepare'?['2','https://example.test','a'.repeat(64),'b'.repeat(40)]:[])],
+function run(action,id,fail='',{path=script,users='2'}={}){
+  return spawnSync('bash',[path,action,id,...(action==='prepare'?[users,'https://example.test','a'.repeat(64),'b'.repeat(40)]:[])],
     {encoding:'utf8',env:{...process.env,PATH:bin+':'+process.env.PATH,FAIL_PHASE:fail},timeout:20000});
 }
 const ids=['d','a','c'].map(s=>s.repeat(64));
@@ -57,4 +58,16 @@ test('los archivos del monitor root siguen siendo legibles para el recolector UI
   assert.equal(statSync(directory+'/vm-stop.json').uid,1000);
   assert.equal(statSync(directory+'/vm-stop.json').mode&0o777,0o600);
   assert.equal(run('restore','load-50-1').status,0);
+});
+test('el arnes de clases usa sus poblaciones y recupera la presentacion igual que reservas',()=>{
+  const classes=(action,id,fail='',users='10')=>run(action,id,fail,{path:classesScript,users});
+  empty();assert.notEqual(classes('prepare','load-60-1','','2').status,0,'2 no es una poblacion de clases.');
+  assert.notEqual(run('prepare','load-61-1','',{users:'10'}).status,0,'10 no es una poblacion de reservas.');
+  assert.deepEqual(state().stopped,[]);
+  const failed=classes('prepare','load-62-1','seed');assert.notEqual(failed.status,0);
+  assert.equal(JSON.parse(failed.stdout.trim()).recovery,'succeeded');assert.deepEqual(state().started,ids);
+  empty();assert.equal(classes('prepare','load-63-1').status,0);assert.deepEqual(state().stopped,ids);
+  assert.equal(existsSync('/opt/academiamedix-load/runs/load-63-1/private.env'),true);
+  assert.equal(classes('restore','load-63-1').status,0);assert.deepEqual(state().started,ids);
+  assert.equal(existsSync('/opt/academiamedix-load/active'),false);
 });

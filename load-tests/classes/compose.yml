@@ -29,7 +29,8 @@ x-runner: &runner
     - ../../apps/api/src:/workspace/apps/api/src:ro
     - ../../apps/api/prisma:/workspace/apps/api/prisma:ro
     - ../../apps/api/package.json:/workspace/apps/api/package.json:ro
-    - ../../load-tests/classes:/workspace/load-tests/classes:ro
+    # Todo load-tests: prepare.mjs importa el contrato externo (azure-classes) del ensayo en la VM.
+    - ../../load-tests:/workspace/load-tests:ro
     - private:/load-private
 services:
   db:
