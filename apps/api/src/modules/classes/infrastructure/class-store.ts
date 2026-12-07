@@ -41,7 +41,8 @@ export function createClassSessionStore(context: ClassesTransactionContext) {
   }
   function write(id: string, create = false) {
     const g = group();
-    if (context.mode !== 'WRITE' || context.actor.role === 'STUDENT') throw new ClassError('FORBIDDEN');
+    // Gestión y transiciones exigen grupo UPDATE (LIVE único por grupo); nunca bajo CLASS_WRITE.
+    if (context.mode !== 'WRITE' || context.parentLocks !== 'UPDATE' || context.actor.role === 'STUDENT') throw new ClassError('FORBIDDEN');
     if (!isAccountId(id) || (create ? context.classId !== null || id !== g.groupId : context.classId !== id)) throw new ClassError('NOT_FOUND');
     return g;
   }

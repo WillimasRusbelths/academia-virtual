@@ -93,7 +93,7 @@ async function trace<T>(work: (client: PoolClient) => Promise<T>, beforeQuery?: 
   finally { query.mockRestore(); release.mockRestore(); connect.mockRestore(); client.release(); writer.release(); }
 }
 describe('T009 — orden de locks y topología cambiante', () => {
-  test('dos cuentas distintas serializan escrituras con COMMIT efectivo', async () => {
+  test.each(['WRITE', 'CLASS_WRITE'] as const)('dos cuentas distintas serializan escrituras %s con COMMIT efectivo', async mode => {
     const first = target(), otherPool = new Pool({ ...f.pool.options, max: 1 });
     f.clock.configure(otherPool);
     let release!: () => void, announce!: () => void, secondEntered = false;
@@ -104,11 +104,11 @@ describe('T009 — orden de locks y topología cambiante', () => {
     try {
       const second = classesFoundation(f.environment, otherPool);
       const pid = (await otherPool.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;
-      firstWork = first.run(actor(f.admin, 'ADMIN'), 'classes:manage-all', ref(), 'WRITE', async () => {
+      firstWork = first.run(actor(f.admin, 'ADMIN'), 'classes:manage-all', ref(), mode, async () => {
         announce(); await gate;
       });
       await Promise.race([entered, firstWork.then(() => { throw new Error('First callback was not entered'); })]);
-      secondWork = second.run(actor(f.secondAdmin, 'ADMIN'), 'classes:manage-all', ref(), 'WRITE', async () => { secondEntered = true; })
+      secondWork = second.run(actor(f.secondAdmin, 'ADMIN'), 'classes:manage-all', ref(), mode, async () => { secondEntered = true; })
         .then(() => ({ ok: true }), error => ({ ok: false, error }));
       let blocked = false;
       for (let attempt = 0; attempt < 60 && !blocked; attempt++) {
@@ -120,7 +120,7 @@ describe('T009 — orden de locks y topología cambiante', () => {
       expect(await secondWork).toEqual({ ok: true }); expect(secondEntered).toBe(true);
     } finally { release(); await Promise.allSettled([firstWork, secondWork]); await otherPool.end(); }
   });
-  test.each(['READ', 'WRITE'] as const)('%s bloquea cuentas UUID → sesión → curso → grupo → clase sin promoción', async mode => {
+  test.each(['READ', 'WRITE', 'CLASS_WRITE'] as const)('%s bloquea cuentas UUID → sesión → curso → grupo → clase sin promoción', async mode => {
     const run = target();
     const { sql } = await trace(() => run.run(actor(f.admin, 'ADMIN'), 'classes:manage-all', ref(), mode, async () => {}));
     const locks = sql.filter(q => /FOR (UPDATE|SHARE)/.test(q.text));
@@ -130,8 +130,10 @@ describe('T009 — orden de locks y topología cambiante', () => {
       expect(index(b)).toBeGreaterThan(index(a));
     const classLocks = locks.filter(q => q.text.includes('FROM "ClassSession"'));
     expect(classLocks.length).toBeGreaterThan(0);
+    // Clase UPDATE en toda escritura; curso y grupo UPDATE solo en gestión (WRITE).
     expect(classLocks.every(q => q.text.includes(`FOR ${mode === 'READ' ? 'SHARE' : 'UPDATE'}`))).toBe(true);
-    expect(locks[index('AcademicGroup')].text).toContain(`FOR ${mode === 'READ' ? 'SHARE' : 'UPDATE'}`);
+    for (const table of ['AcademicCourse', 'AcademicGroup'])
+      expect(locks.filter(q => q.text.includes(`FROM "${table}"`)).every(q => q.text.includes(`FOR ${mode === 'WRITE' ? 'UPDATE' : 'SHARE'}`))).toBe(true);
     expect(locks.some(q => /FROM "(Enrollment|EnrollmentOrder|SeatReservation|VerifiedPayment|PaymentAttempt|PaymentDispatch)"/.test(q.text))).toBe(false);
     expect((locks[0].values as [string[]])[0]).toEqual([...new Set([f.admin.userId, f.teacher.userId])].sort());
   });

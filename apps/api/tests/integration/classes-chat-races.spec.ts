@@ -98,7 +98,7 @@ test.each(cases)('CR60 $kind vs $operation, operation first=$operationFirst',asy
   if(kind==='expiry')await f.set(f.validUntil-1n);
   const other=new Pool({...f.pool.options,max:1}),waiter=(await other.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;
   const gate=latch(),entered=latch();let holder=0;
-  const command=input(),mode=operation==='SEND'?'WRITE':'READ';
+  const command=input(),mode=operation==='SEND'?'CLASS_WRITE':'READ';
   const hold=async(pid:number)=>{holder=pid;entered.open();await gate.wait;};
   const first=operationFirst
     ?outcome(foundation().transaction(actor,permission(actor),{kind:'CLASS',id:classId},mode,async c=>{
@@ -131,7 +131,7 @@ test.each(cases)('CR60 $kind vs $operation, operation first=$operationFirst',asy
 test.each([false,true])('CR61 two accounts serialize exact sequences, reverse actor order=%s',async reverse=>{
   const [one,two]=reverse?[secondStudent,student]:[student,secondStudent],other=new Pool({...f.pool.options,max:1});
   const gate=latch(),entered=latch(),waiter=(await other.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;let holder=0;
-  const first=outcome(foundation().transaction(one,permission(one),{kind:'CLASS',id:classId},'WRITE',async c=>{
+  const first=outcome(foundation().transaction(one,permission(one),{kind:'CLASS',id:classId},'CLASS_WRITE',async c=>{
     holder=(await c.client.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;entered.open();await gate.wait;return operate(c,'SEND');
   }));let second:ReturnType<typeof outcome>|undefined;
   try{
@@ -150,7 +150,7 @@ test.each(['SAME_COMMAND','LAST_QUOTA_SLOT','INDEPENDENT_QUOTAS'] as const)('CR6
     if(scenario==='INDEPENDENT_QUOTAS')await foundation().chat.send(secondStudent,classId,input());
   }
   const waiter=(await other.query('SELECT pg_backend_pid() AS pid')).rows[0].pid,command=input();
-  const first=outcome(foundation().transaction(student,permission(student),{kind:'CLASS',id:classId},'WRITE',async c=>{
+  const first=outcome(foundation().transaction(student,permission(student),{kind:'CLASS',id:classId},'CLASS_WRITE',async c=>{
     holder=(await c.client.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;entered.open();await gate.wait;return operate(c,'SEND',command);
   }));let second:ReturnType<typeof outcome>|undefined;
   try{

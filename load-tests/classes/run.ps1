@@ -72,7 +72,7 @@ finally {
   if($apiId){$null=Invoke-RecoveryDocker ($dc+@('stop','--timeout','15','api'))}
   $archive=Join-Path $directory 'results.tar'
   $ErrorActionPreference='Continue'
-  & docker @dc run --rm --no-deps --entrypoint sh generator -c 'tar cf /load-private/results.tar -C /load-private k6-summary.json server.jsonl settings.json 2>/dev/null; exit 0' *> $null
+  & docker @dc run --rm --no-deps --entrypoint sh generator -c 'tar cf /load-private/results.tar -C /load-private k6-summary.json server.jsonl settings.json statements.json 2>/dev/null; exit 0' *> $null
   # Exporta solo artefactos agregados; nunca fixtures.json ni secretos.
   if($apiId){& docker cp ($apiId+':/load-private/results.tar') $archive *> $null}
   if(Test-Path -LiteralPath $archive){& tar -xf $archive -C $results}

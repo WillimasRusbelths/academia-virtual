@@ -5,7 +5,7 @@ import type { ClassesGroupAccess, ClassesGroupSnapshot } from '../../modules/aca
 import type { ClassesEnrollmentAccess, ClassesEnrollmentScope, ClassesEnrollmentDiscovery } from '../../modules/enrollment/public/classes-access.js';
 import type { ClassAuthors } from '../../modules/users/public/class-authors.js';
 import type { ClassDecision } from '../../modules/classes/public/classes.js';
-import type { ClassesPermission, ClassesTarget, ClassesTopology } from '../../modules/classes/application/ports.js';
+import type { ClassesMode, ClassesPermission, ClassesTarget, ClassesTopology } from '../../modules/classes/application/ports.js';
 import { ClassError } from '../../modules/classes/public/errors.js';
 import { isAccountId } from '../../modules/users/public/account.js';
 import { accountTransaction } from './account-transaction.js';
@@ -18,7 +18,10 @@ export interface ClassesTransactionContext {
   readonly classId: string | null;
   readonly commandId?: string;
   readonly targetStudentId?: string;
+  /** WRITE en cualquier escritura (WRITE o CLASS_WRITE); los stores solo escriben en WRITE. */
   readonly mode: 'READ' | 'WRITE';
+  /** Lock tomado sobre curso y grupo: la gestión de clase exige UPDATE. */
+  readonly parentLocks: 'SHARE' | 'UPDATE';
   readonly decision: ClassDecision;
   messageAuthors(ids: readonly string[]): Promise<Awaited<ReturnType<ClassAuthors['byIds']>>>;
   assertActive(): void;
@@ -33,7 +36,7 @@ export interface ClassesTransactionDependencies {
   authors(client: PoolClient, assertActive: () => void, ids: readonly string[]): ClassAuthors;
 }
 export type ClassesTransaction = <T>(actor: SessionActor, permission: ClassesPermission, target: ClassesTarget,
-  mode: 'READ' | 'WRITE', apply: (context: ClassesTransactionContext) => Promise<T>) => Promise<T>;
+  mode: ClassesMode, apply: (context: ClassesTransactionContext) => Promise<T>) => Promise<T>;
 class TopologyChanged extends Error { readonly transactionAborted = true; }
 const keys = ['accountIds', 'courseIds', 'groupIds', 'classIds'] as const;
 async function discover(client: PoolClient, offering: ClassesGroupAccess, actor: SessionActor, target: ClassesTarget,
@@ -149,9 +152,11 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
   return async (actor, permission, input, mode, apply) => {
     if (!permits(actor.role, permission) || !['classes:manage-all', 'classes:manage-own', 'classes:participate-enrolled'].includes(permission))
       throw new AuthorizationFailure('FORBIDDEN');
-    if (!['READ', 'WRITE'].includes(mode) || !['GROUPS', 'GROUP', 'CLASS', 'STUDENT', 'COMMAND'].includes(input.kind)
-      || (input.kind === 'COMMAND' || input.kind === 'GROUPS') && mode !== 'READ') throw new ClassError('FORBIDDEN');
-    if (input.kind === 'STUDENT' && actor.role === 'STUDENT' || input.kind === 'GROUP' && actor.role === 'STUDENT' && mode === 'WRITE')
+    if (!['READ', 'WRITE', 'CLASS_WRITE'].includes(mode) || !['GROUPS', 'GROUP', 'CLASS', 'STUDENT', 'COMMAND'].includes(input.kind)
+      || (input.kind === 'COMMAND' || input.kind === 'GROUPS') && mode !== 'READ'
+      // Escritura confinada a una clase existente: crear clases (GROUP) es gestión.
+      || mode === 'CLASS_WRITE' && input.kind !== 'CLASS' && input.kind !== 'STUDENT') throw new ClassError('FORBIDDEN');
+    if (input.kind === 'STUDENT' && actor.role === 'STUDENT' || input.kind === 'GROUP' && actor.role === 'STUDENT' && mode !== 'READ')
       throw new ClassError('FORBIDDEN');
     const ids = input.kind === 'GROUPS' ? [] : input.kind === 'STUDENT' ? [input.classId, input.studentId] : [input.id];
     if (!ids.every(isAccountId)) throw new ClassError('NOT_FOUND');
@@ -163,8 +168,9 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
       const offering = dependencies.offering(client), found = await discover(client, offering, actor, target, dependencies);
       await lockAccounts(client, found.accountIds);
       await dependencies.revalidateInTransaction(client, actor, permission);
-      const suffix = mode === 'READ' ? 'SHARE' : 'UPDATE';
-      for (const [table, values] of [['AcademicCourse', found.courseIds], ['AcademicGroup', found.groupIds], ['ClassSession', found.classIds]] as const) {
+      const parentLocks = mode === 'WRITE' ? 'UPDATE' : 'SHARE', classLock = mode === 'READ' ? 'SHARE' : 'UPDATE';
+      for (const [table, values, suffix] of [['AcademicCourse', found.courseIds, parentLocks], ['AcademicGroup', found.groupIds, parentLocks],
+        ['ClassSession', found.classIds, classLock]] as const) {
         if (!values.length) continue;
         const result = await client.query(`SELECT id FROM "${table}" WHERE id=ANY($1::uuid[]) ORDER BY id FOR ${suffix}`, [values]);
         if (result.rowCount !== values.length) throw new TopologyChanged();
@@ -216,7 +222,8 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
               return dependencies.authors(client, assertActive, references).byIds(ids);
             });
           },
-          classId: found.classIds[0] ?? null, mode, ...(target.kind === 'COMMAND' ? { commandId: target.id } : {}),
+          classId: found.classIds[0] ?? null, mode: mode === 'READ' ? 'READ' : 'WRITE', parentLocks,
+          ...(target.kind === 'COMMAND' ? { commandId: target.id } : {}),
           ...(current.targetStudentId ? { targetStudentId: current.targetStudentId } : {}) });
         let result: Awaited<ReturnType<typeof apply>>;
         try { result = await apply(context); }

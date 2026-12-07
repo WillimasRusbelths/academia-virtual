@@ -1,5 +1,6 @@
 import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { aggregate } from './diagnostics.mjs';
 const directory = path.resolve(process.argv[2] ?? '');
 if (!directory.includes(path.join('load-test-results', 'classes') + path.sep)) throw new Error('Directorio de resultados no permitido.');
 const read = name => existsSync(path.join(directory, name)) ? JSON.parse(readFileSync(path.join(directory, name), 'utf8')) : null;
@@ -18,7 +19,20 @@ const output = { run, settings: read('settings.json'), failedThresholds,
   latencies: Object.fromEntries(['login_ms', 'snapshot_ms', 'connect_ms', 'changes_ms', 'send_ms', 'delivery_ms'].map(n => [n, trend(n)])),
   server: { samples: samples.length, poolWaitingMax: max(s => s.pool.waiting), activeQueriesMax: max(s => s.db.active), lockWaitersMax: max(s => s.db.lockWaiters),
     apiMemoryMaxBytes: max(s => s.memoryCurrent), eventLoopP99MaxMs: max(s => s.lagP99Ms),
-    commitsPerSecond: seconds ? Math.round((Number(last.db.commits) - Number(first.db.commits)) / seconds) : null, routes: last?.statuses ?? null },
+    commitsPerSecond: seconds ? Math.round((Number(last.db.commits) - Number(first.db.commits)) / seconds) : null, routes: last?.statuses ?? null,
+    idleInTransactionMax: max(s => s.db.idleInTransaction ?? 0) },
+  // Esperas muestreadas cada segundo (CPU = activa sin evento de espera) y SQL agregado de pg_stat_statements.
+  diagnostics: { ...aggregate(samples), statements: read('statements.json') },
   limitations: ['Laptop compartida: API, PostgreSQL y k6 en la misma máquina', 'Sin video ni moderación', 'Pool de 10 conexiones, una sola réplica'] };
 writeFileSync(path.join(directory, 'summary.json'), JSON.stringify(output, null, 2) + '\n');
 console.log(JSON.stringify({ users: run?.users, failedThresholds, counts: output.counts, latencies: output.latencies, server: { ...output.server, routes: undefined } }, null, 2));
+const line = (share, text) => `  ${(share * 100).toFixed(1).padStart(5)} %  ${text}`;
+const { waits, blocked, statements } = output.diagnostics;
+console.log(`Esperas (${waits.observations} observaciones en ${output.diagnostics.samples} muestras):`);
+for (const row of waits.top.slice(0, 10)) console.log(line(row.share, row.key));
+console.log(`Bloqueado por (${blocked.observations} pares):`);
+for (const row of blocked.top.slice(0, 8)) console.log(line(row.share, row.key));
+if (statements) {
+  console.log(`SQL por tiempo total (${statements.totalMs} ms):`);
+  for (const row of statements.statements.slice(0, 12)) console.log(line(row.share, `${row.calls} llamadas, media ${row.meanMs} ms | ${row.query.slice(0, 110)}`));
+}
