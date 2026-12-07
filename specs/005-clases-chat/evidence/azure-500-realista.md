@@ -82,5 +82,5 @@ Ninguno se sustituye por el resultado aprobado; se registran para trazabilidad:
 
 - **No acredita:** video, moderación, 500 personas reales desde redes distintas, ni la coincidencia de matrícula y clases (por diseño no se solapan).
 - **Referencias de latencia provisionales.**
-- **Caddy (`web`)** llegó al 79 % de su límite de memoria (256 MB). En reservas, con 2500, llegó al 94 %. Conviene subirle el límite antes de un uso real.
+- **Caddy (`web`)** llegó al 79 % de su límite de memoria (256 MB). En reservas, con 2500, llegó al 94 %. Ese límite solo existe en los compose de ensayo: el despliegue real (`ops/azure/compose.yml`) no limita la memoria de Caddy, así que no es un riesgo para el uso real.
 - **Pool de conexiones:** hubo picos de hasta 41 peticiones esperando conexión sin afectar los umbrales. Es el primer margen que se agotaría con más aulas o más mensajes por minuto.
