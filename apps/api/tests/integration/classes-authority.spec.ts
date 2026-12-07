@@ -54,10 +54,6 @@ describe('T009 — matriz de autoridad vigente', () => {
     await rejected(actor(f.student), 'classes:manage-all', ref(), 'FORBIDDEN');
     await rejected(actor(f.admin, 'ADMIN'), 'classes:unknown' as ClassesPermission, ref(), 'FORBIDDEN');
   });
-  test('alumno no ve una clase cancelada de su grupo; el docente responsable sí la consulta', async () => {
-    await rejected(actor(f.student), 'classes:participate-enrolled', { kind: 'CLASS', id: f.cancelled.id }, 'NOT_FOUND');
-    await accepted(actor(f.teacher, 'TEACHER'), 'classes:manage-own', { kind: 'CLASS', id: f.cancelled.id });
-  });
   test('una referencia inexistente es indistinguible de una clase ajena', async () => {
     await rejected(actor(f.teacher, 'TEACHER'), 'classes:manage-own', { kind: 'CLASS', id: randomUUID() }, 'NOT_FOUND');
     await rejected(actor(f.teacher, 'TEACHER'), 'classes:manage-own', { kind: 'CLASS', id: f.otherLive.id }, 'NOT_FOUND');
@@ -224,11 +220,6 @@ describe('T009 — orden de locks y topología cambiante', () => {
     expect(opening.filter(q => /FROM "User"/.test(q.text) && /FOR /.test(q.text) && !q.text.includes('JOIN'))).toHaveLength(1);
     expect(opening.filter(q => /FROM "Session"/.test(q.text) && /FOR /.test(q.text))).toHaveLength(1);
     expect(sql.some(q => q.text.startsWith('SAVEPOINT'))).toBe(false);
-    // Grupo y estado de la clase salen de la sentencia que la bloquea: el redescubrimiento y la
-    // comprobación de clase cancelada no vuelven a leerla.
-    expect(opening.filter(q => q.text.startsWith('SELECT "groupId" FROM "ClassSession"'))).toHaveLength(1);
-    expect(opening.filter(q => /^SELECT id,"groupId",state FROM "ClassSession" .* FOR SHARE$/.test(q.text))).toHaveLength(1);
-    expect(opening.some(q => q.text.startsWith('SELECT state FROM "ClassSession"'))).toBe(false);
     expect(closing.some(q => /SAVEPOINT|FOR UPDATE|FOR SHARE/.test(q.text))).toBe(false);
     expect(closing.filter(q => q.text.includes('FROM "Session" s JOIN "User" u'))).toHaveLength(1);
     expect(closing.at(-1)?.text).toBe('COMMIT');

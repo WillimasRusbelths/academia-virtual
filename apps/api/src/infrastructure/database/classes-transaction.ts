@@ -43,15 +43,14 @@ export type ClassesTransaction = <T>(actor: SessionActor, permission: ClassesPer
 class TopologyChanged extends Error { readonly transactionAborted = true; }
 const keys = ['accountIds', 'courseIds', 'groupIds', 'classIds'] as const;
 async function discover(client: PoolClient, offering: ClassesGroupAccess, actor: SessionActor, target: ClassesTarget,
-  dependencies: ClassesTransactionDependencies, lockedGroupId?: string): Promise<ClassesTopology & { readonly targetStudentId?: string }> {
+  dependencies: ClassesTransactionDependencies): Promise<ClassesTopology & { readonly targetStudentId?: string }> {
   // Discovery exposes references only, not a receipt or stored payload. Re-read
   // after actor/resource locks before any result is projected.
   const command = target.kind === 'COMMAND' ? (await client.query<{ classId: string; targetStudentId: string | null }>(
     'SELECT "classId","targetStudentId" FROM "ClassCommand" WHERE "actorId"=$1 AND "commandId"=$2', [actor.userId, target.id])).rows[0] : undefined;
   const classId = target.kind === 'CLASS' ? target.id : target.kind === 'STUDENT' ? target.classId : command?.classId ?? null;
   const targetStudentId = target.kind === 'STUDENT' ? target.studentId : command?.targetStudentId ?? undefined;
-  // Redescubrimiento de una clase ya bloqueada: su grupo se leyó en la misma sentencia del lock.
-  const groupId = target.kind === 'GROUP' ? target.id : lockedGroupId !== undefined && (target.kind === 'CLASS' || target.kind === 'STUDENT') ? lockedGroupId :
+  const groupId = target.kind === 'GROUP' ? target.id :
     (await client.query<{ groupId: string }>('SELECT "groupId" FROM "ClassSession" WHERE id=$1', [classId])).rows[0]?.groupId;
   const groups = target.kind !== 'GROUPS' ? await offering.discover(groupId ? [groupId] : [])
     : actor.role === 'STUDENT' ? await offering.discover((await dependencies.enrollmentDiscovery(client).references(actor.userId)).map(g => g.groupId))
@@ -180,18 +179,13 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
       await lockAccounts(client, found.accountIds, accountLock);
       await dependencies.revalidateLockedAccount(client, actor, permission, accountLock);
       const parentLocks = mode === 'WRITE' ? 'UPDATE' : 'SHARE', classLock = mode === 'READ' ? 'SHARE' : 'UPDATE';
-      // La clase (como mucho una) devuelve grupo y estado en la sentencia que la bloquea: con la
-      // fila bloqueada no cambian hasta que esta transacción escriba, y aún no escribió.
-      let lockedClass: { groupId: string; state: string } | undefined;
       for (const [table, values, suffix] of [['AcademicCourse', found.courseIds, parentLocks], ['AcademicGroup', found.groupIds, parentLocks],
         ['ClassSession', found.classIds, classLock]] as const) {
         if (!values.length) continue;
-        const columns = table === 'ClassSession' ? 'id,"groupId",state' : 'id';
-        const result = await client.query(`SELECT ${columns} FROM "${table}" WHERE id=ANY($1::uuid[]) ORDER BY id FOR ${suffix}`, [values]);
+        const result = await client.query(`SELECT id FROM "${table}" WHERE id=ANY($1::uuid[]) ORDER BY id FOR ${suffix}`, [values]);
         if (result.rowCount !== values.length) throw new TopologyChanged();
-        if (table === 'ClassSession') lockedClass = result.rows[0] as { groupId: string; state: string };
       }
-      const current = await discover(client, offering, actor, target, dependencies, lockedClass?.groupId);
+      const current = await discover(client, offering, actor, target, dependencies);
       if (found.targetStudentId !== current.targetStudentId || !keys.every(key => found[key].length === current[key].length && found[key].every((id, i) => id === current[key][i]))) throw new TopologyChanged();
       const at = (await client.query<{ at: string }>('SELECT (extract(epoch FROM clock_timestamp())*1000000)::numeric(30,0)::text AS at')).rows[0].at;
       if (!/^-?\d+$/.test(at)) throw new ClassError('TEMPORARILY_UNAVAILABLE');
@@ -214,7 +208,8 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
             : g.state !== 'CANCELLED' && rights!.has(g.groupId)));
         if (target.kind !== 'GROUPS' && groups.length !== 1 && !(target.kind === 'COMMAND' && groups.length === 0 && found.classIds.length === 0)) throw new ClassError('NOT_FOUND');
         const group = groups[0];
-        if (actor.role === 'STUDENT' && found.classIds.length && lockedClass?.state === 'CANCELLED') throw new ClassError('NOT_FOUND');
+        if (actor.role === 'STUDENT' && found.classIds.length && (await client.query<{ state: string }>(
+          'SELECT state FROM "ClassSession" WHERE id=$1', [found.classIds[0]])).rows[0]?.state === 'CANCELLED') throw new ClassError('NOT_FOUND');
         if (current.targetStudentId) {
           if (actor.role === 'STUDENT' || !group || !await dependencies.authors(client, assertActive, [current.targetStudentId]).isEligibleStudent(current.targetStudentId)
             || !await enrollment.hasAccess(current.targetStudentId, group.groupId, decision)) throw new ClassError('NOT_FOUND');
