@@ -10,7 +10,11 @@ import { SharedArray } from 'k6/data';
 import { WebSocket } from 'k6/websockets';
 import { setInterval, clearInterval, setTimeout, clearTimeout } from 'k6/timers';
 
-const users = Number(__ENV.LOAD_USERS), scenario = __ENV.LOAD_SCENARIO || 'estres';
+// LOAD_TARGET=external: mismo cliente contra la VM (Azure) por HTTPS/WSS y la pasarela de ensayo
+// (token e IP sintética por alumno); config.json lo escribe azure-classes/fixtures.mjs.
+const external = __ENV.LOAD_TARGET === 'external';
+const config = external ? JSON.parse(open('/load-private/config.json')) : null;
+const users = external ? config.count : Number(__ENV.LOAD_USERS), scenario = (external ? config.scenario : __ENV.LOAD_SCENARIO) || 'estres';
 // Perfiles: mismos usuarios concurrentes y umbrales; cambia el ritmo del chat.
 // - estres: 5 emisores/aula (LOAD_SENDERS) cada ~5 s → ~60 mensajes/min por aula; llegada en 60 s, 90 s sostenidos.
 // - realista: 10 de 50 alumnos (20 %) escriben con intervalos exponenciales de media 2 min → ~5 mensajes/min
@@ -42,8 +46,11 @@ export const options = {
   thresholds: { unexpected_errors: ['rate<0.01'], users_authenticated: [`count==${users}`], sockets_connected: [`count==${users}`],
     sockets_dropped_early: ['count==0'], connect_ms: ['p(95)<3000'], changes_ms: ['p(95)<1000'], send_ms: ['p(95)<1000'], delivery_ms: ['p(95)<3000'] },
 };
-const origin = 'http://localhost:5173', base = 'http://api:3000/api/v1';
-const headers = { 'Content-Type': 'application/json', Origin: origin, 'X-CSRF-Protection': '1' };
+if (external && !/^https:\/\/[a-z0-9.-]+$/.test(config.origin ?? '')) throw new Error('Origen externo invalido.');
+const origin = external ? config.origin : 'http://localhost:5173', base = external ? origin + '/api/v1' : 'http://api:3000/api/v1';
+const socketUrl = (external ? 'wss://' + origin.slice(8) : 'ws://api:3000') + '/api/v1/classes/socket.io/?EIO=4&transport=websocket';
+// Por VU (cada VU tiene su propio entorno JS): en externo se añade la IP sintética de su cuenta.
+let headers = { 'Content-Type': 'application/json', Origin: origin, 'X-CSRF-Protection': '1' };
 const params = name => ({ headers, timeout: '15s', redirects: 0, tags: { name } });
 function data(response) { try { return response.json('data'); } catch { return null; } }
 function record(name, ok) { errors.add(!ok); if (!ok) console.warn(`fallo ${name}`); return ok; }
@@ -53,9 +60,19 @@ function uuid() {
   return s;
 }
 
+export function setup() {
+  if (!external) return;
+  // Confirmar destino aislado y revisión antes de enviar ninguna credencial.
+  const response = http.get(origin + '/health/load', { headers: { 'X-Load-Token': config.token }, redirects: 0, timeout: '10s', tags: { name: 'isolated-target' } });
+  let marker; try { marker = response.json(); } catch { /* abortar abajo */ }
+  if (response.status !== 200 || marker?.profile !== 'external-classes-v1' || marker.runId !== config.runId || marker.users !== users || marker.sourceSha !== config.sourceSha)
+    exec.test.abort('Destino aislado o revision no confirmados; no iniciar clases.');
+}
+
 export default async function () {
   const index = exec.vu.idInTest - 1, a = accounts[index];
   if (!a) exec.test.abort('VU sin cuenta exclusiva.');
+  if (external) headers = { ...headers, 'X-Load-Token': config.token, 'X-Load-Client': a.clientIp };
   if (index === 0) { authenticated.add(0); connected.add(0); droppedEarly.add(0); sent.add(0); received.add(0); }
   // Llegada escalonada: todos conectados al final de la rampa y sostenidos HOLD_S.
   sleep((index / users) * RAMP_S);
@@ -113,8 +130,8 @@ export default async function () {
     try { ws.close(); } catch { /* ya cerrado */ }
   }
 
-  const ws = new WebSocket(`ws://api:3000/api/v1/classes/socket.io/?EIO=4&transport=websocket`, null,
-    { headers: { Origin: origin, Cookie: cookie }, tags: { name: 'socket' } });
+  const socketHeaders = { Origin: origin, Cookie: cookie, ...(external ? { 'X-Load-Token': config.token, 'X-Load-Client': a.clientIp } : {}) };
+  const ws = new WebSocket(socketUrl, null, { headers: socketHeaders, tags: { name: 'socket' } });
   ws.onmessage = event => {
     const m = String(event.data);
     if (m === '2') { ws.send('3'); return; } // ping de Engine.IO; no es un evento de negocio
@@ -134,4 +151,18 @@ export default async function () {
   ws.onclose = () => { if (!finished) { record('socket-closed', false);finish(open); } };
 }
 
-export function handleSummary(summary) { return { '/load-private/k6-summary.json': JSON.stringify(summary) }; }
+// Externo: solo agregados numéricos de una lista cerrada (sin cuerpos, cookies, etiquetas ni cuentas).
+const PUBLIC_METRICS = ['checks', 'http_reqs', 'http_req_failed', 'http_req_duration', 'unexpected_errors', 'users_authenticated', 'sockets_connected',
+  'sockets_dropped_early', 'socket_errors', 'sync_notices', 'messages_sent', 'messages_received', 'login_ms', 'snapshot_ms', 'connect_ms', 'changes_ms', 'send_ms', 'delivery_ms'];
+export function publicSummary(summary) {
+  return Object.fromEntries(PUBLIC_METRICS.filter(name => summary.metrics?.[name]).map(name => {
+    const metric = summary.metrics[name];
+    return [name, { values: Object.fromEntries(Object.entries(metric.values ?? {}).filter(([, v]) => typeof v === 'number' && Number.isFinite(v))),
+      thresholds: Object.fromEntries(Object.entries(metric.thresholds ?? {}).map(([key, v]) => [key, { ok: v.ok === true }])) }];
+  }));
+}
+export function handleSummary(summary) {
+  if (!external) return { '/load-private/k6-summary.json': JSON.stringify(summary) };
+  return { '/results/k6-summary.json': JSON.stringify({ users, runId: config.runId, scenario, durationMs: summary.state?.testRunDurationMs, metrics: publicSummary(summary) }),
+    stdout: 'Clases externas terminadas. Revisar umbrales, sockets, esperas y SQL. No acredita video ni moderacion.\n' };
+}

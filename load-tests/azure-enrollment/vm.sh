@@ -7,9 +7,25 @@ action=${1:-}
 run=${2:-}
 [[ $EUID == 0 && "$run" =~ ^load-[0-9]{1,20}-[0-9]{1,3}$ ]] || { echo 'Invocacion rechazada.' >&2; exit 1; }
 source_root=$(cd "$(dirname "$0")/../.." && pwd)
+# Arnés del ensayo: reservas (por defecto) o clases (load-tests/azure-classes/vm.sh fija MEDIX_HARNESS).
+harness=${MEDIX_HARNESS:-enrollment}
+case "$harness" in
+  enrollment)
+    users_pattern='^(2|50|100|250|500|1000|1500|2000|2500)$'
+    marker_prefix=enrollment-load-external
+    fixtures_command='npm run db:migrate:deploy --workspace apps/api && node load-tests/enrollment/prepare.mjs'
+    ;;
+  classes)
+    users_pattern='^(10|50|100|250|500)$'
+    marker_prefix=classes-load-external
+    fixtures_command='npm run db:migrate:deploy --workspace apps/api && node load-tests/classes/prepare.mjs'
+    ;;
+  *) echo 'Invocacion rechazada.' >&2; exit 1 ;;
+esac
+harness_dir="$source_root/load-tests/azure-$harness"
 private="$root/runs/$run"
 export LOAD_ENV_FILE="$private/private.env"
-dc=(docker compose --project-name "$run" --env-file "$LOAD_ENV_FILE" -f "$source_root/load-tests/azure-enrollment/compose.yml")
+dc=(docker compose --project-name "$run" --env-file "$LOAD_ENV_FILE" -f "$harness_dir/compose.yml")
 mkdir -p "$root/runs"
 exec 9>"$root/operation.lock"
 if [[ "$action" != watch ]]; then flock -w 30 9; fi
@@ -111,6 +127,11 @@ case "$action" in
     fi
     systemctl stop "medix-load-monitor-$run.service" >/dev/null 2>&1 || true
     "${dc[@]}" stop --timeout 20 api > "$private/stop.log" 2>&1
+    if [[ "$harness" == classes ]]; then
+      # Clases no reserva plazas ni toca pagos: el resumen agregado es el resultado.
+      "${dc[@]}" run -T --rm --no-deps runner -c 'node load-tests/azure-classes/collect.mjs' 2> "$private/collect.log"
+      exit 0
+    fi
     set +e
     "${dc[@]}" run -T --rm --no-deps runner -c 'node load-tests/enrollment/verify.mjs' > "$private/verify.log" 2>&1
     verify_exit=$?
@@ -122,7 +143,7 @@ case "$action" in
   prepare)
     [[ $# == 6 ]] || exit 1
     users=$3 origin=$4 seed=$5 sha=$6
-    [[ "$users" =~ ^(2|50|100|250|500|1000|1500|2000|2500)$ && "$origin" =~ ^https://[a-z0-9.-]+$ && "$seed" =~ ^[a-f0-9]{64}$ && "$sha" =~ ^[a-f0-9]{40}$ ]] || exit 1
+    [[ "$users" =~ $users_pattern && "$origin" =~ ^https://[a-z0-9.-]+$ && "$seed" =~ ^[a-f0-9]{64}$ && "$sha" =~ ^[a-f0-9]{40}$ ]] || exit 1
     [[ ! -e "$root/active" && ! -e "$private" ]] || { echo 'Hay un ensayo activo o ya usado; no sobrescribir.' >&2; exit 1; }
     [[ -f /etc/academiamedix/compose.env ]] || exit 1
     docker volume inspect academiamedix-demo_caddy_data >/dev/null
@@ -139,7 +160,7 @@ case "$action" in
     subnet=$(docker run --rm --network none --user root -v "$source_root:/workspace:ro" -v "$private:/load-private:ro" "academiamedix-load:$sha" node load-tests/azure-enrollment/subnet.mjs)
     phase=configuration
     docker run --rm --network none --user root -v "$source_root:/workspace:ro" -v "$root:$root" -v /etc/academiamedix/compose.env:/etc/academiamedix/compose.env:ro "academiamedix-load:$sha" \
-      node load-tests/azure-enrollment/vm-config.mjs "$private" "$run" "$users" "$origin" "$seed" "$sha" "$subnet"
+      node "load-tests/azure-$harness/vm-config.mjs" "$private" "$run" "$users" "$origin" "$seed" "$sha" "$subnet"
     chown -R 1000:1000 "$private"
     # El monitor corre como root; el recolector de Node debe poder leer sus datos.
     touch "$private/resources.jsonl"
@@ -150,7 +171,7 @@ case "$action" in
     recover=1
     phase=timer
     # Restauracion de emergencia aun si GitHub cancela o pierde conexion.
-    systemd-run --quiet --unit "medix-load-expiry-$run" --on-active=65m /bin/bash "$source_root/load-tests/azure-enrollment/vm.sh" restore "$run"
+    systemd-run --quiet --unit "medix-load-expiry-$run" --on-active=65m /bin/bash "$harness_dir/vm.sh" restore "$run"
     : > "$private/demo-containers"
     phase=snapshot
     for service in db api web; do
@@ -168,13 +189,13 @@ case "$action" in
     "${dc[@]}" up -d web > "$private/web.log" 2>&1
     phase=database
     "${dc[@]}" up -d --wait db mailpit > "$private/start.log" 2>&1
-    "${dc[@]}" exec -T db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "COMMENT ON DATABASE academia_v00_test IS 'enrollment-load-external:$run'" > "$private/marker.log" 2>&1
+    "${dc[@]}" exec -T db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "COMMENT ON DATABASE academia_v00_test IS '$marker_prefix:$run'" > "$private/marker.log" 2>&1
     phase=fixtures
-    "${dc[@]}" run -T --rm --no-deps runner -c 'npm run db:migrate:deploy --workspace apps/api && node load-tests/enrollment/prepare.mjs' > "$private/prepare.log" 2>&1
+    "${dc[@]}" run -T --rm --no-deps runner -c "$fixtures_command" > "$private/prepare.log" 2>&1
     phase=api
     "${dc[@]}" up -d --wait api > "$private/api.log" 2>&1
     phase=monitor
-    systemd-run --quiet --unit "medix-load-monitor-$run" /bin/bash "$source_root/load-tests/azure-enrollment/vm.sh" watch "$run"
+    systemd-run --quiet --unit "medix-load-monitor-$run" /bin/bash "$harness_dir/vm.sh" watch "$run"
     trap - EXIT
     echo '{"prepared":true}'
     ;;

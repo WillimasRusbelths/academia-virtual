@@ -1,0 +1,89 @@
+# Clases en vivo externas en la VM: mismo modelo que azure-enrollment (proyecto, base y claves
+# nuevas por intento, pasarela Caddy con token e IP sintética), con la API de clases y Socket.IO.
+name: ${LOAD_RUN_ID:?}
+x-app: &app
+  image: academiamedix-load:${LOAD_SOURCE_SHA:?}
+  init: true
+  working_dir: /workspace
+  env_file: ['${LOAD_ENV_FILE:?}']
+  environment:
+    APP_ENV: test
+    # Igual que producción: sin reescribir actividad de sesión reciente (APP_ENV=test la apaga).
+    SESSION_ACTIVITY_REFRESH_MS: '60000'
+    APP_ORIGIN: http://localhost:5173
+    MAIL_MODE: capture
+    MAIL_FROM: academia@example.test
+    MAIL_KEY_ID: load-v1
+    SMTP_HOST: mailpit
+    SMTP_PORT: '1025'
+    TRUSTED_PROXY: ${LOAD_PROXY_IP:?}
+    TEST_DATABASE_URL: postgresql://academia_v00_runtime:${PROBE_RUNTIME_PASSWORD:?}@db:5432/academia_v00_test?schema=t_load_classes
+    TEST_MIGRATION_DATABASE_URL: postgresql://academia_v00_owner:${PROBE_OWNER_PASSWORD:?}@db:5432/academia_v00_test?schema=t_load_classes
+    # vm-config.mjs reparte CPU y pool según los núcleos de la VM.
+    DB_POOL_MAX: ${LOAD_DB_POOL:?}
+    API_HOST: 0.0.0.0
+    LOAD_PROFILE: external-classes-v1
+  volumes:
+    - ..:/workspace/load-tests:ro
+    - ${LOAD_PRIVATE:?}:/load-private
+  networks: [load]
+services:
+  db:
+    image: postgres:16.14-bookworm
+    cpus: ${LOAD_DB_CPUS:?}
+    mem_limit: 4g
+    # Diagnóstico: SQL agregado por sentencia (texto normalizado, sin valores) en load_diag.
+    command: [postgres, -c, shared_preload_libraries=pg_stat_statements, -c, pg_stat_statements.track=top]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      PROBE_OWNER_PASSWORD: ${PROBE_OWNER_PASSWORD:?}
+      PROBE_RUNTIME_PASSWORD: ${PROBE_RUNTIME_PASSWORD:?}
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ../classes/init.sql:/docker-entrypoint-initdb.d/01-load.sql:ro
+    healthcheck:
+      # Por TCP: el servidor temporal de init.sql solo escucha por socket y daria "sano" antes de crear la base.
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U postgres -d academia_v00_test']
+      interval: 2s
+      timeout: 3s
+      retries: 40
+    networks: [load]
+  mailpit:
+    image: axllent/mailpit:v1.31.3
+    mem_limit: 128m
+    command: [--disable-version-check, --smtp-disable-rdns, '--smtp-allowed-recipients=@example[.]test$$', --quiet]
+    networks: [load]
+  runner:
+    <<: *app
+    profiles: [tools]
+    entrypoint: sh
+  api:
+    <<: *app
+    cpus: ${LOAD_API_CPUS:?}
+    mem_limit: 6g
+    command: [node, load-tests/classes/serve.mjs]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  web:
+    image: caddy:2.11.9-alpine
+    mem_limit: 256m
+    env_file: ['${LOAD_ENV_FILE}']
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?}
+    ports: ['80:80','443:443']
+    volumes:
+      # Misma pasarela que reservas: /api/v1/* incluye el WebSocket de avisos (/api/v1/classes/socket.io/).
+      - ../azure-enrollment/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${LOAD_PRIVATE}:/load-private:ro
+      - certificates:/data
+    networks:
+      load: {ipv4_address: '${LOAD_PROXY_IP}'}
+volumes:
+  database: {}
+  certificates: {external: true, name: academiamedix-demo_caddy_data}
+networks:
+  load:
+    ipam: {config: [{subnet: '${LOAD_SUBNET:?}'}]}

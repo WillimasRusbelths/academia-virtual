@@ -1,0 +1,153 @@
+name: Clases externas - hasta 500
+on:
+  workflow_dispatch:
+    inputs:
+      users:
+        description: Alumnos conectados (aulas de 50 con una clase en vivo cada una)
+        required: true
+        type: choice
+        options: ['10','50','100','250','500']
+        default: '10'
+      scenario:
+        description: 'estres = 5 emisores por aula cada ~5 s (limite); realista = llegada en 3 min, 5 min conectados y 10 de 50 escriben (media 2 min)'
+        required: true
+        type: choice
+        options: ['estres','realista']
+        default: 'realista'
+      maintenance:
+        description: La presentacion estara fuera de servicio temporalmente; restaurar al terminar
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: academiamedix-azure-demo
+  cancel-in-progress: false
+jobs:
+  classes:
+    if: github.ref == 'refs/heads/main'
+    environment: azure-load
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_VM_NAME: ${{ vars.AZURE_VM_NAME }}
+      APP_ORIGIN: ${{ vars.APP_ORIGIN }}
+      LOAD_USERS: ${{ inputs.users }}
+      LOAD_SCENARIO: ${{ inputs.scenario }}
+      LOAD_RUN_ID: load-${{ github.run_id }}-${{ github.run_attempt }}
+      AZURE_CORE_OUTPUT: none
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v7
+        with: {node-version: 22.23.1}
+      - name: Preparar poblacion privada y validar destino
+        env:
+          MAINTENANCE: ${{ inputs.maintenance }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$MAINTENANCE" == true ]] || { echo 'Seleccionar mantenimiento: el sitio estara temporalmente fuera de servicio.' >&2; exit 1; }
+          seed=$(openssl rand -hex 32)
+          echo "::add-mask::$seed"
+          echo "LOAD_SEED=$seed" >> "$GITHUB_ENV"
+          export LOAD_SEED="$seed"
+          node load-tests/azure-classes/fixtures.mjs
+          node load-tests/azure-classes/remote-script.mjs prepare
+          node load-tests/azure-classes/remote-script.mjs collect
+          node load-tests/azure-classes/remote-script.mjs restore
+      - name: Autenticarse en Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          audience: api://AzureADTokenExchange
+      - name: Exigir VM encendida
+        run: |
+          az vm get-instance-view -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_VM_NAME" --only-show-errors --output json > .cache/azure-classes/private/vm.json
+          node --input-type=module -e "import{readFileSync}from'node:fs';import{connection,runningVm}from'./ops/azure/check-public-load.mjs';runningVm(JSON.parse(readFileSync('.cache/azure-classes/private/vm.json')),connection(process.env));"
+      - name: Preparar servidor aislado y activar mantenimiento
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          az vm run-command invoke -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_VM_NAME" --command-id RunShellScript \
+            --scripts @.cache/azure-classes/private/prepare.sh --only-show-errors --output json > .cache/azure-classes/private/prepare-response.json
+          node load-tests/azure-enrollment/command-status.mjs prepare .cache/azure-classes/private/prepare-response.json
+      - name: Ejecutar k6 externo (HTTPS y WebSocket)
+        id: k6
+        shell: bash
+        run: |
+          set -euo pipefail
+          container="medix-classes-$LOAD_RUN_ID"
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          docker run --rm grafana/k6:1.6.0 version > .cache/azure-classes/public/generator-version.txt
+          # 500 VU con WebSocket abierto: k6 no usa 2 CPU completas, pero se deja margen.
+          docker run -d --name "$container" --cpus 2 --memory 4g --user "$(id -u):$(id -g)" \
+            -e K6_NO_USAGE_REPORT=true -e LOAD_TARGET=external -e LOAD_SENDERS=5 \
+            -v "$PWD/load-tests/classes:/scripts:ro" \
+            -v "$PWD/.cache/azure-classes/private:/load-private:ro" \
+            -v "$PWD/.cache/azure-classes/public:/results" \
+            grafana/k6:1.6.0 run /scripts/scenario.js
+          monitor() {
+            local sample phase=init
+            while [[ $(docker inspect -f '{{.State.Running}}' "$container") == true ]]; do
+              # "init": k6 aun crea las VUs, sin trafico. "run": desde que k6 informa ejecucion.
+              if [[ $phase == init ]] && docker logs "$container" 2>&1 | grep 'running (' > /dev/null; then phase=run; fi
+              sample=$(docker stats --no-stream --format '{"phase":"'"$phase"'","cpu":"{{.CPUPerc}}","memory":"{{.MemUsage}}"}' "$container")
+              if [[ $(docker inspect -f '{{.State.Running}}' "$container") != true ]]; then break; fi
+              printf '%s\n' "$sample"
+              sleep 2
+            done
+          }
+          monitor > .cache/azure-classes/public/generator-resources.jsonl &
+          monitor_pid=$!
+          docker wait "$container" > .cache/azure-classes/private/k6-exit.txt
+          wait "$monitor_pid"
+          docker logs "$container"
+          code=$(cat .cache/azure-classes/private/k6-exit.txt)
+          echo "K6_EXIT=$code" >> "$GITHUB_ENV"
+          exit "$code"
+      - name: Recoger diagnostico aunque falle k6
+        if: always() && steps.prepare.outcome == 'success'
+        run: |
+          az vm run-command invoke -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_VM_NAME" --command-id RunShellScript \
+            --scripts @.cache/azure-classes/private/collect.sh --only-show-errors --output json > .cache/azure-classes/private/collect-response.json
+          node load-tests/azure-classes/finish.mjs
+      - name: Restaurar presentacion incluso si el ensayo falla
+        if: always() && steps.prepare.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          az vm run-command invoke -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_VM_NAME" --command-id RunShellScript \
+            --scripts @.cache/azure-classes/private/restore.sh --only-show-errors --output json > .cache/azure-classes/private/restore-response.json
+          node load-tests/azure-enrollment/command-status.mjs restore .cache/azure-classes/private/restore-response.json
+      - name: Conservar solo resultados agregados
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: clases-externas-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .cache/azure-classes/public/target.json
+            .cache/azure-classes/public/k6-summary.json
+            .cache/azure-classes/public/server-summary.json
+            .cache/azure-classes/public/result.json
+            .cache/azure-classes/public/generator-version.txt
+            .cache/azure-classes/public/generator-resources.jsonl
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Explicar alcance
+        if: always()
+        run: |
+          echo 'Clases en vivo con datos ficticios y generador separado: login, historial, ticket, Socket.IO de avisos, changes y envio. Sin video ni moderacion.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Un aprobado acredita esta poblacion y perfil, no 500 personas reales. Revisar sockets, esperas, SQL y generador.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'VM permanece encendida: desasignar desde Azure al terminar. Si falla restauracion, no usar para presentar.' >> "$GITHUB_STEP_SUMMARY"
