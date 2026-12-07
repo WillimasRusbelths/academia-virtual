@@ -1,0 +1,392 @@
+{
+  "run": {
+    "id": 47916922196,
+    "url": "https://github.com/WillimasRusbelths/academia-virtual/actions/runs/47916922196",
+    "startedAt": "2026-12-07T20:55:18Z",
+    "finishedAt": "2026-12-07T21:06:04Z"
+  },
+  "target": {
+    "origin": "https://academiamedix.chilecentral.cloudapp.azure.com",
+    "runId": "load-47916922196-1",
+    "users": 500,
+    "sourceSha": "fcc6def488170271f8593a87c3606cdf973bdef9",
+    "scenario": "realista",
+    "profile": "Clases en vivo: aulas de 50 con una clase LIVE; login, historial, ticket, Socket.IO de avisos, changes y envio. IP sintetica por alumno; sin video ni moderacion.",
+    "scenarioDescription": "Realista: llegada en 3 min, 5 min con todos conectados; 10 de 50 alumnos escriben con intervalos exponenciales de media 2 min."
+  },
+  "result": {
+    "passed": true,
+    "generatorHealthy": true,
+    "generator": {
+      "samples": 135,
+      "cpuMaxPercent": 29.49,
+      "memoryMaxBytes": 356096409.6,
+      "memoryMaxRatio": 0.08291015625,
+      "warmupSamples": 1,
+      "warmupCpuMaxPercent": 59.52,
+      "warmupMemoryMaxRatio": 0.02939453125
+    },
+    "k6Exit": 0,
+    "targetUsers": 500,
+    "scope": "Clases en vivo sin video ni moderacion. Un aprobado acredita esta poblacion y perfil, no 500 personas reales."
+  },
+  "k6": {
+    "users": 500,
+    "runId": "load-47916922196-1",
+    "scenario": "realista",
+    "durationMs": 482032.573742,
+    "metrics": {
+      "checks": {
+        "values": {
+          "rate": 1,
+          "passes": 1500,
+          "fails": 0
+        },
+        "thresholds": {}
+      },
+      "http_reqs": {
+        "values": {
+          "count": 25445,
+          "rate": 52.78688907363969
+        },
+        "thresholds": {}
+      },
+      "http_req_failed": {
+        "values": {
+          "passes": 0,
+          "fails": 25445,
+          "rate": 0
+        },
+        "thresholds": {}
+      },
+      "http_req_duration": {
+        "values": {
+          "max": 663.098544,
+          "avg": 196.8800144509721,
+          "min": 117.47292,
+          "med": 186.057722,
+          "p(95)": 303.5145543999999,
+          "p(99)": 402.9164795200014
+        },
+        "thresholds": {}
+      },
+      "unexpected_errors": {
+        "values": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 25444
+        },
+        "thresholds": {
+          "rate<0.01": {
+            "ok": true
+          }
+        }
+      },
+      "users_authenticated": {
+        "values": {
+          "count": 500,
+          "rate": 1.0372742989514578
+        },
+        "thresholds": {
+          "count==500": {
+            "ok": true
+          }
+        }
+      },
+      "sockets_connected": {
+        "values": {
+          "rate": 1.0372742989514578,
+          "count": 500
+        },
+        "thresholds": {
+          "count==500": {
+            "ok": true
+          }
+        }
+      },
+      "sockets_dropped_early": {
+        "values": {
+          "count": 0,
+          "rate": 0
+        },
+        "thresholds": {
+          "count==0": {
+            "ok": true
+          }
+        }
+      },
+      "sync_notices": {
+        "values": {
+          "count": 17347,
+          "rate": 35.98719452782188
+        },
+        "thresholds": {}
+      },
+      "messages_sent": {
+        "values": {
+          "count": 345,
+          "rate": 0.715719266276506
+        },
+        "thresholds": {}
+      },
+      "messages_received": {
+        "values": {
+          "rate": 34.39186665603454,
+          "count": 16578
+        },
+        "thresholds": {}
+      },
+      "login_ms": {
+        "values": {
+          "avg": 172.61049901000004,
+          "min": 154.100232,
+          "med": 160.481249,
+          "p(95)": 273.7694482999999,
+          "p(99)": 302.14560081,
+          "max": 429.769885
+        },
+        "thresholds": {}
+      },
+      "snapshot_ms": {
+        "values": {
+          "med": 127.07991150000001,
+          "p(95)": 204.87543435,
+          "p(99)": 274.95116451999996,
+          "max": 328.591992,
+          "avg": 134.35312165399998,
+          "min": 122.334426
+        },
+        "thresholds": {}
+      },
+      "connect_ms": {
+        "values": {
+          "p(95)": 713.05,
+          "p(99)": 784.0699999999999,
+          "max": 943,
+          "avg": 616.776,
+          "min": 592,
+          "med": 603
+        },
+        "thresholds": {
+          "p(95)<3000": {
+            "ok": true
+          }
+        }
+      },
+      "changes_ms": {
+        "values": {
+          "p(95)": 305.98852209999995,
+          "p(99)": 406.11624004000004,
+          "max": 663.098544,
+          "avg": 200.79345655574355,
+          "min": 120.832665,
+          "med": 191.251307
+        },
+        "thresholds": {
+          "p(95)<1000": {
+            "ok": true
+          }
+        }
+      },
+      "send_ms": {
+        "values": {
+          "p(95)": 261.9181412000001,
+          "p(99)": 328.86711700000006,
+          "max": 479.89281,
+          "avg": 148.06885202898553,
+          "min": 124.990955,
+          "med": 132.135555
+        },
+        "thresholds": {
+          "p(95)<1000": {
+            "ok": true
+          }
+        }
+      },
+      "delivery_ms": {
+        "values": {
+          "min": 136,
+          "med": 382,
+          "p(95)": 730,
+          "p(99)": 1133,
+          "max": 1311,
+          "avg": 416.62353721799974
+        },
+        "thresholds": {
+          "p(95)<3000": {
+            "ok": true
+          }
+        }
+      }
+    }
+  },
+  "server": {
+    "runId": "load-47916922196-1",
+    "users": 500,
+    "sourceSha": "fcc6def488170271f8593a87c3606cdf973bdef9",
+    "vmStop": null,
+    "server": {
+      "samples": 516,
+      "poolWaitingMax": 41,
+      "activeQueriesMax": 8,
+      "lockWaitersMax": 1,
+      "idleInTransactionMax": 10,
+      "apiMemoryMaxBytes": 283713536,
+      "eventLoopP99MaxMs": 41.254911,
+      "commitsPerSecond": 115,
+      "routes": {
+        "GET /health/ready 200": 164,
+        "POST /api/v1/auth/login 200": 500,
+        "GET /api/v1/classes/sessions/:id/messages 200": 500,
+        "POST /api/v1/classes/sessions/:id/socket-tickets 200": 500,
+        "GET /api/v1/classes/sessions/:id/changes 200": 23599,
+        "POST /api/v1/classes/sessions/:id/messages 201": 345
+      },
+      "containers": {
+        "api": {
+          "samples": 72,
+          "cpuMaxPercent": 76.92,
+          "memoryMaxBytes": 269588889.6,
+          "memoryMaxRatio": 0.041845703125
+        },
+        "db": {
+          "samples": 72,
+          "cpuMaxPercent": 107.63,
+          "memoryMaxBytes": 84032880.64,
+          "memoryMaxRatio": 0.0195654296875
+        },
+        "web": {
+          "samples": 71,
+          "cpuMaxPercent": 24.49,
+          "memoryMaxBytes": 210973491.2,
+          "memoryMaxRatio": 0.7859375
+        }
+      }
+    },
+    "diagnostics": {
+      "trimmed": true,
+      "waits": {
+        "observations": 232,
+        "top": [
+          {
+            "key": "IO:WALSync | COMMIT",
+            "count": 49,
+            "share": 0.211
+          },
+          {
+            "key": "LWLock:WALWrite | COMMIT",
+            "count": 32,
+            "share": 0.138
+          },
+          {
+            "key": "Client:ClientRead | SELECT json_build_object('sessionId', s.id, 'userId', u.id, ...",
+            "count": 17,
+            "share": 0.073
+          },
+          {
+            "key": "CPU | SELECT (extract(epoch FROM max(at))*1000000)::numeric(30,0)::text AS at FR...",
+            "count": 16,
+            "share": 0.069
+          },
+          {
+            "key": "CPU | SELECT json_build_object('sessionId', s.id, 'userId', u.id, 'authVersion',...",
+            "count": 14,
+            "share": 0.06
+          }
+        ]
+      },
+      "blocked": {
+        "observations": 3,
+        "top": [
+          {
+            "key": "SELECT id FROM \"User\" WHERE id=ANY($1::uuid[]) ORDER BY id FOR SHARE ⟵ idle in t...",
+            "count": 1,
+            "share": 0.333
+          },
+          {
+            "key": "SELECT id FROM \"User\" WHERE id=ANY($1::uuid[]) ORDER BY id FOR SHARE ⟵ idle in t...",
+            "count": 1,
+            "share": 0.333
+          },
+          {
+            "key": "SELECT id FROM \"User\" WHERE id=ANY($1::uuid[]) ORDER BY id FOR SHARE ⟵ idle in t...",
+            "count": 1,
+            "share": 0.333
+          }
+        ]
+      },
+      "statements": {
+        "totalMs": 20841,
+        "statements": [
+          {
+            "query": "SELECT (extract($2 FROM max(at))*$3)::numeric(30,0)::text AS at FROM ( SELECT GR...",
+            "calls": 27081,
+            "totalMs": 2607.8,
+            "meanMs": 0.096,
+            "dirtied": 0,
+            "walBytes": 129,
+            "share": 0.125
+          },
+          {
+            "query": "SELECT s.id,s.\"groupId\",s.title,s.description,s.state, s.revision::text,s.\"creat...",
+            "calls": 25099,
+            "totalMs": 2238.4,
+            "meanMs": 0.089,
+            "dirtied": 0,
+            "walBytes": 0,
+            "share": 0.107
+          },
+          {
+            "query": "SELECT json_build_object($2, s.id, $3, u.id, $4, s.\"authVersion\"::text, $5, u.ro...",
+            "calls": 3274,
+            "totalMs": 2014.3,
+            "meanMs": 0.615,
+            "dirtied": 0,
+            "walBytes": 59,
+            "share": 0.097
+          },
+          {
+            "query": "SELECT id FROM \"User\" WHERE id=ANY($1::uuid[]) ORDER BY id FOR SHARE",
+            "calls": 30010,
+            "totalMs": 1437.6,
+            "meanMs": 0.048,
+            "dirtied": 20,
+            "walBytes": 4545826,
+            "share": 0.069
+          },
+          {
+            "query": "SELECT json_build_object($3, s.id, $4, u.id, $5, s.\"authVersion\"::text, $6, u.ro...",
+            "calls": 25099,
+            "totalMs": 1281,
+            "meanMs": 0.051,
+            "dirtied": 18,
+            "walBytes": 1403444,
+            "share": 0.061
+          },
+          {
+            "query": "SELECT json_build_object($2, s.id, $3, u.id, $4, s.\"authVersion\"::text, $5, u.ro...",
+            "calls": 25444,
+            "totalMs": 1121,
+            "meanMs": 0.044,
+            "dirtied": 0,
+            "walBytes": 240,
+            "share": 0.054
+          }
+        ]
+      }
+    },
+    "configuration": {
+      "node": "v22.23.1",
+      "postgres": "16.14 (Debian 16.14-1.pgdg12+1)",
+      "pool": 10,
+      "liveClasses": 10,
+      "socketLimits": {
+        "socketLimit": 3000,
+        "actorSocketLimit": 4,
+        "sweepMs": 5000
+      }
+    },
+    "scope": "Clases en vivo: login, historial, ticket, Socket.IO de avisos, changes y envio; sin video ni moderacion. IP sintetica por alumno; pasarela de ensayo con backend localhost/capture."
+  },
+  "generatorVersion": "k6 v1.6.0+dirty (commit/d97957fc61-dirty, go1.25.6, linux/amd64)"
+}
