@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { population, plan, fixtures, externalTarget, plateau, publicMetrics } from './contract.mjs';
-import { resourcePeaks } from './metrics.mjs';
+import { resourcePeaks, generatorHealth } from './metrics.mjs';
 const input={LOAD_USERS:'2500',LOAD_RUN_ID:'load-123-1',LOAD_SEED:'a'.repeat(64),APP_ORIGIN:'https://example.test'};
 test('2500 cuentas distintas conservan asignacion e intenciones entre VM y generador',()=>{
   const a=fixtures(input),b=fixtures({...input});assert.deepEqual(a,b);
@@ -33,4 +33,15 @@ test('recursos distinguen porcentaje de nucleo y margen de memoria del generador
   assert.deepEqual(resourcePeaks([{cpu:'175.5%',memory:'512MiB / 2GiB'}]),{samples:1,cpuMaxPercent:175.5,memoryMaxBytes:536870912,memoryMaxRatio:0.25});
   assert.throws(()=>resourcePeaks([{cpu:'unknown',memory:'512MiB / 2GiB'}]));
   assert.throws(()=>resourcePeaks([{cpu:'1%',memory:'unknown'}]));
+});
+test('arranque de k6 no cuenta para la CPU del generador, pero si la memoria',()=>{
+  const run=cpu=>({phase:'run',cpu,memory:'700MiB / 4GiB'});
+  const samples=[{phase:'init',cpu:'202.17%',memory:'556MiB / 4GiB'},run('3%'),run('6%'),run('4%')];
+  const ok=generatorHealth(samples);assert.equal(ok.healthy,true);
+  assert.equal(ok.generator.cpuMaxPercent,6);assert.equal(ok.generator.warmupCpuMaxPercent,202.17);assert.equal(ok.generator.warmupSamples,1);
+  assert.equal(generatorHealth([...samples,run('181%')]).healthy,false,'Saturacion con trafico invalida el ensayo.');
+  assert.equal(generatorHealth([{phase:'init',cpu:'1%',memory:'3.9GiB / 4GiB'},...samples.slice(1)]).healthy,false);
+  assert.equal(generatorHealth(samples.slice(0,3)).healthy,false,'Menos de tres muestras de ejecucion.');
+  assert.equal(generatorHealth([{cpu:'202%',memory:'1GiB / 4GiB'},run('1%'),run('1%')]).healthy,false,'Sin fase cuenta como ejecucion.');
+  assert.throws(()=>generatorHealth([{phase:'otra',cpu:'1%',memory:'1GiB / 4GiB'}]));
 });

@@ -98,9 +98,12 @@ jobs:
             -v "$PWD/.cache/azure-enrollment/public:/results" \
             grafana/k6:1.6.0 run /scripts/azure-enrollment/scenario.js
           monitor() {
-            local sample
+            local sample phase=init
             while [[ $(docker inspect -f '{{.State.Running}}' "$container") == true ]]; do
-              sample=$(docker stats --no-stream --format '{"cpu":"{{.CPUPerc}}","memory":"{{.MemUsage}}"}' "$container")
+              # "init": k6 aun crea las VUs, sin trafico. "run": desde que k6 informa ejecucion.
+              # Sin grep -q: con pipefail, cortar la tuberia haria fallar la condicion.
+              if [[ $phase == init ]] && docker logs "$container" 2>&1 | grep 'running (' > /dev/null; then phase=run; fi
+              sample=$(docker stats --no-stream --format '{"phase":"'"$phase"'","cpu":"{{.CPUPerc}}","memory":"{{.MemUsage}}"}' "$container")
               # Puede detenerse durante stats: Docker devuelve entonces 0B / 0B.
               # Conservar solo muestras tomadas mientras sigue ejecutandose.
               if [[ $(docker inspect -f '{{.State.Running}}' "$container") != true ]]; then break; fi
