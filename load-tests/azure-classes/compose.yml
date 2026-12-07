@@ -17,8 +17,7 @@ x-app: &app
     SMTP_HOST: mailpit
     SMTP_PORT: '1025'
     TRUSTED_PROXY: ${LOAD_PROXY_IP:?}
-    TEST_DATABASE_URL: postgresql://academia_v00_runtime:${PROBE_RUNTIME_PASSWORD:?}@db:5432/academia_v00_test?schema=t_load_classes
-    TEST_MIGRATION_DATABASE_URL: postgresql://academia_v00_owner:${PROBE_OWNER_PASSWORD:?}@db:5432/academia_v00_test?schema=t_load_classes
+    # TEST_DATABASE_URL y TEST_MIGRATION_DATABASE_URL llegan por env_file (vm-config.mjs, privado del intento).
     # vm-config.mjs reparte CPU y pool según los núcleos de la VM.
     DB_POOL_MAX: ${LOAD_DB_POOL:?}
     API_HOST: 0.0.0.0

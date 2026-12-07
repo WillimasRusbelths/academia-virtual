@@ -22,6 +22,10 @@ const values={...input,LOAD_SOURCE_SHA,LOAD_SUBNET,LOAD_PROFILE:profile,LOAD_HOS
   LOAD_PROXY_IP:parts.join('.'),LOAD_API_CPUS:apiCpus,LOAD_DB_CPUS:dbCpus,LOAD_DB_POOL:dbCpus*5,LOAD_PRIVATE:directory,LOAD_ENV_FILE:directory+'/private.env',ACME_EMAIL:email,
   POSTGRES_PASSWORD:randomBytes(32).toString('hex'),PROBE_OWNER_PASSWORD:randomBytes(32).toString('hex'),PROBE_RUNTIME_PASSWORD:randomBytes(32).toString('hex'),
   TEST_MAIL_PAYLOAD_KEY:randomBytes(32).toString('base64'),TEST_RATE_HMAC_KEY:randomBytes(32).toString('base64')};
+// URLs completas solo en el env-file privado del intento (compose no lleva credenciales).
+const database=(user,password)=>`postgresql://${user}:${password}@db:5432/academia_v00_test?schema=t_load_classes`;
+values.TEST_DATABASE_URL=database('academia_v00_runtime',values.PROBE_RUNTIME_PASSWORD);
+values.TEST_MIGRATION_DATABASE_URL=database('academia_v00_owner',values.PROBE_OWNER_PASSWORD);
 mkdirSync(directory,{recursive:true,mode:0o700});
 writeFileSync(directory+'/private.env',Object.entries(values).map(([k,v])=>k+'='+v).join('\n')+'\n',{mode:0o600,flag:'wx'});
 writeFileSync(directory+'/marker.json',JSON.stringify({profile,runId:LOAD_RUN_ID,users:data.count,sourceSha:LOAD_SOURCE_SHA}),{mode:0o600,flag:'wx'});
