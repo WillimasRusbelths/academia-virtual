@@ -62,8 +62,9 @@ import { createContentReceiver } from './modules/materials/entrypoints/http/cont
 import { binaryMaterialUploadId } from './infrastructure/http/materials-contract.js';
 import { MaterialsModule } from './modules/materials/materials.module.js';
 import { createMaterialsContentStore } from './modules/materials/infrastructure/content-store.js';
-import { createClassesTransaction } from './infrastructure/database/classes-transaction.js';
-import type { ClassesCoordinator, ClassesCapabilities } from './modules/classes/application/ports.js';
+import { createClassesTransaction, createClassesMemberRevalidation } from './infrastructure/database/classes-transaction.js';
+import type { ClassesCoordinator, ClassesCapabilities, ClassesPermission } from './modules/classes/application/ports.js';
+import type { SessionActor } from './modules/authorization/public/session.js';
 import { createClassesGroupParticipant } from './modules/academic-offering/infrastructure/classes-participant.js';
 import { createClassesEnrollmentParticipant, createClassesEnrollmentDiscovery } from './modules/enrollment/infrastructure/classes-participant.js';
 import { createClassAuthors } from './modules/users/infrastructure/class-authors.js';
@@ -128,6 +129,12 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
       video: createClassVideoAccess(context), audit: createClassCommandStore(context).audit });
     return apply(capabilities);
   });
+  const memberRevalidation=createClassesMemberRevalidation(pool,{
+    revalidateManyInTransaction: sessions.revalidateManyInTransaction.bind(sessions),
+    offering: client => createClassesGroupParticipant(client, new PostgresTeachingDirectory(client)),
+    enrollment: createClassesEnrollmentParticipant,
+  });
+  const permissionOf=(actor:SessionActor):ClassesPermission=>actor.role==='ADMIN'?'classes:manage-all':actor.role==='TEACHER'?'classes:manage-own':'classes:participate-enrolled';
   const cookie=new SessionCookie(_environment);
   const sockets=createClassSocketLifecycle({
     async authenticate(request){const secret=cookie.read(request.headers.cookie);return secret?sessions.lookup(secret):null;},
@@ -136,7 +143,9 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
         const view=await c.queries.session(id),group=await c.queries.group(view.groupId);
         if('state'in group&&group.state==='CANCELLED'||!['LIVE','FINISHED'].includes(view.state))throw new ClassError('NOT_FOUND');
         return c.decision.at;
-      });},consume:socketTickets.consume,
+      });},
+    authorizeMany(id,actors){return memberRevalidation(id,actors.map(actor=>({actor,permission:permissionOf(actor)})));},
+    consume:socketTickets.consume,
   },_environment.classes??CLASS_SOCKET_LIMITS);
   let stopped=false,closing:Promise<void>|undefined;
   const socketRuntime=Object.freeze({

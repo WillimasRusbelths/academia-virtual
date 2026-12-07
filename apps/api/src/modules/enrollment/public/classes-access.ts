@@ -18,4 +18,6 @@ export interface ClassesEnrollmentScope {
 export interface ClassesEnrollmentAccess {
   hasAccess(studentId: UUID, groupId: UUID, decision: ClassesEnrollmentDecision): Promise<boolean>;
   groups(studentId: UUID, decision: ClassesEnrollmentDecision): Promise<readonly ClassesEnrollmentReference[]>;
+  /** hasAccess para varios alumnos del mismo grupo en una lectura: los que tienen derecho. */
+  accessible(studentIds: readonly UUID[], groupId: UUID, decision: ClassesEnrollmentDecision): Promise<ReadonlySet<UUID>>;
 }

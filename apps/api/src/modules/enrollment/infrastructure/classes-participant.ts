@@ -29,6 +29,13 @@ export function createClassesEnrollmentParticipant(client: PoolClient, scope: Cl
           AND "confirmedAt"<=$3::timestamptz AND $3::timestamptz<"validUntil"
       ) AS allowed`, [student, group, at])).rows[0].allowed);
     },
+    async accessible(studentIds: readonly string[], groupId: string, decision: ClassesEnrollmentDecision) {
+      const at = instant(decision), students = [...new Set(studentIds.map(enrollmentUuid))], group = enrollmentUuid(groupId);
+      if (!students.length) return new Set<string>();
+      return scope.use(async () => new Set((await client.query<{ studentId: string }>(`SELECT DISTINCT "studentId"
+        FROM "Enrollment" WHERE "studentId"=ANY($1::uuid[]) AND "groupId"=$2
+          AND "confirmedAt"<=$3::timestamptz AND $3::timestamptz<"validUntil"`, [students, group, at])).rows.map(row => row.studentId)));
+    },
     async groups(studentId: string, decision: ClassesEnrollmentDecision) {
       const at = instant(decision), student = enrollmentUuid(studentId);
       return scope.use(async () => references((await client.query<ClassesEnrollmentReference>(`SELECT DISTINCT "groupId","courseId"
