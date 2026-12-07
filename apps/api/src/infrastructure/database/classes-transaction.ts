@@ -29,7 +29,10 @@ export interface ClassesTransactionContext {
   use<T>(operation: () => Promise<T>): Promise<T>;
 }
 export interface ClassesTransactionDependencies {
-  revalidateInTransaction(client: PoolClient, actor: SessionActor, permission: Permission): Promise<void>;
+  /** Apertura: la cuenta del actor ya está bloqueada por lockAccounts; bloquea su sesión y revalida. */
+  revalidateLockedAccount(client: PoolClient, actor: SessionActor, permission: Permission, lock: 'UPDATE' | 'SHARE'): Promise<void>;
+  /** Cierre: actor y sesión ya bloqueados por revalidateLockedAccount en esta transacción. */
+  reconfirmInTransaction(client: PoolClient, actor: SessionActor, permission: Permission): Promise<void>;
   offering(client: PoolClient): ClassesGroupAccess;
   enrollment(client: PoolClient, scope: ClassesEnrollmentScope): ClassesEnrollmentAccess;
   enrollmentDiscovery(client: PoolClient): ClassesEnrollmentDiscovery;
@@ -62,7 +65,8 @@ async function discover(client: PoolClient, offering: ClassesGroupAccess, actor:
 }
 export interface ClassesMember { readonly actor: SessionActor; readonly permission: ClassesPermission }
 export interface ClassesMemberRevalidationDependencies extends Pick<ClassesTransactionDependencies, 'offering' | 'enrollment'> {
-  revalidateManyInTransaction(client: PoolClient, actors: readonly SessionActor[], permissions: readonly Permission[]): Promise<readonly boolean[]>;
+  revalidateManyInTransaction(client: PoolClient, actors: readonly SessionActor[], permissions: readonly Permission[],
+    lock: 'UPDATE' | 'SHARE'): Promise<readonly boolean[]>;
 }
 /** Una revalidación por miembro de un aula. */
 export type ClassesMemberRevalidation = (classId: string, members: readonly ClassesMember[]) => Promise<readonly boolean[]>;
@@ -93,8 +97,10 @@ export function createClassesMemberRevalidation(pool: Pool, dependencies: Classe
       const found = await topology();
       if (found.groupIds.length !== 1) return actors.map(() => false);
       const staff = actors.some(a => a.role !== 'STUDENT');
-      await lockAccounts(client, [...actors.map(a => a.userId), ...(staff ? found.teacherIds : [])]);
-      const first = await dependencies.revalidateManyInTransaction(client, actors, permissions);
+      // Solo lee: cuentas y sesiones en SHARE, como una lectura READ (no detiene las lecturas
+      // de esos mismos alumnos; un cambio de cuenta o una revocación sí la espera).
+      await lockAccounts(client, [...actors.map(a => a.userId), ...(staff ? found.teacherIds : [])], 'SHARE');
+      const first = await dependencies.revalidateManyInTransaction(client, actors, permissions, 'SHARE');
       for (const [table, values] of [['AcademicCourse', found.courseIds], ['AcademicGroup', found.groupIds], ['ClassSession', [classId]]] as const) {
         const result = await client.query(`SELECT id FROM "${table}" WHERE id=ANY($1::uuid[]) ORDER BY id FOR SHARE`, [values]);
         if (result.rowCount !== values.length) throw new TopologyChanged();
@@ -136,7 +142,7 @@ export function createClassesMemberRevalidation(pool: Pool, dependencies: Classe
           return actor.role === 'ADMIN' || staffGroup.teacherUserId === actor.userId && staffGroup.teacherEligible;
         });
         if (pending) throw new ClassError('TEMPORARILY_UNAVAILABLE');
-        const last = await dependencies.revalidateManyInTransaction(client, actors, permissions);
+        const last = await dependencies.revalidateManyInTransaction(client, actors, permissions, 'SHARE');
         return decisions.map((ok, i) => ok && last[i]);
       } finally { active = false; }
     }, () => new ClassError('TEMPORARILY_UNAVAILABLE'), error => error instanceof ClassError || error instanceof AuthorizationFailure);
@@ -166,8 +172,12 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
     return accountTransaction(pool, async client => {
       await client.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
       const offering = dependencies.offering(client), found = await discover(client, offering, actor, target, dependencies);
-      await lockAccounts(client, found.accountIds);
-      await dependencies.revalidateInTransaction(client, actor, permission);
+      // discover siempre incluye al actor: su cuenta queda bloqueada aquí, antes que su sesión.
+      // Una lectura no escribe cuentas ni sesiones: SHARE, para que lecturas de la misma cuenta
+      // no se esperen; cambios de cuenta y revocaciones (UPDATE) siguen esperándola.
+      const accountLock = mode === 'READ' ? 'SHARE' : 'UPDATE';
+      await lockAccounts(client, found.accountIds, accountLock);
+      await dependencies.revalidateLockedAccount(client, actor, permission, accountLock);
       const parentLocks = mode === 'WRITE' ? 'UPDATE' : 'SHARE', classLock = mode === 'READ' ? 'SHARE' : 'UPDATE';
       for (const [table, values, suffix] of [['AcademicCourse', found.courseIds, parentLocks], ['AcademicGroup', found.groupIds, parentLocks],
         ['ClassSession', found.classIds, classLock]] as const) {
@@ -229,7 +239,8 @@ export function createClassesTransaction(pool: Pool, dependencies: ClassesTransa
         try { result = await apply(context); }
         catch (error) { if (error instanceof Error && !('code' in error)) callbackError = error; throw error; }
         if (pending) throw new ClassError('TEMPORARILY_UNAVAILABLE');
-        await dependencies.revalidateInTransaction(client, actor, permission);
+        // Los bloqueos de cuenta y sesión del inicio siguen tomados: solo se relee la sesión.
+        await dependencies.reconfirmInTransaction(client, actor, permission);
         return result;
       } finally { active = false; }
     }, () => new ClassError('TEMPORARILY_UNAVAILABLE'), error => error instanceof ClassError || error instanceof AuthorizationFailure || error !== undefined && error === callbackError);

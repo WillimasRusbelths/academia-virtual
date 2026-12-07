@@ -43,7 +43,12 @@ No nested BEGIN, coordinadores anidados o presupuesto adicional de retry.
    no bloquear cuenta del docente como requisito de su derecho. Para gestión,
    incluir cuentas necesarias de responsable actual; para silencio, alumno objetivo.
 2. `accountTransaction`: bloquear cuentas por UUID canónico (protocolo existente),
-   luego revalidar sesión del actor con el permiso concreto. Curso→grupo, UUID
+   luego revalidar sesión del actor con el permiso concreto. Enmienda de capacidad:
+   las lecturas (y la revalidación de entrega de un aula) toman cuentas y sesión
+   FOR SHARE, nunca FOR KEY SHARE; toda operación que escriba conserva FOR UPDATE.
+   Todo cambio de cuenta o sesión (rol, estado, revocación, actividad) es un UPDATE
+   que espera a ambos modos; una lectura no escribe cuenta ni sesión en su
+   transacción, así que nunca promueve SHARE a UPDATE. Curso→grupo, UUID
    ordenados; gestión/transiciones de clase con grupo UPDATE, consulta SHARE.
    Toda operación que escriba mensajes/eventos/restricción toma clase UPDATE desde
    el inicio; lecturas SHARE. No promover un lock SHARE de clase a UPDATE.

@@ -97,7 +97,8 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
   const socketTickets = createClassSocketTickets();
   const sessions = new PostgresSessionStore(pool,{activityRefreshMs:_environment.sessionActivityRefreshMs??0});
   const rawTransaction = createClassesTransaction(pool, {
-    revalidateInTransaction: sessions.revalidateInTransaction.bind(sessions),
+    revalidateLockedAccount: sessions.revalidateLockedAccount.bind(sessions),
+    reconfirmInTransaction: sessions.reconfirmInTransaction.bind(sessions),
     offering: client => createClassesGroupParticipant(client, new PostgresTeachingDirectory(client)),
     enrollment: createClassesEnrollmentParticipant,
     enrollmentDiscovery: createClassesEnrollmentDiscovery,
