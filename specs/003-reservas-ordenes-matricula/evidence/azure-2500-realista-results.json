@@ -1,0 +1,299 @@
+{
+  "run": {
+    "id": 47727630126,
+    "url": "https://github.com/WillimasRusbelths/academia-virtual/actions/runs/47727630126",
+    "startedAt": "2026-12-07T01:13:48Z",
+    "finishedAt": "2026-12-07T01:37:38Z"
+  },
+  "target": {
+    "origin": "https://academiamedix.chilecentral.cloudapp.azure.com",
+    "runId": "load-47727630126-1",
+    "users": 2500,
+    "sourceSha": "05303246254393c2c0f1a8028e0d5fb0f131455e",
+    "profile": "Reserva sin pagos, grupos de hasta 50 plazas de un curso; IP sintetica por alumno; no acredita matricula pagada ni clases.",
+    "scenario": "realista",
+    "scenarioDescription": "Realista: llegada 40/35/25 % en 0-2/2-5/5-10 min, pausas humanas y todos activos (consulta cada 30-60 s) durante la permanencia.",
+    "schedule": {
+      "arrivalSeconds": 600,
+      "holdSeconds": 600
+    },
+    "provisionalThresholds": true
+  },
+  "result": {
+    "passed": true,
+    "generatorHealthy": true,
+    "generator": {
+      "samples": 337,
+      "cpuMaxPercent": 91.79,
+      "memoryMaxBytes": 1346472247.296,
+      "memoryMaxRatio": 0.3135,
+      "warmupSamples": 1,
+      "warmupCpuMaxPercent": 202.66,
+      "warmupMemoryMaxRatio": 0.0900146484375
+    },
+    "k6Exit": 0,
+    "targetUsers": 2500,
+    "provisionalThresholds": true,
+    "scope": "Reserva sin pagos. No acredita matricula pagada, 15000 cuentas, clases ni video."
+  },
+  "k6": {
+    "users": 2500,
+    "runId": "load-47727630126-1",
+    "scenario": "realista",
+    "durationMs": 1200478.202853,
+    "metrics": {
+      "checks": {
+        "values": {
+          "rate": 1,
+          "passes": 69957,
+          "fails": 0
+        },
+        "thresholds": {
+          "rate==1": {
+            "ok": true
+          }
+        }
+      },
+      "http_reqs": {
+        "values": {
+          "count": 67458,
+          "rate": 56.192607112467755
+        },
+        "thresholds": {}
+      },
+      "http_req_failed": {
+        "values": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 67458
+        },
+        "thresholds": {
+          "rate==0": {
+            "ok": true
+          }
+        }
+      },
+      "http_req_duration": {
+        "values": {
+          "avg": 135.4866590220444,
+          "med": 129.5362,
+          "p(95)": 168.36213359999985,
+          "p(99)": 226.48424076999999,
+          "max": 509.723792
+        },
+        "thresholds": {}
+      },
+      "iterations": {
+        "values": {
+          "count": 2500,
+          "rate": 2.0825034507570543
+        },
+        "thresholds": {}
+      },
+      "vus": {
+        "values": {
+          "value": 5,
+          "min": 0,
+          "max": 2500
+        },
+        "thresholds": {}
+      },
+      "vus_max": {
+        "values": {
+          "max": 2500,
+          "value": 2500,
+          "min": 1500
+        },
+        "thresholds": {}
+      },
+      "users_authenticated": {
+        "values": {
+          "count": 2500,
+          "rate": 2.0825034507570543
+        },
+        "thresholds": {
+          "count==2500": {
+            "ok": true
+          }
+        }
+      },
+      "users_confirmed": {
+        "values": {
+          "count": 2500,
+          "rate": 2.0825034507570543
+        },
+        "thresholds": {
+          "count==2500": {
+            "ok": true
+          }
+        }
+      },
+      "idempotent_replays": {
+        "values": {
+          "count": 2500,
+          "rate": 2.0825034507570543
+        },
+        "thresholds": {
+          "count==2500": {
+            "ok": true
+          }
+        }
+      },
+      "unexpected_errors": {
+        "values": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 67457
+        },
+        "thresholds": {
+          "rate==0": {
+            "ok": true
+          }
+        }
+      },
+      "login_ms": {
+        "values": {
+          "p(95)": 171.10982909999996,
+          "p(99)": 188.80470531999953,
+          "max": 364.644314,
+          "avg": 158.35765326759986,
+          "med": 156.18657050000002
+        },
+        "thresholds": {
+          "p(95)<3000": {
+            "ok": true
+          }
+        }
+      },
+      "read_ms": {
+        "values": {
+          "avg": 134.9975264463038,
+          "med": 129.461551,
+          "p(95)": 170.7575346,
+          "p(99)": 226.6423306,
+          "max": 509.723792
+        },
+        "thresholds": {
+          "p(95)<1000": {
+            "ok": true
+          }
+        }
+      },
+      "admission_ms": {
+        "values": {
+          "p(95)": 151.7168920499998,
+          "p(99)": 216.25481075999986,
+          "max": 336.37966,
+          "avg": 133.16207333039992,
+          "med": 129.524929
+        },
+        "thresholds": {
+          "p(95)<3000": {
+            "ok": true
+          }
+        }
+      },
+      "confirmation_ms": {
+        "values": {
+          "p(99)": 216.00999999999976,
+          "max": 336,
+          "avg": 133.4032,
+          "med": 130,
+          "p(95)": 152.04999999999973
+        },
+        "thresholds": {
+          "p(95)<10000": {
+            "ok": true
+          }
+        }
+      }
+    }
+  },
+  "server": {
+    "runId": "load-47727630126-1",
+    "users": 2500,
+    "sourceSha": "05303246254393c2c0f1a8028e0d5fb0f131455e",
+    "invariants": {
+      "passed": true,
+      "checks": {
+        "allConfirmed": true,
+        "oneRequestAndOrderPerUser": true,
+        "noDuplicateOrders": true,
+        "noOverselling": true,
+        "oneSeatPerUser": true,
+        "correctPriceAndDeadline": true,
+        "sameOwnerAndSelection": true,
+        "noPaymentsOrPaidEnrollments": true
+      },
+      "counts": {
+        "requests": 2500,
+        "confirmed": 2500,
+        "unconfirmed": 0,
+        "orders": 2500,
+        "students": 2500,
+        "seats": 2500,
+        "invalidOrders": 0,
+        "duplicateStudents": 0,
+        "duplicateRequests": 0,
+        "enrollments": 0,
+        "payments": 0
+      }
+    },
+    "activity": {
+      "peakRecentUsers": 2500,
+      "continuousAllRecentMs": 604048,
+      "passed": true
+    },
+    "stop": null,
+    "vmStop": null,
+    "resources": {
+      "samples": 1232,
+      "apiMemoryMaxBytes": 286564352,
+      "hashWaitMaxMs": 0.11986400000000685,
+      "poolWaitingMax": 0,
+      "lockWaitersMax": 2,
+      "queuedMax": 0,
+      "eventLoopP99MaxMs": 43.614207,
+      "containers": {
+        "api": {
+          "samples": 171,
+          "cpuMaxPercent": 69.14,
+          "memoryMaxBytes": 279340646.4,
+          "memoryMaxRatio": 0.043359375
+        },
+        "db": {
+          "samples": 171,
+          "cpuMaxPercent": 99.16,
+          "memoryMaxBytes": 126143692.8,
+          "memoryMaxRatio": 0.0293701171875
+        },
+        "web": {
+          "samples": 171,
+          "cpuMaxPercent": 19.03,
+          "memoryMaxBytes": 251133952,
+          "memoryMaxRatio": 0.935546875
+        }
+      }
+    },
+    "configuration": {
+      "node": "v22.23.1",
+      "postgres": "16.14 (Debian 16.14-1.pgdg12+1)",
+      "pool": 10,
+      "sessionActivityRefreshMs": 60000,
+      "argon2": {
+        "type": 2,
+        "memoryCost": 19456,
+        "timeCost": 2,
+        "parallelism": 1,
+        "hashLength": 32
+      },
+      "apiCpuLimit": 2,
+      "apiMemoryGiB": 6,
+      "dbCpuLimit": 2,
+      "dbMemoryGiB": 4,
+      "sourceSha256": "6e818a995d7b8bf9574ae319eb2dfcac96aea1a859c4f8be3892f41c4fad442a"
+    },
+    "scope": "Reservas sin pagos, grupos de hasta 50 plazas; IP sintetica por alumno; pasarela de ensayo con backend localhost/capture. Referencias provisionales."
+  },
+  "generatorVersion": "k6 v1.6.0+dirty (commit/d97957fc61-dirty, go1.25.6, linux/amd64)"
+}
