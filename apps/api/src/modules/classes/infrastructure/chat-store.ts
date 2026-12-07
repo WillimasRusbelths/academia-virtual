@@ -20,26 +20,40 @@ export function createClassChatStore(c: ClassesTransactionContext) {
     if (!row || row.state === 'CANCELLED') throw new ClassError('NOT_FOUND');
     return row.state;
   }
-  async function message(id: string, messageId: string): Promise<ClassMessageView> {
+  /** Proyección de varios mensajes de la clase con las mismas comprobaciones que uno
+   * solo: estado LIVE/FINISHED una vez, filas en una consulta y autores en otra.
+   * Falta una fila → NOT_FOUND; falta un autor → TEMPORARILY_UNAVAILABLE. */
+  async function messages(id: string, messageIds: readonly string[]): Promise<ReadonlyMap<string, ClassMessageView>> {
+    const ids = [...new Set(messageIds)];
+    if (!ids.length) { bound(id); return new Map(); }
     const current = await state(id);
     if (!['LIVE', 'FINISHED'].includes(current)) throw new ClassError('CLASS_STATE_CONFLICT');
     return c.use(async () => {
       // Do not even select original text for a tombstone.
-      const row = (await c.client.query<{ id: string; messageSeq: string; authorId: string; acceptedAt: string;
+      const rows = (await c.client.query<{ id: string; messageSeq: string; authorId: string; acceptedAt: string;
         hidden: boolean; text: string | null; viewVersion: string }>(`SELECT id,"messageSeq"::text,"authorId",
         to_char("acceptedAt" AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "acceptedAt",
         ("hiddenAt" IS NOT NULL) AS hidden,CASE WHEN "hiddenAt" IS NULL THEN text ELSE NULL END AS text,
-        COALESCE("hiddenEventSeq","messageSeq")::text AS "viewVersion" FROM "ClassMessage" WHERE id=$1 AND "classId"=$2`,
-      [messageId, id])).rows[0];
-      if (!row) throw new ClassError('NOT_FOUND');
-      const author = (await c.messageAuthors([row.authorId]))[0];
-      if (!author) throw new ClassError('TEMPORARILY_UNAVAILABLE');
-      const identity = { id: row.id, messageSeq: row.messageSeq, author, acceptedAt: row.acceptedAt, viewVersion: row.viewVersion };
-      return Object.freeze(row.hidden ? { ...identity, hidden: true as const } : { ...identity, hidden: false as const, text: row.text! });
+        COALESCE("hiddenEventSeq","messageSeq")::text AS "viewVersion" FROM "ClassMessage" WHERE id=ANY($1::uuid[]) AND "classId"=$2`,
+      [ids, id])).rows;
+      if (rows.length !== ids.length) throw new ClassError('NOT_FOUND');
+      const authorIds = [...new Set(rows.map(row => row.authorId))];
+      const byId = new Map((await c.messageAuthors(authorIds)).map(author => [author.id, author]));
+      return new Map(rows.map(row => {
+        const author = byId.get(row.authorId);
+        if (!author) throw new ClassError('TEMPORARILY_UNAVAILABLE');
+        const identity = { id: row.id, messageSeq: row.messageSeq, author, acceptedAt: row.acceptedAt, viewVersion: row.viewVersion };
+        return [row.id, Object.freeze(row.hidden ? { ...identity, hidden: true as const } : { ...identity, hidden: false as const, text: row.text! })];
+      }));
     });
   }
+  async function message(id: string, messageId: string): Promise<ClassMessageView> {
+    const view = (await messages(id, [messageId])).get(messageId);
+    if (!view) throw new ClassError('NOT_FOUND');
+    return view;
+  }
   return Object.freeze({
-    message,
+    message, messages,
     async send(id: string, input: ClassSendInput): Promise<ClassCommandResponse<ClassMessageView>> {
       bound(id);
       if (c.mode !== 'WRITE') throw new ClassError('FORBIDDEN');
