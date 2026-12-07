@@ -77,6 +77,16 @@ no publica la respuesta completa del comando remoto, que puede incluir datos pri
    cada rampa dura 120 s y cada meseta 120 s, con descenso de 15 s. La carga dura
    aproximadamente 32 minutos; la preparación y restauración añaden tiempo.
    Para 2 VU se usa rampa de 10 s y meseta de 75 s. Nunca lanza 2500 de golpe.
+7. Elegir el perfil con `scenario`:
+   - `estres` (por defecto): la rampa anterior, con cada alumno consultando su orden
+     cada 2-4 s. Mide el límite del sistema.
+   - `realista`: modela el día de matrícula (`arrival.mjs`). Llegada del 40/35/25 % en
+     0-2/2-5/5-10 min, pausas humanas en cada paso y 10 min más con todos conectados,
+     consultando cada 30-60 s. Con menos de 500 alumnos: 1 min de llegada y 2 de permanencia.
+     Activo = respuesta 2xx en los últimos 75 s. Mismos umbrales y parada ante fallo.
+
+Resultado aprobado del perfil realista con 2500 alumnos y comparación con el de estrés:
+[evidencia de la corrida 47727630126](../../specs/003-reservas-ordenes-matricula/evidence/azure-2500-realista.md).
 
 ## Condiciones de parada y aceptación
 
