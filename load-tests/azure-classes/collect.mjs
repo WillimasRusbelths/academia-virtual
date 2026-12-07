@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fixtures } from './contract.mjs';
 import { resourcePeaks } from '../azure-enrollment/metrics.mjs';
 import { aggregate } from '../classes/diagnostics.mjs';
+import { fit } from './report.mjs';
 
 // Se ejecuta en la VM (contenedor runner) con la API ya detenida. Lista cerrada de agregados:
 // nunca manifiestos, cuentas, filas, mensajes, logs privados ni variables de entorno.
@@ -17,7 +18,7 @@ const seconds = first && last ? (Date.parse(last.at) - Date.parse(first.at)) / 1
 const vmStop = existsSync(file('vm-stop.json')) ? read('vm-stop.json').reason : null;
 const statements = existsSync(file('statements.json')) ? read('statements.json') : null;
 const { waits, blocked } = aggregate(samples, 12);
-console.log(JSON.stringify({ runId: expected.runId, users: expected.count, sourceSha: marker.sourceSha, vmStop,
+console.log(fit({ runId: expected.runId, users: expected.count, sourceSha: marker.sourceSha, vmStop,
   server: { samples: samples.length, poolWaitingMax: max(s => s.pool.waiting), activeQueriesMax: max(s => s.db.active),
     lockWaitersMax: max(s => s.db.lockWaiters), idleInTransactionMax: max(s => s.db.idleInTransaction ?? 0),
     apiMemoryMaxBytes: max(s => s.memoryCurrent), eventLoopP99MaxMs: max(s => s.lagP99Ms),
