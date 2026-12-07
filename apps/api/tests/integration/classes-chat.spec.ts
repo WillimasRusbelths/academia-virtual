@@ -179,7 +179,7 @@ test('CH20 lost COMMIT acknowledgement is not retried internally and its durable
     const result=await Reflect.apply(original,client,args);if(args[0]==='COMMIT'){commits++;throw Object.assign(new Error('Synthetic lost COMMIT acknowledgement'),{code:'ECONNRESET'});}return result;
   }) as typeof client.query);
   try{
-    await expect(createClassesFoundation(f.environment,f.pool).run(actor,'classes:participate-enrolled',{kind:'CLASS',id:classId},'WRITE',c=>{callbacks++;return c.chat.send(classId,payload);})).rejects.toMatchObject({code:'TEMPORARILY_UNAVAILABLE'});
+    await expect(createClassesFoundation(f.environment,f.pool).run(actor,'classes:participate-enrolled',{kind:'CLASS',id:classId},'CLASS_WRITE',c=>{callbacks++;return c.chat.send(classId,payload);})).rejects.toMatchObject({code:'TEMPORARILY_UNAVAILABLE'});
     expect(commits).toBe(1);expect(callbacks).toBe(1);
   }finally{query.mockRestore();connect.mockRestore();release.mockRestore();client.release();}
   expect(await effects()).toEqual(one);const lookup=await data(await request('GET',`/commands/${payload.commandId}`));expect(lookup).toMatchObject({result:'APPLIED',response:{command:{id:payload.commandId,replayed:true}}});

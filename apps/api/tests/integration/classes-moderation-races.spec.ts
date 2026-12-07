@@ -12,7 +12,7 @@ import {createClassSessionStore} from '../../src/modules/classes/infrastructure/
 import {createClassModerationStore} from '../../src/modules/classes/infrastructure/moderation-store.js';
 import {createClassRestrictionStore} from '../../src/modules/classes/infrastructure/restriction-store.js';
 import type {ClassesTransactionContext} from '../../src/infrastructure/database/classes-transaction.js';
-import type {ClassesTarget} from '../../src/modules/classes/application/ports.js';
+import type {ClassesMode,ClassesTarget} from '../../src/modules/classes/application/ports.js';
 import type {SessionActor} from '../../src/modules/authorization/public/session.js';
 
 let f:ClassesTemporalFixture,classId:string,messageId:string,financial:string;
@@ -25,7 +25,7 @@ const latch=()=>{let open!:()=>void;const wait=new Promise<void>(resolve=>{open=
 const outcome=<T>(work:Promise<T>)=>work.then(value=>({ok:true as const,value}),error=>({ok:false as const,error}));
 type Barrier=(pid:number)=>Promise<void>;
 type Action=(pool:Pool,barrier:Barrier)=>Promise<unknown>;
-function operation(actor:SessionActor,target:ClassesTarget,mode:'READ'|'WRITE',work:(c:ClassesTransactionContext)=>Promise<unknown>):Action {
+function operation(actor:SessionActor,target:ClassesTarget,mode:ClassesMode,work:(c:ClassesTransactionContext)=>Promise<unknown>):Action {
   return (pool,barrier)=>foundation(pool).transaction(actor,permission(actor),target,mode,async c=>{
     // Hold even a domain rejection until the other connection is observed
     // waiting. No alternate store/authorization and no timing-based ordering.
@@ -34,10 +34,10 @@ function operation(actor:SessionActor,target:ClassesTarget,mode:'READ'|'WRITE',w
   });
 }
 const classTarget=():ClassesTarget=>({kind:'CLASS',id:classId});
-const hide=(input=command())=>operation(teacher,classTarget(),'WRITE',c=>createClassModerationStore(c).hide(classId,messageId,input));
-const restrict=(kind:'mute'|'unmute',expectedRevision=kind==='mute'?'0':'1',input=command())=>operation(teacher,{kind:'STUDENT',classId,studentId:student.userId},'WRITE',
+const hide=(input=command())=>operation(teacher,classTarget(),'CLASS_WRITE',c=>createClassModerationStore(c).hide(classId,messageId,input));
+const restrict=(kind:'mute'|'unmute',expectedRevision=kind==='mute'?'0':'1',input=command())=>operation(teacher,{kind:'STUDENT',classId,studentId:student.userId},'CLASS_WRITE',
   c=>createClassRestrictionStore(c)[kind](classId,student.userId,{...input,expectedRevision}));
-const send=()=>operation(student,classTarget(),'WRITE',c=>createClassChatStore(c).send(classId,{...command(),text:'Envío concurrente T071'}));
+const send=()=>operation(student,classTarget(),'CLASS_WRITE',c=>createClassChatStore(c).send(classId,{...command(),text:'Envío concurrente T071'}));
 async function blocked(waiter:number,holder:number){
   for(let i=0;i<200;i++){
     const row=(await f.pool.query<{blocked:boolean}>(`SELECT wait_event_type='Lock' AND $2::int=ANY(pg_blocking_pids(pid)) AS blocked FROM pg_stat_activity WHERE pid=$1`,[waiter,holder])).rows[0];
@@ -73,7 +73,7 @@ afterAll(async()=>{try{if(f)expect(await financialFingerprint(f.pool)).toBe(fina
 
 test.each((['HISTORY','DELTA','SEND_REPLAY','LOOKUP'] as const).flatMap(kind=>[true,false].map(hideFirst=>({kind,hideFirst}))))('MR71A HIDE vs $kind, hide first=$hideFirst',async({kind,hideFirst})=>{
   const read=kind==='LOOKUP'?operation(student,{kind:'COMMAND',id:sent.commandId},'READ',c=>createClassSessionStore(c).command(sent.commandId))
-    :operation(student,classTarget(),kind==='SEND_REPLAY'?'WRITE':'READ',c=>kind==='HISTORY'?createClassChatQueries(c).history(classId,{limit:50})
+    :operation(student,classTarget(),kind==='SEND_REPLAY'?'CLASS_WRITE':'READ',c=>kind==='HISTORY'?createClassChatQueries(c).history(classId,{limit:50})
       :kind==='DELTA'?createClassChatQueries(c).changes(classId,{after:'0',limit:50}):createClassChatStore(c).send(classId,sent));
   const [a,b]=await race(hideFirst?hide():read,hideFirst?read:hide()),projection=hideFirst?b:a;
   expect(a.ok).toBe(true);expect(b.ok).toBe(true);

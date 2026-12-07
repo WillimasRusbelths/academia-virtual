@@ -110,7 +110,7 @@ export function createClassesFoundation(_environment: Environment, pool: Paramet
     const result=await rawTransaction(actor,permission,target,mode,apply);
     // The underlying account transaction has committed before this point.
     // Lost notices never alter a durable result; passive delta polling repairs them.
-    if(mode==='WRITE'&&result&&typeof result==='object'&&'command'in result&&result.command&&typeof result.command==='object'
+    if(mode!=='READ'&&result&&typeof result==='object'&&'command'in result&&result.command&&typeof result.command==='object'
       &&'replayed'in result.command&&!result.command.replayed&&'result'in result.command&&result.command.result==='APPLIED'){
       const id=target.kind==='CLASS'?target.id:target.kind==='STUDENT'?target.classId:'resource'in result&&result.resource&&typeof result.resource==='object'
         &&'id'in result.resource&&typeof result.resource.id==='string'?result.resource.id:undefined;

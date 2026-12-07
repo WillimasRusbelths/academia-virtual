@@ -34,7 +34,7 @@ export function createClassesChat(coordinator: ClassesCoordinator) {
       const { id, permission } = target(actor, classId), value = record(input, ['commandId', 'text']);
       if (!isAccountId(value.commandId)) throw new ClassError('VALIDATION_ERROR', ['commandId']);
       const command = Object.freeze({ commandId: value.commandId.toLowerCase(), text: normalizeClassMessageText(value.text) });
-      return coordinator.run(actor, permission, { kind: 'CLASS', id }, 'WRITE', c => c.chat.send(id, command));
+      return coordinator.run(actor, permission, { kind: 'CLASS', id }, 'CLASS_WRITE', c => c.chat.send(id, command));
     },
     async history(actor: SessionActor, classId: string, input: unknown) {
       const { id, permission } = target(actor, classId), value = record(input, ['beforeSeq', 'limit']);

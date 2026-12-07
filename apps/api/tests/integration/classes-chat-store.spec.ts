@@ -12,7 +12,7 @@ let student: SessionActor, teacher: SessionActor, admin: SessionActor;
 const input = (text = 'Pregunta ficticia'): ClassSendInput => ({ commandId: randomUUID(), text });
 const permission = (actor: SessionActor) => actor.role === 'ADMIN' ? 'classes:manage-all' as const
   : actor.role === 'TEACHER' ? 'classes:manage-own' as const : 'classes:participate-enrolled' as const;
-const send = (value = input(), actor = student, id = classId) => api.run(actor, permission(actor), { kind: 'CLASS', id }, 'WRITE', c => c.chat.send(id, value));
+const send = (value = input(), actor = student, id = classId) => api.run(actor, permission(actor), { kind: 'CLASS', id }, 'CLASS_WRITE', c => c.chat.send(id, value));
 const lookup = (id: string, actor = student) => api.run(actor, permission(actor), { kind: 'COMMAND', id }, 'READ', c => c.queries.command(id));
 beforeAll(async () => {
   f = await classesTemporalFixture(); await f.set(f.confirmedAt + 1n);
@@ -138,7 +138,7 @@ test('lost COMMIT acknowledgement does not rerun SEND and lookup recovers the du
     if (args[0] === 'COMMIT') { commits++; throw Object.assign(new Error('Synthetic lost acknowledgement'), { code: 'ECONNRESET' }); } return result;
   }) as typeof client.query);
   try {
-    await expect(api.run(student, permission(student), { kind: 'CLASS', id: classId }, 'WRITE', c => { callbacks++; return c.chat.send(classId, value); })).rejects.toMatchObject({ code: 'TEMPORARILY_UNAVAILABLE' });
+    await expect(api.run(student, permission(student), { kind: 'CLASS', id: classId }, 'CLASS_WRITE', c => { callbacks++; return c.chat.send(classId, value); })).rejects.toMatchObject({ code: 'TEMPORARILY_UNAVAILABLE' });
     expect(commits).toBe(1); expect(callbacks).toBe(1);
   } finally { query.mockRestore(); release.mockRestore(); connect.mockRestore(); client.release(); }
   expect(await lookup(value.commandId)).toMatchObject({ result: 'APPLIED', response: { resource: { text: value.text } } }); expect(await effects()).toEqual([1, 1, 1, 1]);

@@ -21,13 +21,13 @@ export function createClassesModeration(coordinator: ClassesCoordinator) {
   }
   const restriction = (operation: 'mute' | 'unmute') => async (actor: SessionActor, classId: string, studentId: string, input: unknown) => {
     const { id, resourceId, permission } = target(actor, classId, studentId), value = command(input, true);
-    return coordinator.run(actor, permission, { kind: 'STUDENT', classId: id, studentId: resourceId }, 'WRITE',
+    return coordinator.run(actor, permission, { kind: 'STUDENT', classId: id, studentId: resourceId }, 'CLASS_WRITE',
       c => c.moderation[operation](id, resourceId, { commandId: value.commandId, expectedRevision: value.expectedRevision! }));
   };
   return Object.freeze({
     async hide(actor: SessionActor, classId: string, messageId: string, input: unknown) {
       const { id, resourceId, permission } = target(actor, classId, messageId), value = command(input, false);
-      return coordinator.run(actor, permission, { kind: 'CLASS', id }, 'WRITE', c => c.moderation.hide(id, resourceId, value));
+      return coordinator.run(actor, permission, { kind: 'CLASS', id }, 'CLASS_WRITE', c => c.moderation.hide(id, resourceId, value));
     }, mute: restriction('mute'), unmute: restriction('unmute'),
   });
 }

@@ -82,13 +82,20 @@ export interface ClassesCapabilities {
   readonly video: ClassesVideo;
   readonly audit: ClassesAudit;
 }
+/** Locks de curso/grupo/clase (contrato de integración, paso 2), siempre en ese orden:
+ * - READ: los tres SHARE.
+ * - WRITE (gestión y transiciones de clase, referencia de video): los tres UPDATE.
+ * - CLASS_WRITE (mensajes, eventos y restricciones de una clase): curso y grupo SHARE,
+ *   clase UPDATE. Quien cambia curso o grupo toma UPDATE y sigue serializando con ella;
+ *   envíos de clases distintas del mismo curso ya no se esperan entre sí. */
+export type ClassesMode = 'READ' | 'WRITE' | 'CLASS_WRITE';
 /** Un único presupuesto accountTransaction: cuentas UUID -> sesión -> curso -> grupo
- * -> clase -> mensaje/restricción -> ledger. WRITE toma clase UPDATE desde el inicio;
- * READ toma SHARE. Participantes públicos comparten conexión; ninguna espera de red.
+ * -> clase -> mensaje/restricción -> ledger. Toda escritura toma clase UPDATE desde el
+ * inicio; READ toma SHARE. Participantes públicos comparten conexión; ninguna espera de red.
  */
 export interface ClassesCoordinator {
   run<T>(actor: SessionActor, permission: ClassesPermission, target: ClassesTarget,
-    mode: 'READ' | 'WRITE', decide: (capabilities: ClassesCapabilities) => Promise<T>): Promise<T>;
+    mode: ClassesMode, decide: (capabilities: ClassesCapabilities) => Promise<T>): Promise<T>;
 }
 /** Ticket/admisión son efímeros; no fuentes de autoridad o contenido del chat. */
 export interface ClassesTickets { issue(actor: SessionActor, classId: UUID): Promise<ClassSocketTicket> }
