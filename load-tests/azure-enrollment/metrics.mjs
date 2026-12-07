@@ -25,3 +25,14 @@ export function resourcePeaks(samples){
     memoryMaxBytes:parsed.length?Math.max(...parsed.map(s=>s.memory)):null,
     memoryMaxRatio:parsed.length?Math.max(...parsed.map(s=>s.ratio)):null};
 }
+/** Salud del generador solo con muestras de ejecucion: el arranque de k6 (creacion de VUs, sin
+ * trafico) puede saturar la CPU un instante sin afectar ninguna medicion. Se informa aparte. */
+export const GENERATOR_LIMITS=Object.freeze({cpuMaxPercent:180,memoryMaxRatio:0.9,minSamples:3});
+export function generatorHealth(samples){
+  if(samples.some(s=>s.phase!==undefined&&!['init','run'].includes(s.phase)))throw new Error('Fase de muestra invalida.');
+  // Muestras sin fase (formato anterior) cuentan como ejecucion: nunca se excluyen en silencio.
+  const warmup=resourcePeaks(samples.filter(s=>s.phase==='init')),running=resourcePeaks(samples.filter(s=>s.phase!=='init'));
+  const healthy=running.samples>=GENERATOR_LIMITS.minSamples&&running.cpuMaxPercent<GENERATOR_LIMITS.cpuMaxPercent
+    &&running.memoryMaxRatio<GENERATOR_LIMITS.memoryMaxRatio&&(warmup.memoryMaxRatio??0)<GENERATOR_LIMITS.memoryMaxRatio;
+  return {healthy,generator:{...running,warmupSamples:warmup.samples,warmupCpuMaxPercent:warmup.cpuMaxPercent,warmupMemoryMaxRatio:warmup.memoryMaxRatio}};
+}

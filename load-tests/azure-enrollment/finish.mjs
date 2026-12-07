@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { externalTarget } from './contract.mjs';
-import { resourcePeaks } from './metrics.mjs';
+import { generatorHealth } from './metrics.mjs';
 export function remoteReport(payload,expected){
   const messages=(payload?.value??[]).flatMap(v=>String(v.message??'').split('\n'));
   const candidates=messages.flatMap(line=>{try{const r=JSON.parse(line);return r.runId===expected.runId?[r]:[];}catch{return [];}});
@@ -25,8 +25,7 @@ if(process.argv[1]?.endsWith('finish.mjs')){
     const k6=JSON.parse(readFileSync(directory+'/public/k6-summary.json','utf8'));
     const server=remoteReport(JSON.parse(readFileSync(directory+'/private/collect-response.json','utf8')),expected);
     const resources=readFileSync(directory+'/public/generator-resources.jsonl','utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
-    const generator=resourcePeaks(resources);
-    const generatorHealthy=generator.samples>=3&&generator.cpuMaxPercent<180&&generator.memoryMaxRatio<0.9;
+    const {healthy:generatorHealthy,generator}=generatorHealth(resources);
     const passed=accepted(k6,server,Number(process.env.K6_EXIT))&&generatorHealthy;
     writeFileSync(directory+'/public/server-summary.json',JSON.stringify(server,null,2));
     writeFileSync(directory+'/public/result.json',JSON.stringify({passed,generatorHealthy,generator,

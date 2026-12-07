@@ -99,9 +99,12 @@ SQL confirma titularidad, plazas, importes, plazo de 86400 s y ausencia de pagos
 y se observan al menos 60 s continuos con todos los usuarios recientes (15 s),
 sin huecos de muestreo >2,5 s. Configurar 2500 VU no basta para aprobar.
 
-El generador tiene límite 2 CPU/4 GiB. Se exportan sus recursos y versión. Un
-máximo observado ≥180 % CPU o ≥90 % memoria, menos de tres muestras o muestras
-inválidas impiden acreditar el destino. Esta regla conservadora no diagnostica
+El generador tiene límite 2 CPU/4 GiB. Se exportan sus recursos y versión. Cada
+muestra lleva fase: `init` mientras k6 crea las VU (sin tráfico) y `run` desde que
+k6 informa ejecución. Un máximo ≥180 % CPU en `run`, ≥90 % memoria en cualquier
+fase, menos de tres muestras `run` o muestras inválidas impiden acreditar el
+destino. El pico de `init` no altera ninguna medición y se publica aparte
+(`warmupCpuMaxPercent`); muestras sin fase cuentan como `run`. Esta regla conservadora no diagnostica
 la causa de lentitud; una ejecución limitada por el generador requiere separarlo
 o distribuirlo antes de extraer conclusiones sobre la VM. Este incremento usa
 un generador, no implementa reparto entre runners.
