@@ -38,8 +38,9 @@ test('a failed ticket consumes no lasting slot',async()=>{
   await expect(x.admission.open(actor,'class','fresh')).resolves.toBeDefined();
 });
 test('sweep revalidates current authority and closes on denial/DB failure without notifications',async()=>{
-  vi.useFakeTimers({toFake:['setInterval','clearInterval']});const {x,authorizeMany}=setup();const lease=await x.admission.open(actor,'class','ticket'),close=vi.fn();
-  lease.bindClose!(close);x.start();authorizeMany.mockRejectedValueOnce({code:'TEMPORARILY_UNAVAILABLE'});
+  vi.useFakeTimers({toFake:['setInterval','clearInterval']});const {x,authorize,authorizeMany}=setup();const lease=await x.admission.open(actor,'class','ticket'),close=vi.fn();
+  // Lote y respaldo individual fallan: el socket se cierra.
+  lease.bindClose!(close);x.start();authorizeMany.mockRejectedValueOnce({code:'TEMPORARILY_UNAVAILABLE'});authorize.mockRejectedValueOnce({code:'TEMPORARILY_UNAVAILABLE'});
   await vi.advanceTimersByTimeAsync(5000);await tick();await tick();expect(close).toHaveBeenCalledTimes(1);
   await expect(lease.revalidate()).rejects.toMatchObject({code:'AUTH_REQUIRED'});
   await vi.advanceTimersByTimeAsync(5000);await tick();expect(close).toHaveBeenCalledTimes(1);
@@ -55,11 +56,12 @@ test('one class notice revalidates all its sockets in one batch; denial closes o
   expect(results.map(r=>r.status)).toEqual(['fulfilled','rejected','fulfilled']);
   expect(closes.map(c=>c.mock.calls.length)).toEqual([0,1,0]);
 });
-test('different classes never share a batch; a DB failure closes every socket of its batch only',async()=>{
-  const {x,authorizeMany}=setup(),a=vi.fn(),b=vi.fn();
+test('different classes never share a batch; a DB failure only affects sockets of its batch',async()=>{
+  const {x,authorize,authorizeMany}=setup(),a=vi.fn(),b=vi.fn();
   const first=await x.admission.open({...actor,userId:'a'},'one','ticket'),second=await x.admission.open({...actor,userId:'b'},'two','ticket');
   first.bindClose!(a);second.bindClose!(b);
   authorizeMany.mockImplementation(async(id,actors)=>{if(id==='one')throw {code:'TEMPORARILY_UNAVAILABLE'};return actors.map(()=>true);});
+  authorize.mockImplementation(async(_a,id)=>{if(id==='one')throw {code:'TEMPORARILY_UNAVAILABLE'};return 1n;});
   const results=await Promise.allSettled([first.revalidate(),second.revalidate()]);
   expect(authorizeMany.mock.calls.map(c=>c[0]).sort()).toEqual(['one','two']);
   expect(results.map(r=>r.status)).toEqual(['rejected','fulfilled']);expect(a).toHaveBeenCalledTimes(1);expect(b).not.toHaveBeenCalled();
@@ -70,9 +72,28 @@ test('large classes are split into bounded batches',async()=>{
   await Promise.all(leases.map(lease=>lease.revalidate()));
   expect(authorizeMany.mock.calls.map(c=>c[1].length)).toEqual([CLASS_REVALIDATION_BATCH,6]);
 });
-test('a result list of the wrong size fails closed',async()=>{
-  const {x,authorizeMany}=setup(),lease=await x.admission.open(actor,'class','ticket');
-  authorizeMany.mockResolvedValueOnce([]);await expect(lease.revalidate()).rejects.toMatchObject({code:'TEMPORARILY_UNAVAILABLE'});
+test('a result list of the wrong size falls back to the individual check, which still fails closed',async()=>{
+  const {x,authorize,authorizeMany}=setup(),lease=await x.admission.open(actor,'class','ticket'),close=vi.fn();lease.bindClose!(close);
+  authorizeMany.mockResolvedValueOnce([]);await expect(lease.revalidate()).resolves.toBeUndefined();expect(close).not.toHaveBeenCalled();
+  authorizeMany.mockResolvedValueOnce([]);authorize.mockRejectedValueOnce({code:'TEMPORARILY_UNAVAILABLE'});
+  await expect(lease.revalidate()).rejects.toMatchObject({code:'TEMPORARILY_UNAVAILABLE'});expect(close).toHaveBeenCalledTimes(1);
+});
+test('a failed class batch never closes the whole class: each socket falls back and only the denied one closes',async()=>{
+  const {x,authorize,authorizeMany}=setup(),closes=[vi.fn(),vi.fn(),vi.fn()];
+  const leases=await Promise.all([0,1,2].map(i=>x.admission.open({...actor,userId:'u'+i,sessionId:'s'+i},'class','ticket')));
+  leases.forEach((lease,i)=>lease.bindClose!(closes[i]));authorize.mockClear();
+  authorizeMany.mockRejectedValueOnce({code:'TEMPORARILY_UNAVAILABLE'});
+  authorize.mockImplementation(async a=>{if(a.userId==='u1')throw {code:'NOT_FOUND'};return 1n;});
+  const results=await Promise.allSettled(leases.map(lease=>lease.revalidate()));
+  expect(authorizeMany).toHaveBeenCalledTimes(1);expect(authorize.mock.calls.map(c=>c[0].userId).sort()).toEqual(['u0','u1','u2']);
+  expect(results.map(r=>r.status)).toEqual(['fulfilled','rejected','fulfilled']);
+  expect(results[1]).toMatchObject({reason:{code:'NOT_FOUND'}});expect(closes.map(c=>c.mock.calls.length)).toEqual([0,1,0]);
+});
+test('a batch that fails during shutdown denies without individual checks',async()=>{
+  const {x,authorize,authorizeMany}=setup(),lease=await x.admission.open(actor,'class','ticket');authorize.mockClear();
+  let fail!:(e:unknown)=>void;authorizeMany.mockImplementationOnce(()=>new Promise((_,r)=>{fail=r;}));
+  const checking=lease.revalidate(),denied=expect(checking).rejects.toMatchObject({code:'AUTH_REQUIRED'});await tick();
+  const stopping=x.close();fail({code:'TEMPORARILY_UNAVAILABLE'});await denied;await stopping;expect(authorize).not.toHaveBeenCalled();
 });
 test('concurrent notice and sweep share one in-flight authorization per lease',async()=>{
   vi.useFakeTimers({toFake:['setInterval','clearInterval']});const {x,authorizeMany}=setup(),lease=await x.admission.open(actor,'class','ticket');

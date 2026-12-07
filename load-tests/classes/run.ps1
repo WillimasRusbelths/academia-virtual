@@ -1,5 +1,9 @@
 param([ValidateSet(10,50,100,250,500)][int]$Users=10,
-  [ValidateRange(0,10)][int]$SendersPerClass=5)
+  [ValidateRange(0,10)][int]$SendersPerClass=5,
+  # estres: chat continuo (~60 mensajes/min por aula, 150 s). realista: ~5/min por aula, 3 min de llegada y 5 sostenidos.
+  [ValidateSet('estres','realista')][string]$Scenario='estres')
+# En realista escriben 10 de cada 50 alumnos; -SendersPerClass solo aplica a estres.
+if($Scenario -eq 'realista'){$SendersPerClass=10}
 # Carga local de clases en vivo: ceil(Users/50) clases LIVE de 50 alumnos.
 # Cada emisor escribe un mensaje cada ~5 s; todos sondean cada 5 s y reaccionan a avisos.
 . (Join-Path $PSScriptRoot '../../ops/recovery/common.ps1')
@@ -24,6 +28,7 @@ $lines+='LOAD_DATABASE_URL=postgresql://academia_v00_runtime:'+$secret['PROBE_RU
 $lines+='LOAD_MIGRATION_DATABASE_URL=postgresql://academia_v00_owner:'+$secret['PROBE_OWNER_PASSWORD']+'@db:5432/academia_v00_test?schema=t_load_classes'
 $lines+='LOAD_USERS='+$Users
 $lines+='LOAD_SENDERS='+$SendersPerClass
+$lines+='LOAD_SCENARIO='+$Scenario
 $subnet=& node (Join-Path $PSScriptRoot '../enrollment/select-subnet.mjs')
 if($LASTEXITCODE -ne 0 -or $subnet -notmatch '^10\.252\.\d+\.\d+/28$'){throw 'No se pudo seleccionar subred libre.'}
 $lines+='LOAD_SUBNET='+$subnet
@@ -32,7 +37,7 @@ $envFile=Join-Path $directory 'private.env'
 $dc=@('compose','--project-name',$project,'--env-file',$envFile,'-f',(Join-Path $PSScriptRoot 'compose.yml'))
 $generatorId=$null;$apiId=$null;$k6Exit=$null;$failure=$null
 try {
-  Write-Output ('Proyecto aislado '+$project+'; usuarios='+$Users+'; emisores por clase='+$SendersPerClass)
+  Write-Output ('Proyecto aislado '+$project+'; escenario='+$Scenario+'; usuarios='+$Users+'; emisores por clase='+$SendersPerClass)
   $null=Invoke-RecoveryDocker ($dc+@('up','-d','--wait','db','mailpit'))
   $null=Invoke-RecoveryDocker ($dc+@('run','--rm','--no-deps','--user','root','runner','-c','mkdir -p /load-private && chown node:node /load-private && chmod 700 /load-private'))
   $ErrorActionPreference='Continue'
@@ -49,7 +54,7 @@ try {
   while($true){
     $state=Invoke-RecoveryDocker @('inspect','--format','{{json .State}}',$generatorId)|ConvertFrom-Json
     if(-not $state.Running){$k6Exit=$state.ExitCode;break}
-    if(([DateTimeOffset]::UtcNow-$started).TotalSeconds -gt 330){throw 'Tiempo máximo de la prueba excedido.'}
+    if(([DateTimeOffset]::UtcNow-$started).TotalSeconds -gt $(if($Scenario -eq 'realista'){600}else{330})){throw 'Tiempo máximo de la prueba excedido.'}
     $apiState=Invoke-RecoveryDocker @('inspect','--format','{{json .State}}',$apiId)|ConvertFrom-Json
     if($apiState.OOMKilled -or -not $apiState.Running){throw 'API detenida o sin memoria.'}
     $ids=@((Invoke-RecoveryDocker ($dc+@('ps','-q','db','api'))).Split("`n")|ForEach-Object{$_.Trim()}|Where-Object{$_})+@($generatorId)
@@ -78,7 +83,7 @@ finally {
   if(Test-Path -LiteralPath $archive){& tar -xf $archive -C $results}
   $ErrorActionPreference='Stop'
   $null=Invoke-RecoveryDocker ($dc+@('down','--volumes','--timeout','10'))
-  $metadata=@{at=[DateTimeOffset]::UtcNow.ToString('o');project=$project;users=$Users;sendersPerClass=$SendersPerClass;liveClasses=[math]::Ceiling($Users/50);
+  $metadata=@{at=[DateTimeOffset]::UtcNow.ToString('o');project=$project;scenario=$Scenario;users=$Users;sendersPerClass=$SendersPerClass;liveClasses=[math]::Ceiling($Users/50);
     k6Exit=$k6Exit;failure=$failure;gitHead=(& git -C $repo rev-parse HEAD);dirty=$true;sharedHost=$true;
     scope='Clases en vivo locales: socket de avisos + delta HTTP + envío; sin video'}
   [IO.File]::WriteAllText((Join-Path $results 'run.json'),($metadata|ConvertTo-Json),[Text.UTF8Encoding]::new($false))

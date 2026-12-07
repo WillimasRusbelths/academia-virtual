@@ -10,9 +10,19 @@ import { SharedArray } from 'k6/data';
 import { WebSocket } from 'k6/websockets';
 import { setInterval, clearInterval, setTimeout, clearTimeout } from 'k6/timers';
 
-const users = Number(__ENV.LOAD_USERS), sendersPerClass = Number(__ENV.LOAD_SENDERS);
+const users = Number(__ENV.LOAD_USERS), scenario = __ENV.LOAD_SCENARIO || 'estres';
+// Perfiles: mismos usuarios concurrentes y umbrales; cambia el ritmo del chat.
+// - estres: 5 emisores/aula (LOAD_SENDERS) cada ~5 s → ~60 mensajes/min por aula; llegada en 60 s, 90 s sostenidos.
+// - realista: 10 de 50 alumnos (20 %) escriben con intervalos exponenciales de media 2 min → ~5 mensajes/min
+//   por aula; llegada en 3 min (inicio de clase) y 5 min con todos conectados.
+const PROFILES = {
+  estres: { rampS: 60, holdS: 90, senders: Number(__ENV.LOAD_SENDERS), sendMs: () => 5000 + Math.floor(Math.random() * 500) },
+  realista: { rampS: 180, holdS: 300, senders: 10, sendMs: () => Math.max(1000, Math.round(-Math.log(1 - Math.random()) * 120000)) },
+};
+if (!Object.hasOwn(PROFILES, scenario)) throw new Error('LOAD_SCENARIO no permitido.');
+const { rampS: RAMP_S, holdS: HOLD_S, senders: sendersPerClass, sendMs } = PROFILES[scenario];
 // POLL_MS imita al cliente web con socket conectado (CHAT_CONNECTED_POLL_MS); sin socket serían 5 s.
-const GROUP_SIZE = 50, RAMP_S = 60, HOLD_S = 90, POLL_MS = 30000, SEND_EVERY_MS = 5000;
+const GROUP_SIZE = 50, POLL_MS = 30000;
 if (![10, 50, 100, 250, 500].includes(users)) throw new Error('Población no permitida.');
 if (!Number.isInteger(sendersPerClass) || sendersPerClass < 0 || sendersPerClass > 10) throw new Error('LOAD_SENDERS fuera de rango.');
 const accounts = new SharedArray('classes-accounts', () => JSON.parse(open('/load-private/fixtures.json')).accounts);
@@ -98,7 +108,7 @@ export default async function () {
   }
   function finish(early) {
     if (finished) return;
-    finished = true;clearInterval(poll);clearInterval(sendTimer);clearTimeout(stop);
+    finished = true;clearInterval(poll);clearTimeout(sendTimer);clearTimeout(stop);
     if (early) droppedEarly.add(1);
     try { ws.close(); } catch { /* ya cerrado */ }
   }
@@ -112,7 +122,8 @@ export default async function () {
     if (m.startsWith('40/classes,')) {
       open = true;connected.add(1);connectTime.add(Date.now() - connectStarted);
       poll = setInterval(() => { void read(); }, POLL_MS);
-      if (sender) sendTimer = setInterval(() => { void send(); }, SEND_EVERY_MS + Math.floor(Math.random() * 500));
+      // Cada emisor programa su siguiente mensaje con el intervalo de su perfil.
+      if (sender) { const next = () => { sendTimer = setTimeout(() => { void send(); if (!finished) next(); }, sendMs()); }; next(); }
       stop = setTimeout(() => finish(false), HOLD_S * 1000 + (1 - index / users) * RAMP_S * 1000);
       return;
     }

@@ -12,7 +12,8 @@ type Waiter={entry:Entry;resolve():void;reject(error:unknown):void};
  * belongs to a socket. Only short current-authority operations use the pool.
  * Cada entrega sigue precedida por la revalidación de su socket: las pedidas en el
  * mismo turno del bucle para una misma aula (aviso a todos sus miembros o barrido)
- * se resuelven en una sola transacción de aula, con un resultado por socket. */
+ * se resuelven en una sola transacción de aula, con un resultado por socket. Si esa
+ * transacción falla, cada socket cae al camino individual (falla cerrado por socket). */
 export function createClassSocketLifecycle(ports:{authenticate(request:{headers:{cookie?:string}}):Promise<SessionActor|null>;
   authorize(actor:SessionActor,classId:string):Promise<bigint>;
   authorizeMany(classId:string,actors:readonly SessionActor[]):Promise<readonly boolean[]>;
@@ -28,17 +29,24 @@ export function createClassSocketLifecycle(ports:{authenticate(request:{headers:
     const n=(actors.get(entry.actor.userId)??1)-1;if(n)actors.set(entry.actor.userId,n);else actors.delete(entry.actor.userId);
   }
   function retire(entry:Entry){release(entry);entry.close?.();}
+  function settle(waiter:Waiter,ok:boolean,failure?:unknown){
+    if(ok&&!closing&&!waiter.entry.released){waiter.resolve();return;}
+    retire(waiter.entry);waiter.reject(failure??new ClassError('AUTH_REQUIRED'));
+  }
   async function authorizeBatch(classId:string,waiters:readonly Waiter[]){
-    let results:readonly boolean[]|undefined,failure:unknown;
-    try{if(closing)throw new ClassError('AUTH_REQUIRED');
-      results=await ports.authorizeMany(classId,waiters.map(w=>w.entry.actor));
-      if(results.length!==waiters.length)throw new ClassError('TEMPORARILY_UNAVAILABLE');}
-    catch(error){failure=error;}
-    waiters.forEach((waiter,i)=>{
-      const {entry}=waiter;
-      if(failure===undefined&&results![i]&&!closing&&!entry.released){waiter.resolve();return;}
-      retire(entry);waiter.reject(failure??new ClassError('AUTH_REQUIRED'));
-    });
+    if(closing){for(const waiter of waiters)settle(waiter,false);return;}
+    let results:readonly boolean[]|undefined;
+    try{results=await ports.authorizeMany(classId,waiters.map(w=>w.entry.actor));
+      if(results.length!==waiters.length)results=undefined;}
+    catch{results=undefined;}
+    if(results){waiters.forEach((waiter,i)=>settle(waiter,results![i]));return;}
+    // Lote fallido (p. ej. espera de bloqueo agotada): no se cierra el aula entera.
+    // Cada socket se revalida con la autorización individual; solo cae el que falle.
+    await Promise.all(waiters.map(async waiter=>{
+      if(closing||waiter.entry.released){settle(waiter,false);return;}
+      try{await ports.authorize(waiter.entry.actor,classId);settle(waiter,true);}
+      catch(error){settle(waiter,false,error);}
+    }));
   }
   function flush(){
     flushScheduled=false;
