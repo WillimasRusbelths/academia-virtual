@@ -77,6 +77,7 @@ services:
       K6_NO_USAGE_REPORT: 'true'
       LOAD_USERS: ${LOAD_USERS:?}
       LOAD_SENDERS: ${LOAD_SENDERS:?}
+      LOAD_SCENARIO: ${LOAD_SCENARIO:?}
     volumes:
       - ../../load-tests/classes:/scripts:ro
       - private:/load-private
