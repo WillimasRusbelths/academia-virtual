@@ -134,6 +134,10 @@ describe('T009 — orden de locks y topología cambiante', () => {
     expect(classLocks.every(q => q.text.includes(`FOR ${mode === 'READ' ? 'SHARE' : 'UPDATE'}`))).toBe(true);
     for (const table of ['AcademicCourse', 'AcademicGroup'])
       expect(locks.filter(q => q.text.includes(`FROM "${table}"`)).every(q => q.text.includes(`FOR ${mode === 'WRITE' ? 'UPDATE' : 'SHARE'}`))).toBe(true);
+    // Cuenta y sesión: SHARE en lecturas (no se esperan entre sí), UPDATE en toda escritura.
+    const accounts = locks.filter(q => /FROM "(User|Session)"/.test(q.text));
+    expect(accounts.length).toBeGreaterThanOrEqual(2);
+    expect(accounts.every(q => q.text.includes(`FOR ${mode === 'READ' ? 'SHARE' : 'UPDATE'}`))).toBe(true);
     expect(locks.some(q => /FROM "(Enrollment|EnrollmentOrder|SeatReservation|VerifiedPayment|PaymentAttempt|PaymentDispatch)"/.test(q.text))).toBe(false);
     expect((locks[0].values as [string[]])[0]).toEqual([...new Set([f.admin.userId, f.teacher.userId])].sort());
   });
@@ -147,7 +151,7 @@ describe('T009 — orden de locks y topología cambiante', () => {
   test('alumno no necesita bloquear la cuenta del docente', async () => {
     const run = target();
     const { sql } = await trace(() => run.run(actor(f.student), 'classes:participate-enrolled', ref(), 'READ', async () => {}));
-    const lock = sql.find(q => /FROM "User"/.test(q.text) && /FOR UPDATE/.test(q.text));
+    const lock = sql.find(q => /FROM "User"/.test(q.text) && /FOR SHARE/.test(q.text));
     expect((lock!.values as [string[]])[0]).toEqual([f.student.userId]);
   });
   test.each(['assignment', 'revocation', 'cancellation', 'withdrawal'] as const)('%s confirmada tras descubrir se observa antes del callback', async kind => {
@@ -159,7 +163,7 @@ describe('T009 — orden de locks y topología cambiante', () => {
           if (kind === 'withdrawal') await operation;
           else await expect(operation).rejects.toMatchObject({ code: kind === 'revocation' ? 'AUTH_REQUIRED' : 'NOT_FOUND' });
         }, async (text, writer) => {
-          if (changed || !text.includes('FROM "User"') || !text.includes('FOR UPDATE')) return;
+          if (changed || !text.includes('FROM "User"') || !/FOR (UPDATE|SHARE)/.test(text)) return;
           changed = true;
           if (kind === 'assignment') await writer.query('UPDATE "AcademicGroup" SET "teacherUserId"=$1 WHERE id=$2', [f.otherTeacher.userId, groupId]);
           if (kind === 'revocation') await writer.query('UPDATE "Session" SET "revokedAt"=clock_timestamp() WHERE id=$1', [f.teacher.sessionId]);
@@ -178,12 +182,12 @@ describe('T009 — orden de locks y topología cambiante', () => {
     let changed = false, entered = 0;
     const { sql } = await trace(() => run.run(actor(f.admin, 'ADMIN'), 'classes:manage-all',
       { kind: 'CLASS', id: session.id }, 'READ', async () => { entered++; }), async (text, writer) => {
-      if (changed || !text.includes('FROM "User"') || !text.includes('FOR UPDATE')) return;
+      if (changed || !text.includes('FROM "User"') || !/FOR (UPDATE|SHARE)/.test(text)) return;
       changed = true;
       await writer.query('UPDATE "AcademicGroup" SET "teacherUserId"=$1 WHERE id=$2', [f.otherTeacher.userId, groupId]);
     });
     expect(changed).toBe(true); expect(entered).toBe(1);
-    const locks = sql.filter(q => q.text.includes('FROM "User"') && q.text.includes('FOR UPDATE'));
+    const locks = sql.filter(q => q.text.includes('FROM "User"') && /FOR (UPDATE|SHARE)/.test(q.text));
     const oldLock = locks.findIndex(q => JSON.stringify(q.values) === JSON.stringify([[f.admin.userId, f.teacher.userId].sort()]));
     const newLock = locks.findIndex(q => JSON.stringify(q.values) === JSON.stringify([[f.admin.userId, f.otherTeacher.userId].sort()]));
     expect(oldLock).toBeGreaterThanOrEqual(0); expect(newLock).toBeGreaterThan(oldLock);
@@ -199,6 +203,37 @@ describe('T009 — orden de locks y topología cambiante', () => {
       })).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
     });
     expect((await f.pool.query('SELECT "revokedAt" FROM "Session" WHERE id=$1', [f.teacher.sessionId])).rows[0].revokedAt).toBeNull();
+  });
+  test('apertura: cuenta y luego sesión, una vez cada una; el cierre solo relee la sesión', async () => {
+    const run = target();
+    const { sql } = await trace(async client => run.run(actor(f.student), 'classes:participate-enrolled', ref(), 'READ', async () => {
+      await client.query('SELECT 1 AS fixture_callback_marker');
+    }));
+    const marker = sql.findIndex(q => q.text.includes('fixture_callback_marker'));
+    expect(marker).toBeGreaterThan(0);
+    const opening = sql.slice(0, marker), closing = sql.slice(marker + 1);
+    // La apertura bloquea la cuenta (lockAccounts) y después la sesión con su lectura, sin repetir ninguna.
+    const account = opening.findIndex(q => /FROM "User" WHERE id=ANY/.test(q.text) && q.text.endsWith('FOR SHARE'));
+    const session = opening.findIndex(q => q.text.includes('FROM "Session" s JOIN "User" u') && q.text.endsWith('FOR SHARE OF s'));
+    expect((opening[account].values as [string[]])[0]).toEqual([f.student.userId]);
+    expect(session).toBeGreaterThan(account);
+    expect(opening.filter(q => /FROM "User"/.test(q.text) && /FOR /.test(q.text) && !q.text.includes('JOIN'))).toHaveLength(1);
+    expect(opening.filter(q => /FROM "Session"/.test(q.text) && /FOR /.test(q.text))).toHaveLength(1);
+    expect(sql.some(q => q.text.startsWith('SAVEPOINT'))).toBe(false);
+    expect(closing.some(q => /SAVEPOINT|FOR UPDATE|FOR SHARE/.test(q.text))).toBe(false);
+    expect(closing.filter(q => q.text.includes('FROM "Session" s JOIN "User" u'))).toHaveLength(1);
+    expect(closing.at(-1)?.text).toBe('COMMIT');
+  });
+  test('una sesión que vence durante el callback se rechaza al cierre', async () => {
+    const run = target();
+    await trace(async client => {
+      await expect(run.run(actor(f.student), 'classes:participate-enrolled', ref(), 'READ', async () => {
+        // Solo pasa el tiempo; nadie escribe la cuenta ni la sesión (siguen bloqueadas).
+        await client.query(`UPDATE "ClassesTestClock" SET instant=instant+interval '9 hours' WHERE id=1`);
+      })).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+    });
+    expect((await f.pool.query<{ ok: boolean }>(`SELECT instant<"absoluteExpiresAt" AS ok FROM "ClassesTestClock" c,"Session" s WHERE c.id=1 AND s.id=$1`,
+      [f.student.sessionId])).rows[0].ok).toBe(true);
   });
   test('callback fallido revierte sus efectos de clase', async () => {
     const run = target(), before = await financialFingerprint(f.pool);

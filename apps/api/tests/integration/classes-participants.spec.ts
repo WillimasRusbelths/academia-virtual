@@ -45,6 +45,45 @@ test.each(matrix)('sesión primaria y revalidación transaccional $role / $permi
     if (allowed) await expect(check).resolves.toBeUndefined(); else await expect(check).rejects.toMatchObject({ code: 'FORBIDDEN' });
   });
 });
+test('apertura con cuenta ya bloqueada: bloquea la sesión hasta el final y aplica las mismas reglas', async () => {
+  const sessions = new PostgresSessionStore(f.pool), actor = (await sessions.lookup(f.student.secret))!;
+  const permission = 'classes:participate-enrolled' as const;
+  await run(async client => {
+    await client.query('SELECT id FROM "User" WHERE id=$1 FOR UPDATE', [actor.userId]);
+    await expect(sessions.revalidateLockedAccount(client, actor, 'classes:manage-all')).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    await expect(sessions.revalidateLockedAccount(client, { ...actor, role: 'TEACHER' }, permission)).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    await expect(sessions.revalidateLockedAccount(client, { ...actor, authVersion: actor.authVersion + 1n }, permission)).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+    await expect(sessions.revalidateLockedAccount(client, { ...actor, sessionId: randomUUID() }, permission)).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+    await expect(sessions.revalidateLockedAccount(client, { ...actor, userId: f.secondStudent.userId }, permission)).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+    await expect(sessions.revalidateLockedAccount(client, actor, permission)).resolves.toBeUndefined();
+    // La sesión queda bloqueada por esta transacción: otra conexión no puede tomarla.
+    const other = await f.pool.connect();
+    try {
+      await other.query('BEGIN');
+      await expect(other.query('SELECT id FROM "Session" WHERE id=$1 FOR UPDATE NOWAIT', [actor.sessionId])).rejects.toMatchObject({ code: '55P03' });
+    } finally { await other.query('ROLLBACK'); other.release(); }
+    await client.query('UPDATE "Session" SET "revokedAt"=clock_timestamp() WHERE id=$1', [actor.sessionId]);
+    await expect(sessions.revalidateLockedAccount(client, actor, permission)).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+  });
+});
+test('la reconfirmación de cierre relee la sesión sin bloquear y aplica las mismas reglas', async () => {
+  const sessions = new PostgresSessionStore(f.pool), actor = (await sessions.lookup(f.student.secret))!;
+  const permission = 'classes:participate-enrolled' as const;
+  await run(async client => {
+    await sessions.revalidateInTransaction(client, actor, permission);
+    await expect(sessions.reconfirmInTransaction(client, actor, permission)).resolves.toBeUndefined();
+    await expect(sessions.reconfirmInTransaction(client, actor, 'classes:manage-all')).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    await expect(sessions.reconfirmInTransaction(client, { ...actor, role: 'TEACHER' }, permission)).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    await expect(sessions.reconfirmInTransaction(client, { ...actor, authVersion: actor.authVersion + 1n }, permission)).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+    await expect(sessions.reconfirmInTransaction(client, { ...actor, sessionId: randomUUID() }, permission)).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+    // Dentro de la misma transacción (ROLLBACK al final): revocada o vencida se deniega.
+    await client.query('UPDATE "Session" SET "revokedAt"=clock_timestamp() WHERE id=$1', [actor.sessionId]);
+    await expect(sessions.reconfirmInTransaction(client, actor, permission)).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+    await client.query('UPDATE "Session" SET "revokedAt"=NULL WHERE id=$1', [actor.sessionId]);
+    await client.query(`UPDATE "ClassesTestClock" SET instant=instant+interval '9 hours' WHERE id=1`);
+    await expect(sessions.reconfirmInTransaction(client, actor, permission)).rejects.toMatchObject({ code: 'AUTH_REQUIRED' });
+  });
+});
 test('tuplas cerradas usan sesiones reales; revocación, cuenta inactiva y visitante se deniegan', async () => {
   const lookup = new SessionLookup(new PostgresSessionStore(f.pool));
   for (const account of [f.admin, f.teacher]) expect((await lookup.authorize(account.secret, CLASSES_MANAGEMENT_POLICY)).userId).toBe(account.userId);

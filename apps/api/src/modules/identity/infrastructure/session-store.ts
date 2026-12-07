@@ -45,6 +45,15 @@ function eligible(row: Row | undefined): SessionActor | null {
     ? { ...row.actor, authVersion: BigInt(row.actor.authVersion) } : null;
 }
 
+function assertCurrent(row: Row | undefined, actor: SessionActor, permission: Permission): void {
+  const current = eligible(row);
+  if (!current || current.authVersion !== actor.authVersion) throw new AuthorizationFailure('AUTH_REQUIRED');
+  if (current.role !== actor.role || !permits(current.role, permission)) throw new AuthorizationFailure('FORBIDDEN');
+}
+
+/** Bloqueo de cuenta/sesión de una revalidación. Nunca KEY SHARE. */
+export type SessionLockMode = 'UPDATE' | 'SHARE';
+
 export interface SessionStoreOptions {
   /** Ventana en ms durante la que una actividad reciente no se reescribe. 0 = renovar siempre. */
   readonly activityRefreshMs?: number;
@@ -101,19 +110,56 @@ export class PostgresSessionStore implements SessionRepository {
     }
   }
 
+  /** Apertura para quien, dentro de su propio BEGIN, YA bloqueó FOR UPDATE la cuenta del
+   * actor (lockAccounts, orden UUID): bloquea la sesión y lee la instantánea en una sola
+   * sentencia. Mismo orden cuenta → sesión y mismas reglas que revalidateInTransaction;
+   * en READ COMMITTED, si la sesión cambió mientras se esperaba el bloqueo, PostgreSQL
+   * reevalúa la fila vigente antes de devolverla. `lock` debe ser el mismo modo con el
+   * que se bloqueó la cuenta: SHARE solo si la transacción no escribe cuenta ni sesión
+   * (la revocación y la renovación de actividad, UPDATE "Session", siguen esperándola). */
+  async revalidateLockedAccount(client: PoolClient, actor: SessionActor, permission: Permission,
+    lock: SessionLockMode = 'UPDATE'): Promise<void> {
+    if (lock !== 'UPDATE' && lock !== 'SHARE') throw new SessionStoreUnavailable();
+    try {
+      const result = await client.query<Row>(`${snapshot} WHERE s.id = $1 AND u.id = $2 FOR ${lock} OF s`,
+        [actor.sessionId, actor.userId]);
+      assertCurrent(result.rows[0], actor, permission);
+    } catch (error) {
+      if (error instanceof AuthorizationFailure) throw error;
+      if (transient(error)) throw new TransientSessionFailure();
+      throw new SessionStoreUnavailable();
+    }
+  }
+
+  /** Reconfirmación al cierre de una transacción que YA revalidó (y bloqueó) a este
+   * actor con revalidateInTransaction o revalidateLockedAccount: cuenta y sesión siguen bloqueadas FOR UPDATE hasta commit, así que
+   * nadie pudo cambiarlas; solo el tiempo (inactividad, vencimiento absoluto) pudo
+   * invalidarlas. Basta releer la instantánea, sin SAVEPOINT ni volver a bloquear. */
+  async reconfirmInTransaction(client: PoolClient, actor: SessionActor, permission: Permission): Promise<void> {
+    try {
+      const result = await client.query<Row>(`${snapshot} WHERE s.id = $1 AND u.id = $2`, [actor.sessionId, actor.userId]);
+      assertCurrent(result.rows[0], actor, permission);
+    } catch (error) {
+      if (error instanceof AuthorizationFailure) throw error;
+      if (transient(error)) throw new TransientSessionFailure();
+      throw new SessionStoreUnavailable();
+    }
+  }
+
   /** Igual que revalidateInTransaction para varios actores en la misma transacción:
    * bloquea cuentas y sesiones en orden UUID (cuenta antes que sesión, como el camino
    * individual) y evalúa cada actor con las mismas reglas. Devuelve un booleano por
-   * actor en el mismo orden; una denegación no aborta a los demás. */
+   * actor en el mismo orden; una denegación no aborta a los demás. `lock` como en
+   * revalidateLockedAccount: SHARE solo si la transacción no escribe cuentas ni sesiones. */
   async revalidateManyInTransaction(client: PoolClient, actors: readonly SessionActor[],
-    permissions: readonly Permission[]): Promise<readonly boolean[]> {
-    if (actors.length !== permissions.length) throw new SessionStoreUnavailable();
+    permissions: readonly Permission[], lock: SessionLockMode = 'UPDATE'): Promise<readonly boolean[]> {
+    if (actors.length !== permissions.length || lock !== 'UPDATE' && lock !== 'SHARE') throw new SessionStoreUnavailable();
     if (!actors.length) return [];
     try {
       await client.query('SAVEPOINT identity_authorization_many');
       const users = [...new Set(actors.map(a => a.userId))].sort(), sessions = [...new Set(actors.map(a => a.sessionId))].sort();
-      await client.query('SELECT id FROM "User" WHERE id=ANY($1::uuid[]) ORDER BY id FOR UPDATE', [users]);
-      await client.query('SELECT id FROM "Session" WHERE id=ANY($1::uuid[]) ORDER BY id FOR UPDATE', [sessions]);
+      await client.query(`SELECT id FROM "User" WHERE id=ANY($1::uuid[]) ORDER BY id FOR ${lock}`, [users]);
+      await client.query(`SELECT id FROM "Session" WHERE id=ANY($1::uuid[]) ORDER BY id FOR ${lock}`, [sessions]);
       const rows = new Map((await client.query<Row>(`${snapshot} WHERE s.id=ANY($1::uuid[])`, [sessions])).rows
         .map(row => [row.actor.sessionId, row]));
       await client.query('RELEASE SAVEPOINT identity_authorization_many');
@@ -137,9 +183,7 @@ export class PostgresSessionStore implements SessionRepository {
     const result = await client.query<Row>(`${snapshot} WHERE s.id = $1 AND u.id = $2`,
       [actor.sessionId, actor.userId]);
     const row = result.rows[0];
-    const current = eligible(row);
-    if (!current || current.authVersion !== actor.authVersion) throw new AuthorizationFailure('AUTH_REQUIRED');
-    if (current.role !== actor.role || !permits(current.role, permission)) throw new AuthorizationFailure('FORBIDDEN');
+    assertCurrent(row, actor, permission);
     return row!;
   }
 
