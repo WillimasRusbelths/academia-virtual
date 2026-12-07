@@ -39,8 +39,10 @@ export function createClassChatQueries(c: ClassesTransactionContext) {
           WHERE m."classId"=$1 AND ($2::bigint IS NULL OR m."messageSeq"<$2::bigint) ORDER BY m."messageSeq" DESC LIMIT $3`,
         [id, query.beforeSeq ?? null, query.limit + 1])).rows;
         const hasOlder = rows.length > query.limit, page = rows.slice(0, query.limit).reverse(), items = [];
-        const messages = createClassChatStore(c);
-        for (const row of page) items.push(await messages.message(id, row.id));
+        const loaded = await createClassChatStore(c).messages(id, page.map(row => row.id));
+        for (const row of page) {
+          const message = loaded.get(row.id);if (!message) throw new ClassError('NOT_FOUND');items.push(message);
+        }
         const own = c.actor.role === 'STUDENT' ? await restrictions(id, c.actor.userId) : [];
         return Object.freeze({ items: Object.freeze(items), highWatermark, nextBeforeSeq: hasOlder ? page[0].messageSeq : null,
           hasOlder, session: view, ownRestriction: own[0] ?? null,
@@ -58,13 +60,17 @@ export function createClassChatQueries(c: ClassesTransactionContext) {
           "messageId","targetStudentId",revision::text FROM "ClassChange" ch WHERE "classId"=$1 AND ch."eventSeq">$2::bigint
           AND ch."eventSeq"<=$3::bigint ORDER BY ch."eventSeq" LIMIT $4`, [id, query.after, highWatermark, query.limit + 1])).rows;
         const hasMore = rows.length > query.limit, scanned = rows.slice(0, query.limit), items: ClassChangeView[] = [];
-        const messages = createClassChatStore(c);
+        // Mensajes de la página en lote; el resto de tipos conserva su lectura actual.
+        const messages = await createClassChatStore(c).messages(id, scanned.flatMap(row =>
+          (row.type === 'MESSAGE_SENT' || row.type === 'MESSAGE_HIDDEN') && row.messageId ? [row.messageId] : []));
         for (const row of scanned) {
           const identity = { eventSeq: row.eventSeq, occurredAt: row.occurredAt };
           switch (row.type) {
             case 'MESSAGE_SENT': case 'MESSAGE_HIDDEN':
               if (!row.messageId) throw new ClassError('TEMPORARILY_UNAVAILABLE');
-              items.push({ ...identity, type: row.type, message: await messages.message(id, row.messageId) }); break;
+              { const message = messages.get(row.messageId); if (!message) throw new ClassError('NOT_FOUND');
+                items.push({ ...identity, type: row.type, message }); }
+              break;
             case 'STUDENT_MUTED': case 'STUDENT_UNMUTED': {
               if (!row.targetStudentId) throw new ClassError('TEMPORARILY_UNAVAILABLE');
               if (c.actor.role === 'STUDENT' && row.targetStudentId !== c.actor.userId) break;
