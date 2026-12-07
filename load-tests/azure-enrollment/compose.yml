@@ -40,7 +40,8 @@ services:
       - database:/var/lib/postgresql/data
       - ../enrollment/init.sql:/docker-entrypoint-initdb.d/01-load.sql:ro
     healthcheck:
-      test: [CMD-SHELL, 'pg_isready -U postgres -d academia_v00_test']
+      # Por TCP: el servidor temporal de init.sql solo escucha por socket y daria "sano" antes de crear la base.
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U postgres -d academia_v00_test']
       interval: 2s
       timeout: 3s
       retries: 40
