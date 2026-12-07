@@ -4,14 +4,22 @@ import { ClassError } from '../public/errors.js';
 
 export interface ClassSocketLimits { readonly socketLimit:number;readonly actorSocketLimit:number;readonly sweepMs:number }
 export const CLASS_SOCKET_LIMITS:ClassSocketLimits=Object.freeze({socketLimit:3000,actorSocketLimit:4,sweepMs:5000});
+/** Máximo de sockets revalidados en una misma transacción de aula. */
+export const CLASS_REVALIDATION_BATCH=64;
 type Entry={actor:SessionActor;classId:string;released:boolean;close?:()=>void;check?:Promise<void>};
+type Waiter={entry:Entry;resolve():void;reject(error:unknown):void};
 /** Process-local reservations include unfinished admissions. No PG connection
- * belongs to a socket. Only short current-authority operations use the pool. */
+ * belongs to a socket. Only short current-authority operations use the pool.
+ * Cada entrega sigue precedida por la revalidación de su socket: las pedidas en el
+ * mismo turno del bucle para una misma aula (aviso a todos sus miembros o barrido)
+ * se resuelven en una sola transacción de aula, con un resultado por socket. */
 export function createClassSocketLifecycle(ports:{authenticate(request:{headers:{cookie?:string}}):Promise<SessionActor|null>;
   authorize(actor:SessionActor,classId:string):Promise<bigint>;
+  authorizeMany(classId:string,actors:readonly SessionActor[]):Promise<readonly boolean[]>;
   consume(ticket:string,actor:SessionActor,classId:string,at:bigint):boolean},limits=CLASS_SOCKET_LIMITS){
   const entries=new Set<Entry>(),actors=new Map<string,number>(),pending=new Set<Promise<unknown>>();
-  let closing=false,transports=0,sweeping:Promise<void>|undefined,shutdown:Promise<void>|undefined;
+  const queued=new Map<string,Waiter[]>();
+  let closing=false,transports=0,sweeping:Promise<void>|undefined,shutdown:Promise<void>|undefined,flushScheduled=false;
   function track<T>(work:()=>Promise<T>):Promise<T>{
     const operation=Promise.resolve().then(work);pending.add(operation);
     void operation.then(()=>pending.delete(operation),()=>pending.delete(operation));return operation;
@@ -20,12 +28,31 @@ export function createClassSocketLifecycle(ports:{authenticate(request:{headers:
     const n=(actors.get(entry.actor.userId)??1)-1;if(n)actors.set(entry.actor.userId,n);else actors.delete(entry.actor.userId);
   }
   function retire(entry:Entry){release(entry);entry.close?.();}
+  async function authorizeBatch(classId:string,waiters:readonly Waiter[]){
+    let results:readonly boolean[]|undefined,failure:unknown;
+    try{if(closing)throw new ClassError('AUTH_REQUIRED');
+      results=await ports.authorizeMany(classId,waiters.map(w=>w.entry.actor));
+      if(results.length!==waiters.length)throw new ClassError('TEMPORARILY_UNAVAILABLE');}
+    catch(error){failure=error;}
+    waiters.forEach((waiter,i)=>{
+      const {entry}=waiter;
+      if(failure===undefined&&results![i]&&!closing&&!entry.released){waiter.resolve();return;}
+      retire(entry);waiter.reject(failure??new ClassError('AUTH_REQUIRED'));
+    });
+  }
+  function flush(){
+    flushScheduled=false;
+    const batches=[...queued.entries()];queued.clear();
+    for(const [classId,waiters] of batches)for(let i=0;i<waiters.length;i+=CLASS_REVALIDATION_BATCH)
+      void track(()=>authorizeBatch(classId,waiters.slice(i,i+CLASS_REVALIDATION_BATCH)));
+  }
   function check(entry:Entry):Promise<void>{
     if(closing||entry.released)return Promise.reject(new ClassError('AUTH_REQUIRED'));
     if(entry.check)return entry.check;
-    const operation=track(async()=>{try{await ports.authorize(entry.actor,entry.classId);
-      if(closing||entry.released)throw new ClassError('AUTH_REQUIRED');
-    }catch(error){retire(entry);throw error;}});
+    const operation=new Promise<void>((resolve,reject)=>{
+      const list=queued.get(entry.classId)??[];list.push({entry,resolve,reject});queued.set(entry.classId,list);
+      if(!flushScheduled){flushScheduled=true;setImmediate(flush);}
+    });
     entry.check=operation;
     void operation.then(()=>{if(entry.check===operation)entry.check=undefined;},()=>{if(entry.check===operation)entry.check=undefined;});return operation;
   }
@@ -50,9 +77,10 @@ export function createClassSocketLifecycle(ports:{authenticate(request:{headers:
   };
   async function sweep(){
     if(closing)return;
-    // A single sweep, bounded batches; never queue one timer job per socket.
-    const list=[...entries];for(let i=0;i<list.length&&!closing;i+=8)
-      await Promise.allSettled(list.slice(i,i+8).map(entry=>check(entry)));
+    // A single sweep: one class batch at a time, never one timer job per socket.
+    const byClass=new Map<string,Entry[]>();
+    for(const entry of entries){const list=byClass.get(entry.classId)??[];list.push(entry);byClass.set(entry.classId,list);}
+    for(const list of byClass.values()){if(closing)return;await Promise.allSettled(list.map(entry=>check(entry)));}
   }
   let timer:ReturnType<typeof setInterval>|undefined;
   function stopAdmission(){if(closing)return;closing=true;clearInterval(timer);for(const entry of [...entries])retire(entry);}
@@ -60,7 +88,10 @@ export function createClassSocketLifecycle(ports:{authenticate(request:{headers:
     start(){if(closing||timer)return;timer=setInterval(()=>{if(closing||sweeping)return;sweeping=sweep().finally(()=>{sweeping=undefined;});},limits.sweepMs);timer.unref();},
     stopAdmission,
     close(){if(shutdown)return shutdown;stopAdmission();shutdown=(async()=>{
-      await sweeping;while(pending.size)await Promise.allSettled([...pending]);
+      await sweeping;
+      // Revalidaciones aún en cola: se resuelven (denegadas, closing) sin consultar.
+      if(flushScheduled)flush();
+      while(pending.size)await Promise.allSettled([...pending]);
     })();return shutdown;},
   });
 }

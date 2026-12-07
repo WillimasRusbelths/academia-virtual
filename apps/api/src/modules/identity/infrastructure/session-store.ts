@@ -101,6 +101,33 @@ export class PostgresSessionStore implements SessionRepository {
     }
   }
 
+  /** Igual que revalidateInTransaction para varios actores en la misma transacción:
+   * bloquea cuentas y sesiones en orden UUID (cuenta antes que sesión, como el camino
+   * individual) y evalúa cada actor con las mismas reglas. Devuelve un booleano por
+   * actor en el mismo orden; una denegación no aborta a los demás. */
+  async revalidateManyInTransaction(client: PoolClient, actors: readonly SessionActor[],
+    permissions: readonly Permission[]): Promise<readonly boolean[]> {
+    if (actors.length !== permissions.length) throw new SessionStoreUnavailable();
+    if (!actors.length) return [];
+    try {
+      await client.query('SAVEPOINT identity_authorization_many');
+      const users = [...new Set(actors.map(a => a.userId))].sort(), sessions = [...new Set(actors.map(a => a.sessionId))].sort();
+      await client.query('SELECT id FROM "User" WHERE id=ANY($1::uuid[]) ORDER BY id FOR UPDATE', [users]);
+      await client.query('SELECT id FROM "Session" WHERE id=ANY($1::uuid[]) ORDER BY id FOR UPDATE', [sessions]);
+      const rows = new Map((await client.query<Row>(`${snapshot} WHERE s.id=ANY($1::uuid[])`, [sessions])).rows
+        .map(row => [row.actor.sessionId, row]));
+      await client.query('RELEASE SAVEPOINT identity_authorization_many');
+      return actors.map((actor, i) => {
+        const row = rows.get(actor.sessionId), current = eligible(row);
+        return !!current && current.userId === actor.userId && current.authVersion === actor.authVersion
+          && current.role === actor.role && permits(current.role, permissions[i]);
+      });
+    } catch (error) {
+      if (transient(error)) throw new TransientSessionFailure();
+      throw new SessionStoreUnavailable();
+    }
+  }
+
   /** Solo desde BEGIN propio o la guarda transaccional pública. El snapshot se toma
    * después de ambos bloqueos: ninguna mutación puede cambiarlo antes del commit. */
   private async lockedSnapshot(client: PoolClient, actor: SessionActor, permission: Permission): Promise<Row> {

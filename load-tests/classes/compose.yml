@@ -17,6 +17,8 @@ x-runner: &runner
     TEST_DATABASE_URL: ${LOAD_DATABASE_URL:?}
     TEST_MIGRATION_DATABASE_URL: ${LOAD_MIGRATION_DATABASE_URL:?}
     DB_POOL_MAX: '10'
+    # Igual que producción: sin reescribir actividad de sesión reciente (APP_ENV=test la apaga).
+    SESSION_ACTIVITY_REFRESH_MS: '60000'
     API_HOST: 0.0.0.0
     TRUSTED_PROXY: ''
     LOAD_USERS: ${LOAD_USERS:?}

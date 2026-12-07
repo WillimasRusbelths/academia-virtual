@@ -112,6 +112,16 @@ test('SO14 two authorized classmates receive empty post-commit notices; foreign 
 test('SO15 revocation closes an already-open connection within the auxiliary sweep bound',async()=>{
   const closed=event(probe,'disconnect');await fixture.f.pool.query('UPDATE "Session" SET "revokedAt"=clock_timestamp() WHERE id=$1',[fixture.f.student.sessionId]);await closed;expect(probe.connected).toBe(false);
 });
+test('SO15b revoking one classmate closes only that socket; the revalidated classmate still gets the next notice',async()=>{
+  const second=client(await issue(classId,fixture.f.secondStudent.secret),{secret:fixture.f.secondStudent.secret});expect((await admit(second)).kind).toBe('CONNECTED');
+  if(!(notices.get(second)?.length))await event(second,'sync.required');
+  const closed=event(probe,'disconnect');await fixture.f.pool.query('UPDATE "Session" SET "revokedAt"=clock_timestamp() WHERE id=$1',[fixture.f.student.sessionId]);
+  // Un aviso de aula revalida a ambos en la misma transacción: solo el revocado se cierra.
+  const notice=event(second,'sync.required');
+  const response=await fixture.request('POST',`/sessions/${classId}/messages`,{commandId:randomUUID(),text:'Aviso tras revocar a un compañero'},fixture.f.teacher.secret);
+  expect(response.status).toBe(201);await response.body?.cancel();await Promise.all([closed,notice]);
+  expect(probe.connected).toBe(false);expect(second.connected).toBe(true);
+});
 test('SO16 the original enrollment end closes an open temporal-student connection',async()=>{
   const socket=client(await issue(classId,fixture.f.temporalStudent.secret),{secret:fixture.f.temporalStudent.secret});expect((await admit(socket)).kind).toBe('CONNECTED');
   const closed=event(socket,'disconnect');await fixture.f.set(fixture.f.validUntil);await closed;expect(socket.connected).toBe(false);
