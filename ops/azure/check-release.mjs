@@ -30,7 +30,8 @@ export async function verifyRelease(repository, sha, get) {
   }
   const base = `/repos/${repository}`;
   const main = await get(`${base}/git/ref/heads/main`);
-  if (main.object?.sha !== sha) throw new Error('El commit ya no es la version actual de main.');
+  // Un commit que main ya reemplazo no se despliega; la version nueva tendra su propio disparo.
+  if (main.object?.sha !== sha) return {ready: false, sha, superseded: true};
   const runs = [];
   for (const filename of requiredWorkflows) {
     const workflow = await get(`${base}/actions/workflows/${filename}`);
@@ -46,6 +47,18 @@ export async function verifyRelease(repository, sha, get) {
   return {ready: true, sha, runs};
 }
 
+/** Disparo automatico: no listo se omite. Manual o recomprobacion previa a Azure: no listo es error. */
+export function outcome(result, mode) {
+  if (result.ready) return 'Version actual de main verificada para despliegue.';
+  if (mode === 'workflow_dispatch') {
+    throw new Error(result.superseded ? 'El commit ya no es la version actual de main.'
+      : 'Faltan ambas validaciones satisfactorias del commit en main.');
+  }
+  return result.superseded
+    ? 'Despliegue omitido: main ya avanzo a otra version, que se desplegara en su propio disparo.'
+    : 'Despliegue pendiente: falta completar satisfactoriamente ambas validaciones.';
+}
+
 async function main() {
   const mode = process.argv.includes('--recheck') ? 'workflow_dispatch' : process.env.GITHUB_EVENT_NAME;
   const sha = candidate(mode,
@@ -59,12 +72,9 @@ async function main() {
     return response.json();
   };
   const result = await verifyRelease(process.env.GITHUB_REPOSITORY, sha, get);
-  if (!result.ready && mode === 'workflow_dispatch') {
-    throw new Error('Faltan ambas validaciones satisfactorias del commit en main.');
-  }
+  const message = outcome(result, mode);
   appendFileSync(process.env.GITHUB_OUTPUT, `ready=${result.ready}\nsha=${sha}\n`);
-  console.log(result.ready ? 'Version actual de main verificada para despliegue.'
-    : 'Despliegue pendiente: falta completar satisfactoriamente ambas validaciones.');
+  console.log(message);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch(error => {console.error(error.message); process.exitCode = 1;});

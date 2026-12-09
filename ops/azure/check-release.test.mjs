@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {candidate, eligibleRun, verifyRelease} from './check-release.mjs';
+import {candidate, eligibleRun, outcome, verifyRelease} from './check-release.mjs';
 const sha = 'a'.repeat(40), repo = 'owner/academy';
 const run = {id: 20, workflow_id: 1, head_sha: sha, head_branch: 'main', status: 'completed',
   conclusion: 'success', event: 'push', head_repository: {full_name: repo}};
@@ -30,7 +30,16 @@ function api({main = sha, pending = false, failedRerun = false} = {}) {
 test('exige ambas validaciones y rechaza un commit que main ya reemplazo', async () => {
   assert.equal((await verifyRelease(repo, sha, api())).ready, true);
   assert.equal((await verifyRelease(repo, sha, api({pending: true}))).ready, false);
-  await assert.rejects(verifyRelease(repo, sha, api({main: 'b'.repeat(40)})), /actual de main/);
+  assert.deepEqual(await verifyRelease(repo, sha, api({main: 'b'.repeat(40)})), {ready: false, sha, superseded: true});
+});
+test('un commit reemplazado se omite en el disparo automatico y falla en el manual', async () => {
+  const superseded = await verifyRelease(repo, sha, api({main: 'b'.repeat(40)}));
+  assert.match(outcome(superseded, 'workflow_run'), /omitido/);
+  assert.throws(() => outcome(superseded, 'workflow_dispatch'), /actual de main/);
+  const pending = await verifyRelease(repo, sha, api({pending: true}));
+  assert.match(outcome(pending, 'workflow_run'), /pendiente/);
+  assert.throws(() => outcome(pending, 'workflow_dispatch'), /Faltan ambas/);
+  assert.match(outcome(await verifyRelease(repo, sha, api()), 'workflow_run'), /verificada/);
 });
 test('un intento fallido posterior no reutiliza un verde anterior', async () => {
   assert.equal((await verifyRelease(repo, sha, api({failedRerun: true}))).ready, false);
