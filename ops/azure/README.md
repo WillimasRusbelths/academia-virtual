@@ -1,6 +1,8 @@
 # AcademiaMedix: demostracion en Azure
 
-Estado: preparacion del despliegue. Estos archivos no crean recursos de Azure. No hay un servidor publico configurado todavia. El dominio propio puede comprarse despues.
+Estado: desplegado en una VM de Azure. Estos archivos no crean recursos de Azure; la VM se preparo con los pasos de esta guia.
+
+Dominio publico: `https://academiamedx.lat`, detras del CDN de Cloudflare. Configuracion, verificacion y reversion en [docs/infraestructura/dominio-dns-cdn.md](../../docs/infraestructura/dominio-dns-cdn.md).
 
 Las comprobaciones locales y sus limites estan en [validation.json](validation.json). El workflow `Preparacion de Azure` verifica configuracion en Linux y construye la imagen web; no despliega ni consume credito Azure.
 
