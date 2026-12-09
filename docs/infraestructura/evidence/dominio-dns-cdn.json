@@ -1,0 +1,148 @@
+{
+  "measuredAt": "2026-12-09T04:25:11.505Z",
+  "host": "academiamedx.lat",
+  "vmPublicIp": "68.211.146.218",
+  "dns": {
+    "nameservers": [
+      "kia.ns.cloudflare.com",
+      "yisroel.ns.cloudflare.com"
+    ],
+    "apexA": [
+      "104.21.66.201",
+      "172.67.207.60"
+    ],
+    "wwwA": [
+      "104.21.66.201",
+      "172.67.207.60"
+    ],
+    "note": "El A de academiamedx.lat es proxied: responde con IPs anycast de Cloudflare, no con la IP de la VM."
+  },
+  "certificates": {
+    "origin": {
+      "via": "origen (VM)",
+      "authorized": true,
+      "subject": "academiamedx.lat",
+      "altNames": "DNS:academiamedx.lat",
+      "issuer": "Let's Encrypt YE2",
+      "validTo": "Mar  9 03:04:31 2027 GMT"
+    },
+    "edge": {
+      "via": "borde de Cloudflare",
+      "authorized": true,
+      "subject": "academiamedx.lat",
+      "altNames": "DNS:*.academiamedx.lat, DNS:academiamedx.lat",
+      "issuer": "Let's Encrypt YE2",
+      "validTo": "Mar  7 21:15:24 2027 GMT"
+    }
+  },
+  "responses": {
+    "health": {
+      "url": "https://academiamedx.lat/health/ready",
+      "status": 200,
+      "ms": 176,
+      "headers": {
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC",
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "edge": "GIG"
+    },
+    "html": {
+      "url": "https://academiamedx.lat/login",
+      "status": 200,
+      "ms": 551,
+      "headers": {
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC",
+        "cache-control": "no-cache",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "edge": "GIG"
+    },
+    "staticAsset": {
+      "path": "/assets/index-DhkJ5rfe.js",
+      "cacheKey": "ruta del recurso + parametro unico de la medicion",
+      "requests": [
+        {
+          "url": "https://academiamedx.lat/assets/index-DhkJ5rfe.js?evidencia=1796790310475",
+          "status": 200,
+          "ms": 636,
+          "headers": {
+            "server": "cloudflare",
+            "cf-cache-status": "MISS",
+            "cache-control": "public, max-age=31536000, immutable",
+            "content-type": "text/javascript; charset=utf-8"
+          },
+          "edge": "GIG"
+        },
+        {
+          "url": "https://academiamedx.lat/assets/index-DhkJ5rfe.js?evidencia=1796790310475",
+          "status": 200,
+          "ms": 228,
+          "headers": {
+            "server": "cloudflare",
+            "cf-cache-status": "HIT",
+            "cache-control": "public, max-age=31536000, immutable",
+            "age": "0",
+            "content-type": "text/javascript; charset=utf-8"
+          },
+          "edge": "GIG"
+        },
+        {
+          "url": "https://academiamedx.lat/assets/index-DhkJ5rfe.js?evidencia=1796790310475",
+          "status": 200,
+          "ms": 165,
+          "headers": {
+            "server": "cloudflare",
+            "cf-cache-status": "HIT",
+            "cache-control": "public, max-age=31536000, immutable",
+            "age": "0",
+            "content-type": "text/javascript; charset=utf-8"
+          },
+          "edge": "GIG"
+        }
+      ]
+    }
+  },
+  "redirects": [
+    {
+      "url": "https://www.academiamedx.lat/login",
+      "status": 301,
+      "ms": 343,
+      "headers": {
+        "server": "cloudflare",
+        "location": "https://academiamedx.lat/login",
+        "content-type": "text/html; charset=UTF-8"
+      },
+      "edge": "GIG"
+    },
+    {
+      "url": "https://www.academiamedx.lat/recuperar?token=ejemplo",
+      "status": 301,
+      "ms": 317,
+      "headers": {
+        "server": "cloudflare",
+        "location": "https://academiamedx.lat/recuperar?token=ejemplo",
+        "content-type": "text/html; charset=UTF-8"
+      },
+      "edge": "GIG"
+    },
+    {
+      "url": "http://academiamedx.lat/login",
+      "status": 308,
+      "ms": 357,
+      "headers": {
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC",
+        "location": "https://academiamedx.lat/login"
+      },
+      "edge": "GIG"
+    }
+  ],
+  "websocket": {
+    "opened": true,
+    "firstFrame": "Engine.IO open (0{sid,...})",
+    "sidPresent": true
+  }
+}
