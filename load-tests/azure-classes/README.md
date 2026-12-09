@@ -1,7 +1,8 @@
 # Clases en vivo externas hasta 500 alumnos
 
-Preparación del objetivo, no resultado de capacidad. Debe superar primero una
-ejecución de 10 alumnos. No ejecutarlo durante una presentación.
+**Aprobado con 500 alumnos y perfil realista** el 2026-12-07: ver
+[la evidencia](../../specs/005-clases-chat/evidence/azure-500-realista.md).
+No ejecutarlo durante una presentación.
 
 ## Qué mide
 
@@ -35,6 +36,8 @@ misma pasarela Caddy con token efímero e IP sintética 198.18.x.x por alumno. C
 
 Flujo manual **Clases externas - hasta 500** (solo `main`, con el campo de
 mantenimiento marcado). Empezar con 10 alumnos y subir a 500 solo si aprueba.
+El campo `users` viene en 10 por defecto: elegir 500 explícitamente. El repositorio
+debe ser público, porque la VM descarga el código de GitHub sin credenciales.
 `finish.mjs` aprueba únicamente con salida 0 de k6, todos los umbrales cumplidos,
 el número exacto de alumnos autenticados y conectados, al menos 3 muestras por
 contenedor y sin parada de emergencia de la VM.
