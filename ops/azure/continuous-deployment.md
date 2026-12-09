@@ -64,7 +64,7 @@ Para iniciar el primer despliegue, **Actions → Despliegue de AcademiaMedix →
 
 ## Operacion y limites
 
-- Los despliegues se serializan y la VM usa un bloqueo adicional. Si `main` cambia antes de comenzar, se rechaza la version antigua y se espera la validacion nueva.
+- Los despliegues se serializan y la VM usa un bloqueo adicional. Si `main` cambia antes de comenzar, la version antigua se omite sin contactar Azure (la ejecucion queda verde con el despliegue omitido) y se espera la validacion nueva. Un lanzamiento manual con un SHA antiguo si falla.
 - Las fuentes por commit quedan en `/opt/academiamedix-deploy/releases/SHA`; el checkout manual anterior no se modifica. Los volumenes conservan el proyecto `academiamedix-demo`.
 - Los respaldos previos se guardan con permisos privados en `/etc/academiamedix/backups`. No se envian a GitHub. Copiarlos fuera de la VM, proteger las claves y verificar restauracion sigue siendo necesario; no hay borrado automatico y debe vigilarse el espacio de disco.
 - El log detallado queda privado en `/var/log/academiamedix/deploy-SHA.log`. Run Command solo recibe la confirmacion final, porque limita la salida. Si falla, revisar el log por SSH; no copiar archivos privados a un issue o al chat.
