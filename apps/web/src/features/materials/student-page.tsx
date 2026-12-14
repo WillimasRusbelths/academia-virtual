@@ -93,7 +93,7 @@ export function MaterialsStudentPage({controller,navigation}:{readonly controlle
   const notice=useRef<HTMLDivElement>(null),releaseTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
   useEffect(()=>{if(['ERROR','AUTH_REQUIRED','DENIED'].includes(state.state)||state.download)notice.current?.focus();},[state.state,state.download]);
   useEffect(()=>()=>{clearTimeout(releaseTimer.current);controller.dispose();},[controller]);
-  return <ContentPage className="materials-page" title="Materiales del grupo">{navigation}
+  return <ContentPage className="materials-page" eyebrow="RECURSOS DEL CURSO" title="Materiales del grupo">{navigation}
     {state.group&&<><h2>{state.group.name}</h2><p>{state.group.courseName}</p></>}
     <div ref={notice} tabIndex={-1} aria-live="polite">
       {state.state==='LOADING'&&<p role="status">Consultando materiales…</p>}
@@ -139,7 +139,7 @@ export function MaterialsStudentGroupsScreen({api,navigation}:{readonly api:Mate
     return ()=>{active=false;scope.abort();};
   },[api,page,retry]);
   useEffect(()=>{if(error)notice.current?.focus();},[error]);
-  return <ContentPage className="materials-page" title="Materiales">{navigation}<div ref={notice} tabIndex={-1}>
+  return <ContentPage className="materials-page" eyebrow="RECURSOS DEL CURSO" title="Materiales">{navigation}<div ref={notice} tabIndex={-1}>
     {loading&&<p role="status">Consultando grupos con matrícula vigente…</p>}
     {error&&<p role="alert">{error.message}</p>}
   </div>{error&&error.status!==401&&<button type="button" onClick={()=>setRetry(value=>value+1)}>Reintentar consulta</button>}

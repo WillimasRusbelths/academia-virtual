@@ -7,7 +7,8 @@ export type RouteAccess='authenticated'|'admin'|'student'|'teacher'|'enrollment'
 export function permitsRoute(role:'STUDENT'|'TEACHER'|'ADMIN',access:RouteAccess):boolean {
   return access==='authenticated'||(access==='admin'&&role==='ADMIN')||(access==='student'&&(role==='STUDENT'||role==='ADMIN'))||(access==='teacher'&&role==='TEACHER')||(access==='enrollment'&&role==='STUDENT')||((access==='materials-manager'||access==='classes-manager')&&(role==='ADMIN'||role==='TEACHER'));
 }
-export interface AppRoute { readonly path:string; readonly access?:RouteAccess;readonly element?:ReactNode;readonly render?:(params:Readonly<Record<string,string>>)=>ReactNode }
+/** `bare`: pantalla pública que trae su propio encabezado y pie (la portada). */
+export interface AppRoute { readonly path:string; readonly access?:RouteAccess;readonly bare?:boolean;readonly element?:ReactNode;readonly render?:(params:Readonly<Record<string,string>>)=>ReactNode }
 /** Patrones que muestran «consultando sesión» desde la primera pintura. Es solo una
  * optimización: ProtectedRoute pide la sesión por sí misma si falta una entrada. */
 export const protectedRoutePatterns:readonly string[]=Object.freeze([
@@ -55,6 +56,6 @@ export function AppRouter({routes,protect}: {readonly routes:readonly AppRoute[]
   const revision=useSyncExternalStore(subscribeFragment,()=>fragmentRevision,()=>0);
   const route=routes.find(candidate=>matchRoute(candidate.path,location)!==null);
   const element=route?.render?route.render(matchRoute(route.path,location)!):route?.element;
-  return <Fragment key={`${location}:${revision}`}>{route?.access?protect(element,route.access):<PublicLayout>{element??<Page title="Página no disponible"><p>Revisa la dirección o vuelve al inicio.</p><a href="/">Volver a la entrada</a></Page>}</PublicLayout>}</Fragment>;
+  return <Fragment key={`${location}:${revision}`}>{route?.access?protect(element,route.access):route?.bare?element:<PublicLayout>{element??<Page title="Página no disponible"><p>Revisa la dirección o vuelve al inicio.</p><a href="/">Volver a la entrada</a></Page>}</PublicLayout>}</Fragment>;
 }
 export function useLocation():string {return useSyncExternalStore(subscribe,() => window.location.pathname,() => '/');}

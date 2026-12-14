@@ -171,7 +171,8 @@ visitante; contrastar acceso directo e interfaz y cambiar rol/estado del docente
    guarda, **Then** se rechaza sin efectos, se comunica la pérdida de acceso y no se
    reenvía automáticamente al iniciar sesión otra vez.
 5. **Given** un visitante, **When** intenta listar oferta o abrir directamente un curso
-   o grupo, **Then** se exige iniciar sesión y no se entregan datos de oferta.
+   o grupo, **Then** se exige iniciar sesión y no se entregan datos de oferta. La única
+   excepción es el resumen público de la portada (FR-017).
 6. **Given** un alumno, **When** intenta consultar oferta no publicada o modificarla,
    **Then** no recibe información interna y la operación no produce cambios.
 7. **Given** un grupo sin docente, con docente no habilitado o con más de uno,
@@ -245,7 +246,8 @@ visitante; contrastar acceso directo e interfaz y cambiar rol/estado del docente
   descripción y comparación de grupos con datos de US2, según PA-01/PA-02. No exigir
   matrícula para consultar. El docente DEBE acceder desde su inicio a «Mis grupos» y
   consultar solo sus grupos asignados en cualquier estado y el contexto de su curso,
-  sin exponer otros grupos. El visitante no tiene acceso a la oferta.
+  sin exponer otros grupos. El visitante no tiene acceso a la oferta, salvo el resumen
+  público de la portada de FR-017.
 - **FR-010**: Backend DEBE comprobar sesión, rol y habilitación vigentes en cada
   operación; para lectura docente DEBE comprobar la asignación actual por recurso.
   Solo el administrador modifica oferta; alumno y docente tienen únicamente la lectura
@@ -274,6 +276,14 @@ visitante; contrastar acceso directo e interfaz y cambiar rol/estado del docente
 - **FR-016**: Conservar identidad, datos y evidencias; verificar accesos permitidos y
   denegados y regresiones afectadas sin declarar resueltos pendientes heredados ni
   acreditar 1000 concurrentes.
+- **FR-017** *(enmienda 2026-12-10, portada pública)*: La portada DEBE mostrar al
+  visitante, sin sesión, un resumen de solo lectura de la oferta visible para alumnos
+  (mismos criterios que FR-009): nombre y descripción del curso; nombre, periodo y
+  horario de sus grupos que aún no terminaron (fecha civil de Lima). NO DEBE entregar
+  capacidad, cupo, precio, docente, estado, revisión ni datos de cuentas. Es la única
+  lectura pública (`GET /api/v1/public/courses`); no acepta filtros, la respuesta es
+  igual para todos, admite caché corta compartida y limita a 100 cursos. Detalle de
+  curso o grupo, reserva y matrícula siguen exigiendo sesión de alumno.
 
 ### Matriz de permisos — PA-01 aprobada
 
@@ -285,6 +295,7 @@ de cancelación o incidencias privadas de cuenta. El ciclo editorial está aprob
 | Operación | Administrador | Alumno | Docente | Visitante |
 | --- | --- | --- | --- | --- |
 | Listar/ver oferta publicada | Sí | Sí | Solo grupos asignados | No |
+| Resumen público de la portada (FR-017) | Sí | Sí | Sí | Sí, sin cupos, precios ni docentes |
 | Ver borradores/retirados/cancelados | Sí | No | Solo grupos asignados, sin incidencias privadas de cuenta | No |
 | Crear/editar cursos y grupos, horarios/capacidad | Sí | No | No | No |
 | Publicar/retirar/cancelar/republicar cuando proceda | Sí | No | No | No |

@@ -1,4 +1,5 @@
 import { Page as ContentPage } from '../../shared/ui/page';
+import { GroupsByCourse } from '../../shared/ui/groups-by-course';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ApiFailure, RequestCancelled } from '../../shared/api-client';
 import type { ClassesApi, ClassGroup, ManagedClass, Page, ClassState, CommandResult, CreateInput, CommandInput, EditInput } from './api';
@@ -177,10 +178,10 @@ export function ClassesManagementPage({api,videoApi,chatApi,groupId,classId}:{re
   },[client,groupId,classId,page,filter,refresh,scope]);
   useEffect(()=>{if(error)notice.current?.focus();},[error]);
   const total=data?.groups?.total??data?.sessions?.total;
-  return <ContentPage className="classes-page" title={classId?'Gestionar clase':groupId?'Clases del grupo':'Clases'}><nav aria-label="Navegación de clases"><a href="/inicio">Inicio</a>{' · '}<a href="/clases">Clases</a>{data?.resource&&<> · <a href={'/clases/grupos/'+data.resource.groupId}>Clases del grupo</a></>}</nav>
+  return <ContentPage className="classes-page" eyebrow="AULA VIRTUAL" title={classId?'Gestionar clase':groupId?'Clases del grupo':'Clases'}><nav aria-label="Navegación de clases"><a href="/inicio">Inicio</a>{' · '}<a href="/clases">Clases</a>{data?.resource&&<> · <a href={'/clases/grupos/'+data.resource.groupId}>Clases del grupo</a></>}</nav>
 
     <div ref={notice} tabIndex={-1}>{loading&&<p role="status">Consultando clases…</p>}{error&&<div role="alert"><p>{error.message}</p>{error.status===503&&<button type="button" onClick={()=>setRefresh(n=>n+1)}>Reintentar consulta</button>}</div>}</div>
-    {data?.groups&&<section aria-label="Grupos accesibles"><h2>Grupos</h2>{!data.groups.items.length&&<p role="status">No hay grupos accesibles.</p>}<ul>{data.groups.items.map(g=><li key={g.id}><a href={'/clases/grupos/'+g.id}>{g.name}</a> · {g.courseName}{g.state==='CANCELLED'?' · Cancelado (histórico)':''}</li>)}</ul></section>}
+    {data?.groups&&<section className="av-groups-section" aria-label="Grupos accesibles"><h2>Grupos</h2>{!data.groups.items.length&&<p role="status">No hay grupos accesibles.</p>}<GroupsByCourse items={data.groups.items} icon="video" hrefFor={g=>'/clases/grupos/'+g.id}/></section>}
     {data?.group&&<><h2>{data.group.name}</h2><p>{data.group.courseName}</p>{data.group.state==='CANCELLED'&&<p role="status">Grupo cancelado: solo gestión histórica. No permite preparar ni iniciar clases.</p>}
       <label htmlFor="classes-filter">Estado de clases</label>{' '}<select id="classes-filter" value={filter} disabled={locked} onChange={e=>{setPage(1);setFilter(e.target.value as ClassState|'');}}><option value="">Todos</option>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
       {data.sessions&&!data.sessions.items.length&&<p role="status">No hay clases en esta consulta.</p>}

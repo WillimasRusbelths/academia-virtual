@@ -14,7 +14,7 @@ function StudentClassList({api,groupId}:{readonly api:StudentClassesApi;readonly
   const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot);
   useEffect(()=>{void controller.load(1);return()=>controller.dispose();},[controller]);
   const value=state.value,page=value?.groups??value?.sessions;
-  return <ContentPage className="classes-page" title="Mis clases"><nav aria-label="Navegación de clases"><a href="/inicio">Inicio</a> · <a href="/mis-matriculas">Mis matrículas</a>{groupId&&<> · <a href="/clases">Todos mis grupos</a></>}</nav>
+  return <ContentPage className="classes-page" eyebrow="AULA VIRTUAL" title="Mis clases"><nav aria-label="Navegación de clases"><a href="/inicio">Inicio</a> · <a href="/mis-matriculas">Mis matrículas</a>{groupId&&<> · <a href="/clases">Todos mis grupos</a></>}</nav>
     <StudentReadNotice phase={state.phase}/>
     <button type="button" disabled={state.phase==='LOADING'||state.phase==='DENIED'} onClick={()=>void controller.load()}>Consultar clases</button>
     {value?.group&&<><h2>{value.group.courseName}</h2><p>{value.group.name}</p></>}

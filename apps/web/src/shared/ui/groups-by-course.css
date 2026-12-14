@@ -1,0 +1,15 @@
+/* La sección deja de ser una tarjeta: cada curso ya es su propia tarjeta. */
+.av-page > section.av-groups-section { background: none; border: 0; padding: 0; box-shadow: none; }
+.av-page .av-course-groups > li { margin: 0; padding: 1.15rem; }
+.av-page .av-group-pills > li { margin: 0; padding: 0; }
+.av-course-groups { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.av-course-group { display: flex; flex-direction: column; gap: .9rem; padding: 1.15rem; background: var(--av-surface); border: 1px solid var(--av-line); border-radius: 22px; min-width: 0; }
+.av-course-group-head { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+.av-course-group-head > div { min-width: 0; }
+.av-page .av-course-group h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; color: var(--av-ink); }
+.av-page .av-course-group-head p { margin: .15rem 0 0; font-size: .8rem; color: var(--av-muted); }
+.av-group-pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.av-page .av-group-pills a { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .5rem .35rem .85rem; border: 1px solid #d9c8ee; border-radius: 999px; background: #faf7fd; color: var(--av-indigo); font-size: .88rem; font-weight: 600; text-decoration: none; }
+.av-page .av-group-pills a:hover { background: var(--av-lavender); border-color: var(--av-indigo); color: var(--av-hover); }
+.av-group-pills .av-icon { width: 16px; height: 16px; }
+.av-group-cancelled { font-weight: 400; color: var(--av-muted); }

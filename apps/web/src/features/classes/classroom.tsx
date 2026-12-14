@@ -46,7 +46,7 @@ export function Classroom({api,classId,chatApi}:{readonly api:StudentClassesApi;
   const controller=useMemo(()=>createClassroomController(api,classId),[api,classId]);
   const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot);
   useEffect(()=>{void controller.load();return()=>controller.dispose();},[controller]);
-  return <ContentPage className="classes-page" title="Aula"><nav aria-label="Navegación del aula"><a href="/inicio">Inicio</a> · <a href="/clases">Mis clases</a>
+  return <ContentPage className="classes-page" eyebrow="AULA VIRTUAL" title="Aula"><nav aria-label="Navegación del aula"><a href="/inicio">Inicio</a> · <a href="/clases">Mis clases</a>
     {state.value&&<> · <a href={'/clases/grupos/'+state.value.session.groupId}>Clases del grupo</a></>}</nav>
     <StudentReadNotice phase={state.phase}/>
     <button type="button" disabled={state.phase==='LOADING'||state.phase==='DENIED'} onClick={()=>void controller.load()}>Consultar clase</button>

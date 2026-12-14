@@ -82,6 +82,7 @@ function validPolicy(route: string, policy: unknown): boolean {
   if (/^\/api\/v1\/admin\/academic(?:\/|$)/.test(path)) return policy === 'academic:manage';
   if (/^\/api\/v1\/academic(?:\/|$)/.test(path)) return policy === 'academic:read-published';
   if (/^\/api\/v1\/teaching(?:\/|$)/.test(path)) return policy === 'academic:read-own';
+  if (/^\/api\/v1\/public(?:\/|$)/.test(path)) return route === 'GET /api/v1/public/courses' && policy === 'public';
   return true;
 }
 test('T088: todos los endpoints compilados tienen la política explícita de su contrato',async()=>{
@@ -109,6 +110,7 @@ test('T088: todos los endpoints compilados tienen la política explícita de su 
     ...Object.fromEntries(classesRoutes.map(route => [route, classesPolicy(route)])),
     ...Object.fromEntries(materialsRoutes.map(route => [route, materialsPolicy(route)])),
     'GET /health/live':'public','GET /health/ready':'public',
+    'GET /api/v1/public/courses':'public',
     'GET /api/v1/admin/enrollment/courses/:courseId/price':'enrollment:price-manage',
     'PUT /api/v1/admin/enrollment/courses/:courseId/price':'enrollment:price-manage',
     'GET /api/v1/enrollment/offerings':'enrollment:reserve-own',

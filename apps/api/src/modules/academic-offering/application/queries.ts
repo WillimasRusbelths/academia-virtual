@@ -5,6 +5,27 @@ import type { UUID } from '../public/offer.js';
 export const ACADEMIC_ADMINISTRATIVE_QUERIES = Symbol('AcademicAdministrativeQueries');
 export const ACADEMIC_CATALOG_QUERIES = Symbol('AcademicCatalogQueries');
 export const ACADEMIC_TEACHING_QUERIES = Symbol('AcademicTeachingQueries');
+export const ACADEMIC_PUBLIC_QUERIES = Symbol('AcademicPublicQueries');
+
+/** Oferta de la portada para visitantes: mismos criterios de visibilidad que el catálogo
+ * de alumnos, pero sin cupo, capacidad, precio, docente ni identificadores de cuentas. */
+export interface PublicSlot { readonly dayOfWeek: number; readonly startTime: string; readonly endTime: string }
+export interface PublicGroup { readonly id: UUID; readonly name: string; readonly periodStart: string; readonly periodEnd: string; readonly schedule: readonly PublicSlot[] }
+export interface PublicCourse { readonly id: UUID; readonly name: string; readonly description: string; readonly groups: readonly PublicGroup[] }
+export interface PublicCatalogReads { publicCourses(): Promise<{ readonly items: readonly PublicCourse[] }> }
+/** Comparte una sola lectura entre visitantes durante `ttlMs`. Un fallo no se guarda. */
+export function withPublicCatalogCache(reads: PublicCatalogReads, ttlMs: number, now: () => number = Date.now): PublicCatalogReads {
+  if (!Number.isInteger(ttlMs) || ttlMs <= 0) return reads;
+  let entry: { readonly expiresAt: number; readonly value: ReturnType<PublicCatalogReads['publicCourses']> } | null = null;
+  return { publicCourses() {
+    const at = now();
+    if (entry && entry.expiresAt > at) return entry.value;
+    const current = { expiresAt: at + ttlMs, value: reads.publicCourses() };
+    entry = current;
+    current.value.catch(() => { if (entry === current) entry = null; });
+    return current.value;
+  } };
+}
 
 export type AdministrativeReads = Pick<OfferingStore,
   'adminCourses' | 'adminCourse' | 'adminGroups' | 'adminGroup' | 'teacherCandidates'>;

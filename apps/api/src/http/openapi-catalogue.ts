@@ -71,6 +71,8 @@ add('GET', courses, 'Buscar cursos publicados visibles', catalog, resultPage('Co
 add('GET', `${courses}/{id}`, 'Consultar curso visible', catalog, ref('Course'));
 add('GET', `${courses}/{courseId}/groups`, 'Listar grupos visibles del curso', catalog, resultPage('Group'), { query: pagination });
 add('GET', `${courses}/{courseId}/groups/{id}`, 'Consultar grupo visible', catalog, ref('Group'));
+add('GET', '/api/v1/public/courses', 'Consultar oferta pública de la portada', catalog, object({ items: array(ref('PublicCourse')) }), {
+  description: 'Sin sesión. Solo cursos y grupos visibles que no terminaron, sin cupos, precios, docentes ni datos de cuentas. Puede tener unos segundos de antigüedad.' });
 add('GET', '/api/v1/teaching/groups', 'Listar grupos asignados al docente', 'Docencia', resultPage('Group'), { query: pagination });
 add('GET', '/api/v1/teaching/groups/{id}', 'Consultar grupo propio del docente', 'Docencia', ref('Group'));
 
