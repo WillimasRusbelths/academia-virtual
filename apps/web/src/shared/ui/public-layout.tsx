@@ -11,7 +11,9 @@ const perks=[
 /** Marco de las páginas públicas (acceso, registro y recuperación) con el estilo de la
  * portada. El formulario va en una tarjeta clara para conservar el contraste medido. */
 export function PublicLayout({children}:{children:ReactNode}){
-  const onLogin=typeof window!=='undefined'&&window.location.pathname==='/login';
+  // Cada página de acceso ya ofrece su propio enlace para iniciar sesión; la cabecera
+  // ofrece registrarse y no lo repite. En el registro no se enlaza a sí misma.
+  const path=typeof window!=='undefined'?window.location.pathname:'';
   return <div className="av-public" style={{['--av-public-image' as string]:`url(${background})`}}>
     <div className="av-public-frame">
       <header className="av-public-header">
@@ -19,10 +21,9 @@ export function PublicLayout({children}:{children:ReactNode}){
           <a className="av-public-brand" href="/"><BrandMark/>AcademiaMedx</a>
           <a className="av-public-link" href="/"><Svg d="M15 6l-6 6 6 6"/>Volver al inicio</a>
         </div>
-        <div className="av-public-pill av-public-pill-right">
-          {onLogin?<a className="av-public-link" href="/registro">Registrarse<Svg d="M7 17L17 7M9 7h8v8"/></a>
-            :<a className="av-public-link" href="/login">Iniciar sesión<Svg d="M7 17L17 7M9 7h8v8"/></a>}
-        </div>
+        {path!=='/registro'&&<div className="av-public-pill av-public-pill-right">
+          <a className="av-public-link" href="/registro">Registrarse<Svg d="M7 17L17 7M9 7h8v8"/></a>
+        </div>}
       </header>
       <aside className="av-public-intro" aria-label="Sobre AcademiaMedx">
         <p className="av-public-kicker">MEDICINA Y CIENCIAS DE LA SALUD</p>
