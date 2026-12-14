@@ -1,6 +1,6 @@
 # Despliegue automatico de AcademiaMedix
 
-El workflow [azure-deploy.yml](../../.github/workflows/azure-deploy.yml) esta preparado y desactivado hasta configurar Azure. No crea maquinas ni recursos. Primero se necesita la VM, DNS/HTTPS, SMTP y configuracion privada descritos en [README.md](README.md).
+El workflow [azure-deploy.yml](../../.github/workflows/azure-deploy.yml) esta **activo desde el 2026-12-09**: cada fusion en `main` que supera las validaciones se despliega sola en la VM de Azure. No crea maquinas ni recursos; la VM, DNS/HTTPS, SMTP y configuracion privada se describen en [README.md](README.md). La evidencia del criterio 12 (CI/CD) esta al final de esta pagina.
 
 El flujo es:
 
@@ -72,5 +72,22 @@ Para iniciar el primer despliegue, **Actions → Despliegue de AcademiaMedix →
 - La VM debe estar encendida. El flujo no la crea ni la enciende. Compilar en la VM consume sus recursos y las actualizaciones pueden producir una interrupcion breve; programar la demostracion y la carga fuera de un despliegue.
 - Cancelar Actions no cancela necesariamente Run Command en Azure. Esperar a que termine o revisar su estado antes de reintentar. El bloqueo impide dos migraciones simultaneas.
 - La comprobacion externa verifica salud y contenido publico; no prueba un correo, una matricula o un pago real. Los recorridos completos siguen usando datos aislados en CI.
+
+## Evidencia del criterio 12 (CI/CD)
+
+**CI:** cada PR y cada push a `main` ejecutan `Validación automática` ([v00-linux.yml](../../.github/workflows/v00-linux.yml)) y `Preparacion de Azure` ([azure-package.yml](../../.github/workflows/azure-package.yml)): calidad del código, pruebas unitarias, de integración con PostgreSQL y 17 grupos E2E con Playwright, más el empaquetado para Azure.
+
+**CD:** cuando las dos validaciones de un commit de `main` pasan, `Despliegue de AcademiaMedix` lo publica en la VM sin intervención.
+
+| Fecha (UTC) | Corrida | Commit | Qué demuestra |
+|---|---|---|---|
+| 2026-12-09 04:38 | [48229948579](https://github.com/WillimasRusbelths/academia-virtual/actions/runs/48229948579) | `e0b1a85` | Primer despliegue, lanzado a mano con el SHA verificado: correcto |
+| 2026-12-09 05:17 | [48234894495](https://github.com/WillimasRusbelths/academia-virtual/actions/runs/48234894495) | `5008bec` | Un commit que `main` ya había reemplazado se omite en verde, sin tocar Azure (PR #32) |
+| 2026-12-11 02:12 | [48696353423](https://github.com/WillimasRusbelths/academia-virtual/actions/runs/48696353423) | `6de9658` | CI del PR #33: las 22 comprobaciones pasan, sin acceso a la VM |
+| 2026-12-11 02:31–02:54 | [48698775572](https://github.com/WillimasRusbelths/academia-virtual/actions/runs/48698775572) | `3fb653a` | Al fusionar el PR #33, `Validación automática` vuelve a pasar sobre `main` (23 min) |
+| 2026-12-11 02:32 | [48698861024](https://github.com/WillimasRusbelths/academia-virtual/actions/runs/48698861024) | `3fb653a` | Terminó primero `Preparacion de Azure`: el flujo comprueba que falta la otra validación y no despliega |
+| 2026-12-11 02:54–02:56 | [48701727898](https://github.com/WillimasRusbelths/academia-virtual/actions/runs/48701727898) | `3fb653a` | **Despliegue automático al fusionar:** con ambas validaciones aprobadas, publica en la VM y verifica `/health/ready` y `/login` por HTTPS |
+
+Las corridas en rojo del 2026-12-09 (04:44 y 05:02) son anteriores al PR #32. La validación roja de `5008bec` ([48233840056](https://github.com/WillimasRusbelths/academia-virtual/actions/runs/48233840056)) se debió a la prueba E2E intermitente NM02, corregida en el PR #33. En ese caso el flujo no desplegó, como corresponde.
 
 Referencias: [OIDC de Azure Login](https://github.com/Azure/login), [federacion de identidad administrada](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust-user-assigned-managed-identity), [Run Command](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/run-command).

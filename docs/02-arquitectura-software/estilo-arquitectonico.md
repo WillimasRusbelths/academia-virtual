@@ -172,4 +172,6 @@ El backend comparte proceso y recursos: un fallo o saturación puede afectar a v
 
 El rendimiento y la escalabilidad deben evaluarse con pruebas reproducibles. Los **1000 usuarios concurrentes siguen siendo un objetivo por demostrar**. Caché o escalamiento horizontal solo pueden considerarse posibilidades por validar a partir de mediciones, no capacidades implementadas. Docker Compose tiene validación local registrada y no demuestra disponibilidad, recuperación ni capacidad de producción.
 
+> **Actualización 2026-12-10:** los objetivos vigentes de 2500 usuarios en matrícula y 500 en clases se aprobaron en Azure el 2026-12-07, con caché de catálogo y sin escalamiento horizontal. Ver [escalabilidad](../infraestructura/escalabilidad.md) y [caché](../infraestructura/cache.md).
+
 </details>

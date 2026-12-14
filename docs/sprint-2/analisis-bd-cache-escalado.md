@@ -7,6 +7,11 @@
 > cargas requiere un ensayo conjunto; no se presume aprobada. Los históricos no
 > cambian. [Protocolo inicial de matrícula](../../load-tests/enrollment/README.md).
 
+> **Actualización 2026-12-10:** desde el PR #15 (2026-12-06) la API tiene una caché de
+> 2 s para el catálogo de matrícula, y Cloudflare guarda los archivos estáticos. Lo que
+> se dice abajo sobre la ausencia de caché describe el estado del 2026-11-27. Ver
+> [implementación de caché](../infraestructura/cache.md).
+
 Corte documental: **2026-11-27**. Se revisaron fuentes e informes existentes;
 no se ejecutó carga nueva. Esta página documenta una decisión y un protocolo de
 evaluación, no acredita capacidad ni incorpora infraestructura.
