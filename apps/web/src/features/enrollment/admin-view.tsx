@@ -13,7 +13,7 @@ export function adminFailure(error:unknown,write=false):string {
 }
 export const denied=(status:string)=>['AUTH_REQUIRED','FORBIDDEN'].includes(status);
 export function AdminLayout({title,children}:{title:string;children:ReactNode}){
-  return <Page className="enrollment-page enrollment-admin" title={title}><nav aria-label="Administración de compromisos"><a href="/inicio">Inicio</a><a href="/admin/precios">Precios</a><a href="/admin/compromisos">Compromisos e incidencias</a></nav>{children}</Page>;
+  return <Page className="enrollment-page enrollment-admin" eyebrow="ADMINISTRACIÓN" title={title}><nav aria-label="Administración de compromisos"><a href="/inicio">Inicio</a> · <a href="/admin/precios">Precios</a> · <a href="/admin/compromisos">Compromisos e incidencias</a></nav>{children}</Page>;
 }
 export function AdminNotice({status,saved}:{status:string;saved?:string}){
   const ref=useRef<HTMLParagraphElement>(null);useEffect(()=>{if(status!=='READY'&&status!=='EMPTY')ref.current?.focus();},[status]);

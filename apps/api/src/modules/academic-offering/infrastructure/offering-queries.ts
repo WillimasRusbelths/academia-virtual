@@ -1,7 +1,7 @@
 import type { Pool, PoolClient } from 'pg';
 import type { SessionRepository } from '../../authorization/public/session.js';
 import { AdministrativeQueries, CatalogQueries, TeachingQueries } from '../application/queries.js';
-import type { AdministrativeReads, CatalogReads, TeachingReads } from '../application/queries.js';
+import type { AdministrativeReads, CatalogReads, PublicCatalogReads, PublicCourse, TeachingReads } from '../application/queries.js';
 import type { NameQuery } from '../application/offering-store.js';
 import { OfferingError } from '../public/offer.js';
 import type { AdminCourse, AdminGroup, CatalogCourse, CatalogGroup, Page, TeacherCandidate, TeachingGroup } from '../public/offer.js';
@@ -147,6 +147,33 @@ export function createCatalogQueries(pool: Pool, sessions: Pick<SessionRepositor
     },
   };
   return new CatalogQueries(reads, sessions);
+}
+
+// Portada pública: una sentencia, solo cursos con algún grupo visible que no haya
+// terminado (fecha civil de Lima). Sin capacidad, cupo, precio, docente ni cuentas.
+const publicSlots = `COALESCE((SELECT jsonb_agg(jsonb_build_object('dayOfWeek',s."dayOfWeek",
+    'startTime',lpad((s."startMinute"/60)::text,2,'0')||':'||lpad((s."startMinute"%60)::text,2,'0'),
+    'endTime',lpad((s."endMinute"/60)::text,2,'0')||':'||lpad((s."endMinute"%60)::text,2,'0'))
+    ORDER BY s."dayOfWeek",s."startMinute",s."endMinute") FROM "AcademicSlot" s WHERE s."groupId"=g.id),'[]'::jsonb)`;
+export const publicCoursesSql = `WITH today AS (SELECT (now() AT TIME ZONE 'America/Lima')::date AS day),
+  visible_groups AS (SELECT g."courseId",jsonb_agg(jsonb_build_object('id',g.id,'name',g.name,
+      'periodStart',to_char(g."periodStart",'YYYY-MM-DD'),'periodEnd',to_char(g."periodEnd",'YYYY-MM-DD'),'schedule',${publicSlots})
+      ORDER BY g."periodStart",g.name,g.id) AS items
+    FROM "AcademicGroup" g JOIN "AcademicCourse" c ON c.id=g."courseId"
+    JOIN "AcademicTeacherDirectory" d ON d."userId"=g."teacherUserId" CROSS JOIN today
+    WHERE c.state='PUBLISHED' AND ${visible} AND g."periodStart" IS NOT NULL AND g."periodEnd">=today.day
+    GROUP BY g."courseId")
+  SELECT COALESCE((SELECT jsonb_agg(jsonb_build_object('id',p.id,'name',p.name,'description',p.description,'groups',p.items) ORDER BY p.name,p.id)
+    FROM (SELECT c.id,c.name,COALESCE(c.description,'') AS description,v.items FROM "AcademicCourse" c
+      JOIN visible_groups v ON v."courseId"=c.id ORDER BY c.name,c.id LIMIT 100) p),'[]'::jsonb) AS items`;
+
+export function createPublicCatalogQueries(pool: Pool): PublicCatalogReads {
+  return { async publicCourses() {
+    try {
+      const items = (await pool.query<{ items: PublicCourse[] }>(publicCoursesSql)).rows[0]?.items ?? [];
+      return { items };
+    } catch { throw new OfferingError({ code: 'TEMPORARILY_UNAVAILABLE' }); }
+  } };
 }
 
 // Contexto de curso cerrado, sin hermanos ni diagnóstico administrativo. No filtrar

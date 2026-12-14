@@ -48,6 +48,8 @@ export const schemas: Record<string, SchemaObject> = {
   User: object({ id: uuid, name: string, email, role: enumeration('STUDENT', 'TEACHER', 'ADMIN'),
     status: enumeration('ACTIVE', 'DISABLED'), emailVerified: boolean, mustSetPassword: boolean, createdAt: dateTime }),
   Slot: slot,
+  PublicCourse: object({ id: uuid, name: string, description: string, groups: array(object({ id: uuid, name: string,
+    periodStart: { type: 'string', format: 'date' }, periodEnd: { type: 'string', format: 'date' }, schedule: array(slot) })) }),
   Course: projection({ ...course, state: enumeration('DRAFT', 'PUBLISHED', 'WITHDRAWN'), revision,
     createdAt: dateTime, updatedAt: dateTime }, 'Catálogo: solo oferta visible. Administración añade estado y revisión.'),
   Group: projection({ ...group, course: ref('Course'), teacher: nullable(object({ id: uuid, name: string, eligible: boolean }, ['name'])),

@@ -14,7 +14,7 @@ export function adminFailure(error:unknown):ApiFailure {
   return new ApiFailure(503,'TEMPORARILY_UNAVAILABLE','Servicio temporalmente no disponible. Puedes reintentar manualmente.');
 }
 export function AdminLayout({title,children}:{title:string;children:ReactNode}) {
-  return <Page className="admin-page" title={title}><nav aria-label="Navegación administrativa"><a href="/inicio">Inicio</a> · <a href="/admin/cuentas">Cuentas</a></nav>{children}</Page>;
+  return <Page className="admin-page" eyebrow="ADMINISTRACIÓN" title={title}><nav aria-label="Navegación administrativa"><a href="/inicio">Inicio</a> · <a href="/admin/cuentas">Cuentas</a></nav>{children}</Page>;
 }
 export function AccountFacts({user}:{user:UserView}) {
   return <dl className="account-facts"><dt>Correo</dt><dd>{user.email}</dd><dt>Rol actual</dt><dd>{roleLabels[user.role]}</dd>

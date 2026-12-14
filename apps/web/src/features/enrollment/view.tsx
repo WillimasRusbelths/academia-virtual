@@ -14,7 +14,7 @@ export function failureStatus(error:unknown):'AUTH_REQUIRED'|'FORBIDDEN'|'VALIDA
 }
 export function pen(value:string):string {if(!/^(0|[1-9]\d*)$/.test(value))return 'Importe no disponible';return `PEN ${BigInt(value)/100n}.${(BigInt(value)%100n).toString().padStart(2,'0')}`;}
 export function EnrollmentLayout({title,children}:{title:string;children:ReactNode}){
-  return <Page className="enrollment-page" title={title}><nav aria-label="Reservas y órdenes"><a href="/inicio">Inicio</a> · <a href="/reservar">Reservar</a> · <a href="/mis-ordenes">Mis órdenes</a> · <a href="/mis-matriculas">Mis matrículas</a></nav>{children}</Page>;
+  return <Page className="enrollment-page" eyebrow="MATRÍCULA" title={title}><nav aria-label="Reservas y órdenes"><a href="/inicio">Inicio</a> · <a href="/reservar">Reservar</a> · <a href="/mis-ordenes">Mis órdenes</a> · <a href="/mis-matriculas">Mis matrículas</a></nav>{children}</Page>;
 }
 export function Notice({status,message}:{status:string;message?:string}){
   const alert=['ERROR','UNCERTAIN','VALIDATION_ERROR','AUTH_REQUIRED','FORBIDDEN','REJECTED','NOT_FOUND'].includes(status);

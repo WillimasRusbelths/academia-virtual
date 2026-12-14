@@ -1,4 +1,4 @@
-.admin-page { box-sizing: border-box; max-width: 64rem; margin: 2rem auto; padding: 0 1rem; overflow-wrap: anywhere; }
+.admin-page { box-sizing: border-box; overflow-wrap: anywhere; }
 .admin-page form, .admin-page section { margin-block: 1.25rem; min-width: 0; }
 .admin-page input, .admin-page select, .admin-page button { font: inherit; max-width: 100%; box-sizing: border-box; }
 .admin-page button { margin: .25rem .5rem .25rem 0; white-space: normal; }

@@ -1,5 +1,6 @@
 import './materials.css';
 import { Page as ContentPage } from '../../shared/ui/page';
+import { GroupsByCourse } from '../../shared/ui/groups-by-course';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ApiFailure, RequestCancelled } from '../../shared/api-client';
 import { createMaterialsManagementController, hashMaterialFile, MaterialsManagementPage } from './management-page';
@@ -64,12 +65,12 @@ export function MaterialsScreen({api,groupId}:{readonly api:MaterialsApi;readonl
   useEffect(()=>{if(flow.writeVersion>0)setRetry(value=>value+1);},[flow.writeVersion]);
   useEffect(()=>{if(error)notice.current?.focus();},[error]);
   const total=groupId?items?.total:groups?.total,denied=flow.state==='DENIED'||flow.state==='AUTH_REQUIRED';
-  return <ContentPage className="materials-page" title={groupId?'Materiales del grupo':'Materiales'}><nav aria-label="Navegación de materiales"><a href="/inicio">Inicio</a>{' · '}<a href="/materiales">Materiales</a></nav>
+  return <ContentPage className="materials-page" eyebrow="RECURSOS DEL CURSO" title={groupId?'Materiales del grupo':'Materiales'}><nav aria-label="Navegación de materiales"><a href="/inicio">Inicio</a>{' · '}<a href="/materiales">Materiales</a></nav>
 
     <div ref={notice} tabIndex={-1}>{loading&&!denied&&<p role="status">Consultando materiales…</p>}
       {error&&<div role="alert"><p>{error.message}</p>{error.status===503&&<button type="button" onClick={()=>setRetry(value=>value+1)}>Reintentar consulta</button>}</div>}</div>
-    {groups&&<section aria-label="Grupos accesibles"><h2>Grupos</h2>{!groups.items.length&&<p role="status">No hay grupos accesibles en esta consulta.</p>}
-      <ul>{groups.items.map(item=><li key={item.id}><a href={`/materiales/grupos/${item.id}`}>{item.name}</a> · {item.courseName}{item.state==='CANCELLED'?' · Cancelado (histórico)':''}</li>)}</ul></section>}
+    {groups&&<section className="av-groups-section" aria-label="Grupos accesibles"><h2>Grupos</h2>{!groups.items.length&&<p role="status">No hay grupos accesibles en esta consulta.</p>}
+      <GroupsByCourse items={groups.items} icon="folder" hrefFor={item=>`/materiales/grupos/${item.id}`}/></section>}
     {group&&items&&<><h2>{group.name}</h2><p>{group.courseName}</p>
       {group.state==='CANCELLED'&&<p role="status">Grupo cancelado. Consulta histórica; no permite preparar ni publicar.</p>}
       <label htmlFor="material-state">Estado de materiales</label>{' '}<select id="material-state" value={filter} disabled={flow.busy||actionLocked} onChange={event=>{setPage(1);setFilter(event.target.value as MaterialState|'');}}>

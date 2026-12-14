@@ -14,7 +14,7 @@ export function safeFailure(value: unknown): ApiFailure {
   return value instanceof ApiFailure ? value : new ApiFailure(503, 'TEMPORARILY_UNAVAILABLE', 'Servicio temporalmente no disponible. Comprueba el estado antes de reintentar.');
 }
 export function OfferingLayout({ title, children, catalog = false, teaching = false, reservationHref }: { title: string; children: ReactNode; catalog?: boolean; teaching?: boolean; reservationHref?: string }) {
-  return <Page className="offering-page" title={title}>
+  return <Page className="offering-page" eyebrow={teaching ? 'ESPACIO DOCENTE' : catalog ? 'CATÁLOGO' : 'ADMINISTRACIÓN'} title={title}>
     <nav aria-label="Navegación de oferta"><a href="/inicio">Inicio</a> · {teaching ? <a href="/mis-grupos">Mis grupos</a>
       : catalog ? <a href="/oferta">Oferta</a> : <><a href="/admin/oferta">Cursos</a> · <a href="/admin/cuentas">Gestionar cuentas</a></>}{reservationHref&&<> · <a href={reservationHref}>Reservar cursos</a></>}</nav>{children}</Page>;
 }

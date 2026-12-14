@@ -31,7 +31,7 @@ import { CoursePage } from '../features/academic-offering/course-page';
 import { GroupPage } from '../features/academic-offering/group-page';
 import { TeachingGroupsPage } from '../features/academic-offering/teaching-groups-page';
 import { TeachingGroupPage } from '../features/academic-offering/teaching-group-page';
-import { Page } from '../shared/ui/page';
+import { LandingPage } from '../features/landing/landing-page';
 export function App() {
   return <SessionProvider><SessionRoutes/></SessionProvider>;
 }
@@ -52,7 +52,7 @@ function SessionRoutes() {
   const reservationHref=session.user?.role==='STUDENT'?'/reservar':undefined;
   const [publicApi]=useState(()=>createApiClient(()=>navigate('/login',true)));
   return <AppRouter protect={(element,access)=><ProtectedRoute access={access}><AppFrame>{element}</AppFrame></ProtectedRoute>} routes={[
-    {path:'/',element:<Page title="Tu siguiente paso empieza aquí" eyebrow="AcademiaMedix" description="Un espacio para aprender, enseñar y continuar tus estudios."><a className="av-button" href="/login">Iniciar sesión</a><p><a href="/registro">Crear cuenta de alumno</a></p></Page>},
+    {path:'/',bare:true,element:<LandingPage/>},
     {path:'/login',element:<LoginPage onLogin={session.login} notice={session.notice}/>},
     {path:'/registro',element:<RegisterPage api={publicApi}/>},
     {path:'/verificar-correo',element:<VerifyEmailPage api={publicApi}/>},
