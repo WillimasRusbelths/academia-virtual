@@ -10,16 +10,16 @@ test('una respuesta Azure o un marcador de otro commit no cuentan como despliegu
   }
   assert.doesNotThrow(() => confirmCommand({value: [{message: '[stdout]\nMEDIX_DEPLOY_OK:' + sha + '\n[stderr]'}]}, sha));
 });
-test('exige JSON de API y una web compilada de AcademiaMedix', async () => {
+test('exige JSON de API y una web compilada de AcademiaMedx', async () => {
   const request = async (url, options) => {
     assert.equal(options.redirect, 'error');
     return url.endsWith('/health/ready') ? {ok: true, json: async () => ({status: 'ok'})}
-      : {ok: true, text: async () => '<title>AcademiaMedix</title>'};
+      : {ok: true, text: async () => '<title>AcademiaMedx</title>'};
   };
   await smoke('https://medix.example.org', request);
   await assert.rejects(smoke('http://medix.example.org', request));
   await assert.rejects(smoke('https://medix.example.org', async () => ({ok: false})));
   await assert.rejects(smoke('https://medix.example.org', async url => url.endsWith('/health/ready')
     ? {ok: true, json: async () => ({status: 'ok'})}
-    : {ok: true, text: async () => 'AcademiaMedix /@vite/client'}));
+    : {ok: true, text: async () => 'AcademiaMedx /@vite/client'}));
 });
