@@ -20,7 +20,7 @@ export async function smoke(origin, request = fetch) {
   if (!health.ok || (await health.json()).status !== 'ok') throw new Error('API no disponible.');
   const page = await request(`${origin}/login`, {...options, signal: AbortSignal.timeout(10000)});
   const html = await page.text();
-  if (!page.ok || !html.includes('AcademiaMedix') || html.includes('/@vite/client')) {
+  if (!page.ok || !html.includes('AcademiaMedx') || html.includes('/@vite/client')) {
     throw new Error('Web compilada no disponible.');
   }
 }
